@@ -1,8 +1,10 @@
-// Conundrum: five nine-letter anagrams a day, easiest first. Every answer is the only
-// nine-letter word its letters make, and the scramble never gives away a run of the answer.
+// Conundrum: five seven-letter anagrams a day, easiest first. Every answer is the only
+// word of its length its letters make, and the scramble never gives away a run of the answer.
+// (It began with nine-letter words; seven is friendlier, so every day now uses seven.)
 import { lexicon, blocklist, rng, hash, shuffle } from './lib/util.mjs';
 
 export const PER_DAY = 5;
+export const LEN = 7;
 const sig = (w) => [...w].sort().join('');
 
 function isPlural(w, lex) {
@@ -10,15 +12,15 @@ function isPlural(w, lex) {
     (lex.has(w.slice(0, -1)) || (w.endsWith('es') && lex.has(w.slice(0, -2))) || (w.endsWith('ies') && lex.has(w.slice(0, -3) + 'y')));
 }
 
-/** Familiar nine-letter words (British spellings) with exactly one anagram, commonest first. */
-export function conundrumWords() {
+/** Familiar words of `len` letters (British spellings) with exactly one anagram, commonest first. */
+export function conundrumWords(len = LEN) {
   const lex = lexicon();
   const block = blocklist();
   const count = new Map();
-  for (const [w, { level }] of lex) if (w.length === 9 && /^[a-z]+$/.test(w) && level <= 70) count.set(sig(w), (count.get(sig(w)) || 0) + 1);
+  for (const [w, { level }] of lex) if (w.length === len && /^[a-z]+$/.test(w) && level <= 70) count.set(sig(w), (count.get(sig(w)) || 0) + 1);
   const out = [];
   for (const [w, { level, zipf }] of lex) {
-    if (w.length !== 9 || !/^[a-z]+$/.test(w) || level > 50 || zipf < 2.3) continue;
+    if (w.length !== len || !/^[a-z]+$/.test(w) || level > 50 || zipf < 2.3) continue;
     if (block.has(w) || isPlural(w, lex) || count.get(sig(w)) !== 1) continue;
     out.push({ w, zipf });
   }

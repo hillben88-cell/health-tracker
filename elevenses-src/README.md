@@ -1,7 +1,7 @@
 # Elevenses — daily British puzzles
 
 Elevenses is a small daily-puzzle web app built for iPhone (it installs to the Home
-Screen and runs full-screen and offline). It has eight games:
+Screen and runs full-screen and offline). It has nine games:
 
 | Game | What it is |
 | --- | --- |
@@ -11,8 +11,9 @@ Screen and runs full-screen and offline). It has eight games:
 | **Spokes** | A seven-letter word wheel: make words of four or more letters that use the hub letter. Letters can be reused. Every wheel has at least one *Full Circle* word using all seven letters (+10 points). Ranks run from *Stabilisers* to *Yellow Jersey* and *Hors Catégorie* (every counted word). Less common words are accepted as bonus words. **Hints** show words left by first letter and length, two-letter starts, and can reveal the start of a word. |
 | **Quartets** | Sixteen words, four hidden groups of four, four lives. Categories are British-flavoured. **Hints** reveal a group's theme (easiest first), then mark its words. |
 | **Ramble** | A themed word trail: every letter of the 6×7 grid belongs to one theme word. Find bonus words to earn hints. |
-| **Pub Quiz** | Twenty classic multiple-choice pub quiz questions a day, two from each of ten rounds (general knowledge, history, geography, science, music, TV & film, sport, books, food & drink, Britain). Easiest first, one 50:50 per quiz. Scores earn a title, from *Wooden Spoon* (0–4) to *Perfect Pint* (20). |
-| **Conundrum** | Five nine-letter anagrams a day, easiest first. Tap the scrambled tiles (or type) to spell each word; every one has a single answer. Hints lock in the next letter; Reveal gives up on a word. Timed, with a perfect day for five without hints. |
+| **Pub Quiz** | Three quizzes of ten a day. Each quiz has one multiple-choice question from every round (general knowledge, history, geography, science, music, TV & film, sport, books, food & drink, Britain): four medium, then six hard. One 50:50 per quiz; each quiz earns a title from *Wooden Spoon* (0–2) to *Perfect Pint* (10). |
+| **Conundrum** | Five seven-letter anagrams a day, easiest first. Tap the scrambled tiles (or type) to spell each word; every one has a single answer. Hints lock in the next letter; Reveal gives up on a word. Timed, with a perfect day for five without hints. |
+| **Crossings** | A criss-cross grid whose words are all spelled from one wheel of seven letters, against a five-minute clock (drag across the wheel, or tap or type; a clue costs 15 seconds). Then a seven-letter conundrum with 30 seconds on the clock. Stars for each part (★★★ for 2:00 left on the grid, 20 seconds left on the conundrum) make a bronze, silver or gold medal. |
 
 Every game has a new puzzle each day at local midnight. Puzzle No. 1 was on
 1 September 2026, and puzzles are pre-generated to 31 December 2030. The
@@ -85,6 +86,7 @@ All puzzle data is generated ahead of time by `scripts/build.mjs` into
 | `quartets.txt` | ~340 categories with difficulty levels and tags. `level \| tags \| Title \| MEMBERS, …` |
 | `ramble.txt` | ~150 themes. `Theme \| Hint \| WORDS, …` |
 | `pubquiz.txt` | ~840 questions in ten `## code \| Round name` sections. `difficulty (1–3) \| question \| answer \| wrong \| wrong \| wrong` |
+| `pubquiz-more.txt` | ~430 more medium and hard questions in the same format. Difficulty 1 (easy) questions in either file are no longer used. |
 | `inkling-answers.txt` | ~1,740 answer words (one per line) |
 | `blocklist.txt` | Words never used as generated answers |
 
@@ -104,23 +106,31 @@ The generators:
 - **Ramble** — chooses theme words totalling 42 letters, then tiles the grid with
   non-crossing paths. A partition check keeps the remaining space fillable.
 - **Inkling** — a seeded shuffle of the answer list.
-- **Conundrum** — familiar nine-letter words (SCOWL level 50 or below, not plurals) whose
-  letters make no other nine-letter word, split into five bands by how common they are; each
+- **Conundrum** — familiar seven-letter words (SCOWL level 50 or below, not plurals) whose
+  letters make no other seven-letter word, split into five bands by how common they are; each
   day takes one from each band, at most one -ING and one -ED word. Scrambles never keep three
-  letters of the answer together or start with its first letter.
+  letters of the answer together or start with its first letter. (It started with nine-letter
+  words; days already finished that way keep their score.)
+- **Crossings** — picks a familiar seven-letter word and lays out 7–10 of the words its letters
+  make as a criss-cross grid of at most 9×9, every word crossing another and none touching
+  side-on. It then reveals squares until every entry has exactly one dictionary word that fits
+  (checked against every word in the lexicon, rude ones included, though they're never answers),
+  plus a few more so about a quarter of the grid shows, and every word keeps at least two squares
+  to find. The final conundrum comes from the commoner half of the Conundrum list and never
+  repeats that day's Conundrum words.
 - **Spokes word lists** — the letters are chosen from a tight vocabulary; the counted list then
   adds everyday words and inflections, and anything else in the dictionary is a bonus word.
-- **Pub Quiz** — takes two questions from each round, working through a shuffled
-  cycle per round, so no question comes back until its whole round has been used
-  (about every five to six weeks). Questions are ordered easiest first, never two from
-  the same round in a row. Answer order is shuffled per day.
+- **Pub Quiz** — three quizzes of ten a day. Each quiz takes one question from every round:
+  four rounds give a medium question and six a hard one (medium first). Each round and level
+  works through its own shuffled cycle, so a question doesn't come back until its pile is used
+  up (roughly a month). Answer order is shuffled per day.
 
 ### Rebuilding or adding puzzles
 
 ```bash
 pip install wordfreq            # only needed to regenerate the lexicon
 node elevenses-src/scripts/build.mjs            # everything (~10 minutes, crosswords are the slow bit)
-node elevenses-src/scripts/build.mjs quartets   # just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossword|dict
+node elevenses-src/scripts/build.mjs quartets   # just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossings|crossword|dict
 node elevenses-src/scripts/build.mjs clues      # re-export edited clue text without changing any grids
 ```
 

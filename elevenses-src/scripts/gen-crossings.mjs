@@ -1,0 +1,192 @@
+// Crossings: a criss-cross grid whose words are all spelled from one wheel of seven letters,
+// then a final seven-letter conundrum. Some grid letters start revealed: exactly enough (plus a
+// little help) that every entry has only ONE word in the dictionary that fits it.
+import { lexicon, blocklist, rng, hash, shuffle } from './lib/util.mjs';
+import { conundrumWords, scramble, genConundrum } from './gen-conundrum.mjs';
+
+const MAX_W = 9; // the grid must fit a phone: at most 9 columns and 9 rows
+const MAX_H = 9;
+const MIN_WORDS = 7;
+const HELP = 0.24; // reveal at least this share of the grid's squares
+
+const A = 97;
+const counts = (w) => {
+  const c = new Uint8Array(26);
+  for (let i = 0; i < w.length; i++) c[w.charCodeAt(i) - A]++;
+  return c;
+};
+const within = (wc, bc) => {
+  for (let i = 0; i < 26; i++) if (wc[i] > bc[i]) return false;
+  return true;
+};
+function isPlural(w, lex) {
+  return w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is') &&
+    (lex.has(w.slice(0, -1)) || (w.endsWith('es') && lex.has(w.slice(0, -2))) || (w.endsWith('ies') && lex.has(w.slice(0, -3) + 'y')));
+}
+
+/** Answer words (familiar, 4–7 letters, no plurals) and the wider dictionary used to prove answers are unique. */
+function vocab() {
+  const lex = lexicon();
+  const block = blocklist();
+  const answers = [];
+  const check = [];
+  for (const [w, { level, zipf }] of lex) {
+    if (!/^[a-z]+$/.test(w) || w.length < 3 || w.length > 7) continue;
+    // Uniqueness is proved against every word, rude ones included; only answers avoid them.
+    if (level <= 60) check.push({ w, c: counts(w) });
+    if (w.length >= 4 && !block.has(w) && !isPlural(w, lex) && ((level <= 35 && zipf >= 2.8) || (level <= 50 && zipf >= 3.4))) answers.push({ w, c: counts(w), zipf, level });
+  }
+  return { answers, check };
+}
+
+/** Lay words out criss-cross, each new word crossing what's there, never touching side-on. */
+function layout(base, subs, rand, target) {
+  const cells = new Map(); // "r,c" -> { ch, dirs: Set }
+  const key = (r, c) => `${r},${c}`;
+  const words = [];
+  let box = { r0: 0, r1: 0, c0: 0, c1: base.length - 1 };
+  const put = (w, r, c, d) => {
+    const [dr, dc] = d === 'a' ? [0, 1] : [1, 0];
+    for (let i = 0; i < w.length; i++) {
+      const k = key(r + dr * i, c + dc * i);
+      const cell = cells.get(k) || { ch: w[i], dirs: new Set() };
+      cell.dirs.add(d);
+      cells.set(k, cell);
+    }
+    words.push({ w, r, c, d });
+    box = { r0: Math.min(box.r0, r), r1: Math.max(box.r1, r + dr * (w.length - 1)), c0: Math.min(box.c0, c), c1: Math.max(box.c1, c + dc * (w.length - 1)) };
+  };
+  const check = (w, r, c, d) => {
+    const [dr, dc] = d === 'a' ? [0, 1] : [1, 0];
+    if (cells.has(key(r - dr, c - dc)) || cells.has(key(r + dr * w.length, c + dc * w.length))) return -1;
+    let crossings = 0;
+    for (let i = 0; i < w.length; i++) {
+      const rr = r + dr * i, cc = c + dc * i;
+      const cell = cells.get(key(rr, cc));
+      if (cell) {
+        if (cell.ch !== w[i] || cell.dirs.has(d)) return -1;
+        crossings++;
+      } else if (cells.has(key(rr + dc, cc + dr)) || cells.has(key(rr - dc, cc - dr))) return -1;
+    }
+    if (!crossings) return -1;
+    const nb = { r0: Math.min(box.r0, r), r1: Math.max(box.r1, r + dr * (w.length - 1)), c0: Math.min(box.c0, c), c1: Math.max(box.c1, c + dc * (w.length - 1)) };
+    if (nb.r1 - nb.r0 + 1 > MAX_H || nb.c1 - nb.c0 + 1 > MAX_W) return -1;
+    return crossings * 12 - ((nb.r1 - nb.r0 + 1) * (nb.c1 - nb.c0 + 1)) / 6 + w.length * 2 + rand() * 6;
+  };
+  put(base, 0, 0, 'a');
+  const pool = shuffle(subs.filter((x) => x !== base), rand).sort((a, b) => b.length - a.length + (rand() - 0.5) * 2.5);
+  for (let pass = 0; pass < 3 && words.length < target; pass++) {
+    for (const w of pool) {
+      if (words.length >= target) break;
+      if (words.some((x) => x.w === w)) continue;
+      let best = null;
+      for (const [k, cell] of cells) {
+        const [rr, cc] = k.split(',').map(Number);
+        for (let i = 0; i < w.length; i++) {
+          if (w[i] !== cell.ch) continue;
+          for (const d of ['a', 'd']) {
+            if (cell.dirs.has(d)) continue;
+            const [dr, dc] = d === 'a' ? [0, 1] : [1, 0];
+            const r = rr - dr * i, c = cc - dc * i;
+            const s = check(w, r, c, d);
+            if (s >= 0 && (!best || s > best.s)) best = { s, r, c, d };
+          }
+        }
+      }
+      if (best) put(w, best.r, best.c, best.d);
+    }
+  }
+  return { words, box, cells };
+}
+
+/** Reveal squares until every entry has exactly one dictionary word that fits it. */
+function reveal(words, W, cand, rand) {
+  const slots = words.map((x) => {
+    const [dr, dc] = x.d === 'a' ? [0, 1] : [1, 0];
+    const cells = [...x.w].map((_, i) => (x.r + dr * i) * W + (x.c + dc * i));
+    return { ...x, cells, cand: cand[x.w.length] };
+  });
+  const letterAt = new Map();
+  for (const s of slots) s.cells.forEach((cell, i) => letterAt.set(cell, s.w[i]));
+  const shown = new Set();
+  const fitting = (s, extra) =>
+    s.cand.filter((c) => s.cells.every((cell, i) => (!shown.has(cell) && cell !== extra) || c[i] === letterAt.get(cell))).length;
+  const ambiguity = (extra) => slots.reduce((n, s) => n + fitting(s, extra) - 1, 0);
+  for (let guard = 0; guard < 60; guard++) {
+    const open = slots.filter((s) => fitting(s) > 1);
+    if (!open.length) break;
+    let best = null;
+    for (const s of open) {
+      s.cells.forEach((cell, i) => {
+        if (shown.has(cell)) return;
+        const score = ambiguity(cell) + (i === 0 ? 0.4 : 0) + rand() * 0.3; // prefer not giving away first letters
+        if (!best || score < best.score) best = { cell, score };
+      });
+    }
+    shown.add(best.cell);
+  }
+  if (slots.some((s) => fitting(s) !== 1)) return null;
+  // A little extra help so five minutes is fair: reveal more squares that don't sit on a crossing.
+  const crossing = new Set([...letterAt.keys()].filter((cell) => slots.filter((s) => s.cells.includes(cell)).length > 1));
+  const spare = shuffle([...letterAt.keys()].filter((cell) => !shown.has(cell) && !crossing.has(cell)), rand);
+  while (shown.size < Math.ceil(letterAt.size * HELP) && spare.length) shown.add(spare.pop());
+  // Every word keeps at least two squares to find.
+  if (slots.some((s) => s.cells.filter((cell) => !shown.has(cell)).length < 2)) return null;
+  return [...shown].sort((a, b) => a - b);
+}
+
+export function genCrossings(N) {
+  const { answers, check } = vocab();
+  const bases = answers.filter((a) => a.w.length === 7 && a.zipf >= 3.0 && a.level <= 35);
+  const cnPool = conundrumWords(7).slice(0, 1800).map((x) => x.w); // the commoner half: 30 seconds is short
+  const dailyCn = genConundrum(N).days; // never repeat the day's Conundrum words
+  const days = [];
+  let order = [];
+  let cycle = 0;
+  let cnQueue = [];
+  let cnCycle = 0;
+  for (let day = 0; day < N; day++) {
+    const rand = rng(hash('crossings-day') + day * 104729);
+    let puzzle = null;
+    for (let tries = 0; tries < 400 && !puzzle; tries++) {
+      if (!order.length) order = shuffle(bases, rng(hash('crossings-bases') + cycle++));
+      const base = order.pop();
+      const subs = answers.filter((a) => within(a.c, base.c)).map((a) => a.w);
+      if (subs.length < 10) continue;
+      const cand = {};
+      for (const x of check) if (within(x.c, base.c)) (cand[x.w.length] ||= []).push(x.w);
+      const target = 8 + Math.floor(rand() * 3);
+      const { words, box } = layout(base.w, subs, rand, target);
+      if (words.length < MIN_WORDS) continue;
+      const W = box.c1 - box.c0 + 1;
+      const H = box.r1 - box.r0 + 1;
+      const placed = words.map((x) => ({ ...x, r: x.r - box.r0, c: x.c - box.c0 }));
+      const shown = reveal(placed, W, cand, rand);
+      if (!shown) continue;
+      puzzle = { l: shuffle([...base.w], rand).join(''), W, H, g: placed.map((x) => [x.w, x.r, x.c, x.d]), v: shown };
+    }
+    if (!puzzle) throw new Error(`Crossings: no grid for day ${day}`);
+    // The final conundrum.
+    let n;
+    for (let guard = 0; guard < 50; guard++) {
+      if (!cnQueue.length) cnQueue = shuffle(cnPool, rng(hash('crossings-cn') + cnCycle++));
+      n = cnQueue.pop();
+      if (!dailyCn[day].w.includes(n) && !puzzle.g.some(([w]) => w === n)) break;
+    }
+    puzzle.n = n;
+    puzzle.s = scramble(n, rand, new Set(cnPool));
+    days.push(puzzle);
+  }
+  return days;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const days = genCrossings(+process.argv[2] || 3);
+  for (const p of days.slice(-3)) {
+    const grid = Array.from({ length: p.H }, () => Array(p.W).fill(' '));
+    for (const [w, r, c, d] of p.g) for (let i = 0; i < w.length; i++) grid[r + (d === 'd' ? i : 0)][c + (d === 'a' ? i : 0)] = w[i];
+    const shown = new Set(p.v);
+    console.log(`letters ${p.l.toUpperCase()}  ${p.W}x${p.H}  ${p.g.length} words: ${p.g.map((x) => x[0]).join(' ')}  | conundrum ${p.s} → ${p.n}`);
+    console.log(grid.map((row, r) => row.map((ch, c) => (ch === ' ' ? ' .' : shown.has(r * p.W + c) ? ' ' + ch.toUpperCase() : ' ' + ch)).join('')).join('\n'));
+  }
+}

@@ -1,25 +1,23 @@
-// Conundrum — five nine-letter anagrams a day, easiest first. Tap the scrambled tiles into
-// the answer row (or type); the word is checked once all nine letters are in.
-import {
-  h, dayData, toast, statRow, distribution, streaks, puzzleNo, confetti, ICON, onPhysicalKeys, fmtClock,
-  flip, fadeIn, reduceMotion, EASE,
-} from '../core.js';
+// Conundrum — five seven-letter anagrams a day, easiest first. Tap the scrambled tiles into
+// the answer row (or type); the word is checked once every letter is in.
+import { h, dayData, toast, statRow, distribution, streaks, puzzleNo, confetti, ICON, onPhysicalKeys, fmtClock, fadeIn } from '../core.js';
+import { anagramBoard } from './anagram.js';
 
 const COUNT = 5;
-const LEN = 9;
+const VERSION = 2; // v1 used nine-letter words and kept its state in parallel arrays
 const MAX_HINTS = 4;
 const LEVELS = ['Warm-up', 'Steady', 'Tricky', 'Tough', 'Fiendish'];
 const HEADLINES = ['Fiendish today!', 'One cracked', 'Getting there', 'Nicely done', 'Sharp as a tack', 'All five!'];
-const byKey = (el) => el.dataset.key;
 
-const solvedCount = (r) => (r?.st || []).filter((s) => s === 'solved').length;
+/** Solved words in a record, either version. */
+const solvedCount = (r) => (r?.v === VERSION ? r.p.filter((x) => x.state === 'solved').length : (r?.st || []).filter((s) => s === 'solved').length);
 
 export default {
   id: 'conundrum',
   name: 'Conundrum',
   short: 'Conundrum',
-  blurb: 'Five nine-letter anagrams to unscramble.',
-  tagline: 'Five nine-letter words, scrambled. Each one has only one answer.',
+  blurb: 'Five seven-letter anagrams to unscramble.',
+  tagline: 'Five seven-letter words, scrambled. Each one has only one answer.',
   color: 'var(--conundrum)',
   tint: 'var(--conundrum-tint)',
   perfectLabel: 'All five, no hints',
@@ -28,7 +26,7 @@ export default {
   load: (date) => dayData('conundrum', date),
 
   summary(r) {
-    if (!r) return 'Five nine-letter anagrams';
+    if (!r) return 'Five seven-letter anagrams';
     if (r.done) return `${r.score}/5 solved${r.time ? ` · ${fmtClock(r.time)}` : ''}`;
     return `${solvedCount(r)} of 5 solved`;
   },
@@ -55,199 +53,104 @@ export default {
   },
   help() {
     return [
-      h('p', null, 'Five nine-letter words a day, each with its letters scrambled. They start gentle and get harder.'),
+      h('p', null, 'Five seven-letter words a day, each with its letters scrambled. They start gentle and get harder.'),
       h('ul', null,
         h('li', null, 'Tap the letters (or type) to spell the word in the answer row. Tap a placed letter to send it back.'),
-        h('li', null, 'Once all nine letters are in, your answer is checked.'),
+        h('li', null, 'Once every letter is in, your answer is checked.'),
         h('li', null, 'Each conundrum has exactly one answer.'),
         h('li', null, h('b', null, 'Hint'), ' locks in the next letter of the answer (up to four per word). ', h('b', null, 'Reveal'), ' gives up on a word.'),
-        h('li', null, 'Skip between the five with the dots at the top. You can come back later; the clock pauses while you’re away.')),
+        h('li', null, 'Skip between the five with the numbers at the top. You can come back later; the clock pauses while you’re away.')),
       h('p', null, 'Solve all five without hints for a perfect day.'),
     ];
   },
 
   mount(ctx) {
     const p = ctx.data; // {w: [answers], s: [scrambles]}
-    const r = ctx.rec || {};
-    r.st ||= Array(COUNT).fill(''); // '' | 'solved' | 'revealed'
-    r.hints ||= Array(COUNT).fill(0);
-    r.placed ||= Array.from({ length: COUNT }, () => []); // tile indices in answer order
-    r.order ||= Array.from({ length: COUNT }, () => [...Array(LEN).keys()]); // tile layout in the scramble row
-    r.time ||= 0;
-    let cur = r.done ? 0 : Math.max(0, r.st.findIndex((s) => !s));
-    let busy = false;
+    // Days finished in the nine-letter version keep their score; unfinished ones start afresh.
+    const legacy = ctx.rec && ctx.rec.v !== VERSION;
+    const r = legacy && ctx.rec.done ? ctx.rec : !legacy && ctx.rec ? ctx.rec : { v: VERSION, p: p.w.map(() => ({})), time: 0 };
+    let cur = r.v === VERSION && !r.done ? Math.max(0, r.p.findIndex((x) => !x.state)) : 0;
     let confirmReveal = 0;
 
     const dots = h('div', { class: 'cn-dots', role: 'tablist', 'aria-label': 'Conundrums' });
     const meta = h('div', { class: 'cn-meta' });
     const clock = h('span', { class: `cn-clock ${ctx.settings.showTimer ? '' : 'hide'}` });
-    const scrambleRow = h('div', { class: 'cn-row cn-scramble', 'aria-label': 'Scrambled letters' });
-    const answerRow = h('div', { class: 'cn-row cn-answer', 'aria-label': 'Your answer' });
-    const board = h('div', { class: 'cn-board' }, scrambleRow, h('div', { class: 'cn-arrow', html: ICON.chevR }), answerRow);
-    const shuffleBtn = h('button', { class: 'btn ghost sm', onclick: shuffle }, 'Shuffle');
-    const clearBtn = h('button', { class: 'btn ghost sm', onclick: clear }, 'Clear');
+    const boardHost = h('div', { class: 'cn-host' });
+    const shuffleBtn = h('button', { class: 'btn ghost sm', onclick: () => board().shuffle() }, 'Shuffle');
+    const clearBtn = h('button', { class: 'btn ghost sm', onclick: () => board().clear() }, 'Clear');
     const hintBtn = h('button', { class: 'btn ghost sm cn-hint', onclick: hint });
     const skipBtn = h('button', { class: 'btn ghost sm', onclick: () => move(nextOpen(cur), 1) }, 'Skip');
     const revealBtn = h('button', { class: 'btn ghost sm cn-reveal', onclick: reveal }, 'Reveal');
-    const tools = h('div', { class: 'cn-tools' }, shuffleBtn, clearBtn, hintBtn);
-    const tools2 = h('div', { class: 'cn-tools' }, skipBtn, revealBtn);
-    const play = h('div', { class: 'cn-play' }, meta, board, tools, tools2);
+    const play = h('div', { class: 'cn-play' }, meta, boardHost, h('div', { class: 'cn-tools' }, shuffleBtn, clearBtn, hintBtn), h('div', { class: 'cn-tools' }, skipBtn, revealBtn));
     const summaryEl = h('div', { class: 'cn-summary' });
     ctx.root.append(h('div', { class: 'cn-wrap' }, dots, play, summaryEl));
 
-    // ----- helpers
-    const letters = (k) => p.s[k];
-    const word = (k) => r.placed[k].map((ti) => letters(k)[ti]).join('');
-    /** The scramble's tiles that spell the answer, in order. */
-    function answerTiles(k) {
-      const used = new Set();
-      return [...p.w[k]].map((ch) => {
-        const ti = [...letters(k)].findIndex((c, i) => c === ch && !used.has(i));
-        used.add(ti);
-        return ti;
-      });
-    }
+    // One board per word, made when first shown.
+    const boards = [];
+    const board = (k = cur) =>
+      (boards[k] ||= anagramBoard({
+        scramble: p.s[k],
+        answer: p.w[k],
+        st: r.p[k],
+        onChange: () => { ctx.save(r); render(); },
+        onWrong: () => toast('Not quite'),
+        onSolved: () => {
+          toast(r.p[k].locked ? 'Solved!' : ['Splendid!', 'Bravo!', 'Cracked it!', 'Superb!', 'Brilliant!'][k]);
+          after(k);
+        },
+      }));
     const nextOpen = (from) => {
-      for (let d = 1; d <= COUNT; d++) if (!r.st[(from + d) % COUNT]) return (from + d) % COUNT;
+      for (let d = 1; d <= COUNT; d++) if (!r.p[(from + d) % COUNT].state) return (from + d) % COUNT;
       return from;
     };
 
-    // ----- rendering
-    function tile(k, ti, cls = '') {
-      return h('button', { class: `cn-tile ${cls}`, 'data-key': ti, onclick: () => tap(ti), 'aria-label': letters(k)[ti].toUpperCase() }, letters(k)[ti].toUpperCase());
-    }
     function render() {
+      if (r.v !== VERSION) return;
       const k = cur;
-      const st = r.st[k];
-      const placed = r.placed[k];
-      const locked = r.hints[k];
+      const st = r.p[k];
       dots.replaceChildren(
-        ...p.w.map((_, i) =>
-          h('button', {
-            class: `cn-dot ${r.st[i] === 'solved' ? (r.hints[i] ? 'hinted' : 'solved') : r.st[i] || ''} ${i === k && !r.done ? 'cur' : ''}`,
-            role: 'tab', 'aria-selected': i === k ? 'true' : 'false', 'aria-label': `Conundrum ${i + 1}${r.st[i] ? `, ${r.st[i]}` : ''}`, disabled: r.done || null,
+        ...p.w.map((_, i) => {
+          const s = r.p[i].state;
+          return h('button', {
+            class: `cn-dot ${s === 'solved' ? (r.p[i].locked ? 'hinted' : 'solved') : s} ${i === k && !r.done ? 'cur' : ''}`,
+            role: 'tab', 'aria-selected': i === k ? 'true' : 'false', 'aria-label': `Conundrum ${i + 1}${s ? `, ${s}` : ''}`, disabled: r.done || null,
             onclick: () => i !== cur && move(i, i > cur ? 1 : -1),
-          }, i + 1),
-        ),
+          }, i + 1);
+        }),
       );
       clock.textContent = fmtClock(r.time);
       meta.replaceChildren(h('span', { class: 'cn-num' }, `Conundrum ${k + 1} of ${COUNT}`), h('span', { class: 'cn-level' }, LEVELS[k]), clock);
-      scrambleRow.replaceChildren(...r.order[k].map((ti) => (placed.includes(ti) ? h('span', { class: 'cn-spot' }) : tile(k, ti))));
-      const stateCls = st === 'solved' ? 'right' : st === 'revealed' ? 'shown' : '';
-      answerRow.replaceChildren(
-        ...Array.from({ length: LEN }, (_, j) => (placed[j] != null ? tile(k, placed[j], `${j < locked ? 'locked' : ''} ${stateCls}`) : h('span', { class: 'cn-slot' }))),
-      );
-      const open = !st && !r.done;
+      if (boardHost.firstChild !== board(k).el) boardHost.replaceChildren(board(k).el);
+      const open = !st.state && !r.done;
       shuffleBtn.disabled = !open;
-      clearBtn.disabled = !open || placed.length <= locked;
-      hintBtn.innerHTML = `${ICON.bulb}<span>Hint${r.hints[k] ? ` (${r.hints[k]})` : ''}</span>`;
-      hintBtn.disabled = !open || r.hints[k] >= MAX_HINTS;
+      clearBtn.disabled = !board(k).canClear;
+      hintBtn.innerHTML = `${ICON.bulb}<span>Hint${st.locked ? ` (${st.locked})` : ''}</span>`;
+      hintBtn.disabled = !open || (st.locked || 0) >= MAX_HINTS;
       skipBtn.disabled = !open || nextOpen(k) === k;
       revealBtn.disabled = !open;
       revealBtn.textContent = confirmReveal ? 'Tap again to reveal' : 'Reveal';
       revealBtn.classList.toggle('armed', !!confirmReveal);
     }
-    // Every change moves tiles smoothly between the scramble and the answer row.
-    const update = (mutate, duration = 240) => flip(board, '.cn-tile', () => { mutate?.(); render(); }, { key: byKey, duration });
-
-    // ----- actions
-    function tap(ti) {
-      const k = cur;
-      if (busy || r.st[k] || r.done) return;
-      const placed = r.placed[k];
-      const at = placed.indexOf(ti);
-      if (at >= 0) {
-        if (at < r.hints[k]) return; // hinted letters stay put
-        update(() => placed.splice(at, 1));
-      } else {
-        if (placed.length >= LEN) return;
-        update(() => placed.push(ti));
-        if (placed.length === LEN) check();
-      }
-      ctx.save(r);
-    }
-    function back() {
-      const k = cur;
-      if (busy || r.st[k] || r.placed[k].length <= r.hints[k]) return;
-      update(() => r.placed[k].pop());
-      ctx.save(r);
-    }
-    function clear() {
-      const k = cur;
-      if (busy || r.st[k]) return;
-      update(() => r.placed[k].splice(r.hints[k]));
-      ctx.save(r);
-    }
-    function shuffle() {
-      const k = cur;
-      if (busy || r.st[k]) return;
-      update(() => {
-        const o = r.order[k];
-        for (let i = o.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [o[i], o[j]] = [o[j], o[i]];
-        }
-      }, 380);
-      ctx.save(r);
-    }
     function hint() {
       const k = cur;
-      if (busy || r.st[k] || r.hints[k] >= MAX_HINTS) return;
-      r.hints[k]++;
-      // Lock in the first letters of the answer; anything else you'd placed goes back.
-      update(() => (r.placed[k] = answerTiles(k).slice(0, r.hints[k])), 320);
-      toast(`Starts ${p.w[k].slice(0, r.hints[k]).toUpperCase()}…`);
-      ctx.save(r);
+      if ((r.p[k].locked || 0) >= MAX_HINTS) return;
+      if (board(k).hint()) toast(`Starts ${p.w[k].slice(0, r.p[k].locked).toUpperCase()}…`);
     }
     function reveal() {
-      const k = cur;
-      if (busy || r.st[k]) return;
+      if (r.p[cur].state) return;
       if (!confirmReveal) {
         confirmReveal = setTimeout(() => { confirmReveal = 0; render(); }, 3000);
         return render();
       }
       clearTimeout(confirmReveal);
       confirmReveal = 0;
-      r.st[k] = 'revealed';
-      update(() => (r.placed[k] = answerTiles(k)), 420);
-      ctx.save(r);
-      after(k);
-    }
-    function check() {
-      const k = cur;
-      if (word(k) !== p.w[k]) {
-        busy = true;
-        setTimeout(() => {
-          answerRow.classList.remove('shake');
-          void answerRow.offsetWidth;
-          answerRow.classList.add('shake');
-          toast('Not quite');
-          busy = false;
-        }, 260);
-        return;
-      }
-      r.st[k] = 'solved';
-      busy = true;
-      setTimeout(() => {
-        render();
-        celebrate();
-        toast(r.hints[k] ? 'Solved!' : ['Splendid!', 'Bravo!', 'Cracked it!', 'Superb!', 'Brilliant!'][k]);
-        ctx.save(r);
-        after(k);
-      }, 260);
-    }
-    // The answer's tiles turn over one after another as they go green.
-    function celebrate() {
-      if (reduceMotion()) return;
-      [...answerRow.querySelectorAll('.cn-tile')].forEach((t, j) =>
-        t.animate?.([{ transform: 'perspective(400px) rotateX(0)' }, { transform: 'perspective(400px) rotateX(-180deg) scale(1.06)', offset: 0.5 }, { transform: 'perspective(400px) rotateX(-360deg)' }], { duration: 520, delay: j * 55, easing: EASE }),
-      );
+      board().reveal();
+      after(cur);
     }
     // After a word is settled: on to the next open one, or the end of the game.
     function after(k) {
-      const open = r.st.some((s) => !s);
+      const open = r.p.some((x) => !x.state);
       setTimeout(() => {
-        busy = false;
         if (!ctx.alive()) return;
         if (open) move(nextOpen(k), 1);
         else finish();
@@ -259,7 +162,7 @@ export default {
       clearTimeout(confirmReveal);
       confirmReveal = 0;
       render();
-      fadeIn(board, { dx: dir * 28, dy: 0, duration: 320 });
+      fadeIn(boardHost, { dx: dir * 28, dy: 0, duration: 320 });
       fadeIn(meta, { dx: dir * 14, dy: 0, duration: 260 });
     }
 
@@ -277,13 +180,13 @@ export default {
 
     // ----- finishing
     function shareText() {
-      const sq = p.w.map((_, i) => (r.st[i] === 'solved' ? (r.hints[i] ? '🟨' : '🟩') : '⬛')).join('');
+      const sq = r.p.map((x) => (x.state === 'solved' ? (x.locked ? '🟨' : '🟩') : '⬛')).join('');
       return `Conundrum No. ${puzzleNo(ctx.date)}: ${r.score}/5${r.time ? ` · ${fmtClock(r.time)}` : ''}\n${sq}`;
     }
     function finish() {
       stopClock();
       r.score = solvedCount(r);
-      r.hintsUsed = r.hints.reduce((a, b) => a + b, 0);
+      r.hintsUsed = r.p.reduce((a, x) => a + (x.locked || 0), 0);
       r.win = r.score > 0;
       if (r.score === COUNT) confetti(['#C98A12', '#F3C14B', '#2F7A8C', '#FFFFFF']);
       ctx.finish(r, {
@@ -298,31 +201,33 @@ export default {
     function renderSummary() {
       play.hidden = true;
       summaryEl.hidden = false;
+      const final = h('div', { class: 'cn-final' }, h('div', { class: 'cn-big' }, r.score, h('small', null, '/5')), h('div', { class: 'cn-time' }, fmtClock(r.time || 0)));
+      if (r.v !== VERSION) {
+        // Finished in the nine-letter version: the score stands, the words have since changed.
+        dots.hidden = true;
+        return summaryEl.replaceChildren(final, h('p', { class: 'fine cn-legacy' }, 'You played this day’s nine-letter conundrums. The archive now has seven-letter ones.'));
+      }
       render();
       summaryEl.replaceChildren(
-        h('div', { class: 'cn-final' }, h('div', { class: 'cn-big' }, r.score, h('small', null, '/5')), h('div', { class: 'cn-time' }, fmtClock(r.time))),
+        final,
         h('ol', { class: 'cn-list' },
-          p.w.map((w, i) =>
-            h('li', { class: r.st[i] === 'solved' ? (r.hints[i] ? 'hinted' : 'solved') : 'revealed' },
+          p.w.map((w, i) => {
+            const x = r.p[i];
+            return h('li', { class: x.state === 'solved' ? (x.locked ? 'hinted' : 'solved') : 'revealed' },
               h('span', { class: 'cn-scr' }, p.s[i].toUpperCase()),
               h('span', { class: 'cn-ans' }, w.toUpperCase()),
-              h('small', null, r.st[i] === 'solved' ? (r.hints[i] ? `Solved with ${r.hints[i]} hint${r.hints[i] === 1 ? '' : 's'}` : 'Solved') : 'Revealed')),
-          ),
+              h('small', null, x.state === 'solved' ? (x.locked ? `Solved with ${x.locked} hint${x.locked === 1 ? '' : 's'}` : 'Solved') : 'Revealed'));
+          }),
         ),
       );
     }
 
     const off = onPhysicalKeys((key) => {
       if (r.done) return false;
-      if (key === 'back') return back();
+      if (key === 'back') return board().back();
       if (key === 'ArrowRight') return move((cur + 1) % COUNT, 1);
       if (key === 'ArrowLeft') return move((cur + COUNT - 1) % COUNT, -1);
-      if (/^[a-z]$/.test(key)) {
-        const k = cur;
-        const ti = r.order[k].find((i) => letters(k)[i] === key && !r.placed[k].includes(i));
-        if (ti === undefined) return false;
-        return tap(ti);
-      }
+      if (/^[a-z]$/.test(key)) return board().type(key);
       return false;
     }, ctx.alive);
 

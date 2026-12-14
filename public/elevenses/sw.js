@@ -1,5 +1,5 @@
 // Elevenses service worker: offline app shell + cached puzzle data.
-const VERSION = 'elevenses-v7';
+const VERSION = 'elevenses-v8';
 const SHELL = [
   './',
   'index.html',
@@ -16,7 +16,9 @@ const SHELL = [
   'js/games/quartets.js',
   'js/games/ramble.js',
   'js/games/quiz.js',
+  'js/games/anagram.js',
   'js/games/conundrum.js',
+  'js/games/crossings.js',
   'icons/icon.svg',
   'icons/icon-180.png',
   'icons/icon-192.png',
@@ -34,7 +36,7 @@ self.addEventListener('install', (e) => {
       await cache.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
       // Warm this year's puzzles so the app works offline straight away.
       const y = new Date().getFullYear();
-      const extra = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum'].map((g) => `data/${g}/${y}.json`).concat('data/words.txt');
+      const extra = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings'].map((g) => `data/${g}/${y}.json`).concat('data/words.txt');
       await Promise.all(extra.map((u) => cache.add(u).catch(() => {})));
       self.skipWaiting();
     })(),
