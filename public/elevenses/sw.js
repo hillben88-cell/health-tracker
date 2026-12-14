@@ -1,5 +1,5 @@
 // Elevenses service worker: offline app shell + cached puzzle data.
-const VERSION = 'elevenses-v8';
+const VERSION = 'elevenses-v9';
 const SHELL = [
   './',
   'index.html',

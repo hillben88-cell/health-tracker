@@ -10,6 +10,18 @@ const MIN_WORDS = 7;
 const HELP = 0.24; // reveal at least this share of the grid's squares
 
 const A = 97;
+// Frequent enough to pass the filter, but not words everyone would know.
+const AVOID = new Set(`renal neural rune lunar ulna ulnar tibia femur nasal anal genital uterus urinal enema hernia
+  tenet tenor tern rota stoat ergo erst lest anon aloe agar ague alms amen ante apse arse
+  ibis iota kiln lira lisle lode loin lore mien mire mote nave newt node ogre ores pate peat
+  pert rial rile rime roan rota ruse sate seer shod sire sloe stye tare teat tine tome tryst
+  vane veal vole wane wend whet wile wont yore yeti zeal enol ester ethyl amine imide oxide
+  diode anode ohm erg ion ions isle niche naiad omen
+  rape raped rapes raping rapist condom condoms corpse corpses lesbian gays naked nude urine vomit sexist sexism
+  breast breasts lust virgin kill kills killed killer killers killing murder murders stab stabbed torture terror
+  hostage execute shotgun gunfire guns bomb bombs bombed bomber bombers bombing hanged hanging drug drugs drunk
+  drunken cancer cancers plague coffin death deaths dead deadly dying demon demons bloody slave slaves nazi nazis
+  porn suicide peter`.split(/\s+/));
 const counts = (w) => {
   const c = new Uint8Array(26);
   for (let i = 0; i < w.length; i++) c[w.charCodeAt(i) - A]++;
@@ -34,7 +46,9 @@ function vocab() {
     if (!/^[a-z]+$/.test(w) || w.length < 3 || w.length > 7) continue;
     // Uniqueness is proved against every word, rude ones included; only answers avoid them.
     if (level <= 60) check.push({ w, c: counts(w) });
-    if (w.length >= 4 && !block.has(w) && !isPlural(w, lex) && ((level <= 35 && zipf >= 2.8) || (level <= 50 && zipf >= 3.4))) answers.push({ w, c: counts(w), zipf, level });
+    // Answers must be words people know: common (zipf 3.5+), in SCOWL's everyday tiers, and not
+    // on the list of technical, medical or old-fashioned words that are frequent but unfamiliar.
+    if (w.length >= 4 && !block.has(w) && !AVOID.has(w) && !isPlural(w, lex) && level <= 35 && zipf >= 3.5) answers.push({ w, c: counts(w), zipf, level });
   }
   return { answers, check };
 }

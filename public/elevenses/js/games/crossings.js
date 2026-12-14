@@ -74,7 +74,13 @@ export default {
 
   mount(ctx) {
     const p = ctx.data; // {l: wheel letters, W, H, g: [[word, r, c, 'a'|'d']], v: revealed cells, n: conundrum, s: its scramble, dict}
-    const r = ctx.rec || { v: 1, stage: 'grid', found: [], clues: [], left: GRID_TIME, cn: {}, cnLeft: CN_TIME };
+    // Grids were refreshed with more familiar words: a game saved against an older grid keeps its
+    // medal if it was finished, and otherwise starts again on the new one.
+    const sig = p.g.map((x) => x[0]).join(',');
+    const fresh = () => ({ v: 1, sig, stage: 'grid', found: [], clues: [], left: GRID_TIME, cn: {}, cnLeft: CN_TIME });
+    const stale = !!ctx.rec && ctx.rec.sig !== sig;
+    const legacy = stale && !!ctx.rec.done;
+    const r = !ctx.rec ? fresh() : stale ? (legacy ? ctx.rec : fresh()) : ctx.rec;
     const entries = p.g.map(([w, row, col, d]) => ({ w, cells: [...w].map((_, i) => (row + (d === 'd' ? i : 0)) * p.W + col + (d === 'a' ? i : 0)) }));
     const letterAt = new Map();
     entries.forEach((e) => e.cells.forEach((cell, i) => letterAt.set(cell, e.w[i])));
@@ -89,7 +95,8 @@ export default {
     const ring = h('div', { class: 'cx-ring' }, svgEl('svg', { viewBox: '0 0 44 44' }, svgEl('circle', { cx: 22, cy: 22, r: 19, class: 'cx-ring-track' }), ringFill), timeText);
     const starsEl = h('div', { class: 'cx-stars', 'aria-label': 'Stars' });
     const stageLabel = h('div', { class: 'cx-stage' });
-    const bar = h('div', { class: 'cx-bar' }, ring, h('div', { class: 'cx-bar-mid' }, stageLabel, starsEl));
+    const giveUpBtn = h('button', { class: 'cx-giveup', onclick: giveUpGrid }, 'Give up');
+    const bar = h('div', { class: 'cx-bar' }, ring, h('div', { class: 'cx-bar-mid' }, stageLabel, starsEl), giveUpBtn);
     const body = h('div', { class: 'cx-body' });
     const wrap = h('div', { class: 'cx-wrap' }, bar, body);
     ctx.root.append(wrap);
@@ -111,13 +118,14 @@ export default {
       const a = (-90 + (k * 360) / wheel.length) * (Math.PI / 180);
       return h('button', { class: 'cx-key', 'data-k': k, style: { left: `${50 + 37 * Math.cos(a)}%`, top: `${50 + 37 * Math.sin(a)}%` }, 'aria-label': ch.toUpperCase() }, ch.toUpperCase());
     });
-    const shuffleBtn = h('button', { class: 'cx-shuffle', 'aria-label': 'Shuffle the letters', html: ICON.shuffle, onclick: shuffleWheel });
-    const wheelEl = h('div', { class: 'cx-wheel' }, lines, ...keys, shuffleBtn);
-    const giveUpBtn = h('button', { class: 'cx-btn cx-giveup', onclick: giveUpGrid }, 'Give up');
-    const clueBtn = h('button', { class: 'cx-btn cx-clue', onclick: clue, html: `${ICON.bulb}<span>Clue</span><small>−15s</small>` });
-    const clearBtn = h('button', { class: 'cx-btn cx-clear', onclick: () => { sel = []; renderSel(); } }, 'Clear');
-    const enterBtn = h('button', { class: 'cx-btn cx-enter', onclick: () => submit() }, 'Enter');
-    const controls = h('div', { class: 'cx-controls' }, h('div', { class: 'cx-side' }, giveUpBtn, clueBtn), wheelEl, h('div', { class: 'cx-side' }, clearBtn, enterBtn));
+    const wheelEl = h('div', { class: 'cx-wheel' }, lines, ...keys);
+    // Slim round buttons either side of the wheel.
+    const round = (cls, label, html, onclick) => h('button', { class: `cx-round ${cls}`, 'aria-label': label, title: label, html, onclick });
+    const shuffleBtn = round('', 'Shuffle the letters', ICON.shuffle, shuffleWheel);
+    const clueBtn = round('cx-clue', 'Clue: fill in a square (costs 15 seconds)', `${ICON.bulb}<small>−15s</small>`, clue);
+    const delBtn = round('', 'Delete a letter', ICON.backspace, () => { sel.pop(); renderSel(); });
+    const enterBtn = round('cx-enter', 'Enter the word', ICON.check, () => submit());
+    const controls = h('div', { class: 'cx-controls' }, h('div', { class: 'cx-side' }, shuffleBtn, clueBtn), wheelEl, h('div', { class: 'cx-side' }, delBtn, enterBtn));
     const gridStage = h('div', { class: 'cx-stage-grid' }, gridBox, wordEl, controls);
 
     // ----- conundrum stage
@@ -167,7 +175,10 @@ export default {
     }
     function renderSel() {
       keys.forEach((el, k) => el.classList.toggle('on', sel.includes(k)));
-      wordEl.textContent = sel.map((k) => wheel[k].toUpperCase()).join('');
+      // The word builds above the wheel, each new letter popping in.
+      const before = wordEl.querySelectorAll('span').length;
+      wordEl.replaceChildren(...sel.map((k) => h('span', null, wheel[k].toUpperCase())));
+      if (sel.length > before && !reduceMotion()) wordEl.lastChild?.animate?.([{ transform: 'translateY(6px) scale(0.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: EASE });
       wordEl.classList.toggle('empty', !sel.length);
       // a line through the chosen letters
       const pts = sel.map((k) => {
@@ -175,9 +186,10 @@ export default {
         return `${100 + 74 * Math.cos(a)},${100 + 74 * Math.sin(a)}`;
       });
       lineEl.setAttribute('points', pts.join(' '));
-      clearBtn.disabled = !sel.length;
+      delBtn.disabled = !sel.length;
       enterBtn.disabled = sel.length < 2;
       clueBtn.disabled = r.stage !== 'grid';
+      giveUpBtn.hidden = r.stage !== 'grid';
       giveUpBtn.textContent = confirmGiveUp ? 'Sure?' : 'Give up';
       giveUpBtn.classList.toggle('armed', !!confirmGiveUp);
     }
@@ -363,6 +375,12 @@ export default {
       return `Crossings No. ${puzzleNo(ctx.date)} ${icon} ${MEDALS[r.medal]}\nGrid ${starText(r.gridStars)} · Conundrum ${starText(r.cnStars)}`;
     }
     function doneView() {
+      if (legacy) {
+        return h('div', { class: 'cx-done' },
+          h('div', { class: `cx-medal ${r.medal}` }, h('span', null, MEDALS[r.medal])),
+          h('div', { class: 'cx-done-stars' }, h('span', null, 'Grid ', h('b', null, starText(r.gridStars || 0))), h('span', null, 'Conundrum ', h('b', null, starText(r.cnStars || 0)))),
+          h('p', { class: 'fine' }, 'You played an earlier version of this grid. It has since been refreshed with more familiar words.'));
+      }
       return h('div', { class: 'cx-done' },
         h('div', { class: `cx-medal ${r.medal}` }, h('span', null, MEDALS[r.medal])),
         h('div', { class: 'cx-done-stars' }, h('span', null, 'Grid ', h('b', null, starText(r.gridStars || 0))), h('span', null, 'Conundrum ', h('b', null, starText(r.cnStars || 0)))),
