@@ -1,4 +1,4 @@
-// Crossings — fill a criss-cross grid with words spelled from one wheel of seven letters,
+// Crossings — fill a criss-cross grid with words spelled from one wheel of eight letters,
 // against a five-minute clock; then a seven-letter conundrum against thirty seconds.
 // Stars for each part add up to a bronze, silver or gold medal.
 import {
@@ -63,7 +63,7 @@ export default {
       h('p', null, 'Every word in the grid is spelled from the letters on the wheel, using each letter once at most. Some squares start filled in, so each word has only one answer.'),
       h('ul', null,
         h('li', null, 'Drag across the letters, or tap them one by one and press ', h('b', null, 'Enter'), '. You can type too.'),
-        h('li', null, 'A word that fits goes into the grid. Words completed by crossing letters fill themselves in.'),
+        h('li', null, 'A word that fits goes into the grid, and its letters help you with the words that cross it. Words completed by crossing letters fill themselves in.'),
         h('li', null, h('b', null, 'Clue'), ' fills in a square, but costs 15 seconds.'),
         h('li', null, 'Then one seven-letter conundrum, with 30 seconds on the clock.')),
       h('p', null, h('b', null, 'Stars: '), 'grid finished with 2:00 left ★★★, 1:00 left ★★, in time ★. Conundrum with 20 seconds left ★★★, 10 seconds ★★, in time ★.'),
@@ -90,13 +90,15 @@ export default {
     let confirmGiveUp = 0;
 
     // ----- shell
+    // A quiet status line (words found and stars, time on the right) over a thin countdown bar.
     const timeText = h('span', { class: 'cx-time' });
-    const ringFill = svgEl('circle', { cx: 22, cy: 22, r: 19, class: 'cx-ring-fill', pathLength: 100 });
-    const ring = h('div', { class: 'cx-ring' }, svgEl('svg', { viewBox: '0 0 44 44' }, svgEl('circle', { cx: 22, cy: 22, r: 19, class: 'cx-ring-track' }), ringFill), timeText);
-    const starsEl = h('div', { class: 'cx-stars', 'aria-label': 'Stars' });
-    const stageLabel = h('div', { class: 'cx-stage' });
+    const trackFill = h('i');
+    const starsEl = h('span', { class: 'cx-stars', 'aria-label': 'Stars' });
+    const stageLabel = h('span', { class: 'cx-stage' });
     const giveUpBtn = h('button', { class: 'cx-giveup', onclick: giveUpGrid }, 'Give up');
-    const bar = h('div', { class: 'cx-bar' }, ring, h('div', { class: 'cx-bar-mid' }, stageLabel, starsEl), giveUpBtn);
+    const bar = h('div', { class: 'cx-bar' },
+      h('div', { class: 'cx-bar-row' }, h('div', { class: 'cx-bar-left' }, stageLabel, starsEl), h('div', { class: 'cx-bar-right' }, giveUpBtn, timeText)),
+      h('div', { class: 'cx-track' }, trackFill));
     const body = h('div', { class: 'cx-body' });
     const wrap = h('div', { class: 'cx-wrap' }, bar, body);
     ctx.root.append(wrap);
@@ -119,13 +121,15 @@ export default {
       return h('button', { class: 'cx-key', 'data-k': k, style: { left: `${50 + 37 * Math.cos(a)}%`, top: `${50 + 37 * Math.sin(a)}%` }, 'aria-label': ch.toUpperCase() }, ch.toUpperCase());
     });
     const wheelEl = h('div', { class: 'cx-wheel' }, lines, ...keys);
-    // Slim round buttons either side of the wheel.
-    const round = (cls, label, html, onclick) => h('button', { class: `cx-round ${cls}`, 'aria-label': label, title: label, html, onclick });
-    const shuffleBtn = round('', 'Shuffle the letters', ICON.shuffle, shuffleWheel);
-    const clueBtn = round('cx-clue', 'Clue: fill in a square (costs 15 seconds)', `${ICON.bulb}<small>−15s</small>`, clue);
-    const delBtn = round('', 'Delete a letter', ICON.backspace, () => { sel.pop(); renderSel(); });
-    const enterBtn = round('cx-enter', 'Enter the word', ICON.check, () => submit());
-    const controls = h('div', { class: 'cx-controls' }, h('div', { class: 'cx-side' }, shuffleBtn, clueBtn), wheelEl, h('div', { class: 'cx-side' }, delBtn, enterBtn));
+    // One slim row of controls under the wheel, in the style of the best daily word games:
+    // text buttons at the ends, small icon buttons in the middle.
+    const pill = (cls, label, onclick) => h('button', { class: `cx-pill ${cls}`, onclick }, label);
+    const iconBtnSm = (label, html, onclick) => h('button', { class: 'cx-icon', 'aria-label': label, title: label, html, onclick });
+    const delBtn = pill('', 'Delete', () => { sel.pop(); renderSel(); });
+    const shuffleBtn = iconBtnSm('Shuffle the letters', ICON.shuffle, shuffleWheel);
+    const clueBtn = iconBtnSm('Clue: fill in a square (costs 15 seconds)', ICON.bulb, clue);
+    const enterBtn = pill('cx-enter', 'Enter', () => submit());
+    const controls = h('div', { class: 'cx-controls' }, wheelEl, h('div', { class: 'cx-buttons' }, delBtn, shuffleBtn, clueBtn, enterBtn));
     const gridStage = h('div', { class: 'cx-stage-grid' }, gridBox, wordEl, controls);
 
     // ----- conundrum stage
@@ -165,9 +169,9 @@ export default {
       const grid = r.stage === 'grid';
       const left = grid ? r.left : r.cnLeft;
       const total = grid ? GRID_TIME : CN_TIME;
-      timeText.textContent = grid ? fmtClock(left) : String(Math.ceil(left));
-      ringFill.style.strokeDashoffset = String(100 - (left / total) * 100);
-      ring.classList.toggle('low', left <= (grid ? 30 : 10));
+      timeText.textContent = grid ? fmtClock(left) : `0:${String(Math.ceil(left)).padStart(2, '0')}`;
+      trackFill.style.transform = `scaleX(${Math.max(0, left / total)})`;
+      bar.classList.toggle('low', left <= (grid ? 30 : 10));
       bar.hidden = r.stage === 'done' || r.stage === 'break';
       stageLabel.textContent = grid ? `${r.found.length} of ${entries.length} words` : 'Final conundrum: 30 seconds';
       const n = grid ? gridStars(Math.max(1, r.left)) : cnStars(Math.max(1, r.cnLeft));
@@ -197,9 +201,16 @@ export default {
     // ----- grid input: tap, drag across the wheel, or type
     let dragging = false;
     let moved = false;
-    const keyAt = (x, y) => {
+    // While dragging, a letter only counts when the finger passes near its centre, so sweeping
+    // from one letter to another doesn't pick up the letter in between.
+    const keyAt = (x, y, strict) => {
       const el = document.elementFromPoint(x, y)?.closest?.('.cx-key');
-      return el && wheelEl.contains(el) ? +el.dataset.k : -1;
+      if (!el || !wheelEl.contains(el)) return -1;
+      if (strict) {
+        const b = el.getBoundingClientRect();
+        if (Math.hypot(x - (b.left + b.width / 2), y - (b.top + b.height / 2)) > b.width * 0.34) return -1;
+      }
+      return +el.dataset.k;
     };
     wheelEl.addEventListener('pointerdown', (e) => {
       const k = keyAt(e.clientX, e.clientY);
@@ -214,7 +225,7 @@ export default {
     });
     wheelEl.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      const k = keyAt(e.clientX, e.clientY);
+      const k = keyAt(e.clientX, e.clientY, true);
       if (k < 0 || k === sel.at(-1)) return;
       if (k === sel.at(-2)) sel.pop();
       else if (!sel.includes(k)) sel.push(k);
@@ -379,7 +390,7 @@ export default {
         return h('div', { class: 'cx-done' },
           h('div', { class: `cx-medal ${r.medal}` }, h('span', null, MEDALS[r.medal])),
           h('div', { class: 'cx-done-stars' }, h('span', null, 'Grid ', h('b', null, starText(r.gridStars || 0))), h('span', null, 'Conundrum ', h('b', null, starText(r.cnStars || 0)))),
-          h('p', { class: 'fine' }, 'You played an earlier version of this grid. It has since been refreshed with more familiar words.'));
+          h('p', { class: 'fine' }, 'You played an earlier version of this grid. It has since been redesigned with more words to find.'));
       }
       return h('div', { class: 'cx-done' },
         h('div', { class: `cx-medal ${r.medal}` }, h('span', null, MEDALS[r.medal])),
@@ -414,7 +425,7 @@ export default {
       if (!gridBox.isConnected || !gridBox.clientWidth) return;
       const w = gridBox.clientWidth;
       const hgt = r.stage === 'grid' ? gridBox.clientHeight : w;
-      const size = Math.floor(Math.max(18, Math.min(46, (w - (p.W - 1) * 3) / p.W, (hgt - (p.H - 1) * 3) / p.H)));
+      const size = Math.floor(Math.max(18, Math.min(46, (w - (p.W - 1) * 2) / p.W, (hgt - (p.H - 1) * 2) / p.H)));
       gridEl.style.setProperty('--cs', `${size}px`);
     }
     const ro = new ResizeObserver(fit);
