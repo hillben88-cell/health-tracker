@@ -1,6 +1,6 @@
 // Build every Elevenses puzzle from EPOCH to END into public/elevenses/data.
 //   node elevenses-src/scripts/build.mjs            (everything)
-//   node elevenses-src/scripts/build.mjs quartets   (just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossings|crossword|dict)
+//   node elevenses-src/scripts/build.mjs quartets   (just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossings|rebus|crossword|dict)
 import fs from 'node:fs';
 import path from 'node:path';
 import { EPOCH, END, OUT, dayCount, dateOf, writeJSON } from './lib/util.mjs';
@@ -11,6 +11,7 @@ import { genCrosswords } from './gen-crossword.mjs';
 import { genQuiz } from './gen-quiz.mjs';
 import { genConundrum } from './gen-conundrum.mjs';
 import { genCrossings } from './gen-crossings.mjs';
+import { genRebus } from './gen-rebus.mjs';
 
 const N = dayCount();
 const only = process.argv[2];
@@ -61,6 +62,11 @@ if (want('conundrum')) {
   console.log(`  conundrum words: ${pool}`);
 }
 if (want('crossings')) writeByYear('crossings', genCrossings(N));
+if (want('rebus')) {
+  const { bank, days, sizes } = genRebus(N);
+  writeByYear('rebus', days); // clears data/rebus first, so the bank is written after
+  console.log(`  rebus bank: ${bank.q.length} puzzles (tiers ${sizes.join('/')}), ${(writeJSON('rebus/bank.json', bank) / 1024).toFixed(0)} KB`);
+}
 if (want('crossword')) {
   const { mini, midi, clues, cluesMini } = genCrosswords(N, { log: console.log });
   writeByYear('mini', mini);

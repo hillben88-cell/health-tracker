@@ -32,6 +32,11 @@ export const GAME_ICONS = {
   crossings: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="5" fill="var(--icon-bg)"/>
     <g fill="#fff">${[[8, 9], [14, 9], [20, 9], [26, 9], [14, 15], [14, 21], [8, 21], [20, 21], [26, 21], [26, 27]].map(([x, y]) => `<rect x="${x}" y="${y}" width="5.2" height="5.2" rx="1.2"/>`).join('')}</g>
     <circle cx="11" cy="29.5" r="4" fill="none" stroke="#fff" stroke-width="1.6"/></svg>`,
+  rebus: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="5" fill="var(--icon-bg)"/>
+    <rect x="7" y="9" width="26" height="22" rx="3" fill="#fff"/>
+    <text x="20" y="18" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-weight="800" font-size="7.2" fill="var(--icon-bg)">MIND</text>
+    <rect x="11" y="20" width="18" height="1.4" rx=".7" fill="var(--icon-bg)"/>
+    <text x="20" y="28.4" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-weight="800" font-size="6" fill="var(--icon-bg)">MATTER</text></svg>`,
   ramble: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="5" fill="var(--icon-bg)"/>
     <path d="M10.5 10.5 L20 10.5 L29.5 20 L20 29.5 L10.5 29.5" fill="none" stroke="var(--ramble-path)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
     <g fill="#fff">${[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => `<circle cx="${10.5 + c * 9.5}" cy="${10.5 + r * 9.5}" r="2.9"/>`)).join('')}</g></svg>`,
