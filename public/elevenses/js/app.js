@@ -14,8 +14,9 @@ import ramble from './games/ramble.js';
 import quiz from './games/quiz.js';
 import conundrum from './games/conundrum.js';
 import crossings from './games/crossings.js';
+import rebus from './games/rebus.js';
 
-export const GAMES = [mini, midi, inkling, spokes, quartets, ramble, quiz, conundrum, crossings];
+export const GAMES = [mini, midi, inkling, spokes, quartets, ramble, quiz, conundrum, crossings, rebus];
 const byId = Object.fromEntries(GAMES.map((g) => [g.id, g]));
 const app = document.getElementById('app');
 let cleanup = null;

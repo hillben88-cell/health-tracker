@@ -14,6 +14,7 @@ Screen and runs full-screen and offline). It has nine games:
 | **Pub Quiz** | Three quizzes of ten a day. Each quiz has one multiple-choice question from every round (general knowledge, history, geography, science, music, TV & film, sport, books, food & drink, Britain): four medium, then six hard. One 50:50 per quiz; each quiz earns a title from *Wooden Spoon* (0–2) to *Perfect Pint* (10). |
 | **Conundrum** | Five seven-letter anagrams a day, easiest first. Tap the scrambled tiles (or type) to spell each word; every one has a single answer. Hints lock in the next letter; Reveal gives up on a word. Timed, with a perfect day for five without hints. |
 | **Crossings** | A criss-cross grid whose 10–13 interlocking words are all spelled from one wheel of eight letters, against a five-minute clock (drag across the wheel, or tap or type; a clue costs 15 seconds). Then a seven-letter conundrum with 30 seconds on the clock. Stars for each part (★★★ for 2:00 left on the grid, 20 seconds left on the conundrum) make a bronze, silver or gold medal. |
+| **Rebus** | Nine picture puzzles a day (three easy, three medium, three hard): words, emoji and arrangements on a card stand for a phrase, place, film or saying (MIND over MATTER). The category and letter counts are shown; type the answer and it's checked when every box is full. A hint locks in a letter; Give up shows the answer. Scored out of nine. |
 
 Every game has a new puzzle each day at local midnight. Puzzle No. 1 was on
 1 September 2026, and puzzles are pre-generated to 31 December 2030. The
@@ -122,6 +123,12 @@ The generators:
   Answers are common words only: plurals, technical and old-fashioned words, and anything
   unsuitable for a relaxed game are left out. The final conundrum comes from the commoner half
   of the Conundrum list and never repeats that day's Conundrum words.
+- **Rebus** — 578 hand-written puzzles in `elevenses-src/content/rebus.txt`, one per line:
+  `difficulty | category | answer | scene`. A scene is a small layout language (rows split by
+  ` / `, words styled with modifiers such as `{red}`, `{rev}`, `{stairs}`, `{x3}`, letter grids
+  starting `# `); `js/games/rebus-scene.js` parses and draws it, and the generator rejects any
+  line it can't parse. Puzzles are ranked by difficulty into three equal tiers and each day
+  takes three from each tier's shuffled cycle, so a puzzle doesn't come back for about 64 days.
 - **Spokes word lists** — the letters are chosen from a tight vocabulary; the counted list then
   adds everyday words and inflections, and anything else in the dictionary is a bonus word.
 - **Pub Quiz** — three quizzes of ten a day. Each quiz takes one question from every round:
@@ -134,7 +141,7 @@ The generators:
 ```bash
 pip install wordfreq            # only needed to regenerate the lexicon
 node elevenses-src/scripts/build.mjs            # everything (~10 minutes, crosswords are the slow bit)
-node elevenses-src/scripts/build.mjs quartets   # just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossings|crossword|dict
+node elevenses-src/scripts/build.mjs quartets   # just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossings|rebus|crossword|dict
 node elevenses-src/scripts/build.mjs clues      # re-export edited clue text without changing any grids
 ```
 
