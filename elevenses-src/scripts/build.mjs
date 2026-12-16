@@ -1,6 +1,6 @@
 // Build every Elevenses puzzle from EPOCH to END into public/elevenses/data.
 //   node elevenses-src/scripts/build.mjs            (everything)
-//   node elevenses-src/scripts/build.mjs quartets   (just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossings|rebus|crossword|dict)
+//   node elevenses-src/scripts/build.mjs quartets   (just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossings|rebus|iconic|crossword|dict)
 import fs from 'node:fs';
 import path from 'node:path';
 import { EPOCH, END, OUT, dayCount, dateOf, writeJSON } from './lib/util.mjs';
@@ -12,6 +12,7 @@ import { genQuiz } from './gen-quiz.mjs';
 import { genConundrum } from './gen-conundrum.mjs';
 import { genCrossings } from './gen-crossings.mjs';
 import { genRebus } from './gen-rebus.mjs';
+import { genIconic } from './gen-iconic.mjs';
 
 const N = dayCount();
 const only = process.argv[2];
@@ -66,6 +67,11 @@ if (want('rebus')) {
   const { bank, days, sizes } = genRebus(N);
   writeByYear('rebus', days); // clears data/rebus first, so the bank is written after
   console.log(`  rebus bank: ${bank.q.length} puzzles (tiers ${sizes.join('/')}), ${(writeJSON('rebus/bank.json', bank) / 1024).toFixed(0)} KB`);
+}
+if (want('iconic')) {
+  const { bank, days, themes } = genIconic(N);
+  writeByYear('iconic', days); // clears data/iconic first, so the bank is written after
+  console.log(`  iconic bank: ${themes.length} themes, ${bank.q.length} clues, ${(writeJSON('iconic/bank.json', bank) / 1024).toFixed(0)} KB`);
 }
 if (want('crossword')) {
   const { mini, midi, clues, cluesMini } = genCrosswords(N, { log: console.log });

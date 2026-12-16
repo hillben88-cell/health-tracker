@@ -1,0 +1,1018 @@
+# Iconic: one theme a day, eight emoji clues to crack.
+# A theme starts "== Name", optionally "== Name | note shown under it", optionally ending "@MM-DD,MM-DD"
+# to keep it for those dates only (Christmas). Then one clue per line: difficulty | answer | scene
+# difficulty 1 gentle, 2 a step of wordplay, 3 sneaky. Answers: lower case words, spaces and hyphens only.
+# Scenes use the Rebus format (public/elevenses/js/games/rebus-scene.js); mostly emoji, spaces between pictures.
+# Clues lean on sound-alikes, double meanings and parts of words, so each needs a moment's thought.
+# Stick to emoji from Unicode 14 or earlier, so older phones show them; the build rejects newer ones.
+
+== Tube stations
+1 | waterloo | 💧 🚽
+1 | elephant and castle | 🐘 🏰
+2 | kings cross | 👑 😠
+2 | oxford circus | 🐂 🚗 🎪
+1 | swiss cottage | 🇨🇭 🏡
+1 | whitechapel | ⬜ ⛪
+2 | blackfriars | ⬛ 🍳 🍳
+1 | paddington | 🐻 🧳
+3 | notting hill gate | 0️⃣ ⛰️ 🚪
+1 | barking | 🐕 💬
+1 | canada water | 🍁 💧
+2 | warren street | 🐇 🕳️ 🛣️
+1 | seven sisters | 7️⃣ 👭
+2 | canary wharf | 🐤 ⚓
+1 | holland park | 🇳🇱 🅿️
+2 | turnham green | ↩️ 🍖 🟢
+2 | bow road | 🎀 🛣️
+1 | baker street | 🧑‍🍳 🍞 🛣️
+1 | tower hill | 🗼 ⛰️
+1 | angel | 😇
+2 | mile end | 📏 🔚
+3 | cockfosters | 🐓 🍺 🇦🇺
+2 | shepherds bush | 🐑 🧑‍🌾 🌳
+2 | kew gardens | 🧍🧍🧍🧍 🌷
+1 | old street | 👴 🛣️
+3 | tooting broadway | 📯 ↔️ 🛣️
+3 | brixton | 🧱 💯
+1 | highgate | ⬆️ 🚪
+1 | wood green | 🪵 🟢
+2 | burnt oak | 🔥 🌳
+2 | bond street | 🕵️ 🍸 🛣️
+1 | queensway | 👸 🛣️
+2 | kingsbury | 👑 ⚰️
+3 | hatton cross | 🎩 / ❌
+2 | gunnersbury | 🔫 ⚰️
+3 | putney bridge | ⛳ 🦵 🌉
+2 | east ham | ➡️ 🍖
+2 | canning town | 🥫 🏘️
+2 | woodford | 🪵 🚗
+3 | buckhurst hill | 🦌 🤕 ⛰️
+1 | redbridge | 🔴 🌉
+3 | finsbury park | 🦈 ⚰️ 🅿️
+3 | bounds green | 🦘 🟢
+2 | knightsbridge | 🌃 🌉
+
+== Countries
+1 | turkey | 🦃
+1 | chile | 🌶️
+2 | china | 🫖 🍽️
+2 | iran | 👁️ 🏃
+2 | finland | 🦈 🛬
+3 | ireland | 😠 🛬
+1 | iceland | 🧊 🛬
+2 | norway | 🚫 🛣️
+3 | germany | 🦠 👥👥👥
+2 | oman | 😮 👨
+3 | malta | 🌾 🅰️
+3 | cyprus | 🌲
+2 | russia | 🏃💨 🅰️
+2 | singapore | 🎤 🅰️ 🌧️
+2 | hungary | 🤤 🍔
+1 | wales | 🐋 🐋
+2 | togo | 🥡
+3 | cuba | 🎲 🅰️
+3 | poland | 💈 🛬
+3 | denmark | 🦁 🕳️ ✅
+3 | bahrain | 🐑 🌧️
+2 | thailand | 👔 🛬
+3 | portugal | 🍷 🫵 👩
+3 | kuwait | 🧍🧍🧍 ⏳
+3 | madagascar | 😡 ⛽ 🚗
+2 | haiti | 👋 ☕
+2 | taiwan | 👔 1️⃣
+3 | tonga | 👅 🅰️
+3 | new zealand | 🆕 🦭 🛬
+3 | ukraine | 🇬🇧 🌧️
+3 | seychelles | 🗣️ 🐚
+
+== Football clubs
+1 | arsenal | 🔫 💣 🗡️
+1 | wolves | 🐺 🐺
+2 | west ham | ⬅️ 🍖
+1 | crystal palace | 🔮 🏰
+2 | watford | ❓ 🚗
+1 | newcastle | 🆕 🏰
+2 | hull | 🚢
+2 | millwall | 🏭 🧱
+3 | blackburn rovers | ⬛ 🔥 🐕🐕
+3 | stoke | 🔥 🪵
+2 | swansea | 🦢 🌊
+3 | fulham | 🔋 🍖
+3 | nottingham forest | 🚫 🍖 🌲🌲
+1 | reading | 📖
+2 | portsmouth | 🍷 👄
+1 | hearts | ❤️ ❤️
+3 | hibernian | 🐻 💤
+2 | motherwell | 👩‍👧 👍
+3 | forest green rovers | 🌲🌲 🟢 🐕🐕
+3 | barnet | 🏚️ 🥅
+2 | newport county | 🆕 🍷 🗺️
+3 | wrexham | 🦖 🍖
+2 | bury | ⚰️
+3 | carlisle united | 🚗 🏝️ 🤝
+3 | spurs | 🤠 👢
+2 | celtic | ☘️
+1 | queens park | 👸 🅿️
+
+== Birds
+2 | crow | 🐓 📢
+1 | crane | 🏗️
+1 | kite | 🪁
+2 | nightingale | 🌃 🌬️
+2 | sparrow | 🥊 🏹
+2 | penguin | 🖊️ 🍸
+2 | magpie | 📰 🥧
+3 | heron | 👩 🔛
+1 | cuckoo | 🤪 🕰️
+3 | eagle | ⛳ -2
+3 | albatross | ⛳ -3
+2 | duck | 🏏 0
+2 | grouse | 😤 💬
+3 | rook | ♟️ 🏰
+2 | tern | ↩️
+1 | kiwi | 🥝
+2 | swift | 🏃💨
+3 | flamingo | 🔥 🟢
+2 | toucan | 2️⃣ 🥫
+3 | moorhen | ⚓ 🐔
+1 | blackbird | ⬛ 🐦
+2 | kingfisher | 👑 🎣
+2 | woodcock | 🪵 🐓
+3 | curlew | ➰ 🐑
+2 | nuthatch | 🥜 🐣
+1 | turtle dove | 🐢 🕊️
+3 | cockatoo | 🐓 🅰️ 2️⃣
+1 | hummingbird | 🎶 🐦
+
+== Capital cities
+2 | rome | 🚶 🌍
+3 | madrid | 🤪 🗑️
+3 | athens | 🅰️ 🐔🐔
+2 | new delhi | 🆕 🥪
+2 | canberra | 🥫 🍓
+2 | wellington | 👢
+2 | ottawa | 🦦
+3 | budapest | 🌱 🅰️ 🦟
+2 | warsaw | ⚔️ 🪚
+3 | amsterdam | 🐹 🦫
+2 | bern | 🔥
+3 | lima | 🫘
+2 | kingston | 👑 🪨
+2 | seoul | 👻
+3 | manila | 📁
+2 | baghdad | 👜 👨‍👧
+2 | stockholm | 📈 🏠
+3 | bangkok | 💥 🐓
+3 | ankara | ⚓ 🚗
+3 | kabul | 🚕 🐂
+3 | doha | 🦌 😂
+2 | washington | 🧼 👕 💯
+2 | bridgetown | 🌉 🏘️
+2 | cape town | 🦸 🏘️
+3 | sofia | 🛋️
+3 | bucharest | 🦌 🅰️ 😴
+2 | taipei | 👔 🥧
+2 | amman | 🅰️ 👨
+3 | oslo | 😮 🐌
+
+== Fruit and veg
+1 | date | 📅
+2 | currant | ⚡
+2 | leek | 🚰 💦
+2 | squash | 🥤
+2 | marrow | 🦴
+2 | turnip | ↩️ ⬆️
+3 | parsnip | ⛳ ✂️
+3 | celery | 💰
+3 | beetroot | 🥁 √
+1 | pear | 👫
+2 | mango | 👨 🟢
+2 | raspberry | 😝
+2 | cabbage | 🚕 ⏳
+2 | cauliflower | 📞 🌸
+3 | carrot | 💎
+1 | runner bean | 🏃 🫘
+2 | broad bean | ↔️ 🫘
+2 | swede | 🇸🇪
+3 | radish | 🔴 🍽️
+2 | cranberry | 🏗️ 🫐
+2 | strawberry | 🌾 🫐
+2 | elderberry | 👴 🫐
+1 | pineapple | 🌲 🍎
+
+== Flowers
+2 | rose | ☀️ ⬆️
+2 | iris | 👁️
+2 | poppy | 🎈💥
+2 | carnation | 🚗 🇺🇳
+1 | foxglove | 🦊 🧤
+1 | buttercup | 🧈 🏆
+2 | snapdragon | 📸 🐉
+1 | snowdrop | ❄️ 💧
+2 | dandelion | 🤵 🦁
+2 | cowslip | 🐄 🍌
+2 | marigold | 💍 🥇
+2 | honeysuckle | 🍯 🍼
+1 | wallflower | 🧱 🌸
+1 | bluebell | 🔵 🔔
+2 | tulip | 2️⃣ 👄
+3 | crocus | 🐊 👥
+3 | pansy | 🍳 👀
+2 | red hot poker | 🔴 🔥 🃏
+2 | morning glory | 🌅 🏆
+2 | harebell | 🐇 🔔
+1 | cornflower | 🌽 🌸
+
+== Films
+1 | frozen | 🥶
+2 | gravity | 🍎 ⬇️
+2 | psycho | 🔪 🚿
+3 | casablanca | 🏠 ⬜
+1 | home alone | 🏠 🧍
+1 | jurassic park | 🦖 🅿️
+1 | et | 👽 📞 🏠
+1 | top gun | 🔝 🔫
+2 | coco | 🥥
+2 | tangled | 🧶
+1 | rocky | 🪨
+2 | speed | 🚌 💣
+2 | the shining | ✨
+1 | jaws | 🦈
+1 | up | 🎈 🏠
+1 | ghostbusters | 👻 🚫
+1 | the lion king | 🦁 👑
+1 | finding nemo | 🔍 🐠
+3 | the godfather | 🙏 👨‍👦
+2 | gladiator | ⚔️ 🏛️
+1 | toy story | 🧸 📖
+2 | the sound of music | 🔊 🎶 🏔️
+3 | mary poppins | 💒 🍾 📌📌
+2 | trainspotting | 🚂 👀
+2 | four weddings and a funeral | 4️⃣ 💒 ⚰️
+1 | the kings speech | 👑 🗣️
+2 | goldfinger | 🥇 👆
+2 | dr no | 🧑‍⚕️ 🚫
+2 | thunderball | ⛈️ ⚽
+2 | casino royale | 🎰 👑
+2 | vertigo | 😵‍💫 🏢
+2 | rear window | 🔙 🪟
+3 | brief encounter | 🩲 🤝
+3 | pulp fiction | 🍊 📚
+2 | reservoir dogs | 🏞️💧 🐕🐕
+1 | the jungle book | 🌴 📖
+1 | star wars | ⭐ ⚔️
+3 | die hard | 🎲 🪨
+2 | dirty dancing | 🐷 💃
+2 | life of pi | 🐅 🚣
+2 | the hunger games | 🤤 🎮
+2 | hook | 🪝
+2 | splash | 💦
+
+== Pub names | Without “The”
+2 | white hart | ⬜ ❤️
+2 | cross keys | 😠 🔑🔑
+2 | coach and horses | 🚌 🐎🐎
+1 | kings arms | 👑 💪
+2 | green man | 🚦 🚶
+1 | rising sun | 🌅
+1 | red lion | 🔴 🦁
+2 | royal oak | 👑 🌳
+1 | rose and crown | 🌹 👑
+1 | fox and hounds | 🦊 🐕🐕
+1 | black horse | ⬛ 🐴
+2 | golden fleece | 🥇 🐑
+2 | wheatsheaf | 🌾
+3 | chequers | 🏁
+1 | railway | 🚂 🛤️
+2 | cricketers | 🦗 🦗
+2 | jolly roger | 🏴‍☠️
+3 | bricklayers arms | 🧱 👷 💪
+1 | blue boar | 🔵 🐗
+2 | three horseshoes | 3️⃣ 🐴 👞
+1 | seven stars | 7️⃣ ⭐
+1 | eight bells | 8️⃣ 🔔
+1 | dog and duck | 🐕 🦆
+2 | woolpack | 🐑 🎒
+2 | pig and whistle | 🐖 😗
+1 | cat and fiddle | 🐈 🎻
+2 | hole in the wall | 🕳️ 🧱
+2 | half moon | 🌓
+2 | moon under water | 🌙 / 🌊🌊🌊
+3 | spread eagle | 🧈 🦅
+1 | drunken duck | 🥴 🦆
+
+== UK towns and cities
+2 | cambridge | 📷 🌉
+2 | sheffield | 👩 🌾
+2 | whitby | ⬜ 🐝
+2 | weymouth | ⚖️ 👄
+2 | newquay | 🆕 🔑
+3 | whitstable | ⬜ 🐴 🏠
+1 | bath | 🛁
+3 | manchester | 👨 🧰
+3 | derby | 🎩
+2 | dover | 🕊️
+1 | ramsgate | 🐏 🚪
+2 | folkestone | 👨‍👩‍👧 🪨
+3 | winchester | 🏆 🧰
+2 | wakefield | ⏰ 🌾
+3 | hereford | 📍 🚗
+2 | bedford | 🛏️ 🚗
+2 | horsham | 🐴 🍖
+2 | dartford | 🎯 🚗
+2 | gravesend | ⚰️ 🔚
+2 | windsor | 🌬️ 🤕
+2 | newbury | 🆕 ⚰️
+3 | weston-super-mare | ⬅️ 🦸 🐴
+1 | cheddar | 🧀
+2 | bakewell | 🧑‍🍳 👍
+2 | stirling | 💷
+3 | chesterfield | 🧰 🌾
+2 | brighton | ✨ 🔛
+
+== Musical instruments
+2 | cymbal | 🔣
+2 | recorder | 📼
+2 | horn | 🦏
+2 | trumpet | 🐘
+2 | keyboard | 🔑 🛹
+2 | flute | 🥂
+3 | gong | 🏅
+2 | drum | 🛢️
+1 | spoons | 🥄🥄
+1 | triangle | 🔺
+2 | double bass | 2️⃣ 🐟
+3 | trombone | 🚋 🦴
+3 | lute | 🏴‍☠️ 💰
+3 | lyre | 🤥
+2 | cornet | 🌽 🥅
+3 | snare drum | 🪤 🛢️
+2 | kettledrum | 🫖 🛢️
+2 | penny whistle | 🪙 😗
+2 | mouth organ | 👄 🫀
+2 | grand piano | £1000 🎹
+
+== Parts of the body
+1 | palm | 🌴
+1 | temple | 🛕
+2 | pupil | 🧑‍🎓
+2 | chest | 🧰
+1 | calf | 🐮
+2 | sole | 🐟
+2 | hip | 😎
+2 | nail | 🔨
+2 | spine | 📚
+2 | crown | 👑
+2 | lap | 🏁
+1 | back | 🔙
+2 | foot | 📏
+2 | cheek | 😜
+2 | hamstring | 🍖 🧵
+1 | kneecap | 🦵 🧢
+1 | eyeball | 👁️ ⚽
+2 | armpit | 💪 🕳️
+1 | funny bone | 😂 🦴
+2 | wisdom tooth | 🦉 🦷
+2 | adams apple | 👨 🍎
+1 | belly button | 🤰 🔘
+2 | kidney | 🫘
+3 | appendix | 📖 🔚
+3 | colon | {xxl}:
+3 | vein | 🪞 💅
+2 | muscle | 🦪
+3 | navel | ⚓
+
+== Sports
+1 | boxing | 📦📦
+1 | bowls | 🥣🥣
+1 | cricket | 🦗
+2 | fencing | 🚧
+2 | rowing | 😤 🗯️
+2 | curling | 🌀 💇
+1 | pool | 🏊
+2 | badminton | 😈 🌿
+3 | marathon | 🍫
+1 | netball | 🥅 ⚽
+1 | basketball | 🧺 ⚽
+1 | handball | ✋ ⚽
+2 | surfing | 💻 🌐
+2 | steeplechase | ⛪ 🏃
+1 | high jump | ⬆️ 🦘
+3 | pole vault | 🇵🇱 🏦
+3 | shot put | 💉 ⛳
+3 | discus | 💿 👥
+2 | bobsleigh | 💇 🛷
+2 | skeleton | 💀
+2 | water polo | 💧 ⭕🍬
+2 | formula one | 🧪 1️⃣
+3 | dressage | 👗 🧓
+
+== Games
+2 | draughts | 🌬️ 🚪
+1 | snap | 📸
+2 | dominoes | 🍕
+1 | risk | ⚠️
+1 | operation | 🏥 🔪
+1 | twister | 🌪️
+2 | poker | 😐
+1 | bridge | 🌉
+2 | patience | ⏳ 🧘
+3 | solitaire | 💍
+1 | tag | 🏷️
+1 | conkers | 🌰
+1 | battleships | ⚔️ 🚢
+1 | snakes and ladders | 🐍 🪜
+2 | backgammon | 🔙 🍖
+2 | hopscotch | 🦘 🥃
+1 | musical chairs | 🎵 🪑🪑
+1 | hide and seek | 🙈 🔍
+2 | sardines | 🐟🐟 🥫
+3 | rummy | 🏴‍☠️ 🥃
+1 | go fish | 🟢 🐟
+1 | old maid | 👵 🧹
+1 | happy families | 😀 👨‍👩‍👧
+3 | blackjack | ⬛ 🇬🇧
+2 | skittles | 🍬🌈
+1 | hangman | 🪝 👨
+
+== Cars | Makes and models
+1 | mini | 🤏
+1 | beetle | 🪲
+1 | golf | ⛳
+1 | fiesta | 🎉
+2 | focus | 🎯
+2 | jazz | 🎷
+2 | defender | 🛡️
+2 | discovery | 🔍💡
+3 | escort | 💂
+2 | mustang | 🐎
+1 | jaguar | 🐆
+2 | polo | ⭕ 🍬
+1 | panda | 🐼
+1 | leaf | 🍃
+2 | cayenne | 🌶️
+2 | range rover | 🏔️ 🐕
+1 | stag | 🦌
+2 | spitfire | 💦 🔥
+2 | imp | 😈
+2 | avenger | 🦸
+1 | princess | 👸
+3 | allegro | 🎼
+2 | metro | 🚇
+2 | marina | ⛵ ⚓
+2 | superb | 👌
+2 | picasso | 🎨
+2 | countryman | 🏞️ 👨
+
+== Sweets and chocolate
+1 | mars | 🔴 🪐
+1 | galaxy | 🌌
+1 | milky way | 🥛 🛣️
+1 | flake | ❄️
+2 | boost | 🚀
+2 | snickers | 🤭
+2 | smarties | 🤓🤓
+2 | after eight | 🕗 ➡️
+2 | bounty | 🤠 💰
+1 | picnic | 🧺
+2 | wispa | 🤫
+2 | aero | ✈️
+2 | twirl | 💃 🌀
+2 | quality street | 👌 🛣️
+1 | double decker | 2️⃣ 🚌
+2 | curly wurly | ➰ ➰
+2 | freddo | 🐸
+1 | dairy milk | 🐄 🥛
+2 | yorkie | 🐶
+2 | minstrels | 🪕 🎶
+2 | revels | 🎉🎉
+1 | buttons | 🔘🔘
+1 | celebrations | 🥳 🎊
+1 | heroes | 🦸🦸
+1 | roses | 🌹🌹
+1 | jelly babies | 🍮 👶👶
+2 | wine gums | 🍷 🦷
+3 | humbugs | 🎶 🐞🐞
+2 | gobstopper | 👄 🛑
+2 | kit kat | 🎒 🐈
+2 | turkish delight | 🇹🇷 😄
+2 | milky bar | 🥛 🍸
+1 | flying saucer | 🛸
+1 | starburst | ⭐ 💥
+
+== British rivers
+2 | severn | 7️⃣
+2 | wye | ❓
+2 | tees | ☕ ☕
+3 | exe | ✖️
+2 | avon | 💄
+2 | mersey | 🙏
+2 | cam | 📷
+2 | tweed | 🧥
+1 | dart | 🎯
+3 | don | 🎓
+2 | wear | 👕
+3 | forth | 4TH
+2 | test | 📝
+2 | eden | 🍎 🐍
+1 | otter | 🦦
+1 | camel | 🐫
+3 | piddle | 🚽
+3 | aire | 💨
+
+== Trees
+2 | ash | 🚬
+2 | fir | 🦊 🧥
+2 | yew | 🫵
+1 | plane | ✈️
+1 | beech | 🏖️
+3 | spruce | 🤵 ✨
+1 | box | 📦
+1 | monkey puzzle | 🐒 🧩
+3 | poplar | 👍👍👍
+1 | elder | 👴
+3 | willow | 📜 🤕
+3 | sycamore | 🤢 🅰️ ➕
+2 | chestnut | 🧰 🥜
+3 | hornbeam | 🦏 🔦
+1 | dogwood | 🐕 🪵
+1 | redwood | 🔴 🪵
+2 | walnut | 🧱 🥜
+
+== Fish and sea creatures
+2 | pike | 🗡️
+2 | plaice | 📍
+2 | perch | 🐦 🪵
+3 | carp | 😩 💬
+2 | herring | 👂 💍
+3 | tuna | 🎵 🔧
+3 | flounder | 😵 🌊
+2 | bass | 🎸
+2 | mullet | 💇‍♂️
+3 | john dory | 🚽 🐠
+1 | catfish | 🐈 🐟
+1 | swordfish | ⚔️ 🐟
+1 | jellyfish | 🍮 🐟
+1 | starfish | ⭐ 🐟
+3 | octopus | 8️⃣ 🐱
+3 | squid | S^💷
+1 | angelfish | 😇 🐟
+1 | clownfish | 🤡 🐟
+1 | goldfish | 🥇 🐟
+3 | sturgeon | 🧑‍⚕️ 🔪
+3 | pollock | 🎨
+2 | roach | 🪳
+2 | stingray | 🐝 ☀️
+
+== Dances
+2 | tango | 🍊 🥤
+2 | salsa | 🍅 🌶️ 🥣
+2 | foxtrot | 🦊 🐴
+2 | quickstep | ⚡ 👣
+2 | reel | 🎣
+3 | ballet | 🗳️
+1 | tap | 🚰
+2 | twist | 🍋 🍸
+2 | conga | 🥁
+1 | can-can | 🥫 🥫
+1 | moonwalk | 🌙 🚶
+1 | robot | 🤖
+1 | worm | 🪱
+2 | floss | 🦷 🧵
+1 | square dance | 🟥 💃
+2 | breakdance | 💔 💃
+2 | locomotion | 🚂
+2 | vogue | 📰 👗
+
+== Plays and musicals
+1 | hamlet | 🍖 🏘️
+1 | the tempest | ⛈️
+1 | twelfth night | 1️⃣2️⃣ 🌙
+2 | king lear | 👑 😏
+2 | measure for measure | 📏 4️⃣ 📏
+2 | the winters tale | ❄️ 🐁
+2 | othello | 🅾️ 👋
+3 | julius caesar | 🧃 🥗
+2 | the comedy of errors | 🤣 ❌❌
+1 | cats | 🐈 🐈
+1 | the mousetrap | 🐭 🪤
+3 | oliver | 🫒
+2 | wicked | 😈
+2 | hairspray | 💇 💦
+2 | starlight express | ⭐ 💡 🚄
+2 | blood brothers | 🩸 👬
+2 | phantom of the opera | 👻 🎭
+2 | jersey boys | 👕 👦👦
+1 | six | 6️⃣
+2 | the king and i | 👑 👁️
+1 | an inspector calls | 🕵️ 📞
+2 | noises off | 🔊 📴
+
+== Chemical elements
+2 | iron | 🏌️
+2 | lead | 🦮
+1 | tin | 🥫
+2 | copper | 👮
+2 | nickel | 🪙
+1 | helium | 🎈
+2 | chlorine | 🏊
+2 | sodium | 🧂
+3 | platinum | 💿
+1 | silver | 🥈
+2 | carbon | 🚗 🦴
+3 | oxygen | 🐂 🧬
+2 | mercury | 🌡️
+3 | argon | 🏴‍☠️ 👋
+2 | krypton | 🦸
+2 | potassium | 🍌
+3 | cobalt | 🔵
+3 | arsenic | 🍑 🦹
+3 | tungsten | 👅 🔟
+3 | iodine | 👁️ 🍽️
+3 | boron | 🥱 🔛
+2 | lithium | 🔋
+
+== Biscuits and cakes
+1 | rich tea | 💰 ☕
+2 | bourbon | 🥃
+1 | shortbread | 🩳 🍞
+1 | ginger nut | 🧑‍🦰 🥜
+1 | party ring | 🎉 💍
+1 | wagon wheel | 🤠 🛞
+1 | chocolate finger | 🍫 👆
+1 | jaffa cake | 🍊 🎂
+1 | custard cream | 🍮 🍦
+2 | club | ♣️
+2 | breakaway | 💔 🏃
+2 | malted milk | 🌾 🥛
+2 | taxi | 🚕
+2 | blue riband | 🔵 🎀
+1 | teacake | ☕ 🎂
+2 | brandy snap | 🥃 📸
+3 | battenberg | 🦇 🔟 🧊
+2 | victoria sponge | 👑👵 🧽
+1 | swiss roll | 🇨🇭 🧻
+1 | rock cake | 🪨 🎂
+1 | angel cake | 😇 🎂
+1 | fairy cake | 🧚 🎂
+1 | bath bun | 🛁 🍞
+2 | black forest gateau | ⬛ 🌲🌲 🎂
+2 | doughnut | 💷 🥜
+2 | brownie | 🟫
+1 | cupcake | 🏆 🎂
+
+== Hats
+2 | bowler | 🏏
+2 | boater | 🚣
+1 | panama | 🇵🇦
+2 | deerstalker | 🦌 👀
+2 | bonnet | 🚗
+2 | beanie | 🫘
+3 | mortarboard | 🧱 🛹
+1 | flat cap | 🏢 🧢
+2 | bearskin | 🐻 🍌
+3 | tricorn | 3️⃣ 🌽
+3 | fascinator | 🤩
+2 | pork pie | 🐷 🥧
+1 | nightcap | 🌙 🧢
+1 | skullcap | 💀 🧢
+1 | top hat | 🔝 🎩
+3 | busby | 🚌 🐝
+1 | hard hat | 🪨 🎩
+1 | crash helmet | 💥 ⛑️
+
+== Christmas @12-24,12-25
+2 | crackers | 🤪
+2 | sleigh | ⚔️
+1 | reindeer | 🌧️ 🦌
+2 | present | 🙋
+3 | mistletoe | 🚀 🦶
+3 | stocking | 📈 👑
+1 | carol | 🎶 👩
+3 | yule log | 🫵 🪵
+1 | mince pie | 🥩 🥧
+1 | snowman | ❄️ 👨
+1 | rudolph | 🔴 👃 🦌
+2 | wise men | 🦉 👨👨👨
+2 | mulled wine | 🤔 🍷
+1 | secret santa | 🤫 🎅
+2 | snowflake | 🌨️ 🍫
+1 | silent night | 🤫 🌙
+3 | noel | 🚫^L
+3 | trifle | 🤏
+2 | sprouts | 🌱 🌱
+1 | pigs in blankets | 🐷🐷 🛏️
+
+== TV detectives
+2 | holmes | 🏠 🏠
+2 | morse | 📡 ·−·
+2 | rebus | 🧩
+1 | frost | ❄️
+2 | taggart | 🏷️ 🎨
+1 | father brown | 👨‍👧 🟫
+3 | miss marple | 🎯❌ 🍁
+3 | endeavour | 💪
+1 | lovejoy | ❤️ 😁
+2 | magnum | 🍦
+2 | sherlock | ✅ 🔒
+1 | death in paradise | 💀 🏝️
+2 | silent witness | 🤫 👀
+2 | broadchurch | ↔️ ⛪
+1 | happy valley | 😀 🏞️
+2 | the bill | 🧾
+1 | spooks | 👻 👻
+2 | dragnet | 🐉 🥅
+1 | inspector gadget | 🕵️ 🔧
+
+== Clothes and shoes
+1 | jumper | 🦘
+2 | tie | ⚽ 1-1
+2 | blazer | 🔥 🔥
+2 | jacket | 🥔
+2 | boots | 💊
+2 | trainers | 🏋️ 🧑‍🏫
+2 | pumps | ⛽
+3 | shorts | 🥃
+2 | braces | 🦷
+2 | jeans | 🧬
+3 | slippers | 🍌 🤸
+2 | pants | 😮‍💨
+2 | sweater | 💦
+2 | tracksuit | 🛤️ ♠️
+2 | suit | ♠️
+1 | turtleneck | 🐢 🦒
+2 | bow tie | 🏹 👔
+2 | flip-flops | 🔄 📉
+2 | wedges | 🧀 🧀
+3 | stilettos | 🔪
+2 | briefs | 💼 💼
+2 | dressing gown | 🥗 👗
+3 | onesie | 1️⃣ 👀
+2 | anorak | 🤓
+1 | mac | 💻
+3 | parka | 🅿️ 🅰️
+
+== Newspapers and magazines
+1 | times | ✖️
+1 | mirror | 🪞
+2 | guardian | 🛡️ 👼
+2 | express | 🚄
+1 | star | ⭐
+2 | observer | 🔭
+2 | telegraph | 📺 📈
+1 | mail | ✉️
+1 | sun | ☀️
+2 | spectator | 🏟️ 👀
+2 | private eye | 🔒 👁️
+2 | radio times | 📻 ✖️
+2 | beano | 🫘
+2 | dandy | 🤵
+1 | hello | 👋
+1 | heat | 🔥
+2 | loaded | 💰 💰
+2 | which | 🧙‍♀️
+2 | financial times | 💷 ✖️
+2 | evening standard | 🌆 🚩
+1 | scotsman | 🏴󠁧󠁢󠁳󠁣󠁴󠁿 👨
+
+== British islands
+2 | jersey | 👕
+2 | guernsey | 🐄
+2 | skye | 🌤️
+2 | mull | 🤔
+2 | rum | 🥃
+2 | eigg | 🥚
+2 | muck | 💩
+2 | sheppey | 🐑
+3 | anglesey | 📐 🌊
+1 | man | 👨
+2 | wight | ⬜
+2 | shetland | 🐴 🤏
+2 | holy island | 🕳️ 🏝️
+2 | scilly | 🤪
+2 | fair isle | ⚖️ 🏝️
+1 | brownsea | 🟫 🌊
+3 | hayling | 🌨️
+1 | isle of dogs | 🏝️ 🐕🐕
+2 | portland | 🍷 🛬
+
+== Space
+2 | saturn | 🪑 ↩️
+1 | pluto | 🐶
+1 | black hole | ⬛ 🕳️
+2 | big dipper | 🎢
+2 | plough | 🚜
+1 | great bear | 👍 🐻
+1 | shooting star | 🔫 ⭐
+2 | rocket | 🥬
+3 | satellite | 🪑 💡
+3 | astronaut | ⭐ 0️⃣
+3 | orbit | 🅾️ 🤏
+1 | space station | 🌌 🚉
+1 | big bang | 🐘 💥
+1 | light year | 💡 📅
+2 | capricorn | 🧢 🌽
+
+== Herbs and spices
+1 | thyme | ⏰
+2 | sage | 🧙
+2 | mint | 🪙
+2 | rosemary | 🌹 💒
+2 | chilli | 🥶
+2 | ginger | 🧑‍🦰
+2 | bay leaf | 🌊 🍃
+2 | clove | 🧄
+3 | vanilla | 🚐 🤒 🅰️
+3 | horseradish | 🐴 🔴 🍽️
+2 | dill | 🥒
+1 | lemongrass | 🍋 🌱
+2 | peppermint | 🌶️ 🪙
+3 | star anise | ⭐ 🅰️ 👌
+3 | caraway | 🚗 🅰️ 🛣️
+3 | lovage | ❤️ ⏳
+
+== Bands
+1 | the beatles | 🪲 🪲
+1 | queen | 👸
+1 | oasis | 🏜️ 🌴
+2 | coldplay | 🥶 🎭
+2 | take that | 🫴 👉
+2 | muse | 🤔
+2 | radiohead | 📻 🗣️
+1 | the police | 👮 👮
+1 | the jam | 🍓 🫙
+1 | madness | 🤪
+3 | genesis | 📖 1️⃣
+2 | the who | ❓
+2 | the cure | 💊
+2 | pulp | 🍊 🧃
+1 | supergrass | 🦸 🌱
+2 | the smiths | ⚒️ ⚒️
+1 | arctic monkeys | 🧊 🐒🐒
+1 | one direction | 1️⃣ ➡️
+2 | little mix | 🤏 🥣
+2 | girls aloud | 👧👧 📢
+1 | spice girls | 🌶️ 👧👧
+1 | the stone roses | 🪨 🌹🌹
+1 | snow patrol | ❄️ 👮
+3 | led zeppelin | 💡 🎈
+2 | deep purple | 🌊 🟣
+3 | def leppard | 🙉 🐆
+1 | the darkness | 🌑
+2 | bloc party | 🧱 🎉
+1 | chemical brothers | 🧪 👬
+1 | gorillaz | 🦍 🦍
+2 | hot chip | 🔥 🍟
+1 | wham | 💥
+2 | soft cell | 🧸 📱
+1 | pet shop boys | 🐶 🏪 👦👦
+
+== Dog breeds
+1 | boxer | 🥊
+1 | pointer | 👉
+2 | labrador | 🥼 🚪
+3 | terrier | 😱
+1 | bulldog | 🐂 🐕
+2 | greyhound | 🚌
+2 | beagle | 🐝 🦅
+3 | husky | 🗣️ 😷
+1 | sheepdog | 🐑 🐕
+2 | great dane | 👍 🇩🇰
+3 | pekingese | 🫣
+1 | bloodhound | 🩸 🐕
+2 | newfoundland | 🆕 🔍 🛬
+3 | airedale | 💨 🏞️
+3 | papillon | 🦋
+
+== Weather
+2 | hail | 🚕
+2 | mist | 🎯❌
+1 | shower | 🚿
+1 | rainbow | 🌧️ 🎀
+1 | heatwave | 🔥 👋
+2 | hurricane | 🏃💨 🦯
+3 | monsoon | MON^🔜
+2 | icicle | 🧊 🚲
+2 | sunny spells | ☀️ 🧙
+3 | breeze | 🇫🇷 🧀🧀
+1 | cloudburst | ☁️ 💥
+2 | sunshine | 👦 ✨
+1 | whirlwind | 🌀 🌬️
+2 | snowdrift | ❄️ 🏎️
+3 | dew | 📅 ⏰
+
+== In the kitchen
+3 | grater | {xxl}>
+2 | wok | 🚶
+1 | rolling pin | 🎲 📌
+1 | teapot | ☕ 🪴
+1 | corkscrew | 🍾 🔩
+1 | tin opener | 🥫 🔓
+3 | peeler | 🔔 🔔
+2 | cleaver | 🧠
+2 | chopping board | 🪓 🛹
+1 | egg timer | 🥚 ⏲️
+2 | scales | 🎹
+2 | pressure cooker | 😰 👨‍🍳
+1 | slow cooker | 🐌 👨‍🍳
+1 | egg cup | 🥚 🏆
+1 | pepper mill | 🌶️ 🏭
+1 | salad spinner | 🥗 🌀
+
+== Tools
+2 | drill | 🪖
+2 | saw | 👀
+1 | file | 📁
+2 | vice | 😈
+3 | screwdriver | 🍹
+1 | jigsaw | 🧩
+2 | sander | 🏖️
+1 | spade | ♠️
+1 | sledgehammer | 🛷 🔨
+2 | spirit level | 👻 🎮
+1 | monkey wrench | 🐒 🔧
+2 | hacksaw | 💻 👀
+2 | pickaxe | 👆 🪓
+3 | crowbar | 🐓📢 🍫
+1 | tape measure | 📼 📏
+2 | nail gun | 💅 🔫
+2 | chainsaw | ⛓️ 👀
+2 | pitchfork | 🏟️ 🍴
+
+== Breakfast
+2 | toast | 🥂
+3 | kippers | 😴 😴
+1 | pancakes | 🍳 🎂
+2 | waffles | 🗣️ 🗣️
+1 | black pudding | ⬛ 🍮
+2 | hash browns | #️⃣ 🟫
+1 | cornflakes | 🌽 ❄️
+2 | bubble and squeak | 🫧 🐭
+2 | devilled kidneys | 😈 🫘🫘
+1 | eggy bread | 🥚 🍞
+3 | croissant | 😠 🐜
+2 | marmalade | 🐻 🍊
+2 | boiled egg | 🤬 🥚
+2 | full english | 💯 🏴󠁧󠁢󠁥󠁮󠁧󠁿
+2 | smoked salmon | 🚬 🐟
+
+== Puddings
+2 | eton mess | 🎓 🗑️
+3 | knickerbocker glory | 🩲 🏆
+1 | arctic roll | 🧊 🧻
+3 | pavlova | 🩰
+1 | cheesecake | 🧀 🎂
+2 | fool | 🤡
+1 | summer pudding | ☀️ 🍮
+1 | angel delight | 😇 😄
+3 | blancmange | ⬜ 🍽️
+1 | upside-down cake | 🙃 🎂
+1 | lemon drizzle | 🍋 🌦️
+1 | rocky road | 🪨 🛣️
+1 | banana split | 🍌 🪓
+1 | bread and butter pudding | 🍞 🧈 🍮
+1 | rice pudding | 🍚 🍮
+2 | key lime pie | 🔑 🟢 🥧
+2 | steamed pudding | 😤 🍮
+
+== Children’s TV
+2 | teletubbies | 📺 🛁
+1 | bagpuss | 👜 🐱
+1 | thunderbirds | ⛈️ 🐦🐦
+1 | danger mouse | ⚠️ 🐭
+1 | peppa pig | 🌶️ 🐷
+1 | button moon | 🔘 🌙
+2 | the magic roundabout | 🪄 🔄
+1 | art attack | 🎨 💥
+2 | horrible histories | 🤢 📜
+1 | bananaman | 🍌 👨
+2 | rugrats | 🧶 🐀
+2 | spongebob | 🧽 💇
+1 | bluey | 🔵 🐕
+1 | in the night garden | 🌙 🌷
+2 | basil brush | 🌿 🪥
+2 | newsround | 📰 ⭕
+1 | paw patrol | 🐾 👮
+
+== British TV
+1 | only fools and horses | 🤡🤡 🐴🐴
+2 | fawlty towers | ⚠️ 🗼🗼
+2 | blackadder | ⬛ 🐍
+1 | the office | 🏢
+2 | porridge | 🥣
+1 | dads army | 👨‍👧 🪖
+1 | one foot in the grave | 1️⃣ 🦶 ⚰️
+2 | father ted | 🙏 🧸
+1 | peep show | 👀 🎪
+2 | the it crowd | 💻 👥
+2 | absolutely fabulous | 💯 🤩
+1 | birds of a feather | 🐦🐦 🪶
+1 | ghosts | 👻👻👻
+2 | the royle family | 👑 👨‍👩‍👧
+1 | bottom | 🍑
+2 | extras | ➕➕
+1 | black books | ⬛ 📚
+2 | gogglebox | 🥽 📦
+1 | coronation street | 👑 🛣️
+2 | hollyoaks | 🎄 🌳🌳
+1 | casualty | 🚑

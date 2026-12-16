@@ -67,7 +67,6 @@
 1 | Book | three little pigs | {xs}🐖🐖🐖
 2 | Phrase | growing pains | {grow}PAINS
 2 | Phrase | shrinking violet | {shrink,purple}VIOLET
-2 | Food & drink | shortbread | {short}🍞
 2 | Phrase | bold move | {heavy,xl}MOVE
 2 | Phrase | lower case | case
 3 | Word | italian | {ital}IAN
@@ -99,7 +98,6 @@
 2 | Phrase | red herring | {red}🐟
 2 | Phrase | paint the town red | {red}TOWN
 2 | Phrase | rose-tinted glasses | {pink}👓
-1 | Film | goldfinger | {gold}👆
 2 | Song | back in black | {inv}BACK
 1 | Film | men in black | {inv}MEN
 2 | Phrase | shot in the dark | {inv}SHOT
@@ -175,9 +173,7 @@
 1 | Phrase | eye to eye | 👁️ 2 👁️
 2 | Nursery rhyme | three blind mice | 🕶️ 🐭🐭🐭
 1 | Word | double-decker | 🚌 / 🚌
-2 | Phrase | birds of a feather | 🐦🐦🐦 🪶
 1 | Word | copycat | 🐈 🐈
-2 | Film | four weddings and a funeral | 💍💍💍💍 ⚰️
 3 | Phrase | three degrees below zero | 0 / M.D. / PH.D. / B.SC.
 2 | Phrase | beat around the bush | {s}BEAT / BEAT BUSH BEAT / {s}BEAT
 2 | Phrase | reading between the lines | R|E|A|D|I|N|G
@@ -211,20 +207,14 @@
 2 | TV show | doctor who | {xl}DR^?
 1 | Word | before | 🐝 4
 1 | Word | believe | 🐝 🍃
-1 | Word | toucan | 2 🥫
 1 | Word | island | 👁️ LAND
 1 | Word | peanut | P 🥜
 2 | Word | hijack | 👋 JACK
 
 # ----- Places
-1 | Place | wales | 🐋 🐋
-1 | Place | chile | 🌶️
-2 | Place | denmark | DEN ✔️
 2 | Place | liverpool | LIVER 🎱
 1 | Place | oxford | 🐂 FORD
-1 | Place | swansea | 🦢 🌊
 1 | Place | cornwall | 🌽 WALL
-1 | Place | waterloo | 💧 🚽
 
 # ----- Picture compounds
 1 | Word | seesaw | 👀 🪚
@@ -232,8 +222,6 @@
 2 | Word | mouthwatering | 👄 💧 ING
 1 | Word | footnote | 🦶 🎵
 1 | Animal | butterfly | 🧈 🪰
-1 | Word | rainbow | 🌧️ 🎀
-1 | Food & drink | pineapple | 🌲 🍎
 1 | Word | carpool | 🚗 🎱
 2 | Word | carpet | 🚗 🐶
 1 | Food & drink | sandwich | 🏖️ 🧙
@@ -261,20 +249,14 @@
 1 | Phrase | eleventh hour | 🕚
 1 | Food & drink | elevenses | 🕚 ☕
 2 | Food & drink | beef wellington | 🐄 👢
-3 | Food & drink | bubble and squeak | 🫧 & 🐭
 1 | Food & drink | pancake | 🍳 🍰
-1 | Food & drink | cupcake | 🏆 🎂
-2 | Food & drink | doughnut | 💷 🥜
-2 | Game | hopscotch | 🐇 🥃
 1 | Game | leapfrog | ⤴️ 🐸
 
 # ----- Films, TV, songs and books in pictures
-1 | Film | finding nemo | 🔍 🐠
 1 | Film | king kong | 👑 🦍
 1 | Film | raging bull | 😡 🐂
 2 | Film | cool runnings | ❄️ 🏃🏃
 2 | Film | mrs doubtfire | MRS 🤔🔥
-2 | Film | trainspotting | 🚂 👀
 2 | Film | gone girl | {faint}GIRL
 2 | Song | money for nothing | 💷 4 0
 1 | Song | ticket to ride | 🎟️ 2 🚲
@@ -317,39 +299,30 @@
 2 | Film | sliding doors | ⬅️🚪 🚪➡️
 
 # ----- More pictures and sounds-like
-1 | Word | heatwave | 🔥 👋
 1 | Word | brainwave | 🧠 👋
 2 | Phrase | mexican wave | 🇲🇽 👋
 2 | Food & drink | french toast | 🇫🇷 🥂
-1 | Food & drink | swiss roll | 🇨🇭 🧻
-2 | Food & drink | turkish delight | 🇹🇷 😍
 1 | Food & drink | scotch egg | 🥃 🥚
 2 | Food & drink | sausage roll | 🌭 🧻
 1 | Food & drink | milkshake | 🥛 🤝
 2 | Food & drink | lemonade | 🍋 🩹
 2 | Word | ajar | A 🫙
 2 | Word | catalogue | 🐈 A 🪵
-1 | Animal | kingfisher | 👑 🎣
 2 | Animal | peacock | ☮️ 🐓
 1 | Animal | earwig | 👂 WIG
 1 | Animal | hedgehog | HEDGE 🐖
 2 | Phrase | seal of approval | 🦭 👍
 2 | Phrase | grin and bear it | 😁 & 🐻 IT
 2 | Phrase | tooth and nail | 🦷 & 💅
-2 | Phrase | wisdom tooth | 🦉 🦷
 2 | Word | lazybones | 😴 🦴🦴
 2 | Phrase | bonfire night | 🦴 🔥 🌙
 2 | Phrase | santa claus | SANTA 🦀
-3 | Word | mistletoe | 🌫️ LE 🦶
 1 | Phrase | rain check | 🌧️ ✔️
 2 | Phrase | right as rain | ✔️ = 🌧️
-1 | Flower | snowdrop | ❄️ 💧
 2 | Phrase | cold snap | ❄️ 📸
-1 | Flower | snapdragon | 📸 🐉
 2 | Word | pothole | 🍯 🕳️
 2 | Word | loophole | 🚽 🕳️
 1 | Sport | swimming pool | 🏊 🎱
-3 | Sport | pole vault | 🇵🇱 🏦
 2 | Sport | grand national | £1000 NATIONAL
 3 | Sport | ironman wales | FE MAN 🐋🐋
 
@@ -357,18 +330,13 @@
 2 | Place | redcar | {red}🚗
 2 | Place | greenwich | {green}WITCH
 2 | Place | blackpool | {inv}POOL
-2 | Place | dover | 🕊️ R
-2 | Place | kew gardens | Q 🌷🌷
 3 | Place | torquay | TOR 🔑
 2 | Place | tenby | 10 🐝
-2 | Place | anglesey | ANGLE 🌊
 2 | Place | hay-on-wye | HAY / Y
 2 | Place | oldham | 👴 🍖
-2 | Place | ramsgate | 🐏 🚪
 3 | Place | isle of wight | {inv}🏝️
 
 # ----- More TV, films, songs
-2 | TV show | only fools and horses | 🤡🤡 & 🐎🐎
 2 | TV show | deal or no deal | 🤝 {strike}🤝
 2 | TV show | grand designs | £1000 DESIGNS
 3 | Film | notting hill | 🚫 🔔 ⛰️
@@ -473,12 +441,9 @@
 3 | Place | lands end | LAN^{red}D
 2 | Place | loch ness | 🔒 NESS
 3 | Place | tottenham | TOT 10 🍖
-2 | Place | fulham | FULL 🍖
 3 | Place | chatham | 💬 🍖
-2 | Place | reading | 📖
 2 | Place | poole | 🎱
 3 | Place | crewe | 🚣🚣🚣🚣
-2 | Film | ghostbusters | 🚫👻
 2 | Film | titanic | {xxl}🚢
 2 | Film | the silence of the lambs | 🤫 🐑🐑
 3 | Film | a few good men | {xs}👍 👨👨👨
@@ -486,8 +451,6 @@
 3 | Film | the odd couple | 3 7
 2 | Book | pride and prejudice | 🦁🦁🦁🦁 & PREJUDICE
 3 | Book | great expectations | {xxl}🤰
-2 | TV show | blackadder | {black}🐍
-2 | TV show | coronation street | 👑 ST
 3 | TV show | eastenders | {red}E^AS^{red}T
 3 | TV show | outnumbered | {box}__ 1 2 3
 2 | Song | wonderwall | 1DER 🧱🧱
@@ -495,15 +458,10 @@
 3 | Song | the long and winding road | {wave}ROOOOOOAD
 3 | Song | man in the mirror | MIR^{rev}MAN^ROR
 2 | Song | paint it black | 🖌️ {inv}IT
-2 | Band | the beatles | 🪲🪲🪲🪲
-2 | Band | coldplay | ❄️ ▶️
-2 | Band | arctic monkeys | 🧊 🐒🐒
-2 | Band | spice girls | 🌶️ 👧👧👧👧👧
 2 | Sport | photo finish | 📸 🏁
 2 | Sport | free kick | 🆓 🦵
 2 | Sport | the ashes | ⚱️ 🏏
 2 | Sport | ryder cup | 🏇 🏆
-2 | Food & drink | black forest gateau | {black}🌲🌲🌲 🎂
 3 | Food & drink | welsh rarebit | 🐉 🐇
 2 | Food & drink | bangers and mash | 🧨🧨 & 🥔
 2 | Food & drink | beans on toast | 🫘 / 🥂
@@ -516,12 +474,7 @@
 2 | Food & drink | butterscotch | 🧈 🥃
 2 | Food & drink | fast food | ⏩ 🍔
 3 | Animal | woodpecker | 🪵 😘
-2 | Animal | penguin | 🖊️ 🔫
 3 | Animal | puffin | 💨^IN
 3 | Animal | robin | {box}ROB
 3 | Animal | antelope | 🐜 💍🏃
-3 | Flower | cowslip | 🐄 🍌
-2 | Flower | foxglove | 🦊 🧤
 2 | Flower | forget-me-not | 4GET ME 🚫
-2 | Flower | buttercup | 🧈 🏆
-3 | Flower | dandelion | 🤵 🦁
