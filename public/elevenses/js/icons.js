@@ -37,6 +37,12 @@ export const GAME_ICONS = {
     <text x="20" y="18" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-weight="800" font-size="7.2" fill="var(--icon-bg)">MIND</text>
     <rect x="11" y="20" width="18" height="1.4" rx=".7" fill="var(--icon-bg)"/>
     <text x="20" y="28.4" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-weight="800" font-size="6" fill="var(--icon-bg)">MATTER</text></svg>`,
+  iconic: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="5" fill="var(--icon-bg)"/>
+    <circle cx="17.5" cy="22" r="10.5" fill="#fff"/>
+    <circle cx="14" cy="19.6" r="1.6" fill="var(--icon-bg)"/><circle cx="21" cy="19.6" r="1.6" fill="var(--icon-bg)"/>
+    <path d="M12.6 24.2q4.9 4.6 9.8 0" fill="none" stroke="var(--icon-bg)" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="29" cy="11" r="5.4" fill="#fff" stroke="var(--icon-bg)" stroke-width="1.4"/>
+    <text x="29" y="14" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-weight="800" font-size="8" fill="var(--icon-bg)">?</text></svg>`,
   ramble: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="5" fill="var(--icon-bg)"/>
     <path d="M10.5 10.5 L20 10.5 L29.5 20 L20 29.5 L10.5 29.5" fill="none" stroke="var(--ramble-path)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
     <g fill="#fff">${[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => `<circle cx="${10.5 + c * 9.5}" cy="${10.5 + r * 9.5}" r="2.9"/>`)).join('')}</g></svg>`,

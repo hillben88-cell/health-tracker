@@ -15,8 +15,9 @@ import quiz from './games/quiz.js';
 import conundrum from './games/conundrum.js';
 import crossings from './games/crossings.js';
 import rebus from './games/rebus.js';
+import iconic from './games/iconic.js';
 
-export const GAMES = [mini, midi, inkling, spokes, quartets, ramble, quiz, conundrum, crossings, rebus];
+export const GAMES = [mini, midi, inkling, spokes, quartets, ramble, quiz, conundrum, crossings, rebus, iconic];
 const byId = Object.fromEntries(GAMES.map((g) => [g.id, g]));
 const app = document.getElementById('app');
 let cleanup = null;
@@ -517,7 +518,7 @@ function settingsModal() {
         h('p', null, h('b', null, 'Android')),
         h('ol', null, h('li', null, 'Open the Elevenses link in Chrome.'), h('li', null, 'Tap Install on the home screen tip, or ⋮ → “Install app”.')),
         h('p', null, 'Then open Elevenses from its icon. It runs full-screen and works offline.')),
-      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, a word-guessing game, a word wheel, a grouping puzzle and a themed word search. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts and nothing is sent anywhere.')),
+      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts and nothing is sent anywhere.')),
       h('button', {
         class: 'btn danger sm',
         onclick: (e) => {
