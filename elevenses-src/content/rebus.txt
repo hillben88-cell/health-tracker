@@ -15,40 +15,27 @@
 2 | Song | under pressure | PRESSURE / 😰
 2 | Phrase | below the belt | BELT / 👊
 1 | Phrase | over the moon | 🐄 / 🌙
-1 | Phrase | over and over | OVER / OVER / OVER
-1 | Phrase | over the top | OVER / TOP
 2 | Phrase | over the hill | {s}🧓 / ⛰️
-1 | Phrase | on the house | ON / 🏠
-1 | Phrase | fly on the wall | {s}🪰 / WALL
-1 | Phrase | writing on the wall | {script}writing / WALL
 2 | Phrase | egg on your face | 🥚 / FACE
 2 | Phrase | chip on your shoulder | CHIP / SHOULDER
-1 | Phrase | walking on air | WALKING / AIR
 2 | Phrase | walking on eggshells | 🚶 / 🥚🥚🥚
 2 | Phrase | on cloud nine | {s}ON / ☁️☁️☁️☁️☁️☁️☁️☁️☁️
 2 | Phrase | on thin ice | ON / {thin}ICE
-1 | Phrase | cherry on top | 🍒 / 🎂
 2 | Phrase | cards on the table | 🃏🃏🃏 / TABLE
 2 | Phrase | ace up your sleeve | ACE / SLEEVE
-1 | Phrase | sleep on it | SLEEP / IT
 2 | Phrase | once upon a time | 1 / TIME
 2 | Song | walking on sunshine | 🚶 / ☀️☀️☀️
-1 | Song | smoke on the water | 💨 / WATER
 2 | Song | bridge over troubled water | 🌉 / {scatter}WATER
 2 | Song | somewhere over the rainbow | SOMEWHERE / 🌈
-1 | Film | snakes on a plane | 🐍🐍 / ✈️
-1 | Book | the girl on the train | 👧 / 🚂
 1 | Book | lord of the flies | 👑 / 🪰🪰🪰
 2 | Film | lord of the rings | 👑 / 💍💍💍
 2 | Phrase | on top of the world | 🙌 / 🌍
-1 | Phrase | down to earth | ⬇️ 🌍
 1 | Phrase | elephant in the room | RO^🐘^OM
 1 | Phrase | hole in one | HO^{red}1^LE
 1 | Phrase | one in a million | MILL^{red}1^ION
 1 | Phrase | pain in the neck | NE^{red}PAIN^CK
 2 | Phrase | tongue in cheek | CHE^{red}TONGUE^EK
 1 | Phrase | pie in the sky | S^🥧^KY
-1 | Phrase | bun in the oven | OV^{s}BUN^EN
 2 | Phrase | fly in the ointment | OINT^🪰^MENT
 1 | Phrase | head in the clouds | ☁️^HEAD^☁️
 1 | Phrase | foot in the door | DO^🦶^OR
@@ -57,16 +44,11 @@
 2 | Phrase | bats in the belfry | BEL^🦇^FRY
 2 | Phrase | bee in your bonnet | BON^🐝^NET
 2 | Phrase | skeleton in the cupboard | CUP^💀^BOARD
-1 | Phrase | spanner in the works | WO^🔧^RKS
-1 | Phrase | man in the moon | MO^{s}MAN^ON
 1 | Phrase | a storm in a teacup | TEA^⛈️^CUP
 2 | Phrase | cash in hand | HA^💷^ND
-1 | Phrase | walk in the park | PA^🚶^RK
 2 | Phrase | hand in glove | GLO^✋^VE
 2 | Phrase | bull in a china shop | CH^🐂^INA
 1 | Phrase | a stitch in time | TI^{s}STITCH^ME
-1 | Phrase | a bird in the hand | HA^🐦^ND
-1 | Phrase | hole in the wall | WA^🕳️^LL
 2 | Phrase | put your foot in it | I^🦶^T
 2 | Phrase | put a sock in it | I^🧦^T
 2 | Phrase | just in time | TI^{s}JUST^ME
@@ -76,35 +58,20 @@
 2 | Phrase | two peas in a pod | PO^{xs,green}PEA_PEA^D
 2 | Song | singing in the rain | RA^🎤^IN
 2 | Book | the wind in the willows | WILL^💨^OWS
-1 | Food & drink | toad in the hole | HO^🐸^LE
-1 | Food & drink | pigs in blankets | BLAN^🐖🐖^KETS
 2 | Phrase | light at the end of the tunnel | TUNNEL^💡
 2 | Game | space invaders | SP^👾👾^ACE
 
 # ----- Size, weight and shape
-1 | Phrase | big deal | {xxl}DEAL
-1 | Place | big ben | {xxl}BEN
-1 | Phrase | small talk | {xs}TALK
-2 | Book | little women | {xs}WOMEN
-1 | TV show | big brother | {xxl}BROTHER
-1 | TV show | little britain | {xs}BRITAIN
-1 | Phrase | small print | {xs}PRINT
-1 | Phrase | big bang | {xxl}BANG
 2 | Phrase | larger than life | {xxl}LIFE
-1 | Place | big apple | {xxl}🍎
 2 | Phrase | fat cat | {xxl}🐈
 1 | Book | three little pigs | {xs}🐖🐖🐖
 2 | Phrase | growing pains | {grow}PAINS
 2 | Phrase | shrinking violet | {shrink,purple}VIOLET
-2 | Phrase | tall story | {tall}STORY
-2 | Phrase | tall order | {tall}ORDER
-2 | Phrase | short story | {short}STORY
 2 | Food & drink | shortbread | {short}🍞
 2 | Phrase | bold move | {heavy,xl}MOVE
 2 | Phrase | lower case | case
 3 | Word | italian | {ital}IAN
 2 | Phrase | sleep tight | {tight}SLEEP
-1 | Phrase | wide awake | {wide}AWAKE
 2 | Phrase | spread the word | {wide}WORD
 2 | Phrase | spaced out | {wide}OUT
 2 | Phrase | falling apart | {wide}FALLING
@@ -112,7 +79,6 @@
 1 | Sport | long jump | JUUUUUMP
 2 | Phrase | long time no see | TIIIIIIME {strike}SEE
 1 | Phrase | thinking outside the box | {box}__ THINKING
-1 | Phrase | inside job | {box}JOB
 1 | Phrase | boxing day | {box}DAY
 2 | Film | inside out | {box}OUT
 2 | Phrase | square root | {box}ROOT
@@ -120,45 +86,20 @@
 2 | Phrase | back to square one | ⬅️ {box}1
 2 | Phrase | pig out | {box}__ 🐖
 2 | Phrase | fish out of water | {box}WATER 🐟
-2 | Phrase | circle of friends | {circle}FRIENDS
 2 | Phrase | ring road | {circle}ROAD
 2 | Word | roundabout | {circle}ABOUT
 2 | Phrase | going round in circles | {circle}GOING {circle}GOING
-2 | Song | circle of life | {circle}LIFE
 1 | Song | ring of fire | {circle}🔥
 2 | Phrase | square peg in a round hole | {circle}🟦
 3 | Phrase | odd one out | {box}2_4_6_8 1
 
 # ----- Colours
 1 | Phrase | once in a blue moon | {xl,blue}MOON
-1 | Phrase | green with envy | {xl,green}ENVY
-1 | Phrase | tickled pink | {xl,pink}TICKLED
-1 | Phrase | feeling blue | {xl,blue}FEELING
 2 | Phrase | red in the face | FA^{red}RED^CE
-1 | Phrase | red carpet | {red}CARPET
 2 | Phrase | red herring | {red}🐟
 2 | Phrase | paint the town red | {red}TOWN
 2 | Phrase | rose-tinted glasses | {pink}👓
-1 | Phrase | grey area | {grey}AREA
-1 | Animal | blue whale | {blue}WHALE
-2 | Phrase | purple patch | {purple}PATCH
-1 | Phrase | green light | {green}LIGHT
-1 | Word | greenhouse | {green}🏠
-1 | Phrase | green fingers | {green}FINGERS
-1 | Film | pink panther | {pink}🐆
-2 | TV show | red dwarf | {red}DWARF
-1 | Phrase | yellow pages | {yellow}PAGES
-1 | TV show | blue peter | {blue}PETER
-1 | Song | yellow submarine | {yellow}SUBMARINE
-1 | Song | purple rain | {purple}RAIN
-1 | Song | lady in red | {red}LADY
-1 | Song | mr blue sky | MR {blue}SKY
-1 | Sport | golden goal | {gold}GOAL
-1 | Phrase | golden oldie | {gold}OLDIE
-1 | Animal | goldfish | {gold}🐟
 1 | Film | goldfinger | {gold}👆
-1 | Phrase | silence is golden | {gold}SILENCE
-1 | Flower | bluebell | {blue}🔔
 2 | Song | back in black | {inv}BACK
 1 | Film | men in black | {inv}MEN
 2 | Phrase | shot in the dark | {inv}SHOT
@@ -169,12 +110,9 @@
 
 # ----- Broken, split, missing, crossed out
 1 | Phrase | broken heart | HE ART
-1 | Phrase | broken promise | PROM ISE
-1 | Phrase | broken english | ENG LISH
 1 | Phrase | break the ice | IC E
 2 | TV show | breaking bad | BA D
 2 | Word | breakfast | FA ST
-1 | Food & drink | banana split | BANA NA
 2 | Phrase | split second | SEC OND
 2 | Phrase | split ends | EN DS
 2 | Phrase | splitting headache | HEAD ACHE
@@ -185,10 +123,6 @@
 2 | TV show | pointless | {strike}POINTS
 2 | Phrase | not my cup of tea | {strike}☕
 3 | Phrase | no news is good news | {strike}📰 = 👍
-2 | Film | dr no | DR 🚫
-2 | Phrase | half-hearted | {half}HEARTED
-1 | Sport | half time | {half}TIME
-2 | Phrase | half past | {half}PAST
 
 # ----- Backwards, upside down, turned, leaning, falling
 1 | Phrase | backward glance | ECNALG
@@ -197,17 +131,11 @@
 2 | Phrase | back to back | KCAB BACK
 2 | Phrase | head to head | HEAD {rev}HEAD
 2 | Sport | backstroke | EKORTS
-1 | Phrase | upside down | {up}DOWN
 2 | Phrase | turn the tables | {up}TABLES
-2 | Food & drink | upside-down cake | {up}CAKE
 2 | Word | u-turn | {up}U
 2 | Phrase | leaning tower of pisa | {tilt,xl}TOWER / PISA
 2 | Phrase | stand up | {r-90}STAND
-2 | Phrase | heads up | {r-90}HEADS
-2 | Phrase | chin up | {r-90}CHIN
 2 | Phrase | pull your socks up | {r-90}SOCKS
-1 | Phrase | sit down | {vert}SIT
-2 | Phrase | hands down | {vert}HANDS
 2 | Place | downtown | {vert}TOWN
 2 | TV show | countdown | {vert}COUNT
 3 | TV show | downton abbey | {vert}TON ABBEY
@@ -216,16 +144,12 @@
 2 | Phrase | uphill struggle | {stairsup}STRUGGLE
 2 | Phrase | going downhill | {stairs}GOING
 2 | Song | running up that hill | {stairsup}RUNNING ⛰️
-2 | Phrase | fallen angel | {fall}ANGEL
 2 | Film | skyfall | {fall}SKY
 2 | Phrase | spill the beans | {fall}BEANS
 2 | Phrase | loose ends | {scatter}ENDS
 2 | Phrase | mixed feelings | EFLINGES
 2 | Food & drink | scrambled eggs | GSEG
-2 | Phrase | fade away | {fade}AWAY
 2 | Phrase | shadow of a doubt | {sh}DOUBT
-2 | Phrase | hollow victory | {hollow}VICTORY
-1 | Phrase | blurred vision | {blur}VISION
 2 | Phrase | search high and low | {high}SEARCH {low}SEARCH
 3 | Book | oliver twist | {wave}OLIVER
 2 | Phrase | bottom line | {faint}LINE / {faint}LINE / {faint}LINE / LINE
@@ -237,26 +161,18 @@
 
 # ----- Numbers, repeats and positions in a list
 1 | Word | tricycle | CYCLE CYCLE CYCLE
-1 | Sport | triple jump | JUMP JUMP JUMP
 1 | Sport | triathlon | ATHLON ATHLON ATHLON
 1 | Word | paradise | 🎲 🎲
 1 | Word | forecast | CAST CAST CAST CAST
 1 | Word | forever | EVER EVER EVER EVER
 1 | Flower | tulips | 👄 👄
-1 | Phrase | seeing double | SEEING SEEING
 1 | Word | two-faced | FACE FACE
-1 | Phrase | side by side | SIDE SIDE
-2 | Song | time after time | TIME TIME
 2 | Phrase | third time lucky | TIME TIME TIME^🍀
 2 | Film | sixth sense | SENSE SENSE SENSE / SENSE SENSE {red}SENSE
 2 | TV show | line of duty | DUTY DUTY DUTY DUTY
 2 | Phrase | repeat after me | ME REPEAT
 2 | Phrase | quit following me | ME QUIT
-1 | Phrase | forty winks | 40 😉
 1 | Phrase | eye to eye | 👁️ 2 👁️
-1 | Phrase | tea for two | ☕ 4 2
-1 | Song | nine to five | 9 ➡️ 5
-1 | Song | three lions | 🦁🦁🦁
 2 | Nursery rhyme | three blind mice | 🕶️ 🐭🐭🐭
 1 | Word | double-decker | 🚌 / 🚌
 2 | Phrase | birds of a feather | 🐦🐦🐦 🪶
@@ -301,182 +217,75 @@
 2 | Word | hijack | 👋 JACK
 
 # ----- Places
-1 | Place | iceland | 🧊 LAND
 1 | Place | wales | 🐋 🐋
 1 | Place | chile | 🌶️
 2 | Place | denmark | DEN ✔️
 2 | Place | liverpool | LIVER 🎱
 1 | Place | oxford | 🐂 FORD
-1 | Place | bath | 🛁
 1 | Place | swansea | 🦢 🌊
 1 | Place | cornwall | 🌽 WALL
-1 | Place | newcastle | NEW 🏰
 1 | Place | waterloo | 💧 🚽
 
 # ----- Picture compounds
-1 | Word | eyeball | 👁️ ⚽
 1 | Word | seesaw | 👀 🪚
 2 | Word | hearsay | 👂 SAY
 2 | Word | mouthwatering | 👄 💧 ING
-1 | Word | handbag | ✋ 👜
 1 | Word | footnote | 🦶 🎵
-1 | Word | earring | 👂 💍
-1 | Word | eardrum | 👂 🥁
-1 | Word | egghead | 🥚 HEAD
 1 | Animal | butterfly | 🧈 🪰
-1 | Animal | dragonfly | 🐉 🪰
-1 | Animal | firefly | 🔥 🪰
-1 | Animal | starfish | ⭐ 🐟
-1 | Animal | catfish | 🐈 🐟
-1 | Animal | swordfish | 🗡️ 🐟
-1 | Animal | seahorse | 🌊 🐎
-1 | Animal | ladybird | 👩 🐦
-1 | Animal | bulldog | 🐂 🐕
-1 | Flower | sunflower | ☀️ 🌸
 1 | Word | rainbow | 🌧️ 🎀
-1 | Word | snowman | ❄️ MAN
-1 | Word | moonwalk | 🌙 🚶
-1 | Word | sunglasses | ☀️ 👓
-1 | Word | honeymoon | 🍯 🌙
 1 | Food & drink | pineapple | 🌲 🍎
-1 | Word | cowboy | 🐄 👦
-1 | Word | bookworm | 📖 🪱
-1 | Word | doghouse | 🐕 🏠
 1 | Word | carpool | 🚗 🎱
 2 | Word | carpet | 🚗 🐶
-1 | Word | kidnap | 🧒 💤
-1 | Word | catnap | 🐈 💤
-1 | Word | catwalk | 🐈 🚶
 1 | Food & drink | sandwich | 🏖️ 🧙
-1 | Word | lighthouse | 💡 🏠
 2 | Word | earthquake | 🌍 🦆
 2 | Word | bulldozer | 🐂 💤
-1 | Word | brainstorm | 🧠 ⛈️
-1 | Word | sweetheart | 🍬 ❤️
 1 | Word | waterfall | 💧 🍂
-1 | Word | moonlight | 🌙 💡
 2 | Word | starbucks | ⭐ 🦌🦌
-1 | Word | keyhole | 🔑 🕳️
-1 | Word | doorbell | 🚪 🔔
-1 | Word | horseshoe | 🐎 👟
-1 | Word | bedbug | 🛏️ 🐛
-1 | Word | penknife | 🖊️ 🔪
-1 | Word | rainforest | 🌧️ 🌲🌲🌲
-1 | Word | snowball | ❄️ ⚽
-1 | Word | bullseye | 🐂 👁️
 1 | Word | homework | 🏠 💼
 1 | Word | playtime | ▶️ ⏰
-1 | Word | bedtime | 🛏️ ⏰
-1 | Food & drink | teatime | ☕ ⏰
-1 | Word | sleepwalking | 💤 🚶
-1 | Word | daydream | ☀️ 💭
 1 | Word | nightmare | 🌙 🐴
-1 | Word | bedrock | 🛏️ 🪨
-1 | Word | horsepower | 🐎 💪
 1 | Word | network | 🥅 WORK
 1 | Word | fortnight | 🏰 🌙
-1 | Phrase | snail mail | 🐌 ✉️
-1 | Phrase | night owl | 🌙 🦉
-1 | Phrase | bird brain | 🐦 🧠
-1 | Phrase | snake eyes | 🐍 👀
-1 | Phrase | crocodile tears | 🐊 💧💧
-1 | Phrase | bear hug | 🐻 🤗
-2 | Phrase | bear with me | 🐻 + ME
-1 | Phrase | cold turkey | ❄️ 🦃
 1 | Phrase | monkey business | 🐒 💼
-1 | Word | dog-eared | 🐕 👂
 2 | Phrase | sitting duck | 🦆 / 🪑
-2 | Phrase | cold feet | ❄️ FEET ❄️
 2 | Phrase | rule of thumb | 📏 👍
-1 | Phrase | time is money | ⏰ = 💷
-1 | Phrase | money talks | 💷 💬
 1 | Phrase | time flies | ⏰ 🪰
 2 | Phrase | knowledge is power | 📚 = ⚡
 2 | Phrase | great minds think alike | 🧠 = 🧠
 2 | Phrase | two heads are better than one | 👤👤 > 👤
 2 | Phrase | the pen is mightier than the sword | {xl}🖊️ > {s}🗡️
-2 | Phrase | less is more | {s}LESS = {xl}MORE
 3 | Phrase | actions speak louder than words | {xl,heavy}ACTIONS {xs,light}WORDS
 2 | Phrase | home is where the heart is | 🏠 = ❤️
-1 | Phrase | home sweet home | 🏠 🍬 🏠
 2 | Phrase | a penny for your thoughts | 1p 4 U 💭
 2 | Phrase | the early bird catches the worm | 🐦 ⏰ 🪱
-1 | Phrase | raining cats and dogs | ☁️☁️☁️ / 🐈 🐕 🐈 🐕
 1 | Phrase | eleventh hour | 🕚
 1 | Food & drink | elevenses | 🕚 ☕
-1 | Food & drink | tea leaves | ☕ 🍃🍃
-1 | Food & drink | hot potato | 🔥 🥔
-1 | Food & drink | couch potato | 🛋️ 🥔
-1 | Food & drink | jacket potato | 🧥 🥔
 2 | Food & drink | beef wellington | 🐄 👢
 3 | Food & drink | bubble and squeak | 🫧 & 🐭
-1 | Food & drink | cottage pie | 🏡 🥧
 1 | Food & drink | pancake | 🍳 🍰
 1 | Food & drink | cupcake | 🏆 🎂
 2 | Food & drink | doughnut | 💷 🥜
-1 | Sport | hat-trick | 🎩 TRICK
 2 | Game | hopscotch | 🐇 🥃
 1 | Game | leapfrog | ⤴️ 🐸
-1 | Game | musical chairs | 🎵 🪑🪑
-1 | Game | snakes and ladders | 🐍🐍 & 🪜🪜
 
 # ----- Films, TV, songs and books in pictures
-1 | Film | star wars | ⭐ ⚔️ ⭐
-1 | Film | toy story | 🧸 📖
 1 | Film | finding nemo | 🔍 🐠
-1 | Film | the lion king | 🦁 👑
-1 | Film | chicken run | 🐔 🏃
-1 | Film | batman | 🦇 MAN
-1 | Film | spider-man | 🕷️ MAN
-1 | Film | rain man | 🌧️ MAN
 1 | Film | king kong | 👑 🦍
 1 | Film | raging bull | 😡 🐂
-1 | Film | blade runner | 🗡️ 🏃
 2 | Film | cool runnings | ❄️ 🏃🏃
-1 | Film | the jungle book | 🌴🌴 📖
-1 | Film | the wizard of oz | 🧙 OZ
-1 | Film | planet of the apes | 🪐 🦍🦍
-1 | Film | the sound of music | 🔊 🎵
 2 | Film | mrs doubtfire | MRS 🤔🔥
-1 | Film | thunderball | ⛈️ ⚽
 2 | Film | trainspotting | 🚂 👀
 2 | Film | gone girl | {faint}GIRL
-1 | Song | rocket man | 🚀 MAN
-1 | Song | starman | ⭐ MAN
-1 | Song | dancing queen | 💃 👑
-1 | Song | chasing cars | 🏃 🚗🚗
 2 | Song | money for nothing | 💷 4 0
 1 | Song | ticket to ride | 🎟️ 2 🚲
-1 | TV show | home and away | 🏠 & ✈️
-1 | TV show | dragons den | 🐉🐉 DEN
-1 | TV show | countryfile | COUNTRY 📁
-1 | TV show | springwatch | 🌸 ⌚
-1 | TV show | question time | ❓ ⏰
-1 | TV show | newsnight | 📰 🌙
-1 | TV show | mr bean | MR 🫘
-1 | TV show | danger mouse | ⚠️ 🐭
-2 | TV show | gogglebox | 🥽 📦
-2 | TV show | desert island discs | 🏝️ 💿💿
 1 | TV show | the archers | 🏹🏹
-1 | Book | treasure island | 💰 🏝️
-1 | Book | the old man and the sea | 👴 & 🌊
-1 | Book | of mice and men | 🐭🐭 & 👨👨
-1 | Book | war and peace | ⚔️ & ☮️
 2 | Book | watership down | 💧 🚢 ⬇️
-2 | Book | james and the giant peach | JAMES & {xxl}🍑
-2 | Book | life of pi | LIFE π
 2 | Nursery rhyme | london bridge is falling down | LONDON / {fall}BRIDGE
 
 # ----- More: sizes, directions and crossings
-1 | Phrase | big mouth | {xxl}👄
 2 | Word | bigwig | {xxl}WIG
-2 | Song | little mix | {xs}MIX
 2 | Word | microwave | {xs}👋
 2 | Word | megaphone | {xxl}📱
-1 | Food & drink | big mac | {xxl}MAC
-1 | Phrase | big head | {xxl}HEAD
-1 | Word | bigfoot | {xxl}🦶
-1 | Film | big fish | {xxl}🐟
 2 | Phrase | small hours | {xs}🕐🕑🕒
 2 | Word | shortcut | {short}✂️
 2 | Phrase | long face | {tall}😐
@@ -494,8 +303,6 @@
 2 | Word | crossfire | # .F.. / FIRE / .R.. / .E..
 2 | Phrase | break a leg | L EG
 2 | Song | morning has broken | MOR NING
-2 | Sport | scrum half | {half}SCRUM
-1 | Sport | red card | {red}CARD
 2 | Phrase | eye of the storm | ⛈️^👁️^⛈️
 2 | Phrase | calm before the storm | 😌 ⛈️
 2 | Phrase | keep an eye out | {box}__ 👁️
@@ -513,18 +320,11 @@
 1 | Word | heatwave | 🔥 👋
 1 | Word | brainwave | 🧠 👋
 2 | Phrase | mexican wave | 🇲🇽 👋
-1 | Phrase | french kiss | 🇫🇷 💋
 2 | Food & drink | french toast | 🇫🇷 🥂
 1 | Food & drink | swiss roll | 🇨🇭 🧻
 2 | Food & drink | turkish delight | 🇹🇷 😍
 1 | Food & drink | scotch egg | 🥃 🥚
-2 | Food & drink | black pudding | {inv}PUDDING
-1 | Food & drink | fish fingers | 🐟 👆👆
-1 | Food & drink | pork pie | 🐖 🥧
 2 | Food & drink | sausage roll | 🌭 🧻
-1 | Food & drink | fruitcake | 🍓 🎂
-1 | Food & drink | rock cake | 🪨 🍰
-1 | Food & drink | teacake | ☕ 🍰
 1 | Food & drink | milkshake | 🥛 🤝
 2 | Food & drink | lemonade | 🍋 🩹
 2 | Word | ajar | A 🫙
@@ -533,38 +333,22 @@
 2 | Animal | peacock | ☮️ 🐓
 1 | Animal | earwig | 👂 WIG
 1 | Animal | hedgehog | HEDGE 🐖
-1 | Animal | bullfrog | 🐂 🐸
 2 | Phrase | seal of approval | 🦭 👍
 2 | Phrase | grin and bear it | 😁 & 🐻 IT
 2 | Phrase | tooth and nail | 🦷 & 💅
-1 | Phrase | sweet tooth | 🍬 🦷
 2 | Phrase | wisdom tooth | 🦉 🦷
-1 | Phrase | eye candy | 👁️ 🍬
-1 | Phrase | funny bone | 😂 🦴
 2 | Word | lazybones | 😴 🦴🦴
-1 | Word | skeleton key | 💀 🔑
-1 | Place | ghost town | 👻 TOWN
-1 | Word | ghostwriter | 👻 ✍️
 2 | Phrase | bonfire night | 🦴 🔥 🌙
 2 | Phrase | santa claus | SANTA 🦀
 3 | Word | mistletoe | 🌫️ LE 🦶
-1 | Word | headphones | HEAD 📱📱
 1 | Phrase | rain check | 🌧️ ✔️
 2 | Phrase | right as rain | ✔️ = 🌧️
 1 | Flower | snowdrop | ❄️ 💧
 2 | Phrase | cold snap | ❄️ 📸
 1 | Flower | snapdragon | 📸 🐉
-1 | Word | campfire | ⛺ 🔥
-1 | Word | firewood | 🔥 🪵
-1 | Animal | woodworm | 🪵 🪱
-1 | Animal | earthworm | 🌍 🪱
-1 | Phrase | can of worms | 🥫 🪱🪱🪱
-1 | Word | wormhole | 🪱 🕳️
 2 | Word | pothole | 🍯 🕳️
 2 | Word | loophole | 🚽 🕳️
-1 | Word | manhole | MAN 🕳️
 1 | Sport | swimming pool | 🏊 🎱
-1 | Sport | home run | 🏠 🏃
 3 | Sport | pole vault | 🇵🇱 🏦
 2 | Sport | grand national | £1000 NATIONAL
 3 | Sport | ironman wales | FE MAN 🐋🐋
@@ -585,25 +369,159 @@
 
 # ----- More TV, films, songs
 2 | TV show | only fools and horses | 🤡🤡 & 🐎🐎
-1 | TV show | peep show | 👀 SHOW
-1 | TV show | blind date | 🕶️ 📅
-2 | TV show | supermarket sweep | 🛒 🧹
 2 | TV show | deal or no deal | 🤝 {strike}🤝
-2 | TV show | location location location | 📍 📍 📍
 2 | TV show | grand designs | £1000 DESIGNS
-1 | TV show | thunderbirds | ⛈️ 🐦🐦
-1 | TV show | blue planet | {blue}🪐
-1 | TV show | frozen planet | 🧊 🪐
-2 | TV show | eight out of ten cats | 8/10 🐈
 3 | Film | notting hill | 🚫 🔔 ⛰️
 3 | Film | the italian job | {ital}IAN JOB
-1 | Film | the kings speech | 👑 💬
 1 | Film | moonstruck | 🌙 ⚡
 2 | Song | paradise city | 🎲🎲 🏙️
 1 | Song | poker face | 🃏 😐
-1 | Song | moondance | 🌙 💃
-2 | Song | eye of the tiger | 👁️ 🐅
-1 | Song | purple haze | {purple,blur}HAZE
-1 | Song | blue monday | {blue}MONDAY
-2 | Song | golden brown | {gold}BROWN
-1 | Song | money money money | 💷 💷 💷
+
+# ----- Harder set (each needs a real leap, not just reading the card)
+2 | Phrase | forgive and forget | 4GIVE & 4GET
+3 | Phrase | too little too late | {xs}LATE {xs}LATE
+2 | Phrase | the end of the world | WORL^{red}D
+3 | Phrase | the beginning of the end | {red}E^ND
+2 | Phrase | middle of nowhere | NOW^{red}H^ERE
+2 | Phrase | neither here nor there | {strike}HERE {strike}THERE
+2 | Phrase | nothing to lose | 0 2 LOSE
+2 | Phrase | nothing in common | COM^{red}0^MON
+2 | Phrase | all in all | A^{red}ALL^LL
+2 | Phrase | a man among men | MEN MEN MAN MEN MEN
+3 | Phrase | blood is thicker than water | {heavy,xl,red}BLOOD > {thin}WATER
+2 | Phrase | a cut above the rest | ✂️ / REST
+3 | Phrase | turn over a new leaf | NEW {up}🍃
+2 | Phrase | a gap in the market | MAR___KET
+2 | Phrase | sign on the dotted line | {s}✍️ / ...........
+2 | Phrase | jack in the box | {box}JACK
+2 | Phrase | cat out of the bag | {box}BAG 🐈
+2 | Phrase | square meal | {box}🍽️
+2 | Phrase | round of applause | {circle}👏
+2 | Phrase | black sheep | 🐑 🐑 🐑 {black}🐑
+2 | Phrase | sound asleep | 🔊 💤
+2 | Phrase | break the bank | BA NK
+2 | Phrase | cost an arm and a leg | £ 💪 & 🦵
+2 | Phrase | spend a penny | 💸 1p
+2 | Phrase | time out | {box}__ ⏰
+2 | Phrase | kill time | 🔪 ⏰
+2 | Phrase | the bees knees | 🐝 🦵🦵
+3 | Phrase | pigs might fly | 🐖🐖 ? 🪰
+3 | Phrase | a horse of a different colour | 🐎 🐎 {purple}🐎
+2 | Phrase | a little bird told me | {xs}🐦 💬 ME
+2 | Phrase | top dog | 🐕 / _ / _ / _
+3 | Phrase | second thoughts | 💭 {red}💭
+3 | Phrase | in two minds | 🧠^ME^🧠
+3 | Phrase | out of sight out of mind | {box}__ 👁️ {box}__ 🧠
+3 | Phrase | the long arm of the law | ARRRRRRM ⚖️
+2 | Phrase | a long shot | SHOOOOOOT
+3 | Phrase | long story short | {short}STOOOOOORY
+2 | Phrase | short and sweet | {short,xxl}🍬
+3 | Phrase | fat chance | {xxl}🎲
+2 | Phrase | dead heat | 💀 🔥
+2 | Word | deadline | 💀 ---
+2 | Word | punchline | 👊 ---
+3 | Phrase | split infinitive | TO {heavy}BOLDLY GO
+3 | Phrase | for crying out loud | 4 {box}__ {xl}😭
+3 | Phrase | between the devil and the deep blue sea | 😈 ME 🌊
+3 | Phrase | between two stools | 🪑 ME 🪑
+2 | Phrase | food for thought | 🍔 4 💭
+3 | Phrase | a change of heart | 💙 ➡️ ❤️
+2 | Phrase | heart in your mouth | MOU^❤️^TH
+2 | Phrase | heart on your sleeve | ❤️ / 👕
+2 | Phrase | music to my ears | 🎵 ➡️ 👂👂
+2 | Phrase | all ears | 👂👂👂👂👂👂
+2 | Phrase | one for the road | 1 4 🛣️
+2 | Phrase | hit the road | 👊 🛣️
+3 | Phrase | light as a feather | 💡 = 🪶
+3 | Phrase | shed some light | 🛖 💡
+2 | Word | brainchild | 🧠 👶
+2 | Word | brainwash | 🧠 🧼
+2 | Phrase | peace of mind | ☮️ 🧠
+2 | Phrase | rest in peace | RE^☮️^ST
+3 | Phrase | in other words | WO^{xs}OTHER^RDS
+3 | Phrase | a play on words | ▶️ / WORDS
+2 | Phrase | the last laugh | 😐 😐 😐 😂
+3 | Phrase | laughing stock | 😂 📈
+2 | Phrase | laughing gas | 😂 ⛽
+2 | Phrase | hot air | 🔥 💨
+2 | Phrase | castles in the air | A^🏰🏰^IR
+2 | Phrase | under a cloud | ☁️ / 🙍
+2 | Phrase | the big freeze | {xxl}🥶
+2 | Phrase | freeze frame | 🥶 🖼️
+3 | Phrase | tip of the iceberg | {red}I^CEBERG
+2 | Word | potatoes | POT 8 OES
+3 | Word | waiter | W8R
+2 | Word | weightless | W8LESS
+3 | Word | attend | @ 10 D
+3 | Word | bonus | 🦴 US
+3 | Word | season | 🌊 👦
+3 | Word | pigment | 🐖 🌿
+2 | Word | pillow | 💊 OW
+2 | Word | notebook | 🎵 📖
+2 | Word | download | {vert}LOAD
+2 | Word | bluetooth | {blue}🦷
+2 | Word | forethought | 💭💭💭💭
+2 | Word | slowcoach | 🐌 🚌
+2 | Place | cardiff | 🃏 IF
+2 | Place | belfast | 🔔 ⏩
+2 | Place | glasgow | 🥛 GO
+2 | Place | norwich | NOR 🧙
+2 | Place | dorking | 🚪 👑
+3 | Place | exeter | X 8 R
+3 | Place | southend | SOUT^{red}H
+2 | Place | sevenoaks | 🌳🌳🌳🌳🌳🌳🌳
+3 | Place | lands end | LAN^{red}D
+2 | Place | loch ness | 🔒 NESS
+3 | Place | tottenham | TOT 10 🍖
+2 | Place | fulham | FULL 🍖
+3 | Place | chatham | 💬 🍖
+2 | Place | reading | 📖
+2 | Place | poole | 🎱
+3 | Place | crewe | 🚣🚣🚣🚣
+2 | Film | ghostbusters | 🚫👻
+2 | Film | titanic | {xxl}🚢
+2 | Film | the silence of the lambs | 🤫 🐑🐑
+3 | Film | a few good men | {xs}👍 👨👨👨
+2 | Film | twelve angry men | 😠😠😠😠😠😠 / 😠😠😠😠😠😠
+3 | Film | the odd couple | 3 7
+2 | Book | pride and prejudice | 🦁🦁🦁🦁 & PREJUDICE
+3 | Book | great expectations | {xxl}🤰
+2 | TV show | blackadder | {black}🐍
+2 | TV show | coronation street | 👑 ST
+3 | TV show | eastenders | {red}E^AS^{red}T
+3 | TV show | outnumbered | {box}__ 1 2 3
+2 | Song | wonderwall | 1DER 🧱🧱
+3 | Song | stairway to heaven | {stairsup}▪▪▪▪▪ 😇
+3 | Song | the long and winding road | {wave}ROOOOOOAD
+3 | Song | man in the mirror | MIR^{rev}MAN^ROR
+2 | Song | paint it black | 🖌️ {inv}IT
+2 | Band | the beatles | 🪲🪲🪲🪲
+2 | Band | coldplay | ❄️ ▶️
+2 | Band | arctic monkeys | 🧊 🐒🐒
+2 | Band | spice girls | 🌶️ 👧👧👧👧👧
+2 | Sport | photo finish | 📸 🏁
+2 | Sport | free kick | 🆓 🦵
+2 | Sport | the ashes | ⚱️ 🏏
+2 | Sport | ryder cup | 🏇 🏆
+2 | Food & drink | black forest gateau | {black}🌲🌲🌲 🎂
+3 | Food & drink | welsh rarebit | 🐉 🐇
+2 | Food & drink | bangers and mash | 🧨🧨 & 🥔
+2 | Food & drink | beans on toast | 🫘 / 🥂
+2 | Food & drink | hot cross bun | 🔥 😠 🍞
+2 | Food & drink | root beer | √ 🍺
+2 | Food & drink | apple turnover | {up}🍎
+3 | Food & drink | hash brown | {brown,xl}#
+2 | Food & drink | club sandwich | ♣️ 🥪
+2 | Food & drink | spring roll | 🌸 🧻
+2 | Food & drink | butterscotch | 🧈 🥃
+2 | Food & drink | fast food | ⏩ 🍔
+3 | Animal | woodpecker | 🪵 😘
+2 | Animal | penguin | 🖊️ 🔫
+3 | Animal | puffin | 💨^IN
+3 | Animal | robin | {box}ROB
+3 | Animal | antelope | 🐜 💍🏃
+3 | Flower | cowslip | 🐄 🍌
+2 | Flower | foxglove | 🦊 🧤
+2 | Flower | forget-me-not | 4GET ME 🚫
+2 | Flower | buttercup | 🧈 🏆
+3 | Flower | dandelion | 🤵 🦁

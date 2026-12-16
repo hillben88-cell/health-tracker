@@ -105,7 +105,8 @@ The generators:
   appear together, and any word that belongs to two chosen categories is kept off the
   board, so each puzzle has one solution. Recently used categories are rested.
 - **Ramble** — chooses theme words totalling 42 letters, then tiles the grid with
-  non-crossing paths. A partition check keeps the remaining space fillable.
+  paths that never cross, either another word's trail or their own (a diagonal step can't cut
+  across an earlier one). A partition check keeps the remaining space fillable.
 - **Inkling** — a seeded shuffle of the answer list.
 - **Conundrum** — familiar seven-letter words (SCOWL level 50 or below, not plurals) whose
   letters make no other seven-letter word, split into five bands by how common they are; each
@@ -123,12 +124,12 @@ The generators:
   Answers are common words only: plurals, technical and old-fashioned words, and anything
   unsuitable for a relaxed game are left out. The final conundrum comes from the commoner half
   of the Conundrum list and never repeats that day's Conundrum words.
-- **Rebus** — 578 hand-written puzzles in `elevenses-src/content/rebus.txt`, one per line:
+- **Rebus** — 494 hand-written puzzles in `elevenses-src/content/rebus.txt`, one per line:
   `difficulty | category | answer | scene`. A scene is a small layout language (rows split by
   ` / `, words styled with modifiers such as `{red}`, `{rev}`, `{stairs}`, `{x3}`, letter grids
   starting `# `); `js/games/rebus-scene.js` parses and draws it, and the generator rejects any
   line it can't parse. Puzzles are ranked by difficulty into three equal tiers and each day
-  takes three from each tier's shuffled cycle, so a puzzle doesn't come back for about 64 days.
+  takes three from each tier's shuffled cycle, so a puzzle doesn’t come back for about 55 days. Every puzzle needs a real leap: cards you can simply read aloud (a coloured word, a big word, two pictures that spell the answer) are left out.
 - **Spokes word lists** — the letters are chosen from a tight vocabulary; the counted list then
   adds everyday words and inflections, and anything else in the dictionary is a bonus word.
 - **Pub Quiz** — three quizzes of ten a day. Each quiz takes one question from every round:

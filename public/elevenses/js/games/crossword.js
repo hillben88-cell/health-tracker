@@ -86,8 +86,8 @@ export function createCrossword({ id, name, size, blurb, tagline, color, tint, s
           : 'A bite-size crossword. Fill the grid using the clues — the number in brackets shows the answer’s length.'),
         h('ul', null,
           h('li', null, 'Tap a square to select it. Tap it again to switch between Across and Down.'),
-          h('li', null, 'Tap the clue bar to switch direction, or use the arrows to hop between clues.'),
-          h('li', null, 'Stuck? ', h('b', null, 'Check'), ' marks wrong letters; ', h('b', null, 'Reveal'), ' fills them in — but reveals don’t count towards your streak.')),
+          h('li', null, 'Tap the clue bar to switch direction. The arrows beside it hop to the next clue that still has empty squares.'),
+          h('li', null, 'Stuck? ', h('b', null, 'Check'), ' marks wrong letters; ', h('b', null, 'Reveal'), ' fills them in — but reveals don’t count towards your streak. Letters confirmed right turn blue and stay put.')),
         h('p', null, 'The clock starts when you open the puzzle and pauses whenever you leave.'),
       ];
     },
@@ -103,6 +103,11 @@ function mountCrossword(ctx, { id, name, size, style }) {
   const r = ctx.rec || { fill: Array(N).fill(''), elapsed: 0, revealedCells: [] };
   r.fill ||= Array(N).fill('');
   r.revealedCells ||= [];
+  // Squares a check, a reveal or autocheck has confirmed correct. They're locked: typing and
+  // deleting skip over them, so only unconfirmed or wrong letters can change.
+  r.okCells ||= [];
+  const isLocked = (c) => r.revealedCells.includes(c) || r.okCells.includes(c);
+  const confirm = (c) => { if (!r.okCells.includes(c)) r.okCells.push(c); };
   const wrong = new Set();
   const cellEntry = Array.from({ length: N }, () => ({}));
   entries.forEach((e, ei) => e.cells.forEach((c) => (cellEntry[c][e.dir] = ei)));
@@ -191,6 +196,7 @@ function mountCrossword(ctx, { id, name, size, style }) {
       el.classList.toggle('word', inWord.has(i) && i !== sel.cell && !r.done);
       el.classList.toggle('wrong', wrong.has(i));
       el.classList.toggle('revealed', r.revealedCells.includes(i));
+      el.classList.toggle('ok', r.okCells.includes(i) && !r.revealedCells.includes(i));
       el.querySelector('.xw-letter').textContent = (r.fill[i] || '').toUpperCase();
     }
     if (e) {
@@ -213,10 +219,16 @@ function mountCrossword(ctx, { id, name, size, style }) {
     if (cellEntry[sel.cell][other] !== undefined) sel.dir = other;
     render();
   }
+  // The clue-bar arrows (and Tab) go to the next word that still has an empty square, passing
+  // over filled words whether they're right or not. Tapping the grid still goes anywhere.
   function jump(delta) {
     const ei = cellEntry[sel.cell][sel.dir];
-    const next = entries[(ei + delta + entries.length) % entries.length];
-    sel = { cell: next.cells.find((c) => !r.fill[c]) ?? next.cells[0], dir: next.dir };
+    const at = (d) => entries[(((ei + d * delta) % entries.length) + entries.length) % entries.length];
+    let next = at(1);
+    for (let d = 1; d < entries.length; d++) {
+      if (at(d).cells.some((c) => !r.fill[c])) { next = at(d); break; }
+    }
+    sel = { cell: next.cells.find((c) => !r.fill[c]) ?? next.cells.find((c) => !isLocked(c)) ?? next.cells[0], dir: next.dir };
     render();
   }
   function advance() {
@@ -253,19 +265,30 @@ function mountCrossword(ctx, { id, name, size, style }) {
     if (r.done) return false;
     if (paused) resume();
     if (/^[a-z]$/.test(k)) {
-      if (r.revealedCells.includes(sel.cell)) { advance(); return render(); }
+      if (isLocked(sel.cell)) {
+        // Type into the next square of this word that can still change.
+        const e = entryOf();
+        const free = e.cells.slice(e.cells.indexOf(sel.cell) + 1).find((c) => !isLocked(c));
+        if (free === undefined) { advance(); return render(); }
+        sel.cell = free;
+      }
       r.fill[sel.cell] = k;
       wrong.delete(sel.cell);
-      if (ctx.settings.autocheck && k !== grid[sel.cell]) { wrong.add(sel.cell); r.checked = true; }
+      if (ctx.settings.autocheck) {
+        if (k !== grid[sel.cell]) wrong.add(sel.cell);
+        else confirm(sel.cell);
+        r.checked = true;
+      }
       advance();
     } else if (k === 'back') {
-      if (r.fill[sel.cell] && !r.revealedCells.includes(sel.cell)) r.fill[sel.cell] = '';
+      if (r.fill[sel.cell] && !isLocked(sel.cell)) r.fill[sel.cell] = '';
       else {
+        // Step back to the nearest square in this word that isn't locked, and clear it.
         const e = entryOf();
-        const idx = e.cells.indexOf(sel.cell);
-        if (idx > 0) {
-          sel.cell = e.cells[idx - 1];
-          if (!r.revealedCells.includes(sel.cell)) r.fill[sel.cell] = '';
+        const prev = e.cells.slice(0, e.cells.indexOf(sel.cell)).reverse().find((c) => !isLocked(c));
+        if (prev !== undefined) {
+          sel.cell = prev;
+          r.fill[sel.cell] = '';
         }
       }
       wrong.delete(sel.cell);
@@ -290,6 +313,7 @@ function mountCrossword(ctx, { id, name, size, style }) {
     for (const c of cellsFor(scope)) {
       if (!r.fill[c]) empty++;
       else if (r.fill[c] !== grid[c]) { wrong.add(c); bad++; }
+      else confirm(c);
     }
     r.checked = true;
     ctx.save(r);
@@ -302,7 +326,7 @@ function mountCrossword(ctx, { id, name, size, style }) {
       if (r.fill[c] !== grid[c]) {
         r.fill[c] = grid[c];
         if (!r.revealedCells.includes(c)) r.revealedCells.push(c);
-      }
+      } else confirm(c);
       wrong.delete(c);
     }
     r.revealed = r.revealedCells.length > 0;

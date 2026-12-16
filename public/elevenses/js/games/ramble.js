@@ -60,7 +60,14 @@ export default {
 
   mount(ctx) {
     const p = ctx.data; // {n, c, g, w:[words], p:[[cells]], dict}
-    const r = ctx.rec || { found: [], bonus: [], hintsUsed: 0, hinted: {} };
+    // Saves carry the day's word list, so progress made on an older version of a grid (the
+    // generator has changed) isn't matched against different words. A finished day stays finished.
+    const sig = p.w.join(',');
+    let r = ctx.rec || { sig, found: [], bonus: [], hintsUsed: 0, hinted: {} };
+    if (r.sig !== sig) {
+      if (r.done) r = { ...r, sig, found: p.w.map((_, i) => i), hinted: {} };
+      else r = { sig, found: [], bonus: [], hintsUsed: 0, hinted: {} };
+    }
     r.hinted ||= {};
     let path = [];
     let dragging = false;
@@ -171,8 +178,30 @@ export default {
         path.pop(); // backtrack
       } else if (!path.includes(i) && (last === undefined || adjacent(last, i))) {
         path.push(i);
+        render();
+        return snap();
       } else return;
       render();
+    }
+    // The trail jumps to each new letter: the circle lights at once with a quick pop, and the line
+    // shoots across to it in a few frames rather than easing in.
+    function snap() {
+      const i = path[path.length - 1];
+      const sp = cells[i].firstChild;
+      if (!reduceMotion() && sp.animate) sp.animate([{ transform: 'scale(0.84)' }, { transform: 'scale(1.1)', offset: 0.55 }, { transform: 'none' }], { duration: 150, easing: 'ease-out' });
+      const line = selLine;
+      if (!line || reduceMotion()) return;
+      const pts = path.map(center);
+      const [ax, ay] = pts[pts.length - 2], [bx, by] = pts[pts.length - 1];
+      const head = pts.slice(0, -1).map((q) => q.join(',')).join(' ');
+      const t0 = performance.now();
+      const step = (now) => {
+        if (selLine !== line) return;
+        const t = Math.min(1, (now - t0) / 65), e = 1 - (1 - t) ** 3;
+        line.setAttribute('points', `${head} ${ax + (bx - ax) * e},${ay + (by - ay) * e}`);
+        if (t < 1) requestAnimationFrame(step);
+      };
+      step(t0);
     }
     gridEl.addEventListener('pointerdown', (e) => {
       if (r.done) return;
@@ -182,6 +211,7 @@ export default {
       gridEl.setPointerCapture?.(e.pointerId);
       dragging = true;
       moved = false;
+      lastPt = [e.clientX, e.clientY];
       const last = path[path.length - 1];
       if (path.length && i === last) {
         // tap the last letter again to submit
@@ -194,12 +224,21 @@ export default {
         render();
       }
     });
+    // A quick swipe can jump right over a letter between two pointer events, so the gap since the
+    // last event is sampled in small steps and every letter the finger passed is picked up in order.
+    let lastPt = null;
     gridEl.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      const i = cellFromPoint(e.clientX, e.clientY, true);
-      if (i >= 0 && i !== path[path.length - 1]) {
-        moved = true;
-        extendTo(i);
+      const [x0, y0] = lastPt || [e.clientX, e.clientY];
+      const [x1, y1] = (lastPt = [e.clientX, e.clientY]);
+      const unit = (cells[0].getBoundingClientRect().width || 40) / 5;
+      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / unit));
+      for (let k = 1; k <= n; k++) {
+        const i = cellFromPoint(x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n, true);
+        if (i >= 0 && i !== path[path.length - 1]) {
+          moved = true;
+          extendTo(i);
+        }
       }
     });
     const end = () => {
