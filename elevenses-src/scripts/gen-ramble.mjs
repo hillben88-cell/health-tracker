@@ -84,14 +84,12 @@ export function tile(words, rand, maxNodes = 60000) {
     const x = ra * COLS + cb, y = rb * COLS + ca;
     return diag.has(Math.min(x, y) + '-' + Math.max(x, y));
   };
-  const addEdges = (p, on) => {
-    for (let k = 1; k < p.length; k++) {
-      const a = p[k - 1], b = p[k];
-      if (Math.floor(a / COLS) !== Math.floor(b / COLS) && a % COLS !== b % COLS) {
-        const key = Math.min(a, b) + '-' + Math.max(a, b);
-        on ? diag.add(key) : diag.delete(key);
-      }
-    }
+  // A diagonal step is recorded the moment it's taken, so a word can't cross its own trail (or
+  // anyone else's) with a later step. It's forgotten again when the search backs out of it.
+  const setEdge = (a, b, on) => {
+    if (Math.floor(a / COLS) === Math.floor(b / COLS) || a % COLS === b % COLS) return;
+    const key = Math.min(a, b) + '-' + Math.max(a, b);
+    on ? diag.add(key) : diag.delete(key);
   };
 
   function place(remaining) {
@@ -115,10 +113,7 @@ export function tile(words, rand, maxNodes = 60000) {
           const comps = components(owner).map((c) => c.length);
           if (!partitionable(comps, rest.map((x) => words[x].length))) return false;
           paths[wi] = p;
-          addEdges(p, true);
-          if (place(rest)) return true;
-          addEdges(p, false);
-          return false;
+          return place(rest);
         });
         owner[start] = -1;
         if (ok) return true;
@@ -136,7 +131,9 @@ export function tile(words, rand, maxNodes = 60000) {
     for (const j of opts) {
       owner[j] = wi;
       path.push(j);
+      setEdge(last, j, true);
       if (extend(path, len, wi, done)) return true;
+      setEdge(last, j, false);
       path.pop();
       owner[j] = -1;
     }
