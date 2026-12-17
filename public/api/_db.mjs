@@ -4,6 +4,8 @@
 
 export const GAMES = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings', 'rebus', 'iconic'];
 export const DEVICES = ['iphone', 'ipad', 'android', 'computer'];
+/** Levels counted for some games: Spokes ranks r0 (Stabilisers) to r8 (Hors Catégorie), and Full Circle. */
+export const MILESTONES = { spokes: ['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'full'] };
 
 export function database() {
   const env = process.env;

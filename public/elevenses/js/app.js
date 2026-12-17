@@ -5,7 +5,7 @@ import {
   reduceMotion, wait, fadeIn,
 } from './core.js';
 import { GAME_ICONS, LOGO } from './icons.js';
-import { trackOpen, trackStart, trackFinish, browserOptOut } from './track.js';
+import { trackOpen, trackStart, trackFinish, trackMilestones, browserOptOut } from './track.js';
 import mini from './games/mini.js';
 import midi from './games/midi.js';
 import inkling from './games/inkling.js';
@@ -167,6 +167,7 @@ function homeScreen() {
     ),
     tabBar('home'),
   );
+  setTimeout(browserNotice, 900); // once the home screen has settled
 }
 
 /* ---------------- Install ---------------- */
@@ -177,6 +178,7 @@ const refreshHome = () => !parse()[0] && !modalOpen() && route();
 addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); // use our Install button rather than the browser's own banner
   installPrompt = e;
+  noticeRefresh?.();
   refreshHome();
 });
 addEventListener('appinstalled', () => {
@@ -195,13 +197,71 @@ async function installApp() {
   refreshHome();
 }
 
-/** A one-off nudge for people who've opened the link in a browser but not installed it yet. */
+/* ---------------- Browser notice ---------------- */
+// Shown once, on the home screen, to people playing in a phone or tablet's browser rather than
+// from the Home Screen icon. Browser-tab storage can be cleared (Safari wipes a site's data after
+// about a week unused), and on iPhone it isn't shared with the Home Screen app.
+const NOTICE_KEY = 'elevenses.browserNotice';
+let noticeRefresh = null;
+const mobileOs = () => {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  return /Android/.test(ua) ? 'android' : null;
+};
+function browserNotice() {
+  const os = mobileOs();
+  if (!os || isStandalone() || !appUrl() || parse()[0] || modalOpen()) return;
+  try {
+    if (localStorage.getItem(NOTICE_KEY)) return;
+    localStorage.setItem(NOTICE_KEY, today());
+  } catch {
+    return; // can't remember it was shown, so don't risk showing it every time
+  }
+  const step = (n, ...text) => h('li', null, h('span', { class: 'notice-n' }, n), h('span', null, ...text));
+  const actions = h('div', { class: 'notice-actions' });
+  const steps = h('div');
+  const fill = () => {
+    if (os === 'android' && installPrompt) {
+      steps.replaceChildren();
+      actions.replaceChildren(
+        h('button', { class: 'btn primary big', onclick: () => { sheet.close(); installApp(); } }, 'Install Elevenses'),
+        h('button', { class: 'btn ghost', onclick: () => sheet.close() }, 'Not now'),
+      );
+      return;
+    }
+    steps.replaceChildren(
+      os === 'ios'
+        ? h('ol', { class: 'notice-steps' },
+            step(1, 'Tap ', h('b', null, 'Share'), h('span', { class: 'notice-glyph', html: ICON.share }), ' in Safari', h('small', null, 'On newer iPhones, it’s under ⋯')),
+            step(2, 'Tap ', h('b', null, 'Add to Home Screen')))
+        : h('ol', { class: 'notice-steps' },
+            step(1, 'Tap ', h('b', null, '⋮'), ' in Chrome'),
+            step(2, 'Tap ', h('b', null, 'Add to Home screen'), ' or ', h('b', null, 'Install app'))),
+    );
+    actions.replaceChildren(h('button', { class: 'btn primary big', onclick: () => sheet.close() }, 'Got it'));
+  };
+  fill();
+  const sheet = modal(
+    h('div', { class: 'notice' },
+      h('img', { class: 'notice-icon', src: 'icons/icon-192.png', alt: '', width: 64, height: 64 }),
+      h('h2', { class: 'notice-title' }, 'Keep your streaks safe'),
+      h('p', { class: 'notice-lead' }, 'In a browser tab, your scores and streaks can be wiped. Add Elevenses to your Home Screen to keep them.'),
+      steps,
+      os === 'ios' && store.hasAny() ? h('p', { class: 'fine notice-fine' }, 'Scores already in this tab won’t move across.') : null,
+      actions,
+    ),
+    { label: 'Keep your streaks safe', cls: 'notice-sheet', onClose: () => (noticeRefresh = null) },
+  );
+  noticeRefresh = fill;
+}
+
+/** A one-off nudge for computers that can install Elevenses (phones and tablets get the notice above). */
 function installTip() {
   let dismissed = false;
   try {
     dismissed = !!localStorage.getItem('elevenses.tipDismissed');
   } catch {}
-  if (dismissed || isStandalone() || !appUrl()) return null;
+  if (dismissed || isStandalone() || !appUrl() || mobileOs()) return null;
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const why = 'It opens full-screen, works offline and keeps your stats safe.';
   const tip = h(
@@ -314,6 +374,7 @@ function playScreen(g, date, pending) {
     }
     if (!alive) return;
     body.replaceChildren();
+    const reached = new Set((g.milestones && rec(g, date) && g.milestones(rec(g, date))) || []);
     const ctx = {
       root: body,
       date,
@@ -327,6 +388,11 @@ function playScreen(g, date, pending) {
         ctx.rec = r;
         store.set(g.id, date, r);
         if (fresh) trackStart(g.id, ctx.isToday);
+        if (g.milestones && ctx.isToday) {
+          const now = g.milestones(r).filter((k) => !reached.has(k));
+          now.forEach((k) => reached.add(k));
+          if (now.length) trackMilestones(g.id, now);
+        }
       },
       finish(r, result) {
         const already = ctx.rec?.done && ctx.rec.finishedAt;
@@ -504,7 +570,7 @@ function settingsModal() {
       toggle('autocheck', 'Crossword autocheck', 'Wrong letters are flagged as you type (counts as a check).'),
       browserOptOut()
         ? h('div', { class: 'setting toggle' }, h('div', null, h('strong', null, 'Share anonymous usage counts'), h('small', null, 'Off: your browser asks sites not to track you, so nothing is sent.')), h('input', { type: 'checkbox', role: 'switch', disabled: true }))
-        : toggle('shareStats', 'Share anonymous usage counts', 'Helps us see how many people play and which games they finish. No names, scores or IDs. See About.'),
+        : toggle('shareStats', 'Share anonymous usage counts', 'Helps us see how many people play and which games they finish. No names or IDs. See About.'),
       h(
         'div',
         { class: 'setting' },
@@ -526,7 +592,7 @@ function settingsModal() {
         h('p', null, h('b', null, 'Android')),
         h('ol', null, h('li', null, 'Open the Elevenses link in Chrome.'), h('li', null, 'Tap Install on the home screen tip, or ⋮ → “Install app”.')),
         h('p', null, 'Then open Elevenses from its icon. It runs full-screen and works offline.')),
-      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “a Quartets puzzle was finished today” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). They are added to daily totals. No names, IDs, scores, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.')),
+      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “a Quartets puzzle was finished today” or “someone reached Yellow Jersey in Spokes” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). They are added to daily totals. No names, IDs, points, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.')),
       h('button', {
         class: 'btn danger sm',
         onclick: (e) => {

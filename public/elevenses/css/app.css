@@ -703,6 +703,24 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 .install-tip > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .share-app { display: flex; flex-direction: column; gap: 8px; }
 
+/* One-time notice for phones playing in a browser tab */
+.notice { text-align: center; padding-top: 4px; }
+.notice-icon { display: block; width: 64px; height: 64px; margin: 4px auto 14px; border-radius: 15px; box-shadow: 0 6px 18px rgba(15, 17, 22, 0.16), 0 0 0 1px rgba(15, 17, 22, 0.05); }
+.notice-title { margin: 0 0 8px; font: 700 24px/1.2 var(--serif); }
+.notice-lead { margin: 0 auto 18px; max-width: 32ch; color: var(--ink-2); font-size: 15.5px; line-height: 1.45; }
+.notice-steps { list-style: none; margin: 0 0 14px; padding: 0; text-align: left; background: var(--surface-2); border-radius: var(--radius); }
+.notice-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; font-size: 15.5px; line-height: 1.35; }
+.notice-steps li + li { border-top: 1px solid var(--line); }
+.notice-steps li > span:last-child { min-width: 0; }
+.notice-steps small { display: block; margin-top: 2px; color: var(--ink-3); font-size: 13px; }
+.notice-n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 13px/24px var(--sans); text-align: center; }
+.notice-glyph { display: inline-flex; margin: 0 2px 0 4px; vertical-align: -4px; color: #0a84ff; }
+.notice-glyph svg { width: 19px; height: 19px; }
+.notice-fine { margin: -4px 0 14px; }
+.notice-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.notice-actions .btn { width: 100%; min-width: 0; }
+.notice-actions .btn:not(.primary) { min-height: 40px; border-color: transparent; color: var(--ink-2); }
+
 /* ---------- Spokes hints ---------- */
 .sp-row { width: 100%; display: flex; gap: 8px; align-items: stretch; }
 .sp-row .sp-found { flex: 1; min-width: 0; }

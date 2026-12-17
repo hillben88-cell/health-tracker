@@ -105,6 +105,13 @@
   .hrow:hover .hbar, .hrow:focus-visible .hbar { filter: brightness(1.15); }
   .hval { font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
 
+  /* Spokes ranks: share of starters reaching each rank, on a 0–100% track */
+  .funnel .hrow { grid-template-columns: minmax(104px, 34%) 1fr 4ch; }
+  .funnel .htrack { background: var(--wash); border-radius: 4px; overflow: hidden; }
+  .funnel .hbar { border-radius: 0 4px 4px 0; }
+  .funnel .key .hname { font-weight: 650; }
+  .funnel .sep { height: 1px; background: var(--grid); margin: 6px 0; }
+
   /* Share bars */
   .share + .share { margin-top: 18px; }
   .share h3 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 8px; }
@@ -198,6 +205,12 @@
       <div class="tscroll"><table id="games"></table></div>
     </section>
 
+    <section class="card">
+      <h2>Spokes ranks</h2>
+      <p class="note" id="spokesNote"></p>
+      <div id="spokes"></div>
+    </section>
+
     <div class="grid2">
       <section class="card">
         <h2>Players by country</h2>
@@ -230,6 +243,8 @@
 <script type="module">
 const NAMES = { mini: 'Mini Crossword', midi: 'Midi Crossword', inkling: 'Inkling', spokes: 'Spokes', quartets: 'Quartets', ramble: 'Ramble', quiz: 'Pub Quiz', conundrum: 'Conundrum', crossings: 'Crossings', rebus: 'Rebus', iconic: 'Iconic' };
 const DEVICES = [['iphone', 'iPhone', '--s1'], ['ipad', 'iPad', '--s2'], ['android', 'Android', '--s3'], ['computer', 'Computer', '--s4']];
+// Spokes ranks with the share of the day's points each needs (r1 … r8), as in the game.
+const SPOKES_RANKS = [['Pootling', '2%'], ['Freewheeling', '5%'], ['Club Run', '10%'], ['Peloton', '18%'], ['Breakaway', '28%'], ['Polka Dot', '40%'], ['Yellow Jersey', '55%'], ['Hors Catégorie', 'every word']];
 const STORE = 'elevenses.stats.key';
 const API = new URL('../api/stats', location.href).href;
 const $ = (id) => document.getElementById(id);
@@ -432,6 +447,25 @@ function render(data) {
       el('td', {}, fmt(x.s)), el('td', {}, fmt(x.f)), el('td', {}, x.s ? pct(x.f, x.s) + '%' : '–'), el('td', { class: 'wide' }, fmt(x.p)), el('td', { class: 'wide' }, fmt(x.xs)),
     ))),
   );
+
+  // Spokes ranks: of today's puzzles started (r0 = reached Stabilisers), how many got to each rank.
+  const sp = byPrefix(rows, 'm:spokes:');
+  const spBase = sp.r0 || 0;
+  const spRow = (name, n, needRow, key) => withTip(
+    el('div', { class: `hrow${key ? ' key' : ''}`, 'aria-label': `${name}: ${pct(n, spBase)}%` }, el('span', { class: 'hname' }, name), el('span', { class: 'htrack' }, n ? el('span', { class: 'hbar', style: { width: pct(n, spBase) + '%' } }) : null), el('span', { class: 'hval' }, pct(n, spBase) + '%')),
+    name, [[fmt(n), n === 1 ? 'puzzle' : 'puzzles'], [pct(n, spBase) + '%', 'of those started'], needRow],
+  );
+  if (!spBase) {
+    $('spokesNote').textContent = 'How far players get in each day’s Spokes.';
+    $('spokes').replaceChildren(el('p', { class: 'empty' }, 'No ranks counted yet. They start when players open the updated app.'));
+  } else {
+    $('spokesNote').textContent = `Of the ${fmt(spBase)} Spokes puzzles started on their own day in the last ${range === 365 ? 'year' : range + ' days'}, the share that reached each rank. Reaching Yellow Jersey counts as finishing.`;
+    $('spokes').replaceChildren(el('div', { class: 'hbars funnel' },
+      SPOKES_RANKS.map(([name, need], i) => spRow(name, sp['r' + (i + 1)] || 0, need === 'every word' ? ['Every word', 'found'] : [need, 'of the day’s points needed'], name === 'Yellow Jersey')),
+      el('div', { class: 'sep', 'aria-hidden': 'true' }),
+      spRow('Full Circle', sp.full || 0, ['', 'Found a word using all seven letters'], false),
+    ));
+  }
 
   // Countries (all time)
   const cc = byPrefix([tot], 'c:');

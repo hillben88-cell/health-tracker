@@ -290,12 +290,12 @@ export function clearToasts() {
 }
 
 let openModal = null;
-export function modal(content, { title, cls = '', onClose } = {}) {
+export function modal(content, { title, label, cls = '', onClose } = {}) {
   closeModal();
   const close = () => closeModal();
   const sheet = h(
     'div',
-    { class: `sheet ${cls}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title || 'Dialog' },
+    { class: `sheet ${cls}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title || label || 'Dialog' },
     h('button', { class: 'sheet-close icon-btn', 'aria-label': 'Close', onclick: close, html: ICON.close }),
     title ? h('h2', { class: 'sheet-title' }, title) : null,
     content,
