@@ -1,6 +1,6 @@
 // The play screen shared by the picture-puzzle games (Rebus and Iconic): a run of picture cards,
 // each answered by typing into letter boxes, with a letter hint, give up, and a review at the end.
-import { h, toast, puzzleNo, confetti, ICON, onPhysicalKeys, fadeIn, keyboard } from '../core.js';
+import { h, toast, puzzleNo, confetti, ICON, onPhysicalKeys, fadeIn, keyboard, fmtClock, flush } from '../core.js';
 import { parseScene, renderScene, fitScene } from './rebus-scene.js';
 
 export const lettersOf = (a) => a.replace(/[^a-z]/g, '');
@@ -22,7 +22,8 @@ export function sceneFor(src, size = 22) {
  *   name, list: [{answer, scene, tier}], group (dots per cluster), levels (tier labels), praise[],
  *   titleOf(score), metaFor(item) → extra meta nodes, header (node above the dots, optional),
  *   confetti (colours), shareRows (squares per line), shareHead(r) → first line, reviewNote, reviewCols,
- *   recExtra (fields stored on a new day's record), cardBase / miniBase (picture size as a share of card width)
+ *   recExtra (fields stored on a new day's record), cardBase / miniBase (picture size as a share of card width),
+ *   timer (true: a clock in the header counts up while playing, with no time limit)
  * }
  */
 export function mountPicturePuzzles(ctx, cfg) {
@@ -35,6 +36,9 @@ export function mountPicturePuzzles(ctx, cfg) {
   let cur = !r.done && !stale ? Math.max(0, r.p.findIndex((x) => !x.state)) : 0;
   let caret = 0; // which box the next letter goes in
   let confirmGiveUp = 0;
+  // A day started before the timer existed has no honest time, so it isn't shown.
+  if (cfg.timer && ctx.rec && !ctx.rec.done && ctx.rec.elapsed == null && r === ctx.rec) r.untimed = true;
+  const timed = (x = r) => cfg.timer && !x.untimed && x.elapsed != null;
 
   const dots = h('div', { class: 'rb-dots', role: 'tablist', 'aria-label': 'Puzzles' });
   const prevBtn = h('button', { class: 'rb-nav', 'aria-label': 'Previous puzzle', html: chevron(-1), onclick: () => move((cur + COUNT - 1) % COUNT, -1) });
@@ -244,6 +248,7 @@ export function mountPicturePuzzles(ctx, cfg) {
   // After a puzzle is settled: on to the next open one, or the end of the day.
   function after() {
     const k = cur;
+    if (allSettled()) stopTimer();
     setTimeout(() => {
       if (!ctx.alive() || cur !== k) return;
       const n = nextOpenPuzzle(k);
@@ -262,14 +267,59 @@ export function mountPicturePuzzles(ctx, cfg) {
     fadeIn(boxes, { dx: dir * 16, dy: 0, duration: 280 });
   }
 
+  // ----- timer: counts up while the puzzles are on screen, pauses when the app is hidden or left.
+  const clockEl = cfg.timer ? h('div', { class: 'rb-clock', role: 'timer', 'aria-label': 'Time' }) : null;
+  if (clockEl) ctx.extraSlot?.replaceChildren(clockEl);
+  if (cfg.timer && !r.untimed && !r.done) r.elapsed ||= 0;
+  let timer = null;
+  let lastTick = 0;
+  const allSettled = () => r.p.every((x) => x.state);
+  function drawClock() {
+    if (!clockEl) return;
+    clockEl.hidden = !timed();
+    clockEl.innerHTML = `${ICON.time}<span>${fmtClock(r.elapsed || 0)}</span>`;
+    clockEl.classList.toggle('done', !!r.done || allSettled());
+  }
+  // Only save once the day has really begun (something typed), so just looking doesn't count as playing.
+  const keep = () => ctx.rec && ctx.save(r);
+  function tick() {
+    const now = performance.now();
+    r.elapsed += (now - lastTick) / 1000;
+    lastTick = now;
+    if (Math.floor(r.elapsed) % 5 === 0) keep();
+    drawClock();
+  }
+  function startTimer() {
+    if (!timed() || r.done || timer || allSettled() || document.hidden) return;
+    lastTick = performance.now();
+    timer = setInterval(tick, 1000);
+  }
+  function stopTimer() {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = null;
+    r.elapsed = Math.round(r.elapsed + (performance.now() - lastTick) / 1000);
+    keep();
+    drawClock();
+  }
+  const onVisibility = () => (document.hidden ? stopTimer() : startTimer());
+  document.addEventListener('visibilitychange', onVisibility);
+  // The app being closed or reloaded: keep the time so far.
+  const onPageHide = () => {
+    stopTimer();
+    flush();
+  };
+  addEventListener('pagehide', onPageHide);
+
   // ----- finishing
   function shareText() {
     const sq = r.p.map((x) => (x.state === 'solved' ? (x.k.length ? '🟨' : '🟩') : '⬛'));
     const rows = [];
     for (let i = 0; i < sq.length; i += cfg.shareRows) rows.push(sq.slice(i, i + cfg.shareRows).join(''));
-    return [`${cfg.shareHead ? cfg.shareHead(r) : `${cfg.name} No. ${puzzleNo(ctx.date)}`}: ${r.score}/${COUNT}`, ...rows].join('\n');
+    return [`${cfg.shareHead ? cfg.shareHead(r) : `${cfg.name} No. ${puzzleNo(ctx.date)}`}: ${r.score}/${COUNT}${timed() ? ` in ${fmtClock(r.elapsed)} ⏱️` : ''}`, ...rows].join('\n');
   }
   function finish() {
+    stopTimer();
     r.score = solvedCount(r);
     r.hintsUsed = r.p.reduce((a, x) => a + x.k.length, 0);
     r.clean = cleanCount(r);
@@ -277,7 +327,7 @@ export function mountPicturePuzzles(ctx, cfg) {
     if (r.score >= COUNT - 1) confetti(cfg.confetti);
     ctx.finish(r, {
       headline: r.score === COUNT && !r.hintsUsed ? 'Perfect!' : cfg.titleOf(r.score),
-      sub: `${r.score} of ${COUNT} solved${r.hintsUsed ? `, ${r.clean} without help` : ''}.`,
+      sub: `${r.score} of ${COUNT} solved${timed() ? ` in ${fmtClock(r.elapsed)}` : ''}${r.hintsUsed ? `, ${r.clean} without help` : ''}.`,
       shareText: shareText(),
       delay: 500,
     });
@@ -289,7 +339,8 @@ export function mountPicturePuzzles(ctx, cfg) {
     dots.hidden = true;
     kb.el.hidden = true;
     summaryEl.hidden = false;
-    const head = h('div', { class: 'rb-final' }, h('div', { class: 'rb-big' }, r.score, h('small', null, `/${COUNT}`)), h('div', { class: 'rb-title' }, cfg.titleOf(r.score)));
+    const head = h('div', { class: 'rb-final' }, h('div', { class: 'rb-big' }, r.score, h('small', null, `/${COUNT}`)), h('div', { class: 'rb-title' }, cfg.titleOf(r.score)),
+      timed() ? h('div', { class: 'rb-time', html: `${ICON.time}<span>Time taken: <b>${fmtClock(r.elapsed)}</b></span>` }) : null);
     if (stale) return summaryEl.replaceChildren(head, h('p', { class: 'fine rb-legacy' }, 'This day’s puzzles have changed since you played it.'));
     const grid = h('div', { class: 'rb-review', style: { gridTemplateColumns: `repeat(${cfg.reviewCols || 3}, 1fr)` } });
     summaryEl.replaceChildren(head, h('p', { class: 'rb-review-note' }, cfg.reviewNote), grid);
@@ -323,7 +374,12 @@ export function mountPicturePuzzles(ctx, cfg) {
     render({ card: true });
     requestAnimationFrame(fit);
   }
+  drawClock();
+  startTimer();
   return () => {
+    stopTimer();
+    document.removeEventListener('visibilitychange', onVisibility);
+    removeEventListener('pagehide', onPageHide);
     off();
     ro.disconnect();
     clearTimeout(confirmGiveUp);

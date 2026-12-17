@@ -1082,6 +1082,12 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 .rb-big { font: 800 54px/1 var(--serif); color: var(--accent); }
 .rb-big small { font-size: 26px; color: var(--ink-3); }
 .rb-title { font-weight: 800; font-size: 17px; }
+.rb-clock { display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.rb-clock svg { width: 15px; height: 15px; }
+.rb-clock.done { color: var(--accent); }
+.rb-time { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.rb-time svg { width: 16px; height: 16px; }
+.rb-time b { color: var(--ink); }
 .rb-review-note { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 .rb-review { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .rb-review-item { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
