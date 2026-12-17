@@ -94,7 +94,7 @@ function load() {
   } catch {
     db = {};
   }
-  db.settings = { theme: 'auto', inklingHard: false, showTimer: true, autocheck: false, ...(db.settings || {}) };
+  db.settings = { theme: 'auto', inklingHard: false, showTimer: true, autocheck: false, shareStats: true, ...(db.settings || {}) };
   db.games ??= {};
   return db;
 }
@@ -136,6 +136,8 @@ export const store = {
     persist();
   },
   all: (game) => db.games[game] || {},
+  /** Has anything ever been played on this device? */
+  hasAny: () => Object.values(db.games).some((g) => Object.keys(g).length > 0),
   /** Drop records that `keep` rejects (used when a game's rules change). */
   prune(game, keep) {
     const g = db.games[game];

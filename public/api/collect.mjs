@@ -1,0 +1,77 @@
+// POST /api/collect: anonymous usage counts for Elevenses.
+//
+// Each event only adds 1 to a few daily totals, such as "Quartets finished on 17 Dec" or
+// "a player in GB opened the app today". Nothing that identifies a person is stored or logged:
+// no IP address, cookie, device ID, user agent or puzzle answers. Country comes from Vercel's
+// own lookup (a two-letter code), and each kind of total is kept separately, so they can't be
+// combined into a picture of any one player. Players can switch this off in Settings.
+//
+// Without a connected database this does nothing and returns 204.
+import { GAMES, DEVICES, database, pipeline, ukNow, addDays } from './_db.mjs';
+
+const games = new Set(GAMES);
+const devices = new Set(DEVICES);
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  const db = database();
+  if (!db) return res.status(204).end();
+
+  let body = req.body;
+  try {
+    if (typeof body === 'string' || Buffer.isBuffer(body)) body = JSON.parse(String(body));
+  } catch {
+    return res.status(400).json({ error: 'Bad JSON' });
+  }
+  const events = Array.isArray(body?.ev) ? body.ev.slice(0, 60) : [];
+  const cc = String(req.headers['x-vercel-ip-country'] || '').toUpperCase();
+  const country = /^[A-Z]{2}$/.test(cc) ? cc : 'XX';
+  const now = ukNow();
+
+  const totals = new Map(); // key -> Map(field -> amount)
+  const add = (key, field) => {
+    const m = totals.get(key) || totals.set(key, new Map()).get(key);
+    m.set(field, (m.get(field) || 0) + 1);
+  };
+
+  for (const e of events) {
+    if (!e || typeof e !== 'object') continue;
+    // Events saved up while offline keep their own day, if it's recent.
+    const day = typeof e.d === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.d) && e.d >= addDays(now.date, -7) && e.d <= addDays(now.date, 1) ? e.d : now.date;
+    const key = `ev:${day}`;
+    if (e.t === 'o') {
+      add(key, 'open');
+      if (day === now.date) add(key, `h:${now.hour}`);
+      if (e.day) {
+        add(key, 'dau');
+        add(key, `c:${country}`);
+        add(key, `dv:${devices.has(e.dv) ? e.dv : 'computer'}`);
+        add(key, e.app ? 'app' : 'web');
+      }
+      if (e.wk) add(key, 'wau');
+      if (e.mo) add(key, 'mau');
+      if (e.first) {
+        add(key, 'first');
+        add('tot', 'players');
+        add('tot', `c:${country}`);
+      }
+      if (e.fresh) add(key, 'fresh');
+    } else if ((e.t === 's' || e.t === 'f') && games.has(e.g)) {
+      add(key, `${e.x ? 'x' : ''}${e.t}:${e.g}`);
+      if (e.t === 'f' && e.p && !e.x) add(key, `p:${e.g}`);
+    }
+  }
+
+  const commands = [];
+  for (const [key, fields] of totals) for (const [field, n] of fields) commands.push(['HINCRBY', key, field, n]);
+  if (totals.has('tot')) commands.push(['HSETNX', 'tot', 'since', now.date]);
+  if (commands.length) {
+    try {
+      await pipeline(db, commands);
+    } catch {
+      return res.status(503).json({ error: 'Database unavailable' });
+    }
+  }
+  return res.status(204).end();
+}

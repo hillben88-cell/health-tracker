@@ -5,6 +5,7 @@ import {
   reduceMotion, wait, fadeIn,
 } from './core.js';
 import { GAME_ICONS, LOGO } from './icons.js';
+import { trackOpen, trackStart, trackFinish, browserOptOut } from './track.js';
 import mini from './games/mini.js';
 import midi from './games/midi.js';
 import inkling from './games/inkling.js';
@@ -322,14 +323,18 @@ function playScreen(g, date, pending) {
       extraSlot,
       alive: () => alive,
       save(r) {
+        const fresh = !ctx.rec;
         ctx.rec = r;
         store.set(g.id, date, r);
+        if (fresh) trackStart(g.id, ctx.isToday);
       },
       finish(r, result) {
+        const already = ctx.rec?.done && ctx.rec.finishedAt;
         r.done = true;
         r.onDay = today() === date;
         r.finishedAt = Date.now();
         ctx.save(r);
+        if (!already) trackFinish(g.id, ctx.isToday, !!g.perfect?.(r));
         if (result) setTimeout(() => alive && resultModal(g, date, result), result.delay ?? 900);
       },
       showResult: (result) => resultModal(g, date, result),
@@ -489,14 +494,17 @@ function settingsModal() {
         ? h(
             'div',
             { class: 'setting share-app' },
-            h('div', null, h('strong', null, 'Share Elevenses with friends'), h('small', null, 'Send them the link. Everyone gets their own stats, saved on their own phone. Nothing is uploaded or shared.')),
-            h('button', { class: 'btn primary sm', onclick: () => share('Fancy a puzzle? Elevenses has nine daily British puzzles: two crosswords, Inkling, Spokes, Quartets, Ramble, a Pub Quiz, Conundrum and Crossings.'), html: ICON.share + '<span>Share the link</span>' }),
+            h('div', null, h('strong', null, 'Share Elevenses with friends'), h('small', null, 'Send them the link. Everyone gets their own stats, saved on their own phone.')),
+            h('button', { class: 'btn primary sm', onclick: () => share('Fancy a puzzle? Elevenses has eleven daily British puzzles: two crosswords, Inkling, Spokes, Quartets, Ramble, a Pub Quiz, Conundrum, Crossings, Rebus and Iconic.'), html: ICON.share + '<span>Share the link</span>' }),
           )
         : null,
       h('div', { class: 'setting' }, h('strong', null, 'Appearance'), seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])),
       toggle('inklingHard', 'Inkling hard mode', 'Any revealed hints must be used in later guesses.'),
       toggle('showTimer', 'Show crossword timer', 'The clock still runs in the background for your stats.'),
       toggle('autocheck', 'Crossword autocheck', 'Wrong letters are flagged as you type (counts as a check).'),
+      browserOptOut()
+        ? h('div', { class: 'setting toggle' }, h('div', null, h('strong', null, 'Share anonymous usage counts'), h('small', null, 'Off: your browser asks sites not to track you, so nothing is sent.')), h('input', { type: 'checkbox', role: 'switch', disabled: true }))
+        : toggle('shareStats', 'Share anonymous usage counts', 'Helps us see how many people play and which games they finish. No names, scores or IDs. See About.'),
       h(
         'div',
         { class: 'setting' },
@@ -518,7 +526,7 @@ function settingsModal() {
         h('p', null, h('b', null, 'Android')),
         h('ol', null, h('li', null, 'Open the Elevenses link in Chrome.'), h('li', null, 'Tap Install on the home screen tip, or ⋮ → “Install app”.')),
         h('p', null, 'Then open Elevenses from its icon. It runs full-screen and works offline.')),
-      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts and nothing is sent anywhere.')),
+      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “a Quartets puzzle was finished today” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). They are added to daily totals. No names, IDs, scores, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.')),
       h('button', {
         class: 'btn danger sm',
         onclick: (e) => {
@@ -543,6 +551,7 @@ function settingsModal() {
 
 /* ---------------- Boot ---------------- */
 route();
+trackOpen();
 addEventListener('pointerdown', persistStorage, { once: true });
 // Refresh the home screen when the day ticks over while the app is open.
 let lastDay = today();
