@@ -62,7 +62,8 @@ separate Vercel project serves *only* the puzzles:
    Leave the build and output settings empty. The app is then at `/elevenses/` (the bare
    address redirects there, via `public/vercel.json`), the
    private usage page at `/stats/`, and the counting functions in `public/api/` run
-   there too. (The live project, `health-tracker-public`, is set up this way.)
+   there too. (The live project, `health-tracker-public`, is set up this way, with the
+   short address `elevenses-puzzles.vercel.app` added under Settings → Domains.)
 3. Deploy. Production deployments are public by default, unlike preview links, which
    ask visitors to sign in to Vercel.
 4. Share that address. On iPhone, friends open it in Safari and tap Share → Add to
