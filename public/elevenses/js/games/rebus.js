@@ -1,6 +1,6 @@
 // Rebus — nine picture-word puzzles (dingbats) a day, easiest first. Each one is a phrase, title or
 // word drawn with letters, positions, colours and pictures; type the answer into the boxes.
-import { h, dayData, fetchJSON, statRow, distribution, streaks } from '../core.js';
+import { h, dayData, fetchJSON, statRow, distribution, streaks, fmtClock } from '../core.js';
 import { mountPicturePuzzles, enumeration, solvedCount, sceneFor } from './picture-play.js';
 
 const COUNT = 9;
@@ -30,7 +30,7 @@ export default {
 
   summary(r) {
     if (!r) return 'Nine picture puzzles';
-    if (r.done) return `${r.score}/9 · ${titleOf(r.score)}`;
+    if (r.done) return `${r.score}/9 · ${titleOf(r.score)}${r.elapsed != null && !r.untimed ? ` · ${fmtClock(r.elapsed)}` : ''}`;
     return `${solvedCount(r)} of 9 solved`;
   },
   statsSummary(records) {
@@ -43,6 +43,7 @@ export default {
     const s = streaks(records, (r) => r.done);
     const today = date && records[date];
     const perfect = all.filter((r) => r.score === COUNT && !r.hintsUsed).length;
+    const times = all.filter((r) => r.score === COUNT && r.elapsed != null && !r.untimed).map((r) => r.elapsed);
     return h(
       'div',
       null,
@@ -50,6 +51,7 @@ export default {
       statRow([[s.current, 'Current streak'], [s.max, 'Max streak'], [all.length ? Math.max(...all.map((r) => r.score)) : '–', 'Best']]),
       h('h3', { class: 'sub-head' }, 'Solved per day'),
       distribution([9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map((n) => [n, all.filter((r) => r.score === n).length, today?.done && today.score === n])),
+      times.length ? h('p', { class: 'fine' }, `Fastest time with all nine solved: ${fmtClock(Math.min(...times))}. Average: ${fmtClock(times.reduce((a, b) => a + b, 0) / times.length)}.`) : null,
       h('p', { class: 'fine' }, 'Your streak counts the days you finish all nine on the day.'),
     );
   },
@@ -61,7 +63,8 @@ export default {
         h('li', null, 'Look at where the words sit, how big they are, their colours, which way round they are, and what’s missing.'),
         h('li', null, 'The numbers show the letters in each word of the answer. Type it in; it’s checked when every box is full.'),
         h('li', null, h('b', null, 'Letter'), ' fills in a letter for you. ', h('b', null, 'Give up'), ' shows the answer.'),
-        h('li', null, 'Move between the nine with the numbers at the top, and come back any time.')),
+        h('li', null, 'Move between the nine with the numbers at the top, and come back any time.'),
+        h('li', null, 'A clock times you, with no time limit. It pauses whenever you leave.')),
       h('p', null, 'Solve all nine without help for a perfect day.'),
     ];
   },
@@ -79,6 +82,7 @@ export default {
       shareRows: 3,
       reviewNote: 'Today’s nine',
       reviewCols: 3,
+      timer: true,
     });
   },
 };
