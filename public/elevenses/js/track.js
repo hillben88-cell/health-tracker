@@ -1,8 +1,9 @@
 // Anonymous usage counts, so we can see how many people play and which games they finish.
 //
-// What is sent: small events like "a Quartets puzzle was started today", plus once a day the
-// kind of device (iPhone, iPad, Android or computer) and whether it's the installed app.
-// What is never sent: names, IDs, scores, answers or anything else from your stats.
+// What is sent: small events like "a Quartets puzzle was started today" or "today's Spokes reached
+// Yellow Jersey", plus once a day the kind of device (iPhone, iPad, Android or computer) and
+// whether it's the installed app.
+// What is never sent: names, IDs, points, words, answers or anything else from your stats.
 // The server adds each event to daily totals and keeps nothing else (see /api/collect.mjs).
 //
 // The only thing remembered on this device is when this phone was last counted (so a player is
@@ -118,6 +119,8 @@ export function trackOpen() {
 }
 
 export const trackStart = (game, isToday) => queue({ t: 's', g: game, d: today(), ...(isToday ? {} : { x: 1 }) });
+/** New levels reached on today's puzzle, e.g. Spokes ranks. */
+export const trackMilestones = (game, keys) => queue({ t: 'm', g: game, d: today(), k: keys });
 export const trackFinish = (game, isToday, perfect) => queue({ t: 'f', g: game, d: today(), ...(isToday ? {} : { x: 1 }), ...(perfect ? { p: 1 } : {}) });
 
 addEventListener('online', send);

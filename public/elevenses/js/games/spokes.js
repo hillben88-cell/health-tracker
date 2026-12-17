@@ -47,6 +47,12 @@ export default {
   tint: 'var(--spokes-tint)',
   perfectLabel: 'Went Full Circle',
   perfect: (r) => r.full > 0,
+  // For the anonymous counts: every rank reached so far (r0 = Stabilisers … r8 = Hors Catégorie), and Full Circle.
+  milestones(r) {
+    if (!r) return [];
+    const i = r.rank ?? Math.max(0, [...RANKS.map(([n]) => n), TOP].indexOf(r.rankName));
+    return [...Array.from({ length: i + 1 }, (_, k) => `r${k}`), ...(r.full ? ['full'] : [])];
+  },
 
   async load(date) {
     return dayData('spokes', date);
@@ -224,6 +230,7 @@ export default {
       } else toast(bonus.has(word) ? `Bonus word! +${pts}` : `${PRAISE[Math.min(5, word.length - 3)]} +${pts}`);
       const rk = rankOf(r.score, max, complete());
       r.rankName = rk.name;
+      r.rank = rk.index;
       r.progress = r.score;
       floatAway();
       typed = '';
