@@ -59,7 +59,8 @@ separate Vercel project serves *only* the puzzles:
 
 1. In Vercel: **Add New… → Project**, then import this same GitHub repository.
 2. Set **Root Directory** to `public` and **Framework Preset** to *Other*.
-   Leave the build and output settings empty. The app is then at `/elevenses/`, the
+   Leave the build and output settings empty. The app is then at `/elevenses/` (the bare
+   address redirects there, via `public/vercel.json`), the
    private usage page at `/stats/`, and the counting functions in `public/api/` run
    there too. (The live project, `health-tracker-public`, is set up this way.)
 3. Deploy. Production deployments are public by default, unlike preview links, which
