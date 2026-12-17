@@ -318,14 +318,17 @@ export function closeModal() {
 addEventListener('keydown', (e) => e.key === 'Escape' && closeModal());
 export const modalOpen = () => !!openModal;
 
-/** The address friends can open, when the app runs at its own URL (not inside another page). */
+/** The short address given to friends (it opens /elevenses/ on the live site). */
+export const SHARE_URL = 'https://elevenses-puzzles.vercel.app';
+
+/** The address friends can open, when the app runs at a real web address (not inside another page). */
 export function appUrl() {
   try {
     if (window.top !== window || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return null;
   } catch {
     return null;
   }
-  return location.origin + location.pathname.replace(/index\.html$/, '');
+  return SHARE_URL;
 }
 
 export async function share(text, { withLink = true } = {}) {
