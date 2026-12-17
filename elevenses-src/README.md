@@ -47,7 +47,7 @@ It caches itself for offline play (iOS 15.4 or later; iOS 16.2+ recommended). Pr
 
 ## Sharing with friends and family
 
-Elevenses has no accounts and no server-side data. Each person's progress, stats and
+Elevenses has no accounts. Each person's progress, stats and
 streaks are saved in their own browser on their own phone, so everyone you share it
 with gets their own stats automatically. **Settings → Share Elevenses with friends**
 sends them the link, and shared results include it too.
@@ -58,11 +58,12 @@ next to the health tracker, which ships with personal Strava history
 separate Vercel project serves *only* the puzzles:
 
 1. In Vercel: **Add New… → Project**, then import this same GitHub repository.
-2. Set **Root Directory** to `public/elevenses` and **Framework Preset** to *Other*.
-   Leave the build and output settings empty.
-3. Deploy. Name the project something like `elevenses` to get a tidy
-   `https://elevenses….vercel.app` address. Production deployments are public by
-   default, unlike preview links, which ask visitors to sign in to Vercel.
+2. Set **Root Directory** to `public` and **Framework Preset** to *Other*.
+   Leave the build and output settings empty. The app is then at `/elevenses/`, the
+   private usage page at `/stats/`, and the counting functions in `public/api/` run
+   there too. (The live project, `health-tracker-public`, is set up this way.)
+3. Deploy. Production deployments are public by default, unlike preview links, which
+   ask visitors to sign in to Vercel.
 4. Share that address. On iPhone, friends open it in Safari and tap Share → Add to
    Home Screen. On Android, they open it in Chrome and tap **Install** on the home
    screen tip (or ⋮ → Install app). The tip shows the right steps for each phone.
@@ -71,6 +72,37 @@ Stats stay on the device, so a friend who switches phones should use **Settings 
 Export** first, then **Import** on the new phone. Installing to the Home Screen
 matters on iPhone: Safari can clear a website's saved data if it hasn't been opened
 for about a week, but Home Screen apps keep theirs.
+
+## Usage counts (anonymous)
+
+To see how many people play, the app sends small anonymous events to `/api/collect`
+(`public/api/collect.mjs`), which adds each one to daily totals in a Redis database.
+`js/track.js` is the client side.
+
+- **Counted:** app opens; once per device per day/week/month an "active player" tick, with
+  its country (Vercel's two-letter lookup), kind of device (iPhone, iPad, Android or
+  computer) and whether it's the Home Screen app; a device's first ever open; for each
+  game, puzzles started, finished and perfect (today's puzzle and archive kept apart); and
+  the UK hour of each open.
+- **Not stored:** names, IDs, cookies, IP addresses, user agents, scores or answers. Each
+  kind of total is kept separately, so they can't be combined into a picture of one player.
+  The device itself only remembers when it was last counted, plus events waiting for a
+  signal while offline.
+- **Off switch:** Settings → *Share anonymous usage counts*. Browsers sending Global Privacy
+  Control (or Do Not Track) never send anything. Under the UK's Data (Use and Access) Act 2025,
+  analytics used only for aggregate statistics to improve a service don't need a consent
+  pop-up, provided people are told (Settings → About) and can opt out.
+
+**Setting it up** (in the Vercel project that serves `public`):
+
+1. **Storage → Create Database → Upstash for Redis**, free plan, and connect it to the
+   project. Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_…`;
+   a custom prefix also works).
+2. **Settings → Environment Variables:** add `STATS_KEY` with a password of your choice.
+3. Redeploy. The stats page is at `/stats/`; it asks for that password.
+
+Without a database the endpoint quietly does nothing, so the app works either way. Local
+development never sends counts (unless `localStorage['elevenses.track.test']` is set).
 
 > Local preview: `cd public/elevenses && python3 -m http.server 8000`, then open
 > <http://localhost:8000>. (With `npm run dev`, use `/elevenses/index.html`

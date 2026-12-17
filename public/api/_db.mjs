@@ -1,0 +1,48 @@
+// Shared helpers for the Elevenses usage counts (not an endpoint: files starting with _ are skipped).
+// Storage is an Upstash Redis database connected to the Vercel project. Vercel adds its address and
+// token as environment variables, named KV_… or UPSTASH_REDIS_… (or with a custom prefix).
+
+export const GAMES = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings', 'rebus', 'iconic'];
+export const DEVICES = ['iphone', 'ipad', 'android', 'computer'];
+
+export function database() {
+  const env = process.env;
+  let url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
+  let token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) {
+    // A custom prefix chosen when connecting the database, e.g. ELEVENSES_KV_REST_API_URL.
+    const urlKey = Object.keys(env).find((k) => /_REST_API_URL$/.test(k) && env[k.replace(/_URL$/, '_TOKEN')]);
+    if (urlKey) {
+      url = env[urlKey];
+      token = env[urlKey.replace(/_URL$/, '_TOKEN')];
+    }
+  }
+  return url && token ? { url: url.replace(/\/+$/, ''), token } : null;
+}
+
+/** Run several Redis commands in one request. Returns each command's result. */
+export async function pipeline(db, commands) {
+  const r = await fetch(`${db.url}/pipeline`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${db.token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(commands),
+  });
+  if (!r.ok) throw new Error(`Database replied ${r.status}`);
+  const out = await r.json();
+  return out.map((x) => x.result);
+}
+
+/** Today's date and hour in the UK, which is what the daily totals are filed under. */
+export function ukNow(now = new Date()) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+      .formatToParts(now)
+      .map((x) => [x.type, x.value]),
+  );
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: p.hour };
+}
+
+export function addDays(date, n) {
+  const t = Date.parse(date + 'T12:00:00Z') + n * 864e5;
+  return new Date(t).toISOString().slice(0, 10);
+}

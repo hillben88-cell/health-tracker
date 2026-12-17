@@ -10,7 +10,8 @@ This repo also ships **Elevenses**, a separate daily-puzzle web app for iPhone: 
 Midi crosswords, Inkling, Spokes, Quartets, Ramble, Pub Quiz, Conundrum, Crossings, Rebus and Iconic. It's static files in
 `public/elevenses/`, so any deployment of this repo serves it at `/elevenses/`. Open
 that in Safari and use *Share → Add to Home Screen*. See
-[`elevenses-src/README.md`](elevenses-src/README.md) for how the puzzles are generated.
+[`elevenses-src/README.md`](elevenses-src/README.md) for how the puzzles are generated and
+for the anonymous usage counts (`public/api/`, stats page at `/stats/`).
 
 ## Running locally
 
