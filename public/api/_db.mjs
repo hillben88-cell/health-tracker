@@ -26,8 +26,9 @@ export const MILESTONES = {
   conundrum: [...run('s', 0, 5), 'hint', ...run('t', 0, 5)],
   crossings: ['gold', 'silver', 'bronze', 'none', ...run('g', 0, 3), ...run('c', 0, 3), 'clue'],
 };
-// Every game can also say its puzzle was started from the home screen's "Today's picks".
-for (const g of Object.keys(MILESTONES)) MILESTONES[g] = [...MILESTONES[g], 'pick'];
+// Every game can also say its puzzle was started from the home screen's "Today's picks",
+// or from "Play next" on another game's result screen.
+for (const g of Object.keys(MILESTONES)) MILESTONES[g] = [...MILESTONES[g], 'pick', 'next'];
 
 /** One-off prompts: the two Home Screen reminders (shown), the share prompt (shown, and Share tapped). */
 export const PROMPTS = ['home1', 'home2', 'share', 'shareTap'];

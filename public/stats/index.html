@@ -796,13 +796,16 @@ function buildInsights(rows, data, M, tot) {
   }
   out.push(['Summary', S]);
 
-  // Today's picks and the one-off prompts
+  // Today's picks, Play next and the one-off prompts
   const R = [], pr = byPrefix(rows, 'pr:');
   const picked = M.filter((x) => x.m.pick).sort((x, y) => y.m.pick - x.m.pick), pickStarts = total(picked.map((x) => x.m.pick));
   if (pickStarts) R.push(`**${fmt(pickStarts)}** game${pickStarts === 1 ? ' was' : 's were'} started from Today’s picks (**${pct(pickStarts, starts)}%** of starts)${picked.length > 1 ? `, most often ${list(picked.slice(0, 2).map((x) => `${x.name} (${fmt(x.m.pick)})`))}` : `: ${picked[0].name}`}.`);
+  const nexted = M.filter((x) => x.m.next).sort((x, y) => y.m.next - x.m.next), nextStarts = total(nexted.map((x) => x.m.next));
+  const finishedToday = total(M.map((x) => x.f));
+  if (nextStarts) R.push(`**${fmt(nextStarts)}** game${nextStarts === 1 ? ' was' : 's were'} started from Play next on a result screen (**${pct(nextStarts, starts)}%** of starts)${nexted.length > 1 ? `, most often ${list(nexted.slice(0, 2).map((x) => `${x.name} (${fmt(x.m.next)})`))}` : `: ${nexted[0].name}`}${finishedToday >= MIN ? `. That’s **${pct(nextStarts, finishedToday)}%** of finished puzzles leading straight into another` : ''}.`);
   if (pr.share) R.push(`The share prompt was shown **${fmt(pr.share)}** time${pr.share === 1 ? '' : 's'}, and **${pct(pr.shareTap || 0, pr.share)}%** of those people tapped Share.`);
   if (pr.home1 || pr.home2) R.push(`Home Screen reminders shown: **${fmt(pr.home1 || 0)}** first, **${fmt(pr.home2 || 0)}** second (after three more days in a browser tab).`);
-  out.push(['Picks and prompts', R]);
+  out.push(['Picks, Play next and prompts', R]);
 
   // What people play first
   const F = [];
@@ -866,7 +869,10 @@ function buildInsights(rows, data, M, tot) {
   if (app + web >= MIN && web / (app + web) > 0.3) I.push(`**${pct(web, app + web)}%** of play is still in a browser tab, where streaks can be wiped, despite the two Home Screen reminders. An App Store version would take away that extra step.`);;
   const pcAll = total(M.map((x) => x.pc)), ryAll = total(M.map((x) => x.ry));
   if (pcAll >= MIN && ryAll / pcAll < 0.3) I.push(`Only **${P(ryAll / pcAll)}** of games started were also played the day before. Daily reminders (which need notifications, through an App Store version or web push) and more visible streaks would encourage a habit.`);
-  if (playerDays >= MIN && starts / playerDays < 3) I.push(`Players start **${fixed(starts / playerDays)}** games a day on average${pickStarts ? `, and Today’s picks led to ${pct(pickStarts, starts)}% of starts` : ''}. A “Play next” button on each result screen could lead people straight into another game.`);
+  if (playerDays >= MIN && starts / playerDays < 3) {
+    const led = [pickStarts && `Today’s picks led to ${pct(pickStarts, starts)}% of starts`, nextStarts && `Play next to ${pct(nextStarts, starts)}%`].filter(Boolean);
+    I.push(`Players start **${fixed(starts / playerDays)}** games a day on average${led.length ? `; ${led.join(' and ')}` : ''}. A small daily reward for playing three or more, such as a badge or a “three a day” streak, could give people a reason to carry on.`);
+  }
   if (playerDays >= MIN && starts / playerDays > 6) I.push(`Players get through **${fixed(starts / playerDays)}** games a day: a keen crowd. A weekend bonus puzzle could feed that appetite.`);
   const cc = byPrefix([tot], 'c:'), everyone = total(Object.values(cc));
   if (everyone >= MIN && 1 - (cc.GB || 0) / everyone > 0.25) I.push(`**${P(1 - (cc.GB || 0) / everyone)}** of players are outside the UK. British references (places, TV, slang) may trip them up; a short note on British terms could help.`);
@@ -903,8 +909,8 @@ function summaryText(rows, data, M, tot) {
   L.push('', 'Per game (today’s puzzle played on its own day). Home-screen order is the order listed.');
   for (const x of M) L.push(`- ${x.name}: started ${x.s}, finished ${x.f} (${P(x.finishRate)}), perfect ${x.p}, first game of the day ${x.o1} times (${P(x.firstShare)}), usual order ${x.avgOrder == null ? '–' : fixed(x.avgOrder)}, also played the day before ${P(x.backAgain)}, shared ${x.sh}, archive puzzles started ${x.xs}.`);
   const pr = byPrefix(rows, 'pr:');
-  L.push(`Prompts shown: first Home Screen reminder ${pr.home1 || 0}, second reminder ${pr.home2 || 0}, share prompt ${pr.share || 0} (Share tapped ${pr.shareTap || 0}). Starts from Today’s picks: ${total(M.map((x) => x.m.pick || 0))}.`);
-  L.push('', 'Results once finished (counts; pick = started from Today’s picks):');
+  L.push(`Prompts shown: first Home Screen reminder ${pr.home1 || 0}, second reminder ${pr.home2 || 0}, share prompt ${pr.share || 0} (Share tapped ${pr.shareTap || 0}). Starts from Today’s picks: ${total(M.map((x) => x.m.pick || 0))}. Starts from Play next on a result screen: ${total(M.map((x) => x.m.next || 0))}.`);
+  L.push('', 'Results once finished (counts; pick = started from Today’s picks, next = started from Play next):');
   for (const x of M) { const e = Object.entries(x.m); if (e.length) L.push(`- ${x.name}: ${e.sort().map(([k, v]) => `${k}=${v}`).join(', ')}`); }
   L.push('', 'Key: Mini/Midi t0–t6 = time bands (Mini: under 30s, 30s–1m, 1–2m, 2–3m, 3–5m, 5–10m, 10m+; Midi: under 1m, 1–2m, 2–4m, 4–6m, 6–10m, 10–20m, 20m+), chk = used Check, rvs/rvw/rvp = revealed a square/word/the puzzle. Inkling g1–g6 = solved in that many guesses, x = missed, hard = hard mode. Spokes r0–r8 = reached Stabilisers, Pootling, Freewheeling, Club Run, Peloton, Breakaway, Polka Dot, Yellow Jersey, Hors Catégorie; full = Full Circle. Quartets m0–m3 = mistakes, x = lost, hint = used a hint. Ramble h0–h3 = hints (3 = 3 or more). Pub Quiz qNsK = quiz N scored K/10, qNf = 50:50 used in quiz N, tK = day total K/30. Conundrum sK = solved K of 5, hint = used a hint, t0–t5 = under 1m, 1–2m, 2–3m, 3–5m, 5–10m, 10m+. Crossings gold/silver/bronze/none = medal, gK = grid stars, cK = conundrum stars, clue = bought a clue. Rebus/Iconic st = started, help = used any help, cN/hN/gN = clue N solved alone/after a Letter/given up, sK = solved K; Rebus t0–t6 = under 2m, 2–4m, 4–6m, 6–10m, 10–15m, 15–20m, 20m+. Results only count from the update that added them, so they can total less than "finished".');
   L.push('', 'Daily: date, players, app opens, new players, games started, games finished');
