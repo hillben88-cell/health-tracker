@@ -235,3 +235,8 @@ Word lists derive from [SCOWL](http://wordlist.aspell.net/) (© Kevin Atkinson,
 permissive licence; see `lexicon/SCOWL-COPYRIGHT.txt`), with word frequencies from
 [wordfreq](https://github.com/rspeer/wordfreq). All clues, categories and themes are
 original to this project.
+
+Draft social media posts live in `elevenses-src/social/`. `capture.cjs` screenshots each
+game from a week-old puzzle (never today's), `tiles.cjs` draws the 1080×1350 posts into
+`tiles/`, and `grid.cjs` previews them as a profile grid. All three need the app served at
+localhost:8790.
