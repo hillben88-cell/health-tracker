@@ -78,13 +78,15 @@ function swap(update, dir) {
 
 let lastView = null;
 let navSeq = 0;
+let nextDir = null; // set by "Play next": the next game slides in like one opened from home
 let updateReady = false; // a new version of the app is waiting to be loaded
 function route() {
   const seq = ++navSeq;
   const [view, a, b] = parse();
   const v = view === 'play' && byId[a] ? 'play' : view === 'archive' || view === 'stats' ? view : 'home';
   if (updateReady && v !== 'play') return location.reload();
-  const dir = lastView == null ? null : reduceMotion() ? 'fade' : v === 'play' && lastView !== 'play' ? 'forward' : lastView === 'play' && v !== 'play' ? 'back' : 'fade';
+  const dir = lastView == null ? null : reduceMotion() ? 'fade' : nextDir || (v === 'play' && lastView !== 'play' ? 'forward' : lastView === 'play' && v !== 'play' ? 'back' : 'fade');
+  nextDir = null;
   lastView = v;
   closeModal();
   const show = (render) =>
@@ -362,6 +364,7 @@ function sharePrompt() {
 // Three games to try, chosen once a day for each player from what they have and haven't played.
 const PICKS_KEY = 'elevenses.picks';
 const PICK_TAP = 'elevenses.pickTap';
+const NEXT_TAP = 'elevenses.nextTap';
 const MINUTES = { mini: 2, midi: 6, inkling: 3, spokes: 10, quartets: 4, ramble: 5, quiz: 10, conundrum: 3, crossings: 6, rebus: 6, iconic: 5 };
 const SHORT = { mini: 'Mini', midi: 'Midi' };
 const KIND = { mini: 'Crossword', midi: 'Crossword', inkling: 'Word game', spokes: 'Word game', quartets: 'Groups', ramble: 'Word search', quiz: 'Quiz', conundrum: 'Anagrams', crossings: 'Word grid', rebus: 'Picture puzzle', iconic: 'Emoji puzzle' };
@@ -433,6 +436,48 @@ function picksSection(d) {
     })));
 }
 
+/* ---------------- Play next ---------------- */
+// The game offered on a result screen, pinned to the foot of the sheet so it shows without scrolling. Today: an unstarted pick first, then unstarted games in home-screen
+// order after this one, then any left half-played. On an archive day, the same day's other puzzles in order.
+const finishedOn = (g, d) => rec(g, d)?.done || (g.id === 'spokes' && rec(g, d)?.found?.length > 0);
+function nextGame(cur, d) {
+  const i = GAMES.indexOf(cur);
+  const after = [...GAMES.slice(i + 1), ...GAMES.slice(0, i)].filter((g) => !finishedOn(g, d));
+  const fresh = after.filter((g) => !rec(g, d));
+  if (d === today()) {
+    const pick = todaysPicks(d).map(([id, why]) => [byId[id], why]).find(([g]) => g !== cur && fresh.includes(g));
+    if (pick) return { g: pick[0], why: 'Today’s pick' };
+  }
+  if (fresh.length) return { g: fresh[0], why: null };
+  return after.length ? { g: after[0], why: 'Carry on' } : null;
+}
+
+function playNextTile(cur, d, leave) {
+  const next = nextGame(cur, d);
+  if (!next) return h('p', { class: 'result-alldone' }, d === today() ? 'That’s all eleven done today. Lovely work.' : 'That’s every puzzle from this day done.');
+  const { g, why } = next;
+  const meta = [why, `About ${MINUTES[g.id]} min`].filter(Boolean).join(' · ');
+  return h('div', { class: 'upnext-dock' }, h('button', {
+    class: `upnext game-${g.id}`,
+    style: { '--accent': g.color, '--tint': g.tint },
+    'aria-label': `Play next: ${g.name}. ${meta}`,
+    onclick: () => {
+      try {
+        sessionStorage.setItem(NEXT_TAP, g.id);
+      } catch {}
+      leave();
+      nextDir = reduceMotion() ? 'fade' : 'forward';
+      go(`play/${g.id}/${d}`, true); // replaces this game in the history, so Back goes home
+    },
+  },
+    h('div', { class: 'card-icon upnext-icon', html: GAME_ICONS[g.id] }),
+    h('div', { class: 'upnext-body' },
+      h('span', { class: 'upnext-label' }, 'Play next'),
+      h('strong', { class: 'upnext-name' }, g.name),
+      h('span', { class: 'upnext-meta' }, meta)),
+    h('span', { class: 'upnext-go', html: ICON.chevR })));
+}
+
 /** A one-off nudge for computers that can install Elevenses (phones and tablets get the notice above). */
 function installTip() {
   let dismissed = false;
@@ -499,6 +544,7 @@ function statsModal(g) {
 /** Called by games when a puzzle ends. */
 function resultModal(g, date, { headline, sub, shareText, extra }) {
   const isToday = date === today();
+  let leaving = false; // off to the next game: the share prompt can wait for the home screen
   const body = h(
     'div',
     { class: 'result' },
@@ -513,9 +559,10 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
       shareText ? h('button', { class: 'btn primary', onclick: () => { share(shareText); trackShare(g.id); }, html: ICON.share + '<span>Share</span>' }) : null,
       h('a', { class: 'btn ghost', href: hashFor(`archive/${g.id}`) }, 'Play the archive'),
     ),
-    isToday ? h('p', { class: 'result-next' }, 'Next puzzle in ', countdownEl()) : null,
+    isToday ? h('p', { class: 'result-next' }, 'New ', g.name, ' in ', countdownEl()) : null,
+    playNextTile(g, date, () => (leaving = true)),
   );
-  modal(body, { cls: 'result-sheet', onClose: () => setTimeout(sharePrompt, 450) });
+  modal(body, { cls: 'result-sheet', onClose: () => !leaving && setTimeout(sharePrompt, 450) });
 }
 
 function playScreen(g, date, pending) {
@@ -556,10 +603,14 @@ function playScreen(g, date, pending) {
     const keysOf = (r) => (r ? [...(g.milestones?.(r) || []), ...(r.done && g.outcome ? g.outcome(r) : [])] : []);
     const reached = new Set(keysOf(rec(g, date)));
     // Opened from the home screen's "Today's picks"? Counted once, with the puzzle's start.
+    // Or from "Play next" on another game's result screen.
     let fromPick = false;
+    let fromNext = false;
     try {
       fromPick = sessionStorage.getItem(PICK_TAP) === g.id;
+      fromNext = sessionStorage.getItem(NEXT_TAP) === g.id;
       sessionStorage.removeItem(PICK_TAP);
+      sessionStorage.removeItem(NEXT_TAP);
     } catch {}
     const ctx = {
       root: body,
@@ -577,6 +628,7 @@ function playScreen(g, date, pending) {
         if (ctx.isToday) {
           const now = keysOf(r).filter((k) => !reached.has(k));
           if (fresh && fromPick) now.push('pick');
+          if (fresh && fromNext) now.push('next');
           now.forEach((k) => reached.add(k));
           if (now.length) trackMilestones(g.id, now);
         }
