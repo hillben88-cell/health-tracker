@@ -1,6 +1,7 @@
 // The Elevenses demo video (1080x1920, 30fps, about 28s) for pinning to the top of social profiles.
 // Every frame is drawn from a timeline (no screen recording), so motion is smooth and repeatable.
 // Needs Playwright, ffmpeg, the app served at localhost:8790, and shots/ from capture.cjs.
+// Run soundtrack.py first so the video has its music and sound effects.
 //   node video.cjs                 render every frame and encode elevenses-demo.mp4 (+ a cover image)
 //   node video.cjs 1.2,7.5,12      render just those moments to stills/ for checking
 //   node video.cjs cover           remake only the cover image
@@ -526,7 +527,11 @@ function setup() {
   await p.screenshot({ path: path.join(DIR, 'elevenses-demo-cover.png') });
   await b.close();
   if (coverOnly) { console.log('wrote elevenses-demo-cover.png'); return; }
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(FRAMES, 'f%04d.jpg'),
+  // The soundtrack (soundtrack.py) goes in when it has been made.
+  const wav = path.join(DIR, 'soundtrack.wav'), audio = fs.existsSync(wav)
+    ? ['-i', wav, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest'] : [];
+  if (!audio.length) console.log('no soundtrack.wav: run soundtrack.py first for sound');
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(FRAMES, 'f%04d.jpg'), ...audio,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart',
     path.join(DIR, 'elevenses-demo.mp4')]);
   console.log('wrote elevenses-demo.mp4', fs.statSync(path.join(DIR, 'elevenses-demo.mp4')).size, 'bytes');
