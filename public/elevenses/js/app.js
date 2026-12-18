@@ -230,6 +230,13 @@ const mobileOs = () => {
   if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
   return /Android/.test(ua) ? 'android' : null;
 };
+/** Which browser an iPhone or iPad is using: they each put Share (and so Add to Home Screen) in a different place. */
+const iosBrowser = () => {
+  const ua = navigator.userAgent;
+  if (/CriOS/.test(ua)) return 'chrome';
+  if (/FxiOS|EdgiOS|OPiOS|DuckDuckGo|GSA\//.test(ua) || !/Safari\//.test(ua)) return 'other';
+  return 'safari';
+};
 const finishedCount = () => GAMES.reduce((n, g) => n + Object.values(store.all(g.id)).filter((r) => r?.done).length, 0);
 
 /** Show the first or second Home Screen reminder if one is due. Returns true if a sheet opened. */
@@ -265,6 +272,11 @@ function showNotice(os, second) {
   const steps = h('div');
   // On iPhone the Home Screen app keeps its own storage, so offer a backup to carry scores across.
   const carry = os === 'ios' && done > 0;
+  const browser = os === 'ios' ? iosBrowser() : null;
+  const shareStep = (n, tail) => step(n, 'Tap ', h('b', null, 'Share'), h('span', { class: 'notice-glyph', html: ICON.share }),
+    browser === 'chrome' ? ' in Chrome’s address bar' : browser === 'safari' ? ' in Safari' : ' in your browser',
+    ...(tail ? [', then ', h('b', null, 'Add to Home Screen')] : []),
+    h('small', null, browser === 'chrome' ? 'At the right-hand end. If you can’t see the bar, scroll up a little' : browser === 'safari' ? 'On newer iPhones, it’s under ⋯' : 'If Add to Home Screen isn’t there, open this page in Safari'));
   const fill = () => {
     const later = h('button', { class: 'btn ghost', onclick: () => sheet.close() }, 'Not now');
     if (os === 'android' && installPrompt) {
@@ -277,11 +289,11 @@ function showNotice(os, second) {
         ? carry
           ? h('ol', { class: 'notice-steps' },
               h('li', { class: 'notice-save' }, h('span', { class: 'notice-n' }, 1), h('span', null, h('b', null, 'Save your scores'), h('small', null, 'Choose “Save to Files”')), h('button', { class: 'btn primary sm', onclick: exportScores }, 'Save')),
-              step(2, 'Tap ', h('b', null, 'Share'), h('span', { class: 'notice-glyph', html: ICON.share }), ' in Safari, then ', h('b', null, 'Add to Home Screen')),
+              shareStep(2, true),
               step(3, 'Open the new icon: ', h('b', null, 'Settings → Import'), ' the file'))
           : h('ol', { class: 'notice-steps' },
-              step(1, 'Tap ', h('b', null, 'Share'), h('span', { class: 'notice-glyph', html: ICON.share }), ' in Safari', h('small', null, 'On newer iPhones, it’s under ⋯')),
-              step(2, 'Tap ', h('b', null, 'Add to Home Screen')))
+              shareStep(1, false),
+              step(2, 'Tap ', h('b', null, 'Add to Home Screen'), browser === 'chrome' ? h('small', null, 'Scroll down the list if you don’t see it') : null))
         : h('ol', { class: 'notice-steps' },
             step(1, 'Tap ', h('b', null, '⋮'), ' in Chrome'),
             step(2, 'Tap ', h('b', null, 'Add to Home screen'), ' or ', h('b', null, 'Install app'))),
