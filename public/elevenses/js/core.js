@@ -333,22 +333,28 @@ export function appUrl() {
   return SHARE_URL;
 }
 
+/** What a player sends a friend when they share the app itself (the link is added after it). */
+export const APP_PITCH = 'I’ve been playing Elevenses: eleven free British puzzles every day, from crosswords to a pub quiz. Fancy a go?';
+
+/** Share text (plus the app's link) via the phone's share sheet, or copy it. Resolves true unless the player backed out. */
 export async function share(text, { withLink = true } = {}) {
   const url = withLink ? appUrl() : null;
   const full = url ? `${text}\n${url}` : text;
   try {
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       await navigator.share({ text: full });
-      return;
+      return true;
     }
   } catch (e) {
-    if (e?.name === 'AbortError') return;
+    if (e?.name === 'AbortError') return false;
   }
   try {
     await navigator.clipboard.writeText(full);
     toast('Copied to clipboard');
+    return true;
   } catch {
     toast('Couldn’t copy that. Try again?');
+    return false;
   }
 }
 

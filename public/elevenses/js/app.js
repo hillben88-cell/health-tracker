@@ -2,10 +2,10 @@
 import {
   h, svg, store, today, addDays, longDate, dayMonth, monthName, shortDate, puzzleNo, isPlayable, EPOCH, LAST,
   modal, closeModal, modalOpen, toast, share, countdownEl, ICON, iconBtn, flush, appUrl, persistStorage, isStandalone,
-  reduceMotion, wait, fadeIn,
+  reduceMotion, wait, fadeIn, hash, seeded, APP_PITCH,
 } from './core.js';
 import { GAME_ICONS, LOGO } from './icons.js';
-import { trackOpen, trackStart, trackFinish, trackMilestones, trackShare, browserOptOut } from './track.js';
+import { trackOpen, trackStart, trackFinish, trackMilestones, trackShare, trackPrompt, browserOptOut } from './track.js';
 import mini from './games/mini.js';
 import midi from './games/midi.js';
 import inkling from './games/inkling.js';
@@ -162,12 +162,13 @@ function homeScreen() {
         h('div', { class: 'hero-progress' }, h('div', { class: 'pips' }, GAMES.map((g) => h('i', { class: rec(g, d)?.done ? 'on' : rec(g, d) ? 'half' : '', style: { '--accent': g.color } }))), h('span', null, done === GAMES.length ? 'All done for today — lovely work.' : `${done} of ${GAMES.length} played today`)),
       ),
       installTip(),
+      picksSection(d),
       h('section', { class: 'cards' }, cards),
       h('p', { class: 'home-foot' }, 'New puzzles every day at midnight. Puzzle No. ', puzzleNo(d), '.'),
     ),
     tabBar('home'),
   );
-  setTimeout(browserNotice, 900); // once the home screen has settled
+  setTimeout(() => browserNotice() || sharePrompt(), 900); // once the home screen has settled
 }
 
 /* ---------------- Install ---------------- */
@@ -198,42 +199,89 @@ async function installApp() {
 }
 
 /* ---------------- Browser notice ---------------- */
-// Shown once, on the home screen, to people playing in a phone or tablet's browser rather than
-// from the Home Screen icon. Browser-tab storage can be cleared (Safari wipes a site's data after
+// Shown on the home screen to people playing in a phone or tablet's browser rather than from the
+// Home Screen icon: once on their first visit, and once more on their third separate day in a
+// browser tab after that. Browser-tab storage can be cleared (Safari wipes a site's data after
 // about a week unused), and on iPhone it isn't shared with the Home Screen app.
 const NOTICE_KEY = 'elevenses.browserNotice';
+const NOTICE2_KEY = 'elevenses.browserNotice2';
+const TAB_DAYS_KEY = 'elevenses.browserDays'; // { d: last day counted, n: separate days since the first notice }
+const REMIND_AFTER_DAYS = 3;
+const ls = {
+  get(k) {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  },
+  set(k, v) {
+    try {
+      localStorage.setItem(k, v);
+      return true;
+    } catch {
+      return false; // can't remember it was shown, so don't risk showing it every time
+    }
+  },
+};
 let noticeRefresh = null;
 const mobileOs = () => {
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
   return /Android/.test(ua) ? 'android' : null;
 };
+const finishedCount = () => GAMES.reduce((n, g) => n + Object.values(store.all(g.id)).filter((r) => r?.done).length, 0);
+
+/** Show the first or second Home Screen reminder if one is due. Returns true if a sheet opened. */
 function browserNotice() {
   const os = mobileOs();
-  if (!os || isStandalone() || !appUrl() || parse()[0] || modalOpen()) return;
-  try {
-    if (localStorage.getItem(NOTICE_KEY)) return;
-    localStorage.setItem(NOTICE_KEY, today());
-  } catch {
-    return; // can't remember it was shown, so don't risk showing it every time
+  if (!os || isStandalone() || !appUrl() || parse()[0] || modalOpen()) return false;
+  const first = ls.get(NOTICE_KEY);
+  if (!first) {
+    if (!ls.set(NOTICE_KEY, today())) return false;
+    showNotice(os, false);
+    trackPrompt('home1');
+    return true;
   }
+  if (ls.get(NOTICE2_KEY)) return false;
+  let days = {};
+  try {
+    days = JSON.parse(ls.get(TAB_DAYS_KEY)) || {};
+  } catch {}
+  if (days.d !== today() && first !== today()) {
+    days = { d: today(), n: (days.n || 0) + 1 };
+    ls.set(TAB_DAYS_KEY, JSON.stringify(days));
+  }
+  if ((days.n || 0) < REMIND_AFTER_DAYS || !ls.set(NOTICE2_KEY, today())) return false;
+  showNotice(os, true);
+  trackPrompt('home2');
+  return true;
+}
+
+function showNotice(os, second) {
+  const done = finishedCount();
   const step = (n, ...text) => h('li', null, h('span', { class: 'notice-n' }, n), h('span', null, ...text));
   const actions = h('div', { class: 'notice-actions' });
   const steps = h('div');
+  // On iPhone the Home Screen app keeps its own storage, so offer a backup to carry scores across.
+  const carry = os === 'ios' && done > 0;
   const fill = () => {
+    const later = h('button', { class: 'btn ghost', onclick: () => sheet.close() }, 'Not now');
     if (os === 'android' && installPrompt) {
       steps.replaceChildren();
-      actions.replaceChildren(
-        h('button', { class: 'btn primary big', onclick: () => { sheet.close(); installApp(); } }, 'Install Elevenses'),
-        h('button', { class: 'btn ghost', onclick: () => sheet.close() }, 'Not now'),
-      );
+      actions.replaceChildren(h('button', { class: 'btn primary big', onclick: () => { sheet.close(); installApp(); } }, 'Install Elevenses'), later);
       return;
     }
     steps.replaceChildren(
       os === 'ios'
-        ? h('ol', { class: 'notice-steps' },
-            step(1, 'Tap ', h('b', null, 'Share'), h('span', { class: 'notice-glyph', html: ICON.share }), ' in Safari', h('small', null, 'On newer iPhones, it’s under ⋯')),
-            step(2, 'Tap ', h('b', null, 'Add to Home Screen')))
+        ? carry
+          ? h('ol', { class: 'notice-steps' },
+              h('li', { class: 'notice-save' }, h('span', { class: 'notice-n' }, 1), h('span', null, h('b', null, 'Save your scores'), h('small', null, 'Choose “Save to Files”')), h('button', { class: 'btn primary sm', onclick: exportScores }, 'Save')),
+              step(2, 'Tap ', h('b', null, 'Share'), h('span', { class: 'notice-glyph', html: ICON.share }), ' in Safari, then ', h('b', null, 'Add to Home Screen')),
+              step(3, 'Open the new icon: ', h('b', null, 'Settings → Import'), ' the file'))
+          : h('ol', { class: 'notice-steps' },
+              step(1, 'Tap ', h('b', null, 'Share'), h('span', { class: 'notice-glyph', html: ICON.share }), ' in Safari', h('small', null, 'On newer iPhones, it’s under ⋯')),
+              step(2, 'Tap ', h('b', null, 'Add to Home Screen')))
         : h('ol', { class: 'notice-steps' },
             step(1, 'Tap ', h('b', null, '⋮'), ' in Chrome'),
             step(2, 'Tap ', h('b', null, 'Add to Home screen'), ' or ', h('b', null, 'Install app'))),
@@ -241,18 +289,136 @@ function browserNotice() {
     actions.replaceChildren(h('button', { class: 'btn primary big', onclick: () => sheet.close() }, 'Got it'));
   };
   fill();
+  const title = second ? 'Still playing in your browser?' : 'Keep your streaks safe';
+  const lead = second && done
+    ? `You’ve finished ${done} puzzle${done === 1 ? '' : 's'} here, but a browser tab can wipe them. Add Elevenses to your Home Screen to keep your scores and streaks.`
+    : 'In a browser tab, your scores and streaks can be wiped. Add Elevenses to your Home Screen to keep them.';
   const sheet = modal(
     h('div', { class: 'notice' },
       h('img', { class: 'notice-icon', src: 'icons/icon-192.png', alt: '', width: 64, height: 64 }),
-      h('h2', { class: 'notice-title' }, 'Keep your streaks safe'),
-      h('p', { class: 'notice-lead' }, 'In a browser tab, your scores and streaks can be wiped. Add Elevenses to your Home Screen to keep them.'),
+      h('h2', { class: 'notice-title' }, title),
+      h('p', { class: 'notice-lead' }, lead),
       steps,
-      os === 'ios' && store.hasAny() ? h('p', { class: 'fine notice-fine' }, 'Scores already in this tab won’t move across.') : null,
       actions,
     ),
-    { label: 'Keep your streaks safe', cls: 'notice-sheet', onClose: () => (noticeRefresh = null) },
+    { label: title, cls: 'notice-sheet', onClose: () => (noticeRefresh = null) },
   );
   noticeRefresh = fill;
+}
+
+/** Save a backup file of this device's scores (Settings → Import reads it back). */
+function exportScores() {
+  const blob = new Blob([store.exportJSON()], { type: 'application/json' });
+  const file = new File([blob], `elevenses-backup-${today()}.json`, { type: 'application/json' });
+  if (navigator.canShare?.({ files: [file] })) navigator.share({ files: [file] }).catch(() => {});
+  else h('a', { href: URL.createObjectURL(blob), download: file.name }).click();
+}
+
+/* ---------------- Share prompt ---------------- */
+// Once ever: after a player's second finished puzzle of the day, ask them to pass Elevenses on.
+const SHARE_PROMPT_KEY = 'elevenses.sharePrompt';
+function sharePrompt() {
+  if (!appUrl() || modalOpen() || ls.get(SHARE_PROMPT_KEY)) return false;
+  const d = today();
+  if (GAMES.filter((g) => rec(g, d)?.done).length < 2 || !ls.set(SHARE_PROMPT_KEY, d)) return false;
+  trackPrompt('share');
+  const sheet = modal(
+    h('div', { class: 'notice share-prompt' },
+      h('img', { class: 'notice-icon', src: 'icons/icon-192.png', alt: '', width: 64, height: 64 }),
+      h('h2', { class: 'notice-title' }, 'Enjoying Elevenses?'),
+      h('p', { class: 'notice-lead' }, 'Two puzzles down today. If you know someone who’d enjoy a daily puzzle, send them Elevenses. It’s free, and there’s nothing to sign up for.'),
+      h('div', { class: 'notice-actions' },
+        h('button', {
+          class: 'btn primary big',
+          html: ICON.share + '<span>Share Elevenses</span>',
+          onclick: async () => {
+            trackPrompt('shareTap');
+            if (await share(APP_PITCH)) {
+              sheet.close();
+              toast('Thank you for sharing!');
+            }
+          },
+        }),
+        h('button', { class: 'btn ghost', onclick: () => sheet.close() }, 'Not now')),
+    ),
+    { label: 'Enjoying Elevenses?', cls: 'notice-sheet' },
+  );
+  return true;
+}
+
+/* ---------------- Today's picks ---------------- */
+// Three games to try, chosen once a day for each player from what they have and haven't played.
+const PICKS_KEY = 'elevenses.picks';
+const PICK_TAP = 'elevenses.pickTap';
+const MINUTES = { mini: 2, midi: 6, inkling: 3, spokes: 10, quartets: 4, ramble: 5, quiz: 10, conundrum: 3, crossings: 6, rebus: 6, iconic: 5 };
+const SHORT = { mini: 'Mini', midi: 'Midi' };
+const KIND = { mini: 'Crossword', midi: 'Crossword', inkling: 'Word game', spokes: 'Word game', quartets: 'Groups', ramble: 'Word search', quiz: 'Quiz', conundrum: 'Anagrams', crossings: 'Word grid', rebus: 'Picture puzzle', iconic: 'Emoji puzzle' };
+
+function todaysPicks(d) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PICKS_KEY));
+    if (saved?.d === d && Array.isArray(saved.p)) {
+      const p = saved.p.filter(([id]) => byId[id]);
+      if (p.length) return p;
+    }
+  } catch {}
+  const open = GAMES.filter((g) => !rec(g, d)?.done);
+  if (open.length < 4) return []; // nearly everything's done already
+  const hist = new Map(GAMES.map((g) => {
+    const days = Object.entries(store.all(g.id)).filter(([day]) => day < d);
+    return [g.id, { n: days.filter(([, r]) => r?.done).length, last: days.map(([day]) => day).sort().pop() || null }];
+  }));
+  const rnd = seeded(hash('picks' + d));
+  const mix = (list) => list.map((g) => [rnd(), g]).sort((a, b) => a[0] - b[0]).map(([, g]) => g);
+  const picks = [];
+  const add = (g, why) => picks.length < 3 && !picks.some(([id]) => id === g.id) && picks.push([g.id, why]);
+  const played = [...hist.values()].some((x) => x.last);
+  if (played) {
+    const fav = open.filter((g) => hist.get(g.id).n >= 3).sort((a, b) => hist.get(b.id).n - hist.get(a.id).n)[0];
+    if (fav) add(fav, 'Your favourite');
+    mix(open.filter((g) => !hist.get(g.id).last)).forEach((g) => add(g, 'New to you'));
+    mix(open.filter((g) => hist.get(g.id).last < addDays(d, -7))).forEach((g) => add(g, 'Been a while'));
+    mix(open.filter((g) => MINUTES[g.id] <= 3)).forEach((g) => add(g, 'Quick one'));
+    mix(open).forEach((g) => add(g, 'Mix it up'));
+  } else {
+    // New here: one quick game and two of a different kind, described by what they are.
+    mix(open.filter((g) => MINUTES[g.id] <= 3)).slice(0, 1).forEach((g) => add(g, KIND[g.id]));
+    mix(open).forEach((g) => !picks.some(([id]) => KIND[id] === KIND[g.id]) && add(g, KIND[g.id]));
+  }
+  try {
+    localStorage.setItem(PICKS_KEY, JSON.stringify({ d, p: picks }));
+  } catch {}
+  return picks;
+}
+
+function picksSection(d) {
+  const picks = todaysPicks(d).map(([id, why]) => [byId[id], why]);
+  if (!picks.length) return null;
+  const done = picks.filter(([g]) => rec(g, d)?.done).length;
+  return h('section', { class: 'picks', 'aria-labelledby': 'picks-title' },
+    h('div', { class: 'picks-head' },
+      h('h2', { class: 'picks-title', id: 'picks-title' }, 'Today’s picks'),
+      h('span', { class: 'picks-count' }, done ? `${done} of ${picks.length} done` : 'Chosen for you')),
+    h('div', { class: 'picks-row' }, picks.map(([g, why]) => {
+      const finished = rec(g, d)?.done;
+      return h('a', {
+        class: `pick game-${g.id}${finished ? ' done' : ''}`,
+        href: hashFor(`play/${g.id}/${d}`),
+        style: { '--accent': g.color, '--tint': g.tint },
+        'aria-label': `${g.name}: ${finished ? 'done' : `${why}, about ${MINUTES[g.id]} minutes`}`,
+        onclick: () => {
+          try {
+            sessionStorage.setItem(PICK_TAP, g.id);
+          } catch {}
+        },
+      },
+        h('div', { class: 'pick-top' },
+          h('div', { class: 'card-icon pick-icon', html: GAME_ICONS[g.id] }),
+          finished ? h('span', { class: 'pick-tick', html: ICON.check }) : null),
+        h('div', { class: 'pick-name' }, SHORT[g.id] || g.name),
+        h('div', { class: 'pick-why' }, finished ? 'Done' : why),
+        h('div', { class: 'pick-time' }, `About ${MINUTES[g.id]} min`));
+    })));
 }
 
 /** A one-off nudge for computers that can install Elevenses (phones and tablets get the notice above). */
@@ -337,7 +503,7 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
     ),
     isToday ? h('p', { class: 'result-next' }, 'Next puzzle in ', countdownEl()) : null,
   );
-  modal(body, { cls: 'result-sheet' });
+  modal(body, { cls: 'result-sheet', onClose: () => setTimeout(sharePrompt, 450) });
 }
 
 function playScreen(g, date, pending) {
@@ -377,6 +543,12 @@ function playScreen(g, date, pending) {
     // Levels reached so far (e.g. Spokes ranks) and, once finished, the result summary: each is counted once.
     const keysOf = (r) => (r ? [...(g.milestones?.(r) || []), ...(r.done && g.outcome ? g.outcome(r) : [])] : []);
     const reached = new Set(keysOf(rec(g, date)));
+    // Opened from the home screen's "Today's picks"? Counted once, with the puzzle's start.
+    let fromPick = false;
+    try {
+      fromPick = sessionStorage.getItem(PICK_TAP) === g.id;
+      sessionStorage.removeItem(PICK_TAP);
+    } catch {}
     const ctx = {
       root: body,
       date,
@@ -392,6 +564,7 @@ function playScreen(g, date, pending) {
         if (fresh) trackStart(g.id, ctx.isToday, { yesterday: !!rec(g, addDays(date, -1)) });
         if (ctx.isToday) {
           const now = keysOf(r).filter((k) => !reached.has(k));
+          if (fresh && fromPick) now.push('pick');
           now.forEach((k) => reached.add(k));
           if (now.length) trackMilestones(g.id, now);
         }
@@ -563,7 +736,7 @@ function settingsModal() {
             'div',
             { class: 'setting share-app' },
             h('div', null, h('strong', null, 'Share Elevenses with friends'), h('small', null, 'Send them the link. Everyone gets their own stats, saved on their own phone.')),
-            h('button', { class: 'btn primary sm', onclick: () => share('Fancy a puzzle? Elevenses has eleven daily British puzzles: two crosswords, Inkling, Spokes, Quartets, Ramble, a Pub Quiz, Conundrum, Crossings, Rebus and Iconic.'), html: ICON.share + '<span>Share the link</span>' }),
+            h('button', { class: 'btn primary sm', onclick: () => share(APP_PITCH), html: ICON.share + '<span>Share the link</span>' }),
           )
         : null,
       h('div', { class: 'setting' }, h('strong', null, 'Appearance'), seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])),
@@ -580,7 +753,7 @@ function settingsModal() {
         h(
           'div',
           { class: 'row-btns' },
-          h('button', { class: 'btn ghost sm', onclick: () => { const blob = new Blob([store.exportJSON()], { type: 'application/json' }); const file = new File([blob], `elevenses-backup-${today()}.json`, { type: 'application/json' }); if (navigator.canShare?.({ files: [file] })) navigator.share({ files: [file] }).catch(() => {}); else { const a = h('a', { href: URL.createObjectURL(blob), download: file.name }); a.click(); } } }, 'Export'),
+          h('button', { class: 'btn ghost sm', onclick: exportScores }, 'Export'),
           h('button', { class: 'btn ghost sm', onclick: () => fileInput.click() }, 'Import'),
           fileInput,
         ),
