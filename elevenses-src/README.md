@@ -235,3 +235,13 @@ Word lists derive from [SCOWL](http://wordlist.aspell.net/) (© Kevin Atkinson,
 permissive licence; see `lexicon/SCOWL-COPYRIGHT.txt`), with word frequencies from
 [wordfreq](https://github.com/rspeer/wordfreq). All clues, categories and themes are
 original to this project.
+
+Draft social media posts live in `elevenses-src/social/`. `capture.cjs` screenshots each
+game from a week-old puzzle (never today's), `tiles.cjs` draws the 1080×1350 posts into
+`tiles/`, and `grid.cjs` previews them as a profile grid. `video.cjs` draws the 28-second
+pinned demo video (`elevenses-demo.mp4`, 1080×1920) frame by frame from a timeline, with
+`elevenses-demo-cover.png` as its thumbnail; it needs ffmpeg and the screenshots from
+`capture.cjs`. Run `python3 soundtrack.py` (needs numpy and scipy) first: it synthesises the
+video's original music and sound effects, timed to the same moments, into `soundtrack.wav`,
+which `video.cjs` adds to the video. No samples or licensed music are used. All of these need
+the app served at localhost:8790.
