@@ -13,6 +13,7 @@ import { genConundrum } from './gen-conundrum.mjs';
 import { genCrossings } from './gen-crossings.mjs';
 import { genRebus } from './gen-rebus.mjs';
 import { genIconic } from './gen-iconic.mjs';
+import { stamp } from './stamp-sw.mjs';
 
 const N = dayCount();
 const only = process.argv[2];
@@ -110,3 +111,6 @@ if (only === 'clues') {
   console.log(`  clues: ${used.size} words, ${(writeJSON('clues.json', clues) / 1024).toFixed(0)} KB`);
 }
 console.log('Done.');
+
+// Phones download only what changed: fingerprint the files the build just wrote.
+stamp();

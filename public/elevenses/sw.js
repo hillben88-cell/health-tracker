@@ -1,7 +1,109 @@
-// Elevenses service worker: offline app shell + cached puzzle data.
-const VERSION = 'elevenses-v24';
+// Elevenses service worker: the app opens from the phone's saved copy, offline or not.
+//
+// Every file is served from this cache, so opening the app costs the server nothing but the browser's
+// own check of this file. When a new version is published, this file changes (FILES below lists every
+// file's fingerprint), the phone installs it and downloads only the files that changed.
+//
+// FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
+// in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
+// FILES:START
+const VERSION = 'elevenses-ef291e14d887';
+const FILES = {
+  'css/app.css': '05ddfb1a1821',
+  'data/clues-mini.json': 'ab94462bdf27',
+  'data/clues.json': 'e58f1ab094b8',
+  'data/conundrum/2026.json': '045e86dec8f7',
+  'data/conundrum/2027.json': 'ff8d1bfded9f',
+  'data/conundrum/2028.json': '9735092a0336',
+  'data/conundrum/2029.json': '5bc7700006b5',
+  'data/conundrum/2030.json': 'a5948831f0d9',
+  'data/crossings/2026.json': '16510bd5212a',
+  'data/crossings/2027.json': '4d554ed66ca7',
+  'data/crossings/2028.json': '8e8bd25468c4',
+  'data/crossings/2029.json': 'ea1f2b978fe5',
+  'data/crossings/2030.json': '75f54efe3cbb',
+  'data/iconic/2026.json': '4f2d40a8d2be',
+  'data/iconic/2027.json': 'acca5b2c6fe7',
+  'data/iconic/2028.json': '7f36a6667a59',
+  'data/iconic/2029.json': 'a5b0e7ec5ff3',
+  'data/iconic/2030.json': 'f80d06bc0a8d',
+  'data/iconic/bank.json': '0129f136fdc0',
+  'data/inkling/2026.json': 'd857500d133a',
+  'data/inkling/2027.json': 'fb005c399bb4',
+  'data/inkling/2028.json': 'bc86d3aa91e7',
+  'data/inkling/2029.json': '310efab81e68',
+  'data/inkling/2030.json': '1ea56865aa87',
+  'data/midi/2026.json': '9ee72854f5c6',
+  'data/midi/2027.json': '64b0e333c3cf',
+  'data/midi/2028.json': '1a8f67778949',
+  'data/midi/2029.json': '802bdb4c9e43',
+  'data/midi/2030.json': '5b4b2f785b92',
+  'data/mini/2026.json': '7a6ac8b2d0aa',
+  'data/mini/2027.json': 'd9872648b111',
+  'data/mini/2028.json': '7efb555f3de1',
+  'data/mini/2029.json': '193a2ed4d694',
+  'data/mini/2030.json': 'ef4f81564c25',
+  'data/quartets/2026.json': '71f9060ab09a',
+  'data/quartets/2027.json': 'ef079c5f783c',
+  'data/quartets/2028.json': '072ecf8f1bcb',
+  'data/quartets/2029.json': 'cf0ed22ccf2e',
+  'data/quartets/2030.json': '4a145e70626d',
+  'data/quiz/2026.json': 'f32fa7f1d421',
+  'data/quiz/2027.json': '20f1abb39811',
+  'data/quiz/2028.json': '7274d9e2dced',
+  'data/quiz/2029.json': '92850dbd7bdb',
+  'data/quiz/2030.json': 'd57efcab3f65',
+  'data/quiz/bank.json': 'c6d6a79250a7',
+  'data/ramble/2026.json': 'd14bc736e1ae',
+  'data/ramble/2027.json': 'fadedca622d6',
+  'data/ramble/2028.json': '762fc60ebb88',
+  'data/ramble/2029.json': '8122e09b95d4',
+  'data/ramble/2030.json': '54abfbff2606',
+  'data/rebus/2026.json': 'bbad0e09e050',
+  'data/rebus/2027.json': 'dcb9b9df79f9',
+  'data/rebus/2028.json': 'c56354a01eb3',
+  'data/rebus/2029.json': '9579eb562e5b',
+  'data/rebus/2030.json': '8820e06652e4',
+  'data/rebus/bank.json': 'effee74ee140',
+  'data/spokes/2026.json': '74ca231f1346',
+  'data/spokes/2027.json': 'e7f7f2f9868f',
+  'data/spokes/2028.json': 'e7467cf76387',
+  'data/spokes/2029.json': '091bc317900a',
+  'data/spokes/2030.json': 'b1c229453fdf',
+  'data/words.txt': 'cc02d62f1d03',
+  'data/words5.txt': '90176f6c5897',
+  'icons/icon-180.png': 'eb293e00ae4d',
+  'icons/icon-192.png': 'aef79526f0dd',
+  'icons/icon-512.png': 'fa9669107cbd',
+  'icons/icon-maskable-512.png': 'c88ce6d8b039',
+  'icons/icon.svg': '65848743bdc4',
+  'index.html': 'b2a07b62aab5',
+  'js/app.js': 'e64d4984a0db',
+  'js/core.js': '27415b21a7de',
+  'js/games/anagram.js': 'e6669500b59d',
+  'js/games/conundrum.js': 'd700ffe5ad44',
+  'js/games/crossings.js': 'bf840d2006ad',
+  'js/games/crossword.js': '2d36f83db6c3',
+  'js/games/iconic.js': '7e34fca98117',
+  'js/games/inkling.js': 'dcb9269331d8',
+  'js/games/midi.js': 'd8f42096d7ff',
+  'js/games/mini.js': '165224d66fd7',
+  'js/games/picture-play.js': 'f731802cfc98',
+  'js/games/quartets.js': '217a51c679e2',
+  'js/games/quiz.js': '5946ebfa5484',
+  'js/games/ramble.js': '9cea5b9cb45d',
+  'js/games/rebus-scene.js': 'ef8fcc03a82b',
+  'js/games/rebus.js': '48ead551d8de',
+  'js/games/spokes.js': '89907721009e',
+  'js/icons.js': 'a2c72c4fe7ce',
+  'js/track.js': '93f987f83085',
+  'manifest.webmanifest': 'e5ab47176050',
+  'og-image.png': '404fda463a0e',
+};
+// FILES:END
+
+// Saved on install, so the whole app works offline straight away.
 const SHELL = [
-  './',
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
@@ -33,18 +135,48 @@ const SHELL = [
   'data/rebus/bank.json',
   'data/iconic/bank.json',
   'data/words5.txt',
+  'data/words.txt',
 ];
+const GAMES = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings', 'rebus', 'iconic'];
+const BASE = new URL('./', self.location).pathname; // /elevenses/
+const MANIFEST_KEY = '__files__'; // the FILES a cache was filled from
+const rel = (url) => new URL(url, self.location).pathname.slice(BASE.length) || 'index.html';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     (async () => {
       const cache = await caches.open(VERSION);
-      // 'reload' skips the browser's own cache, so a new version never installs old files.
-      await cache.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
-      // Warm this year's puzzles so the app works offline straight away.
+      // The version this phone has now, if any: files that haven't changed are copied, not downloaded.
+      let old = null;
+      let had = {};
+      for (const k of await caches.keys()) {
+        if (k === VERSION || !k.startsWith('elevenses-')) continue;
+        const c = await caches.open(k);
+        const m = await c.match(MANIFEST_KEY);
+        if (m || !old) {
+          old = c; // prefer a complete earlier version (one with its list of files)
+          had = m ? await m.json().catch(() => ({})) : {};
+        }
+      }
       const y = new Date().getFullYear();
-      const extra = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings', 'rebus', 'iconic'].map((g) => `data/${g}/${y}.json`).concat('data/words.txt');
-      await Promise.all(extra.map((u) => cache.add(u).catch(() => {})));
+      const core = [...SHELL, ...GAMES.map((g) => `data/${g}/${y}.json`)];
+      const kept = old ? (await old.keys()).map((r) => rel(r.url)).filter((p) => p in FILES) : [];
+      const todo = [...new Set([...core, ...kept])];
+      await Promise.all(
+        todo.map(async (p) => {
+          if (old && had[p] && had[p] === FILES[p]) {
+            const same = await old.match(p);
+            if (same) return cache.put(p, same);
+          }
+          if (!core.includes(p)) return; // changed, and not needed offline: fetched when next used
+          // A new version skips the browser's own cache, so it never installs an old file. The very first
+          // install can use it: the page has just loaded these files.
+          const res = await fetch(new Request(p, { cache: old ? 'reload' : 'default' })).catch(() => null);
+          if (res?.ok) return cache.put(p, res);
+          if (SHELL.includes(p)) throw new Error(`Couldn’t save ${p}`); // keep the old version instead
+        }),
+      );
+      await cache.put(MANIFEST_KEY, new Response(JSON.stringify(FILES), { headers: { 'Content-Type': 'application/json' } }));
       self.skipWaiting();
     })(),
   );
@@ -53,49 +185,31 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+      for (const k of await caches.keys()) if (k !== VERSION && k.startsWith('elevenses-')) await caches.delete(k);
       await self.clients.claim();
     })(),
   );
 });
 
-// The app's own files (page, scripts, styles) come from the network whenever there is one, so an
-// update shows up the next time the app opens; the saved copy is only used offline or on a very slow
-// connection. Puzzle data is served from the cache straight away and refreshed in the background.
-const APP_FILE = /(?:\/|\.html|\.js|\.css|\.webmanifest)$/;
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  const appFile = e.request.mode === 'navigate' || APP_FILE.test(url.pathname);
-  e.respondWith(appFile ? networkFirst(e) : cacheFirst(e));
+  if (!VERSION.startsWith('elevenses-') || VERSION === 'elevenses-unstamped') return; // not stamped: leave it all to the network
+  if (e.request.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
+  const path = rel(url);
+  if (e.request.mode === 'navigate' && path !== 'index.html') return; // only the app's own page
+  if (!(path in FILES) && path !== 'index.html') return; // not one of ours: straight to the network
+  e.respondWith(fromCache(e, path));
 });
 
-async function networkFirst(e) {
+async function fromCache(e, path) {
   const cache = await caches.open(VERSION);
+  const saved = await cache.match(path);
+  if (saved) return saved;
   try {
-    const fresh = e.request.mode === 'navigate' ? fetch(e.request) : fetch(e.request, { cache: 'no-cache' });
-    const res = await Promise.race([fresh, new Promise((_, no) => setTimeout(() => no(new Error('slow')), 4000))]);
-    if (res.ok) {
-      e.waitUntil(cache.put(e.request, res.clone()));
-      return res;
-    }
-  } catch {}
-  const saved = (await cache.match(e.request, { ignoreSearch: true })) || (e.request.mode === 'navigate' ? await cache.match('index.html') : null);
-  return saved || Response.error();
-}
-
-async function cacheFirst(e) {
-  const cache = await caches.open(VERSION);
-  const cached = await cache.match(e.request, { ignoreSearch: true });
-  const network = fetch(e.request)
-    .then((res) => {
-      if (res.ok) cache.put(e.request, res.clone());
-      return res;
-    })
-    .catch(() => null);
-  if (cached) {
-    e.waitUntil(network);
-    return cached;
+    const res = await fetch(e.request);
+    if (res.ok) e.waitUntil(cache.put(path, res.clone()));
+    return res;
+  } catch {
+    return Response.error();
   }
-  return (await network) || Response.error();
 }
