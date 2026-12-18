@@ -1001,12 +1001,11 @@ function render(data) {
   // Countries (all time)
   const cc = byPrefix([tot], 'c:');
   const totalPlayers = Object.values(cc).reduce((a, b) => a + b, 0);
-  let countries = Object.entries(cc).map(([code, value]) => ({ name: code === 'XX' ? 'Unknown' : regions?.of(code) || code, value })).sort((a, b) => b.value - a.value);
-  if (countries.length > 8) {
-    const rest = countries.slice(7).reduce((a, c) => a + c.value, 0);
-    countries = [...countries.slice(0, 7), { name: `${countries.length - 7} other countries`, value: rest }];
-  }
-  $('countryNote').textContent = tot.since ? `Everyone counted since ${shortDate(tot.since)}` : 'Everyone counted so far';
+  // Every country gets its own bar: most players first, ties alphabetical, "Unknown" last.
+  const countries = Object.entries(cc).map(([code, value]) => ({ code, name: code === 'XX' ? 'Unknown' : regions?.of(code) || code, value }))
+    .sort((a, b) => (a.code === 'XX') - (b.code === 'XX') || b.value - a.value || a.name.localeCompare(b.name));
+  const known = countries.filter((c) => c.code !== 'XX').length;
+  $('countryNote').textContent = `${tot.since ? `Everyone counted since ${shortDate(tot.since)}` : 'Everyone counted so far'}${known ? ` · ${known} ${known === 1 ? 'country' : 'countries'}` : ''}`;
   $('countries').replaceChildren(hbars(countries, totalPlayers));
 
   // Devices (share of daily players in range)
