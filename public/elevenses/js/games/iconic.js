@@ -20,6 +20,7 @@ export default {
   perfectLabel: 'All eight, no hints',
   perfect: (r) => r.score === COUNT && !r.hintsUsed,
   milestones,
+  outcome: (r) => [`s${r.score || 0}`],
 
   async load(date) {
     const [[t, ids], bank] = await Promise.all([dayData('iconic', date), fetchJSON('data/iconic/bank.json')]);

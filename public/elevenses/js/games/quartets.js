@@ -20,6 +20,7 @@ export default {
   tint: 'var(--quartets-tint)',
   perfectLabel: 'No mistakes, no hints',
   perfect: (r) => r.win && r.mistakes === 0 && !r.hints,
+  outcome: (r) => [r.win ? `m${Math.min(3, r.mistakes || 0)}` : 'x', ...(r.hints ? ['hint'] : [])],
 
   load: (date) => dayData('quartets', date),
 

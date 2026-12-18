@@ -42,6 +42,8 @@ export default {
   tint: 'var(--quiz-tint)',
   perfectLabel: '90% or more',
   perfect: (r) => pctOf(r) >= 0.9,
+  milestones: (r) => (r?.v === VERSION ? r.q.flatMap((x, i) => (x.done ? [`q${i + 1}s${x.score}`, ...(x.fifty != null ? [`q${i + 1}f`] : [])] : [])) : []),
+  outcome: (r) => (r.v === VERSION ? [`t${dayTotal(r)}`] : []),
 
   async load(date) {
     const [day, bank] = await Promise.all([dayData('quiz', date), fetchJSON('data/quiz/bank.json')]);

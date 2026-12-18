@@ -20,6 +20,7 @@ export default {
   tint: 'var(--ramble-tint)',
   perfectLabel: 'No hints used',
   perfect: (r) => r.win && !r.hintsUsed,
+  outcome: (r) => [`h${Math.min(3, r.hintsUsed || 0)}`],
 
   async load(date) {
     const [p, words] = await Promise.all([dayData('ramble', date), wordSet('words.txt')]);

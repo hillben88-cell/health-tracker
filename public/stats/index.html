@@ -22,7 +22,7 @@
       --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
       --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.05);
       --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
-      --started: #1757ac; --finished: #6aabf1;
+      --started: #2266c2; --finished: #5d9fea;
       --critical: #eb6263;
     }
   }
@@ -31,7 +31,7 @@
     --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
     --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.05);
     --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
-    --started: #1757ac; --finished: #6aabf1;
+    --started: #2266c2; --finished: #5d9fea;
     --critical: #eb6263;
   }
   * { box-sizing: border-box; }
@@ -65,6 +65,47 @@
 
   #dash { transition: opacity .2s; }
   #dash.busy { opacity: .45; pointer-events: none; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--grid); margin: 0 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { background: none; border: 0; padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* Games tab */
+  .jump { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px 14px; padding: 0 16px 2px; scrollbar-width: none; }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a { flex: none; font-size: 13px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; }
+  .gcard { scroll-margin-top: 12px; }
+  .gcard > h2 { font-size: 18px; }
+  .gcard > .note { margin-bottom: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .kpi { background: var(--wash); border-radius: 10px; padding: 9px 11px; }
+  .kpi .k { font-size: 12px; color: var(--ink-2); }
+  .kpi .v { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .kpi .s { font-size: 11.5px; color: var(--ink-2); line-height: 1.3; }
+  .blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px 32px; }
+  .blk h3 { font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+  .blk .blk-note { font-size: 12.5px; color: var(--ink-2); margin: 0 0 8px; }
+  .blk .blk-note b { color: var(--ink); font-weight: 650; }
+  .blk .empty { padding: 6px 0; font-size: 13px; }
+  .blk .hbars { gap: 5px; }
+  .dist .hrow { grid-template-columns: minmax(86px, 43%) 1fr 4ch; font-size: 13.5px; }
+  .dist .hname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dist .htrack { height: 12px; }
+  .qtable td, .qtable th { padding: 6px 4px; }
+  .full { grid-column: 1 / -1; }
+
+  /* Insights */
+  .insights h3 { font-size: 15px; margin: 18px 0 6px; }
+  .insights h3:first-child { margin-top: 0; }
+  .insights ul { margin: 0; padding-left: 20px; }
+  .insights li { margin: 5px 0; line-height: 1.5; }
+  .insights li b { font-weight: 650; }
+  .insights .early { color: var(--ink-2); font-size: 13px; }
+  .copyrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--grid); }
+  .copyrow p { margin: 0; font-size: 13px; color: var(--ink-2); flex: 1 1 220px; }
 
   /* Stat tiles */
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -109,6 +150,8 @@
   .funnel .hrow { grid-template-columns: minmax(104px, 34%) 1fr 4ch; }
   .funnel .htrack { background: var(--wash); border-radius: 4px; overflow: hidden; }
   .funnel .hbar { border-radius: 0 4px 4px 0; }
+  .rate .htrack { background: var(--wash); border-radius: 4px; overflow: hidden; }
+  .rate .hbar { border-radius: 0 4px 4px 0; }
   .funnel .key .hname { font-weight: 650; }
   .funnel .sep { height: 1px; background: var(--grid); margin: 6px 0; }
 
@@ -155,7 +198,8 @@
     td.game { min-width: 100px; }
   }
   @media (max-width: 360px) {
-    .seg button { padding: 6px 9px; font-size: 13px; }
+    .seg { display: flex; width: 100%; }
+    .seg button { flex: 1 1 auto; padding: 6px 4px; font-size: 13px; }
     th, td { padding-left: 3px; padding-right: 3px; }
   }
 
@@ -192,6 +236,11 @@
   <p class="msg" id="setupMsg" hidden></p>
 
   <section id="dash" hidden>
+    <nav class="tabs" role="tablist" aria-label="Views" id="tabs">
+      <button type="button" role="tab" data-tab="overview" aria-controls="panel-overview">Overview</button>
+      <button type="button" role="tab" data-tab="games" aria-controls="panel-games">Games</button>
+      <button type="button" role="tab" data-tab="insights" aria-controls="panel-insights">Insights</button>
+    </nav>
     <div class="filters">
       <div class="seg" role="group" aria-label="Date range" id="range">
         <button type="button" data-days="1">Today</button>
@@ -203,6 +252,7 @@
       <button class="link" type="button" id="signout">Sign out</button>
     </div>
 
+    <div role="tabpanel" id="panel-overview" data-panel="overview">
     <div class="tiles" id="tiles"></div>
 
     <section class="card" id="activeCard">
@@ -216,19 +266,6 @@
       <p class="note">Today’s puzzles played on their own day. Spokes counts as finished at the top rank. “Old puzzles” are archive games started.</p>
       <div class="legend" style="margin: -6px 0 10px"><span><i style="background:var(--started)"></i>Started</span><span><i style="background:var(--finished)"></i>Finished</span></div>
       <div class="tscroll"><table id="games"></table></div>
-    </section>
-
-    <section class="card">
-      <h2>Spokes ranks</h2>
-      <p class="note" id="spokesNote"></p>
-      <div id="spokes"></div>
-    </section>
-
-    <section class="card">
-      <h2>Rebus and Iconic: help used</h2>
-      <p class="note" id="helpNote"></p>
-      <div class="legend" style="margin: -6px 0 14px"><span><i style="background:var(--finished)"></i>Solved without help</span><span><i style="background:var(--started)"></i>Solved after a Letter</span><span><i style="background:var(--s2)"></i>Gave up</span></div>
-      <div class="help-grid" id="help"></div>
     </section>
 
     <div class="grid2">
@@ -254,8 +291,26 @@
       <summary>Daily figures</summary>
       <div class="tscroll"><table id="daily"></table></div>
     </details>
+    </div>
 
-    <p class="foot">Counts are anonymous. The app sends events like “a Quartets puzzle was finished” and, once a day, the country and kind of device. Each is added to a daily total; no names, IDs, scores or IP addresses are stored. Players can switch this off in Settings. Someone who uses both the Home Screen app and a browser tab counts twice, because the two keep separate storage. Players who’d played before counting began are counted as new the first time they open the updated app.</p>
+    <div role="tabpanel" id="panel-games" data-panel="games" hidden>
+      <nav class="jump" id="jump" aria-label="Jump to a game"></nav>
+      <div id="gameCards"></div>
+    </div>
+
+    <div role="tabpanel" id="panel-insights" data-panel="insights" hidden>
+      <section class="card insights">
+        <h2>What the numbers say</h2>
+        <p class="note" id="insightsNote"></p>
+        <div id="insights"></div>
+        <div class="copyrow">
+          <p>For a deeper written review, copy these figures and paste them into a chat with Claude.</p>
+          <button class="primary" type="button" id="copySummary">Copy figures</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="foot">Counts are anonymous. The app sends events like “a Quartets puzzle was finished with one mistake” and, once a day, the country and kind of device. Results are sent in bands (such as “1–2 minutes”) and each is added to a separate daily total; no names, IDs, words, answers or IP addresses are stored. Players can switch this off in Settings. Someone who uses both the Home Screen app and a browser tab counts twice, because the two keep separate storage. Players who’d played before counting began are counted as new the first time they open the updated app.</p>
   </section>
 </main>
 <div class="tip" id="tip" role="tooltip" hidden></div>
@@ -271,6 +326,8 @@ const $ = (id) => document.getElementById(id);
 const regions = (() => { try { return new Intl.DisplayNames(['en-GB'], { type: 'region' }); } catch { return null; } })();
 const fmt = (n) => Math.round(n).toLocaleString('en-GB');
 const pct = (a, b) => (b > 0 ? Math.min(100, Math.round((a / b) * 100)) : 0);
+/** A percentage label that shows “<1%” rather than “0%” when something did happen. */
+const pctLabel = (a, b) => (a > 0 && pct(a, b) === 0 ? '<1%' : pct(a, b) + '%');
 const num = (v) => +v || 0;
 
 let key = null;
@@ -408,6 +465,455 @@ function shareBar(title, parts, unit) {
   return box;
 }
 
+/* ---------- Per-game figures ---------- */
+const ORDER = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings', 'rebus', 'iconic'];
+const MIN = 20; // plays in the period before a game's figures are compared or judged
+const TIME_BANDS = {
+  mini: ['Under 30 sec', '30 sec–1 min', '1–2 min', '2–3 min', '3–5 min', '5–10 min', '10 min+'],
+  midi: ['Under 1 min', '1–2 min', '2–4 min', '4–6 min', '6–10 min', '10–20 min', '20 min+'],
+  conundrum: ['Under 1 min', '1–2 min', '2–3 min', '3–5 min', '5–10 min', '10 min+'],
+  rebus: ['Under 2 min', '2–4 min', '4–6 min', '6–10 min', '10–15 min', '15–20 min', '20 min+'],
+};
+const P = (x) => (x == null ? '–' : Math.round(x * 100) + '%');
+/** On the Today view each player counts once, so “player-days” would read oddly. */
+const pdWord = () => (range === 1 ? 'players' : 'player-days');
+const reachText = (x) => (range === 1 ? `by ${P(x)} of players` : `on ${P(x)} of player-days`);
+const rate = (a, b) => (b > 0 ? Math.min(1, a / b) : null);
+const total = (arr) => arr.reduce((a, b) => a + b, 0);
+const series = (m, pre, from, to) => Array.from({ length: to - from + 1 }, (_, i) => m[pre + (from + i)] || 0);
+const meanOf = (counts, start = 0) => { const n = total(counts); return n ? counts.reduce((a, c, i) => a + c * (start + i), 0) / n : null; };
+const fixed = (x, d = 1) => (x == null ? '–' : x.toFixed(d));
+const ord = (n) => { const r = Math.round(n), v = r % 100; return r + (['th', 'st', 'nd', 'rd'][(v - 20) % 10] || ['th', 'st', 'nd', 'rd'][v] || 'th'); };
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+/** Index of the band holding the middle result. */
+function middleIndex(counts) {
+  const n = total(counts);
+  if (!n) return -1;
+  let c = 0;
+  for (let i = 0; i < counts.length; i++) if ((c += counts[i]) >= n / 2) return i;
+  return -1;
+}
+/** 'Some **bold** text' as nodes */
+const rich = (text) => String(text).split('**').map((t, i) => (i % 2 ? el('b', {}, t) : t));
+const periodText = () => (range === 1 ? 'Today’s puzzles' : `Puzzles played on their own day, ${span()}`);
+
+function gameMetrics(rows, data) {
+  const playerDays = sum(rows, 'dau');
+  const pre = (k) => byPrefix(rows, k);
+  const s = pre('s:'), f = pre('f:'), p = pre('p:'), xs = pre('xs:'), o1 = pre('o1:'), ps = pre('ps:'), pc = pre('pc:'), ry = pre('ry:'), sh = pre('sh:');
+  const firsts = total(Object.values(o1));
+  return (data.games || ORDER).map((g, i) => ({
+    g, name: NAMES[g] || g, listPos: i + 1,
+    s: s[g] || 0, f: f[g] || 0, p: p[g] || 0, xs: xs[g] || 0, sh: sh[g] || 0, o1: o1[g] || 0, pc: pc[g] || 0, ry: ry[g] || 0, firsts,
+    finishRate: rate(f[g] || 0, s[g] || 0),
+    firstShare: rate(o1[g] || 0, firsts),
+    avgOrder: pc[g] ? (ps[g] || 0) / pc[g] : null,
+    backAgain: rate(ry[g] || 0, pc[g] || 0),
+    shareRate: rate(sh[g] || 0, f[g] || 0),
+    reach: rate(s[g] || 0, playerDays),
+    m: byPrefix(rows, `m:${g}:`),
+  }));
+}
+
+/* ---------- Games tab ---------- */
+function block(title, note, ...body) {
+  return el('div', { class: 'blk' }, el('h3', {}, title), note ? el('p', { class: 'blk-note' }, ...rich(note)) : null, ...body);
+}
+/** Share of results in each band: label, bar scaled to the biggest band, percentage. */
+function distRows(labels, counts, unit = 'puzzles') {
+  const n = total(counts);
+  if (!n) return el('p', { class: 'empty' }, 'Nothing counted yet.');
+  const max = Math.max(...counts);
+  return el('div', { class: 'hbars dist' }, labels.map((label, i) => withTip(
+    el('div', { class: 'hrow', 'aria-label': `${label}: ${pct(counts[i], n)}%` },
+      el('span', { class: 'hname' }, label),
+      el('span', { class: 'htrack' }, counts[i] ? el('span', { class: 'hbar', style: { width: (counts[i] / max) * 100 + '%' } }) : null),
+      el('span', { class: 'hval' }, pctLabel(counts[i], n))),
+    label, [[fmt(counts[i]), counts[i] === 1 ? unit.replace(/s$/, '') : unit], [pctLabel(counts[i], n), 'of results']],
+  )));
+}
+/** How often something happened out of `base`, on a 0–100% track. */
+function rateRows(items, base, unit = 'puzzles') {
+  if (!base) return el('p', { class: 'empty' }, 'Nothing counted yet.');
+  return el('div', { class: 'hbars dist rate' }, items.map(([label, n]) => withTip(
+    el('div', { class: 'hrow', 'aria-label': `${label}: ${pct(n, base)}%` },
+      el('span', { class: 'hname' }, label),
+      el('span', { class: 'htrack' }, n ? el('span', { class: 'hbar', style: { width: pct(n, base) + '%' } }) : null),
+      el('span', { class: 'hval' }, pctLabel(n, base))),
+    label, [[fmt(n), n === 1 ? unit.replace(/s$/, '') : unit], [pctLabel(n, base), `of ${fmt(base)} results`]],
+  )));
+}
+function kpiStrip(x) {
+  const k = (label, value, sub) => el('div', { class: 'kpi' }, el('div', { class: 'k' }, label), el('div', { class: 'v' }, value), el('div', { class: 's' }, sub));
+  return el('div', { class: 'kpis' },
+    k('Started', fmt(x.s), x.reach == null ? 'today’s puzzle' : reachText(x.reach)),
+    k(x.g === 'spokes' ? 'Yellow Jersey' : 'Finished', P(x.finishRate), `${fmt(x.f)} of ${fmt(x.s)} started`),
+    k('Played first', P(x.firstShare), x.firsts ? `of ${fmt(x.firsts)} first games` : 'first game of the day'),
+    k('Usual order', x.avgOrder == null ? '–' : ord(x.avgOrder), `game of the day · ${ord(x.listPos)} on the home screen`),
+    k('Back again', P(x.backAgain), 'also played it the day before'),
+    k('Shared', P(x.shareRate), 'of finished puzzles'),
+  );
+}
+function crosswordBlocks(m, labels) {
+  const t = series(m, 't', 0, 6), n = total(t), mid = middleIndex(t);
+  return [
+    block('Time to solve', n ? `Typical: **${labels[mid]}**` : '', distRows(labels, t)),
+    block('Help used', n ? `Out of ${fmt(n)} finished puzzles` : '', rateRows([
+      ['Used Check', m.chk || 0], ['Revealed a square', m.rvs || 0], ['Revealed a word', m.rvw || 0], ['Revealed it all', m.rvp || 0],
+      ...(m.rv ? [['Revealed (older version)', m.rv]] : []),
+    ], n)),
+  ];
+}
+function scoreBlock(m, count) {
+  const s = series(m, 's', 0, count), n = total(s);
+  return block(`Solved (out of ${count})`, n ? `Average **${fixed(meanOf(s))}** solved` : '', distRows(Array.from({ length: count + 1 }, (_, i) => String(i)), s));
+}
+function spokesBlock(m) {
+  const base = m.r0 || 0;
+  const items = SPOKES_RANKS.map(([name], i) => [name, m['r' + (i + 1)] || 0]);
+  return block('Ranks reached', base ? `Share of the ${fmt(base)} puzzles started that reached each rank. Yellow Jersey counts as finishing; Full Circle is a word using all seven letters.` : '',
+    rateRows([...items, ['Full Circle', m.full || 0]], base));
+}
+function clueBlock(g, count, tier, m) {
+  if (!m.st) return block('Clue by clue', '', el('p', { class: 'empty' }, 'Nothing counted yet.'));
+  let clean = 0, answered = 0;
+  const bars = Array.from({ length: count }, (_, k) => {
+    const i = k + 1, c = m['c' + i] || 0, hh = m['h' + i] || 0, gg = m['g' + i] || 0, n = c + hh + gg;
+    clean += c; answered += n;
+    const label = `Clue ${i}${tier(i) ? ` (${tier(i)})` : ''}`;
+    return withTip(
+      el('div', { class: 'hrow', 'aria-label': n ? `${label}: ${pct(c, n)}% solved without help, ${pct(hh, n)}% after a Letter, ${pct(gg, n)}% gave up` : `${label}: none yet` },
+        el('span', { class: 'hname' }, `Clue ${i}`, tier(i) ? el('small', {}, tier(i)) : null),
+        el('span', { class: 'htrack' }, [[c, '--finished'], [hh, '--started'], [gg, '--s2']].filter(([v]) => v > 0).map(([v, color]) => el('span', { style: { flex: `${v} 1 0`, background: `var(${color})` } }))),
+        el('span', { class: 'hval' }, n ? pct(c, n) + '%' : '–')),
+      `${NAMES[g]} ${label.toLowerCase()}`,
+      n ? [[pct(c, n) + '%', 'solved without help'], [pct(hh, n) + '%', 'solved after a Letter'], [pct(gg, n) + '%', 'gave up'], [fmt(n), 'solved or given up']] : [['–', 'No one has got this far yet']],
+    );
+  });
+  return el('div', { class: 'blk full' },
+    el('h3', {}, 'Clue by clue'),
+    el('p', { class: 'blk-note' }, ...rich(`**${fmt(m.st)}** started · **${pct(m.help || 0, m.st)}%** used a Letter or gave up · **${answered ? pct(clean, answered) + '%' : '–'}** of clues solved alone. The number is the share of each clue solved without help.`)),
+    el('div', { class: 'legend', style: { margin: '0 0 10px' } }, el('span', {}, el('i', { style: { background: 'var(--finished)' } }), 'Solved without help'), el('span', {}, el('i', { style: { background: 'var(--started)' } }), 'Solved after a Letter'), el('span', {}, el('i', { style: { background: 'var(--s2)' } }), 'Gave up')),
+    el('div', { class: 'hbars clues' }, bars),
+  );
+}
+function quizBlocks(m) {
+  const quizzes = [1, 2, 3].map((q) => { const s = series(m, `q${q}s`, 0, 10); return { q, n: total(s), avg: meanOf(s), fifty: m[`q${q}f`] || 0 }; });
+  const t = series(m, 't', 0, 30), n = total(t);
+  const bands = [[0, 9, '0–9'], [10, 14, '10–14'], [15, 19, '15–19'], [20, 24, '20–24'], [25, 27, '25–27'], [28, 30, '28–30']];
+  const first = quizzes[0].n;
+  return [
+    block('Quiz by quiz', '“Kept going” is the share of quiz 1 finishers who also finished that quiz.', el('div', { class: 'tscroll' }, el('table', { class: 'qtable' },
+      el('thead', {}, el('tr', {}, el('th', {}, 'Quiz'), el('th', {}, 'Finished'), el('th', {}, 'Kept going'), el('th', {}, 'Average'), el('th', {}, '50:50 used'))),
+      el('tbody', {}, quizzes.map((x) => el('tr', {}, el('td', {}, `Quiz ${x.q}`), el('td', {}, fmt(x.n)), el('td', {}, first ? pct(x.n, first) + '%' : '–'), el('td', {}, x.avg == null ? '–' : `${fixed(x.avg)}/10`), el('td', {}, x.n ? pct(x.fifty, x.n) + '%' : '–'))))))),
+    block('Day’s total (out of 30)', n ? `Average **${fixed(meanOf(t))}** out of 30` : '', distRows(bands.map((b) => b[2]), bands.map(([a, b]) => total(t.slice(a, b + 1))))),
+  ];
+}
+const GAME_BLOCKS = {
+  mini: (m) => crosswordBlocks(m, TIME_BANDS.mini),
+  midi: (m) => crosswordBlocks(m, TIME_BANDS.midi),
+  inkling: (m) => {
+    const g = series(m, 'g', 1, 6), counts = [...g, m.x || 0], n = total(counts);
+    return [
+      block('Guesses', n ? `Average **${fixed(meanOf(g, 1))}** guesses when solved · **${pct(m.x || 0, n)}%** missed` : '', distRows(['1', '2', '3', '4', '5', '6', 'Missed'], counts)),
+      block('Hard mode', '', rateRows([['Chose hard mode', m.hard || 0]], n)),
+    ];
+  },
+  spokes: (m) => [spokesBlock(m)],
+  quartets: (m) => {
+    const counts = [...series(m, 'm', 0, 3), m.x || 0], n = total(counts);
+    return [
+      block('Mistakes', n ? `**${pct(m.m0 || 0, n)}%** solved with no mistakes · **${pct(m.x || 0, n)}%** ran out of lives` : '', distRows(['None', '1', '2', '3', 'Lost'], counts)),
+      block('Hints', '', rateRows([['Used a hint', m.hint || 0]], n)),
+    ];
+  },
+  ramble: (m) => {
+    const h = series(m, 'h', 0, 3);
+    return [block('Hints used', total(h) ? `Average **${fixed(meanOf(h))}** hints (3 or more counted as 3)` : '', distRows(['None', '1', '2', '3 or more'], h))];
+  },
+  quiz: quizBlocks,
+  conundrum: (m) => {
+    const s = series(m, 's', 0, 5), t = series(m, 't', 0, 5), n = total(s);
+    return [
+      block('Solved (out of 5)', n ? `Average **${fixed(meanOf(s))}** solved · **${pct(m.hint || 0, n)}%** used a hint` : '', distRows(['0', '1', '2', '3', '4', '5'], s)),
+      block('Time taken', total(t) ? `Typical: **${TIME_BANDS.conundrum[middleIndex(t)]}**` : '', distRows(TIME_BANDS.conundrum, t)),
+    ];
+  },
+  crossings: (m) => {
+    const medals = ['gold', 'silver', 'bronze', 'none'].map((k) => m[k] || 0), n = total(medals);
+    return [
+      block('Medals', n ? `**${pct(medals[3], n)}%** finished without a medal · **${pct(m.clue || 0, n)}%** bought a clue` : '', distRows(['Gold', 'Silver', 'Bronze', 'No medal'], medals)),
+      block('Grid stars', '', distRows(['0', '1', '2', '3'], series(m, 'g', 0, 3))),
+      block('Conundrum stars', '', distRows(['0', '1', '2', '3'], series(m, 'c', 0, 3))),
+    ];
+  },
+  rebus: (m) => {
+    const t = series(m, 't', 0, 6);
+    return [clueBlock('rebus', 9, (i) => (i <= 3 ? 'easy' : i <= 6 ? 'medium' : 'hard'), m), scoreBlock(m, 9), block('Time taken', total(t) ? `Typical: **${TIME_BANDS.rebus[middleIndex(t)]}**` : '', distRows(TIME_BANDS.rebus, t))];
+  },
+  iconic: (m) => [clueBlock('iconic', 8, () => '', m), scoreBlock(m, 8)],
+};
+function renderGames(M) {
+  $('jump').replaceChildren(...M.map((x) => el('a', { href: `#g-${x.g}` }, x.name)));
+  $('gameCards').replaceChildren(...M.map((x) => el('section', { class: 'card gcard', id: `g-${x.g}` },
+    el('h2', {}, x.name),
+    el('p', { class: 'note' }, `${periodText()}.${x.s && x.s < MIN ? ` Early days: fewer than ${MIN} plays, so read these loosely.` : ''} Results count from the update that added them.`),
+    kpiStrip(x),
+    el('div', { class: 'blocks' }, ...(GAME_BLOCKS[x.g]?.(x.m) || [])),
+  )));
+}
+
+/* ---------- Insights tab ---------- */
+// Each game's result in one line, plus whether it looks too hard or too easy (and what to try).
+function crosswordRead(m, name, labels, { slow, fast, revealHard }) {
+  const t = series(m, 't', 0, 6), n = total(t);
+  if (!n) return null;
+  const mid = middleIndex(t), rvp = (m.rvp || 0) / n;
+  const r = { n, fact: `**${name}**: typical solve **${labels[mid]}**; ${P((m.chk || 0) / n)} used Check and ${P(rvp)} revealed the whole puzzle.` };
+  if (mid >= slow) Object.assign(r, { hard: `**${name}** usually takes **${labels[mid]}**, long for its size.`, idea: `Bring the **${name}** time down with gentler clues and more everyday words.` });
+  else if (rvp >= revealHard) Object.assign(r, { hard: `**${P(rvp)}** of finished ${name} puzzles had the whole grid revealed.`, idea: `Some **${name}** clues look too obscure: check the days with the most reveals and soften similar clues.` });
+  else if (mid <= fast) Object.assign(r, { easy: `Most **${name}** puzzles are solved in **${labels[mid]}**.`, idea: `There’s room for a couple of trickier **${name}** clues.` });
+  return r;
+}
+function clueRead(m, name, count, easyTo, hardFrom) {
+  if (!m.st) return null;
+  const c = series(m, 'c', 1, count), h = series(m, 'h', 1, count), g = series(m, 'g', 1, count);
+  const n = c.map((v, i) => v + h[i] + g[i]), all = total(n);
+  if (!all) return null;
+  const sl = (arr, a, b) => total(arr.slice(a - 1, b));
+  const easyClean = rate(sl(c, 1, easyTo), sl(n, 1, easyTo)), hardGive = rate(sl(g, hardFrom, count), sl(n, hardFrom, count));
+  let worst = -1;
+  n.forEach((v, i) => { if (v >= 10 && (worst < 0 || g[i] / v > g[worst] / n[worst])) worst = i; });
+  const r = { n: m.st, fact: `**${name}**: ${P(total(c) / all)} of clues solved without help; ${P(rate(m.help || 0, m.st))} of players used a Letter or gave up at least once.${worst >= 0 ? ` Most given up: clue ${worst + 1} (${P(g[worst] / n[worst])}).` : ''}` };
+  if (easyClean != null && easyClean < 0.7) Object.assign(r, { hard: `**${name}**’s opening clues are solved alone only **${P(easyClean)}** of the time.`, idea: `Swap some early **${name}** clues for gentler ones, so people get off to a good start.` });
+  else if (hardGive != null && hardGive > 0.4) Object.assign(r, { hard: `**${name}**’s last clues are given up **${P(hardGive)}** of the time.`, idea: `Ease a few of the hardest **${name}** clues, or let a Letter reveal two letters on the late ones.` });
+  else if ((c[0] || 0) / (n[0] || 1) > 0.97 && n[0] >= MIN && total(c) / all > 0.85) Object.assign(r, { easy: `Nearly everyone solves **${name}** without help.`, idea: `**${name}** could take a few more devious clues.` });
+  return r;
+}
+const READS = {
+  mini: (m) => crosswordRead(m, 'Mini', TIME_BANDS.mini, { slow: 4, fast: 0, revealHard: 0.1 }),
+  midi: (m) => crosswordRead(m, 'Midi', TIME_BANDS.midi, { slow: 5, fast: 1, revealHard: 0.15 }),
+  inkling: (m) => {
+    const g = series(m, 'g', 1, 6), n = total(g) + (m.x || 0);
+    if (!n) return null;
+    const miss = (m.x || 0) / n, avg = meanOf(g, 1);
+    const r = { n, fact: `**Inkling**: solved in **${fixed(avg)}** guesses on average; ${P(miss)} missed; ${P((m.hard || 0) / n)} in hard mode.` };
+    if (miss > 0.12) Object.assign(r, { hard: `**Inkling** is missed **${P(miss)}** of the time.`, idea: 'Some **Inkling** answers may be too obscure: stick to everyday five-letter words.' });
+    else if (avg != null && avg < 3.4 && miss < 0.03) Object.assign(r, { easy: `**Inkling** is cracked in **${fixed(avg)}** guesses on average.`, idea: '**Inkling** could use answers with more awkward letter patterns.' });
+    return r;
+  },
+  spokes: (m) => {
+    if (!m.r0) return null;
+    const yellow = (m.r7 || 0) / m.r0, start = (m.r1 || 0) / m.r0;
+    const r = { n: m.r0, fact: `**Spokes**: ${P(start)} reach Pootling, ${P(yellow)} reach Yellow Jersey, ${P((m.full || 0) / m.r0)} find a Full Circle word.` };
+    if (yellow < 0.08) Object.assign(r, { hard: `Only **${P(yellow)}** of Spokes players reach Yellow Jersey.`, idea: 'Lower the **Spokes** Yellow Jersey mark from 55% to around 45% of the points.' });
+    else if (start < 0.85) Object.assign(r, { hard: `**${P(1 - start)}** of Spokes players never get past Stabilisers.`, idea: 'Help new **Spokes** players get going: show an example word, or a “try a 4-letter word with the hub” nudge.' });
+    else if (yellow > 0.5) Object.assign(r, { easy: `**${P(yellow)}** of Spokes players reach Yellow Jersey.`, idea: 'Raise the **Spokes** Yellow Jersey mark a little to keep it special.' });
+    return r;
+  },
+  quartets: (m) => {
+    const counts = [...series(m, 'm', 0, 3), m.x || 0], n = total(counts);
+    if (!n) return null;
+    const lost = (m.x || 0) / n, clean = (m.m0 || 0) / n;
+    const r = { n, fact: `**Quartets**: ${P(clean)} solved with no mistakes, ${P(lost)} lost; ${P((m.hint || 0) / n)} used a hint.` };
+    if (lost > 0.3) Object.assign(r, { hard: `**Quartets** is lost **${P(lost)}** of the time.`, idea: 'Make the trickiest **Quartets** group less devious, or offer the hint sooner.' });
+    else if (clean > 0.6) Object.assign(r, { easy: `**${P(clean)}** solve Quartets without a mistake.`, idea: 'Add more red herrings to **Quartets**: words that could fit two groups.' });
+    return r;
+  },
+  ramble: (m) => {
+    const h = series(m, 'h', 0, 3), n = total(h);
+    if (!n) return null;
+    const avg = meanOf(h), none = h[0] / n;
+    const r = { n, fact: `**Ramble**: ${fixed(avg)} hints per puzzle on average; ${P(none)} needed none.` };
+    if (avg > 1.5 || h[3] / n > 0.25) Object.assign(r, { hard: `**Ramble** players use **${fixed(avg)}** hints on average.`, idea: 'Make the **Ramble** theme clue more direct, so the theme words are easier to spot.' });
+    else if (none > 0.85) Object.assign(r, { easy: `**${P(none)}** finish Ramble without a hint.`, idea: '**Ramble** themes could be a touch more cryptic.' });
+    return r;
+  },
+  quiz: (m) => {
+    const t = series(m, 't', 0, 30), n = total(t), q1 = total(series(m, 'q1s', 0, 10)), q3 = total(series(m, 'q3s', 0, 10));
+    if (!n && !q1) return null;
+    const avg = meanOf(t), kept = rate(q3, q1);
+    const r = { n: Math.max(n, q1), fact: `**Pub Quiz**: average ${avg == null ? '–' : fixed(avg) + '/30'}; ${kept == null ? '' : `${P(kept)} of those who finish quiz 1 also finish quiz 3.`}` };
+    if (kept != null && q1 >= MIN && kept < 0.6) Object.assign(r, { hard: `Only **${P(kept)}** of Pub Quiz players make it through all three quizzes.`, idea: 'Thirty **Pub Quiz** questions may be too many: try two quizzes of ten, or make the third an optional bonus.' });
+    else if (avg != null && avg < 15) Object.assign(r, { hard: `The **Pub Quiz** averages **${fixed(avg)}/30**.`, idea: 'Mix a few more gettable **Pub Quiz** questions into each round.' });
+    else if (avg != null && avg > 25.5) Object.assign(r, { easy: `The **Pub Quiz** averages **${fixed(avg)}/30**.`, idea: 'The **Pub Quiz** could take some harder questions.' });
+    return r;
+  },
+  conundrum: (m) => {
+    const s = series(m, 's', 0, 5), n = total(s);
+    if (!n) return null;
+    const avg = meanOf(s), hint = (m.hint || 0) / n;
+    const r = { n, fact: `**Conundrum**: ${fixed(avg)} of 5 solved on average; ${P(hint)} used a hint.` };
+    if (avg < 2.5) Object.assign(r, { hard: `**Conundrum** players solve **${fixed(avg)}** of 5 on average.`, idea: 'Start **Conundrum** with one or two friendlier words to build momentum.' });
+    else if (avg > 4.5 && hint < 0.1) Object.assign(r, { easy: `**Conundrum** players solve **${fixed(avg)}** of 5 on average.`, idea: '**Conundrum** could use less familiar words for the last two.' });
+    return r;
+  },
+  crossings: (m) => {
+    const medals = ['gold', 'silver', 'bronze', 'none'].map((k) => m[k] || 0), n = total(medals);
+    if (!n) return null;
+    const none = medals[3] / n, gold = medals[0] / n;
+    const r = { n, fact: `**Crossings**: ${P(gold)} gold, ${P(none)} no medal; ${P((m.clue || 0) / n)} bought a clue.` };
+    if (none > 0.35) Object.assign(r, { hard: `**${P(none)}** finish Crossings without a medal.`, idea: 'The **Crossings** timers may be too tight: try an extra 30 seconds on the grid.' });
+    else if (gold > 0.6) Object.assign(r, { easy: `**${P(gold)}** win gold in Crossings.`, idea: 'Tighten the **Crossings** gold standard so it means more.' });
+    return r;
+  },
+  rebus: (m) => clueRead(m, 'Rebus', 9, 3, 7),
+  iconic: (m) => clueRead(m, 'Iconic', 8, 3, 6),
+};
+
+function buildInsights(rows, data, M, tot) {
+  const playerDays = sum(rows, 'dau');
+  const when = range === 1 ? 'today' : `in the ${span()}`;
+  if (!playerDays) return [['Nothing to go on yet', [`No one was counted ${when}. Insights appear once people play the updated app.`]]];
+  const ok = M.filter((x) => x.s >= MIN);
+  const starts = total(M.map((x) => x.s));
+  const out = [];
+
+  // Summary
+  const S = [];
+  const days = rows.filter((r) => num(r.dau) > 0).length;
+  S.push(range === 1
+    ? `**${fmt(playerDays)}** players today, starting **${fixed(starts / playerDays)}** of the 11 games each.`
+    : `**${fmt(playerDays)}** player-days ${when}: about **${fmt(playerDays / Math.max(1, days))}** players a day, each starting **${fixed(starts / playerDays)}** of the 11 games.`);
+  if (range >= 14) {
+    const live = rows.filter((r) => !tot.since || r.d >= tot.since), half = Math.floor(live.length / 2);
+    const a = sum(live.slice(0, half), 'dau') / Math.max(1, half), b = sum(live.slice(half), 'dau') / Math.max(1, live.length - half);
+    if (half >= 7 && a > 0) {
+      const ch = b / a - 1;
+      S.push(Math.abs(ch) < 0.05 ? 'Daily players are **steady** across the period.' : `Daily players are **${ch > 0 ? 'up' : 'down'} ${P(Math.abs(ch))}** in the second half of the period compared with the first.`);
+    }
+  }
+  const app = sum(rows, 'app'), web = sum(rows, 'web');
+  if (app + web) S.push(range === 1
+    ? `**${pct(app, app + web)}%** of players used the Home Screen app and **${pct(web, app + web)}%** a browser tab.`
+    : `**${pct(app, app + web)}%** of player-days were in the Home Screen app and **${pct(web, app + web)}%** in a browser tab.`);
+  const fresh = sum(rows, 'first');
+  if (fresh) S.push(`**${fmt(fresh)}** new player${fresh === 1 ? '' : 's'} ${when}.`);
+  const hrs = byPrefix(rows, 'h:'), opens = total(Object.values(hrs));
+  if (opens >= MIN) {
+    const [hh] = Object.entries(hrs).sort((x, y) => y[1] - x[1])[0];
+    S.push(`Busiest hour: **${hh}:00 to ${String((+hh + 1) % 24).padStart(2, '0')}:00** UK time (${pct(hrs[hh], opens)}% of app opens).`);
+  }
+  out.push(['Summary', S]);
+
+  // What people play first
+  const F = [];
+  const firsts = M[0]?.firsts || 0;
+  if (firsts >= 10) {
+    const top = M.filter((x) => x.o1).sort((x, y) => y.o1 - x.o1).slice(0, 3);
+    F.push(`**${top[0].name}** is the first game for **${P(top[0].firstShare)}** of players${top.length > 1 ? `, followed by ${list(top.slice(1).map((x) => `${x.name} (${P(x.firstShare)})`))}` : ''}.`);
+    const placed = M.filter((x) => x.pc >= MIN && x.avgOrder != null);
+    const pull = placed.filter((x) => x.listPos - x.avgOrder >= 2.5).sort((x, y) => (y.listPos - y.avgOrder) - (x.listPos - x.avgOrder)).slice(0, 2);
+    const skip = placed.filter((x) => x.avgOrder - x.listPos >= 2.5).sort((x, y) => (y.avgOrder - y.listPos) - (x.avgOrder - x.listPos)).slice(0, 2);
+    for (const x of pull) F.push(`**${x.name}** is usually played around **${ord(x.avgOrder)}**, though it’s **${ord(x.listPos)}** on the home screen: people go looking for it.`);
+    for (const x of skip) F.push(`**${x.name}** is **${ord(x.listPos)}** on the home screen but usually played around **${ord(x.avgOrder)}**: people skip past it at first.`);
+    if (!pull.length && !skip.length && placed.length >= 4) F.push('People mostly play in home-screen order, so the order of the list shapes what gets played.');
+  } else F.push(`Not enough first games yet (${fmt(firsts)}) to say which game people reach for first.`);
+  out.push(['What people play first', F]);
+
+  // What people enjoy most
+  const E = [];
+  if (ok.length) {
+    const most = [...ok].sort((x, y) => y.reach - x.reach).slice(0, 3);
+    E.push(`Most played: ${list(most.map((x) => `**${x.name}** (started ${reachText(x.reach)})`))}.`);
+    const loyal = ok.filter((x) => x.pc >= MIN && x.backAgain != null).sort((x, y) => y.backAgain - x.backAgain);
+    if (loyal.length >= 2) E.push(`Strongest habit: **${loyal[0].name}**: **${P(loyal[0].backAgain)}** of the people who play it also played it the day before${loyal[1] ? `, then ${loyal[1].name} (${P(loyal[1].backAgain)})` : ''}.`);
+    if (total(M.map((x) => x.sh)) >= 5) {
+      const shared = ok.filter((x) => x.f >= MIN).sort((x, y) => y.shareRate - x.shareRate);
+      if (shared[0]?.sh) E.push(`Most shared: **${shared[0].name}**: **${P(shared[0].shareRate)}** of finished puzzles get shared.`);
+    }
+    const arch = M.filter((x) => x.xs >= 5).sort((x, y) => y.xs - x.xs);
+    if (arch.length) E.push(`Most replayed from the archive: **${arch[0].name}** (${fmt(arch[0].xs)} old puzzles started), a sign people want more of it.`);
+  } else E.push(`No game has ${MIN} plays ${when} yet, so it’s too early to call favourites.`);
+  out.push(['What people enjoy most', E]);
+
+  // Hardest, too easy, and the ideas that follow
+  const reads = M.map((x) => [x, READS[x.g]?.(x.m)]).filter(([, r]) => r && r.n >= MIN / 2);
+  const H = [], Z = [], I = [];
+  const fin = ok.filter((x) => x.g !== 'spokes' && x.finishRate != null).sort((x, y) => x.finishRate - y.finishRate);
+  const low = fin.filter((x) => x.finishRate < 0.8).slice(0, 3);
+  if (low.length) H.push(`Lowest finish rates: ${list(low.map((x) => `**${x.name}** (${P(x.finishRate)} of those who start)`))}.`);
+  else if (fin.length) H.push(`Every game with enough plays is finished by at least 80% of the people who start it; the lowest is ${fin[0].name} (${P(fin[0].finishRate)}).`);
+  for (const [, r] of reads) {
+    if (r.hard) H.push(r.hard);
+    if (r.easy) Z.push(r.easy);
+    if (r.idea) I.push(r.idea);
+  }
+  out.push(['What people find hardest', H]);
+  out.push(['Possibly too easy', Z]);
+
+  // Less popular, or losing people
+  const L = [];
+  if (playerDays >= MIN) {
+    const rare = M.filter((x) => x.reach != null && x.reach < 0.2).sort((x, y) => x.reach - y.reach).slice(0, 3);
+    if (rare.length) L.push(`Rarely started: ${list(rare.map((x) => `**${x.name}** (${P(x.reach)} of ${pdWord()})`))}.`);
+  }
+  const drop = ok.filter((x) => x.g !== 'spokes' && x.finishRate != null && x.finishRate < 0.6);
+  for (const x of drop) L.push(`**${P(1 - x.finishRate)}** of people who start **${x.name}** don’t finish it, which can put them off coming back.`);
+  const loyal = ok.filter((x) => x.pc >= MIN && x.backAgain != null).sort((x, y) => x.backAgain - y.backAgain);
+  if (loyal.length >= 3 && loyal[0].backAgain < 0.3) L.push(`Weakest habit: **${loyal[0].name}**: only **${P(loyal[0].backAgain)}** of its players also played it the day before.`);
+  out.push(['Less popular, or losing people', L]);
+
+  // App-wide ideas
+  if (app + web >= MIN && web / (app + web) > 0.3) I.push(`**${pct(web, app + web)}%** of play is in a browser tab, where streaks can be wiped. A second reminder to add Elevenses to the Home Screen after a few visits could help.`);
+  const pcAll = total(M.map((x) => x.pc)), ryAll = total(M.map((x) => x.ry));
+  if (pcAll >= MIN && ryAll / pcAll < 0.3) I.push(`Only **${P(ryAll / pcAll)}** of games started were also played the day before. Daily reminders (which need notifications, through an App Store version or web push) and more visible streaks would encourage a habit.`);
+  if (playerDays >= MIN && starts / playerDays < 3) I.push(`Players start **${fixed(starts / playerDays)}** games a day on average. With 11 on offer, a “today’s picks” highlight at the top of the home screen could help people find ones they’d enjoy.`);
+  if (playerDays >= MIN && starts / playerDays > 6) I.push(`Players get through **${fixed(starts / playerDays)}** games a day: a keen crowd. A weekend bonus puzzle could feed that appetite.`);
+  const cc = byPrefix([tot], 'c:'), everyone = total(Object.values(cc));
+  if (everyone >= MIN && 1 - (cc.GB || 0) / everyone > 0.25) I.push(`**${P(1 - (cc.GB || 0) / everyone)}** of players are outside the UK. British references (places, TV, slang) may trip them up; a short note on British terms could help.`);
+  const finishes = total(M.map((x) => x.f)), shares = total(M.map((x) => x.sh));
+  if (finishes >= 50 && shares / finishes < 0.03) I.push(`Few results get shared (**${P(shares / finishes)}** of finished puzzles). A bolder share button on the result screen, or a share card image, could bring in new players.`);
+  const archive = total(M.map((x) => x.xs));
+  if (starts + archive >= MIN && archive / (starts + archive) > 0.15) I.push(`**${P(archive / (starts + archive))}** of plays are archive puzzles: people want more. A weekly bonus or themed pack could go down well.`);
+  if (!I.length) I.push('Nothing stands out yet. As more people play, ideas will appear here when a game looks too hard, too easy or overlooked.');
+  out.push(['Ideas to try', I]);
+
+  // Game by game
+  out.push(['Game by game', reads.map(([, r]) => r.fact)]);
+  const thin = M.filter((x) => x.s > 0 && x.s < MIN);
+  if (thin.length) out.push(['Early days', [`${list(thin.map((x) => x.name))} had fewer than ${MIN} plays ${when}, so ${thin.length === 1 ? 'it’s' : 'they’re'} left out of the comparisons.`], 'early']);
+  return out;
+}
+function renderInsights(rows, data, M, tot) {
+  $('insightsNote').textContent = `Written automatically from the figures ${range === 1 ? 'for today' : `for the ${span()}`}, using simple rules. Games with fewer than ${MIN} plays are left out of comparisons.`;
+  $('insights').replaceChildren(...buildInsights(rows, data, M, tot).flatMap(([title, bullets, cls]) => (bullets.length ? [el('h3', {}, title), el('ul', { class: cls || null }, bullets.map((b) => el('li', {}, ...rich(b))))] : [])));
+  summary = () => summaryText(rows, data, M, tot);
+}
+
+/** Plain-text figures to paste into a chat with Claude. */
+let summary = () => '';
+function summaryText(rows, data, M, tot) {
+  const L = [];
+  const live = rows.filter((r) => !tot.since || r.d >= tot.since);
+  L.push(`Elevenses puzzle app: anonymous usage figures for ${range === 1 ? 'today' : `the ${span()}`} to ${longDate(data.today)} (UK days).`);
+  L.push(`Players counted all time: ${num(tot.players)} (since ${tot.since || '–'}). Player-days: ${sum(rows, 'dau')}. App opens: ${sum(rows, 'open')}. New players: ${sum(rows, 'first')}. Home Screen app ${sum(rows, 'app')} vs browser tab ${sum(rows, 'web')} player-days.`);
+  const dv = byPrefix(rows, 'dv:');
+  L.push(`Devices (player-days): ${DEVICES.map(([id, name]) => `${name} ${dv[id] || 0}`).join(', ')}.`);
+  L.push(`Countries (all-time players): ${Object.entries(byPrefix([tot], 'c:')).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} ${n}`).join(', ') || '–'}.`);
+  L.push(`App opens by UK hour: ${Object.entries(byPrefix(rows, 'h:')).sort().map(([h, n]) => `${h}:00 ${n}`).join(', ') || '–'}.`);
+  L.push('', 'Per game (today’s puzzle played on its own day). Home-screen order is the order listed.');
+  for (const x of M) L.push(`- ${x.name}: started ${x.s}, finished ${x.f} (${P(x.finishRate)}), perfect ${x.p}, first game of the day ${x.o1} times (${P(x.firstShare)}), usual order ${x.avgOrder == null ? '–' : fixed(x.avgOrder)}, also played the day before ${P(x.backAgain)}, shared ${x.sh}, archive puzzles started ${x.xs}.`);
+  L.push('', 'Results once finished (counts):');
+  for (const x of M) { const e = Object.entries(x.m); if (e.length) L.push(`- ${x.name}: ${e.sort().map(([k, v]) => `${k}=${v}`).join(', ')}`); }
+  L.push('', 'Key: Mini/Midi t0–t6 = time bands (Mini: under 30s, 30s–1m, 1–2m, 2–3m, 3–5m, 5–10m, 10m+; Midi: under 1m, 1–2m, 2–4m, 4–6m, 6–10m, 10–20m, 20m+), chk = used Check, rvs/rvw/rvp = revealed a square/word/the puzzle. Inkling g1–g6 = solved in that many guesses, x = missed, hard = hard mode. Spokes r0–r8 = reached Stabilisers, Pootling, Freewheeling, Club Run, Peloton, Breakaway, Polka Dot, Yellow Jersey, Hors Catégorie; full = Full Circle. Quartets m0–m3 = mistakes, x = lost, hint = used a hint. Ramble h0–h3 = hints (3 = 3 or more). Pub Quiz qNsK = quiz N scored K/10, qNf = 50:50 used in quiz N, tK = day total K/30. Conundrum sK = solved K of 5, hint = used a hint, t0–t5 = under 1m, 1–2m, 2–3m, 3–5m, 5–10m, 10m+. Crossings gold/silver/bronze/none = medal, gK = grid stars, cK = conundrum stars, clue = bought a clue. Rebus/Iconic st = started, help = used any help, cN/hN/gN = clue N solved alone/after a Letter/given up, sK = solved K; Rebus t0–t6 = under 2m, 2–4m, 4–6m, 6–10m, 10–15m, 15–20m, 20m+. Results only count from the update that added them, so they can total less than "finished".');
+  L.push('', 'Daily: date, players, app opens, new players, games started, games finished');
+  for (const r of live) L.push(`${r.d}: ${num(r.dau)}, ${num(r.open)}, ${num(r.first)}, ${total(Object.values(byPrefix([r], 's:')))}, ${total(Object.values(byPrefix([r], 'f:')))}`);
+  return L.join('\n');
+}
+$('copySummary').addEventListener('click', async (e) => {
+  const text = summary(), btn = e.currentTarget;
+  let done = false;
+  try { await navigator.clipboard.writeText(text); done = true; } catch {
+    const ta = el('textarea', { style: { position: 'fixed', opacity: '0' } }, text);
+    document.body.append(ta); ta.select();
+    try { done = document.execCommand('copy'); } catch {}
+    ta.remove();
+  }
+  btn.textContent = done ? 'Copied ✓' : 'Couldn’t copy';
+  setTimeout(() => (btn.textContent = 'Copy figures'), 2000);
+});
+
 /* ---------- Render ---------- */
 function render(data) {
   const all = data.days;
@@ -462,64 +968,19 @@ function render(data) {
   }
 
   // Games
-  const s = byPrefix(rows, 's:'), f = byPrefix(rows, 'f:'), p = byPrefix(rows, 'p:'), xs = byPrefix(rows, 'xs:');
-  const games = (data.games || Object.keys(NAMES)).map((g) => ({ g, s: s[g] || 0, f: f[g] || 0, p: p[g] || 0, xs: xs[g] || 0 })).sort((a, b) => b.s - a.s || b.xs - a.xs);
+  const M = gameMetrics(rows, data);
+  const games = [...M].sort((a, b) => b.s - a.s || b.xs - a.xs);
   const maxS = Math.max(1, ...games.map((x) => Math.max(x.s, x.f)));
   $('games').replaceChildren(
-    el('thead', {}, el('tr', {}, el('th', {}, 'Game'), el('th', {}, 'Started'), el('th', {}, 'Finished'), el('th', {}, 'Finish rate'), el('th', { class: 'wide' }, 'Perfect'), el('th', { class: 'wide' }, 'Old puzzles'))),
+    el('thead', {}, el('tr', {}, el('th', {}, 'Game'), el('th', {}, 'Started'), el('th', {}, 'Finished'), el('th', {}, 'Finish rate'), el('th', { class: 'wide' }, 'Perfect'), el('th', { class: 'wide' }, 'Played first'), el('th', { class: 'wide' }, 'Old puzzles'))),
     el('tbody', {}, games.map((x) => el('tr', {},
-      el('td', { class: 'game' }, NAMES[x.g] || x.g, el('div', { class: 'pair', 'aria-hidden': 'true' }, el('span', { class: 'st', style: { width: (x.s / maxS) * 100 + '%' } }), el('span', { class: 'fi', style: { width: (x.f / maxS) * 100 + '%' } })), el('div', { class: 'meta' }, `${fmt(x.p)} perfect · ${fmt(x.xs)} old puzzles`)),
-      el('td', {}, fmt(x.s)), el('td', {}, fmt(x.f)), el('td', {}, x.s ? pct(x.f, x.s) + '%' : '–'), el('td', { class: 'wide' }, fmt(x.p)), el('td', { class: 'wide' }, fmt(x.xs)),
+      el('td', { class: 'game' }, NAMES[x.g] || x.g, el('div', { class: 'pair', 'aria-hidden': 'true' }, el('span', { class: 'st', style: { width: (x.s / maxS) * 100 + '%' } }), el('span', { class: 'fi', style: { width: (x.f / maxS) * 100 + '%' } })), el('div', { class: 'meta' }, `${fmt(x.p)} perfect · first game ${P(x.firstShare)} · ${fmt(x.xs)} old puzzles`)),
+      el('td', {}, fmt(x.s)), el('td', {}, fmt(x.f)), el('td', {}, x.s ? pct(x.f, x.s) + '%' : '–'), el('td', { class: 'wide' }, fmt(x.p)), el('td', { class: 'wide' }, P(x.firstShare)), el('td', { class: 'wide' }, fmt(x.xs)),
     ))),
   );
 
-  // Spokes ranks: of today's puzzles started (r0 = reached Stabilisers), how many got to each rank.
-  const sp = byPrefix(rows, 'm:spokes:');
-  const spBase = sp.r0 || 0;
-  const spRow = (name, n, needRow, key) => withTip(
-    el('div', { class: `hrow${key ? ' key' : ''}`, 'aria-label': `${name}: ${pct(n, spBase)}%` }, el('span', { class: 'hname' }, name), el('span', { class: 'htrack' }, n ? el('span', { class: 'hbar', style: { width: pct(n, spBase) + '%' } }) : null), el('span', { class: 'hval' }, pct(n, spBase) + '%')),
-    name, [[fmt(n), n === 1 ? 'puzzle' : 'puzzles'], [pct(n, spBase) + '%', 'of those started'], needRow],
-  );
-  if (!spBase) {
-    $('spokesNote').textContent = 'How far players get in each day’s Spokes.';
-    $('spokes').replaceChildren(el('p', { class: 'empty' }, 'No ranks counted yet. They start when players open the updated app.'));
-  } else {
-    $('spokesNote').textContent = `Of the ${fmt(spBase)} Spokes puzzles started ${range === 1 ? 'today' : `on their own day in the ${span()}`}, the share that reached each rank. Reaching Yellow Jersey counts as finishing.`;
-    $('spokes').replaceChildren(el('div', { class: 'hbars funnel' },
-      SPOKES_RANKS.map(([name, need], i) => spRow(name, sp['r' + (i + 1)] || 0, need === 'every word' ? ['Every word', 'found'] : [need, 'of the day’s points needed'], name === 'Yellow Jersey')),
-      el('div', { class: 'sep', 'aria-hidden': 'true' }),
-      spRow('Full Circle', sp.full || 0, ['', 'Found a word using all seven letters'], false),
-    ));
-  }
-
-  // Rebus and Iconic: how much help people needed, clue by clue (clues get harder through the day).
-  $('helpNote').textContent = `${range === 1 ? 'Today’s puzzles' : `Puzzles played on their own day, ${span()}`}. Each bar shows how a clue ended, and the number is the share solved without help.`;
-  const HELP_GAMES = [['rebus', 9, (i) => (i <= 3 ? 'easy' : i <= 6 ? 'medium' : 'hard')], ['iconic', 8, () => '']];
-  $('help').replaceChildren(...HELP_GAMES.map(([g, count, tier]) => {
-    const m = byPrefix(rows, `m:${g}:`);
-    const box = el('div', {}, el('h3', {}, NAMES[g]));
-    if (!m.st) return box.append(el('p', { class: 'empty' }, 'Nothing counted yet. It starts when players open the updated app.')), box;
-    let clean = 0, answered = 0;
-    const list = Array.from({ length: count }, (_, k) => {
-      const i = k + 1, c = m['c' + i] || 0, hh = m['h' + i] || 0, gg = m['g' + i] || 0, n = c + hh + gg;
-      clean += c; answered += n;
-      const segs = [[c, '--finished'], [hh, '--started'], [gg, '--s2']].filter(([v]) => v > 0);
-      const label = `Clue ${i}${tier(i) ? ` (${tier(i)})` : ''}`;
-      return withTip(
-        el('div', { class: 'hrow', 'aria-label': n ? `${label}: ${pct(c, n)}% solved without help, ${pct(hh, n)}% after a Letter, ${pct(gg, n)}% gave up` : `${label}: none yet` },
-          el('span', { class: 'hname' }, `Clue ${i}`, tier(i) ? el('small', {}, tier(i)) : null),
-          el('span', { class: 'htrack' }, segs.map(([v, color]) => el('span', { style: { flex: `${v} 1 0`, background: `var(${color})` } }))),
-          el('span', { class: 'hval' }, n ? pct(c, n) + '%' : '–')),
-        `${NAMES[g]} ${label.toLowerCase()}`,
-        n ? [[pct(c, n) + '%', 'solved without help'], [pct(hh, n) + '%', 'solved after a Letter'], [pct(gg, n) + '%', 'gave up'], [fmt(n), 'solved or given up']] : [['–', 'No one has got this far yet']],
-      );
-    });
-    box.append(
-      el('p', { class: 'sum' }, el('b', {}, fmt(m.st)), ` started · `, el('b', {}, pct(m.help || 0, m.st) + '%'), ' used a Letter or gave up · ', el('b', {}, answered ? pct(clean, answered) + '%' : '–'), ' of clues solved alone'),
-      el('div', { class: 'hbars clues' }, list),
-    );
-    return box;
-  }));
+  renderGames(M);
+  renderInsights(rows, data, M, tot);
 
   // Countries (all time)
   const cc = byPrefix([tot], 'c:');
@@ -633,6 +1094,22 @@ $('login').addEventListener('submit', async (e) => {
   }
 });
 $('signout').addEventListener('click', () => { forget(); show('login'); });
+const tabButtons = [...document.querySelectorAll('#tabs button')];
+function showTab(t) {
+  for (const b of tabButtons) { b.setAttribute('aria-selected', String(b.dataset.tab === t)); b.tabIndex = b.dataset.tab === t ? 0 : -1; }
+  for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== t;
+  try { localStorage.setItem('elevenses.stats.tab', t); } catch {}
+}
+tabButtons.forEach((b, i) => {
+  b.addEventListener('click', () => { showTab(b.dataset.tab); window.scrollTo(0, 0); });
+  b.addEventListener('keydown', (e) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    const next = tabButtons[(i + step + tabButtons.length) % tabButtons.length];
+    next.focus(); next.click();
+  });
+});
+try { showTab(['overview', 'games', 'insights'].includes(localStorage.getItem('elevenses.stats.tab')) ? localStorage.getItem('elevenses.stats.tab') : 'overview'); } catch { showTab('overview'); }
 const rangeButtons = [...document.querySelectorAll('#range button')];
 function markRange() { for (const b of rangeButtons) b.setAttribute('aria-pressed', String(+b.dataset.days === range)); }
 for (const b of rangeButtons) b.addEventListener('click', () => { range = +b.dataset.days; markRange(); try { localStorage.setItem('elevenses.stats.range', range); } catch {} load(); });

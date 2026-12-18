@@ -5,7 +5,7 @@ import {
   reduceMotion, wait, fadeIn,
 } from './core.js';
 import { GAME_ICONS, LOGO } from './icons.js';
-import { trackOpen, trackStart, trackFinish, trackMilestones, browserOptOut } from './track.js';
+import { trackOpen, trackStart, trackFinish, trackMilestones, trackShare, browserOptOut } from './track.js';
 import mini from './games/mini.js';
 import midi from './games/midi.js';
 import inkling from './games/inkling.js';
@@ -332,7 +332,7 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
     h(
       'div',
       { class: 'result-actions' },
-      shareText ? h('button', { class: 'btn primary', onclick: () => share(shareText), html: ICON.share + '<span>Share</span>' }) : null,
+      shareText ? h('button', { class: 'btn primary', onclick: () => { share(shareText); trackShare(g.id); }, html: ICON.share + '<span>Share</span>' }) : null,
       h('a', { class: 'btn ghost', href: hashFor(`archive/${g.id}`) }, 'Play the archive'),
     ),
     isToday ? h('p', { class: 'result-next' }, 'Next puzzle in ', countdownEl()) : null,
@@ -374,7 +374,9 @@ function playScreen(g, date, pending) {
     }
     if (!alive) return;
     body.replaceChildren();
-    const reached = new Set((g.milestones && rec(g, date) && g.milestones(rec(g, date))) || []);
+    // Levels reached so far (e.g. Spokes ranks) and, once finished, the result summary: each is counted once.
+    const keysOf = (r) => (r ? [...(g.milestones?.(r) || []), ...(r.done && g.outcome ? g.outcome(r) : [])] : []);
+    const reached = new Set(keysOf(rec(g, date)));
     const ctx = {
       root: body,
       date,
@@ -387,9 +389,9 @@ function playScreen(g, date, pending) {
         const fresh = !ctx.rec;
         ctx.rec = r;
         store.set(g.id, date, r);
-        if (fresh) trackStart(g.id, ctx.isToday);
-        if (g.milestones && ctx.isToday) {
-          const now = g.milestones(r).filter((k) => !reached.has(k));
+        if (fresh) trackStart(g.id, ctx.isToday, { yesterday: !!rec(g, addDays(date, -1)) });
+        if (ctx.isToday) {
+          const now = keysOf(r).filter((k) => !reached.has(k));
           now.forEach((k) => reached.add(k));
           if (now.length) trackMilestones(g.id, now);
         }
@@ -570,7 +572,7 @@ function settingsModal() {
       toggle('autocheck', 'Crossword autocheck', 'Wrong letters are flagged as you type (counts as a check).'),
       browserOptOut()
         ? h('div', { class: 'setting toggle' }, h('div', null, h('strong', null, 'Share anonymous usage counts'), h('small', null, 'Off: your browser asks sites not to track you, so nothing is sent.')), h('input', { type: 'checkbox', role: 'switch', disabled: true }))
-        : toggle('shareStats', 'Share anonymous usage counts', 'Helps us see how many people play and which games they finish. No names or IDs. See About.'),
+        : toggle('shareStats', 'Share anonymous usage counts', 'Helps us see how many people play, which games they finish and how tricky they find them. No names or IDs. See About.'),
       h(
         'div',
         { class: 'setting' },
@@ -592,7 +594,7 @@ function settingsModal() {
         h('p', null, h('b', null, 'Android')),
         h('ol', null, h('li', null, 'Open the Elevenses link in Chrome.'), h('li', null, 'Tap Install on the home screen tip, or ⋮ → “Install app”.')),
         h('p', null, 'Then open Elevenses from its icon. It runs full-screen and works offline.')),
-      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “a Quartets puzzle was finished today” or “someone reached Yellow Jersey in Spokes” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). They are added to daily totals. No names, IDs, points, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.')),
+      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “today’s Quartets was finished with one mistake”, “the Mini took 1–2 minutes” or “someone reached Yellow Jersey in Spokes” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). They are added to daily totals. No names, IDs, words, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.')),
       h('button', {
         class: 'btn danger sm',
         onclick: (e) => {

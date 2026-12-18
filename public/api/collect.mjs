@@ -30,9 +30,9 @@ export default async function handler(req, res) {
   const now = ukNow();
 
   const totals = new Map(); // key -> Map(field -> amount)
-  const add = (key, field) => {
+  const add = (key, field, by = 1) => {
     const m = totals.get(key) || totals.set(key, new Map()).get(key);
-    m.set(field, (m.get(field) || 0) + 1);
+    m.set(field, (m.get(field) || 0) + by);
   };
 
   for (const e of events) {
@@ -60,6 +60,18 @@ export default async function handler(req, res) {
     } else if ((e.t === 's' || e.t === 'f') && games.has(e.g)) {
       add(key, `${e.x ? 'x' : ''}${e.t}:${e.g}`);
       if (e.t === 'f' && e.p && !e.x) add(key, `p:${e.g}`);
+      if (e.t === 's' && !e.x) {
+        // Which of the day's starts this was on the device (for "played first" and average order),
+        // and whether the same game was played the day before.
+        if (Number.isInteger(e.n) && e.n >= 1 && e.n <= 20) {
+          add(key, `ps:${e.g}`, e.n);
+          add(key, `pc:${e.g}`);
+          if (e.n === 1) add(key, `o1:${e.g}`);
+        }
+        if (e.ry) add(key, `ry:${e.g}`);
+      }
+    } else if (e.t === 'h' && games.has(e.g)) {
+      add(key, `sh:${e.g}`); // a result was shared
     } else if (e.t === 'm' && Object.hasOwn(MILESTONES, e.g) && Array.isArray(e.k)) {
       // Levels reached on the day's puzzle, e.g. "a Spokes player reached Yellow Jersey".
       for (const k of new Set(e.k.slice(0, 40))) if (MILESTONES[e.g].includes(k)) add(key, `m:${e.g}:${k}`);

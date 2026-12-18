@@ -1,6 +1,6 @@
 // Conundrum — five seven-letter anagrams a day, easiest first. Tap the scrambled tiles into
 // the answer row (or type); the word is checked once every letter is in.
-import { h, dayData, toast, statRow, distribution, streaks, puzzleNo, confetti, ICON, onPhysicalKeys, fmtClock, fadeIn } from '../core.js';
+import { h, dayData, toast, statRow, distribution, streaks, puzzleNo, confetti, ICON, onPhysicalKeys, fmtClock, fadeIn, bandIndex } from '../core.js';
 import { anagramBoard } from './anagram.js';
 
 const COUNT = 5;
@@ -22,6 +22,7 @@ export default {
   tint: 'var(--conundrum-tint)',
   perfectLabel: 'All five, no hints',
   perfect: (r) => r.score === COUNT && !r.hintsUsed,
+  outcome: (r) => (r.v === VERSION ? [`s${r.score}`, ...(r.hintsUsed ? ['hint'] : []), `t${bandIndex(r.time || 0, [60, 120, 180, 300, 600])}`] : []),
 
   load: (date) => dayData('conundrum', date),
 

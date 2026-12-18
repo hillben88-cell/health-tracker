@@ -54,6 +54,8 @@ export function msToMidnight() {
   const m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
   return m - n;
 }
+/** Which band a value falls in: bandIndex(75, [30, 60, 120]) is 2 (60 or more, under 120). */
+export const bandIndex = (v, edges) => edges.filter((e) => v >= e).length;
 export function fmtClock(sec) {
   sec = Math.max(0, Math.floor(sec));
   const hh = Math.floor(sec / 3600), mm = Math.floor((sec % 3600) / 60), ss = sec % 60;
