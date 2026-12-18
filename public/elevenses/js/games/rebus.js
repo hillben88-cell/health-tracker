@@ -1,7 +1,7 @@
 // Rebus — nine picture-word puzzles (dingbats) a day, easiest first. Each one is a phrase, title or
 // word drawn with letters, positions, colours and pictures; type the answer into the boxes.
 import { h, dayData, fetchJSON, statRow, distribution, streaks, fmtClock } from '../core.js';
-import { mountPicturePuzzles, enumeration, solvedCount, sceneFor } from './picture-play.js';
+import { mountPicturePuzzles, enumeration, solvedCount, sceneFor, milestones } from './picture-play.js';
 
 const COUNT = 9;
 const LEVELS = ['Easy', 'Medium', 'Hard'];
@@ -19,6 +19,7 @@ export default {
   tint: 'var(--rebus-tint)',
   perfectLabel: 'All nine, no hints',
   perfect: (r) => r.score === COUNT && !r.hintsUsed,
+  milestones,
 
   async load(date) {
     const [day, bank] = await Promise.all([dayData('rebus', date), fetchJSON('data/rebus/bank.json')]);

@@ -1,7 +1,7 @@
 // Iconic — one theme a day (Tube stations, countries, biscuits…) and eight emoji clues to it, gentlest
 // first. The pictures work like cryptic clues: sound-alikes, double meanings and bits of words.
 import { h, dayData, fetchJSON, statRow, distribution, streaks, puzzleNo } from '../core.js';
-import { mountPicturePuzzles, enumeration, solvedCount, sceneFor } from './picture-play.js';
+import { mountPicturePuzzles, enumeration, solvedCount, sceneFor, milestones } from './picture-play.js';
 
 const COUNT = 8;
 const LEVELS = ['Easy', 'Medium', 'Hard'];
@@ -19,6 +19,7 @@ export default {
   tint: 'var(--iconic-tint)',
   perfectLabel: 'All eight, no hints',
   perfect: (r) => r.score === COUNT && !r.hintsUsed,
+  milestones,
 
   async load(date) {
     const [[t, ids], bank] = await Promise.all([dayData('iconic', date), fetchJSON('data/iconic/bank.json')]);

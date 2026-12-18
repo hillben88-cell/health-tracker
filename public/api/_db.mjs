@@ -4,8 +4,10 @@
 
 export const GAMES = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings', 'rebus', 'iconic'];
 export const DEVICES = ['iphone', 'ipad', 'android', 'computer'];
-/** Levels counted for some games: Spokes ranks r0 (Stabilisers) to r8 (Hors Catégorie), and Full Circle. */
-export const MILESTONES = { spokes: ['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'full'] };
+/** Levels counted for some games: Spokes ranks r0 (Stabilisers) to r8 (Hors Catégorie), and Full Circle;
+ *  for Rebus and Iconic, started, any help used, and each clue solved alone (c), after a Letter (h) or given up (g). */
+const clues = (n) => ['st', 'help', ...Array.from({ length: n }, (_, i) => ['c', 'h', 'g'].map((t) => t + (i + 1))).flat()];
+export const MILESTONES = { spokes: ['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'full'], rebus: clues(9), iconic: clues(8) };
 
 export function database() {
   const env = process.env;

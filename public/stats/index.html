@@ -112,6 +112,18 @@
   .funnel .key .hname { font-weight: 650; }
   .funnel .sep { height: 1px; background: var(--grid); margin: 6px 0; }
 
+  /* Rebus and Iconic: how each clue ended */
+  .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px 32px; }
+  .help-grid h3 { font-size: 15px; font-weight: 650; margin: 0 0 2px; }
+  .help-grid .sum { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+  .help-grid .sum b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .clues .hrow { grid-template-columns: 104px 1fr 4ch; }
+  .clues .hname { white-space: nowrap; overflow-wrap: normal; }
+  .clues .hname small { color: var(--ink-2); font-size: 12px; margin-left: 4px; }
+  .clues .htrack { display: flex; gap: 2px; border-radius: 4px; overflow: hidden; background: var(--wash); }
+  .clues .htrack span { min-width: 3px; }
+  .clues .hrow:hover .htrack span, .clues .hrow:focus-visible .htrack span { filter: brightness(1.12); }
+
   /* Share bars */
   .share + .share { margin-top: 18px; }
   .share h3 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 8px; }
@@ -182,6 +194,7 @@
   <section id="dash" hidden>
     <div class="filters">
       <div class="seg" role="group" aria-label="Date range" id="range">
+        <button type="button" data-days="1">Today</button>
         <button type="button" data-days="7">7 days</button>
         <button type="button" data-days="30">30 days</button>
         <button type="button" data-days="90">90 days</button>
@@ -192,7 +205,7 @@
 
     <div class="tiles" id="tiles"></div>
 
-    <section class="card">
+    <section class="card" id="activeCard">
       <h2 id="activeTitle">Daily players</h2>
       <p class="note" id="activeNote"></p>
       <div id="active"></div>
@@ -211,6 +224,13 @@
       <div id="spokes"></div>
     </section>
 
+    <section class="card">
+      <h2>Rebus and Iconic: help used</h2>
+      <p class="note" id="helpNote"></p>
+      <div class="legend" style="margin: -6px 0 14px"><span><i style="background:var(--finished)"></i>Solved without help</span><span><i style="background:var(--started)"></i>Solved after a Letter</span><span><i style="background:var(--s2)"></i>Gave up</span></div>
+      <div class="help-grid" id="help"></div>
+    </section>
+
     <div class="grid2">
       <section class="card">
         <h2>Players by country</h2>
@@ -226,7 +246,7 @@
 
     <section class="card">
       <h2>When people play</h2>
-      <p class="note">App opens by hour, UK time</p>
+      <p class="note" id="hoursNote">App opens by hour, UK time</p>
       <div id="hours"></div>
     </section>
 
@@ -255,6 +275,8 @@ const num = (v) => +v || 0;
 
 let key = null;
 let range = 30;
+/** 'today', 'last 7 days', 'last year' */
+const span = () => (range === 1 ? 'today' : range === 365 ? 'last year' : `last ${range} days`);
 let cache = null; // { fetched, data }
 
 function el(tag, attrs = {}, ...kids) {
@@ -408,13 +430,16 @@ function render(data) {
     ['Playing today', num(last.dau), `${fmt(num(last.open))} app opens`],
     ['This week', sum(weekRows, 'wau'), 'Monday to today'],
     [`This month`, sum(monthRows, 'mau'), `in ${monthName}`],
-    ['New players', sum(rows, 'first'), `last ${range === 365 ? 'year' : range + ' days'}`],
-    ['Puzzles finished', finished, started ? `${pct(finished, started)}% of ${fmt(started)} started` : `last ${range === 365 ? 'year' : range + ' days'}`],
+    ['New players', sum(rows, 'first'), span()],
+    ['Puzzles finished', finished, started ? `${pct(finished, started)}% of ${fmt(started)} started` : span()],
   ];
   $('tiles').replaceChildren(...tiles.map(([k, v, s]) => el('div', { class: 'tile' }, el('div', { class: 'k' }, k), el('div', { class: 'v' }, fmt(v)), el('div', { class: 's' }, s))));
 
-  // Players over time: daily up to 30 days, weekly beyond.
-  if (range <= 30) {
+  // Players over time: daily up to 30 days, weekly beyond (hidden for today alone).
+  $('activeCard').hidden = range === 1;
+  if (range === 1) {
+    /* the tiles and the hours chart cover today */
+  } else if (range <= 30) {
     $('activeTitle').textContent = 'Daily players';
     $('activeNote').textContent = 'Phones, tablets or computers that opened Elevenses each day';
     const items = rows.map((r) => ({ value: num(r.dau), title: longDate(r.d), rows: [[fmt(num(r.dau)), num(r.dau) === 1 ? 'player' : 'players'], [fmt(num(r.open)), 'app opens'], [fmt(num(r.first)), 'new']] }));
@@ -459,13 +484,42 @@ function render(data) {
     $('spokesNote').textContent = 'How far players get in each day’s Spokes.';
     $('spokes').replaceChildren(el('p', { class: 'empty' }, 'No ranks counted yet. They start when players open the updated app.'));
   } else {
-    $('spokesNote').textContent = `Of the ${fmt(spBase)} Spokes puzzles started on their own day in the last ${range === 365 ? 'year' : range + ' days'}, the share that reached each rank. Reaching Yellow Jersey counts as finishing.`;
+    $('spokesNote').textContent = `Of the ${fmt(spBase)} Spokes puzzles started ${range === 1 ? 'today' : `on their own day in the ${span()}`}, the share that reached each rank. Reaching Yellow Jersey counts as finishing.`;
     $('spokes').replaceChildren(el('div', { class: 'hbars funnel' },
       SPOKES_RANKS.map(([name, need], i) => spRow(name, sp['r' + (i + 1)] || 0, need === 'every word' ? ['Every word', 'found'] : [need, 'of the day’s points needed'], name === 'Yellow Jersey')),
       el('div', { class: 'sep', 'aria-hidden': 'true' }),
       spRow('Full Circle', sp.full || 0, ['', 'Found a word using all seven letters'], false),
     ));
   }
+
+  // Rebus and Iconic: how much help people needed, clue by clue (clues get harder through the day).
+  $('helpNote').textContent = `${range === 1 ? 'Today’s puzzles' : `Puzzles played on their own day, ${span()}`}. Each bar shows how a clue ended, and the number is the share solved without help.`;
+  const HELP_GAMES = [['rebus', 9, (i) => (i <= 3 ? 'easy' : i <= 6 ? 'medium' : 'hard')], ['iconic', 8, () => '']];
+  $('help').replaceChildren(...HELP_GAMES.map(([g, count, tier]) => {
+    const m = byPrefix(rows, `m:${g}:`);
+    const box = el('div', {}, el('h3', {}, NAMES[g]));
+    if (!m.st) return box.append(el('p', { class: 'empty' }, 'Nothing counted yet. It starts when players open the updated app.')), box;
+    let clean = 0, answered = 0;
+    const list = Array.from({ length: count }, (_, k) => {
+      const i = k + 1, c = m['c' + i] || 0, hh = m['h' + i] || 0, gg = m['g' + i] || 0, n = c + hh + gg;
+      clean += c; answered += n;
+      const segs = [[c, '--finished'], [hh, '--started'], [gg, '--s2']].filter(([v]) => v > 0);
+      const label = `Clue ${i}${tier(i) ? ` (${tier(i)})` : ''}`;
+      return withTip(
+        el('div', { class: 'hrow', 'aria-label': n ? `${label}: ${pct(c, n)}% solved without help, ${pct(hh, n)}% after a Letter, ${pct(gg, n)}% gave up` : `${label}: none yet` },
+          el('span', { class: 'hname' }, `Clue ${i}`, tier(i) ? el('small', {}, tier(i)) : null),
+          el('span', { class: 'htrack' }, segs.map(([v, color]) => el('span', { style: { flex: `${v} 1 0`, background: `var(${color})` } }))),
+          el('span', { class: 'hval' }, n ? pct(c, n) + '%' : '–')),
+        `${NAMES[g]} ${label.toLowerCase()}`,
+        n ? [[pct(c, n) + '%', 'solved without help'], [pct(hh, n) + '%', 'solved after a Letter'], [pct(gg, n) + '%', 'gave up'], [fmt(n), 'solved or given up']] : [['–', 'No one has got this far yet']],
+      );
+    });
+    box.append(
+      el('p', { class: 'sum' }, el('b', {}, fmt(m.st)), ` started · `, el('b', {}, pct(m.help || 0, m.st) + '%'), ' used a Letter or gave up · ', el('b', {}, answered ? pct(clean, answered) + '%' : '–'), ' of clues solved alone'),
+      el('div', { class: 'hbars clues' }, list),
+    );
+    return box;
+  }));
 
   // Countries (all time)
   const cc = byPrefix([tot], 'c:');
@@ -480,13 +534,14 @@ function render(data) {
 
   // Devices (share of daily players in range)
   const dv = byPrefix(rows, 'dv:');
-  $('deviceNote').textContent = `Daily players over the last ${range === 365 ? 'year' : range + ' days'}`;
+  $('deviceNote').textContent = range === 1 ? 'Players today' : `Daily players over the ${span()}`;
   $('devices').replaceChildren(
     shareBar('Device', DEVICES.map(([id, name, color]) => ({ name, value: dv[id] || 0, color })), 'player-days'),
     shareBar('How they open it', [{ name: 'Home Screen app', value: sum(rows, 'app'), color: '--s1' }, { name: 'Browser', value: sum(rows, 'web'), color: '--s2' }], 'player-days'),
   );
 
   // Hours
+  $('hoursNote').textContent = `App opens by hour, UK time, ${span()}`;
   const hrs = byPrefix(rows, 'h:');
   const hourItems = Array.from({ length: 24 }, (_, i) => {
     const hh = String(i).padStart(2, '0');
@@ -519,7 +574,7 @@ function setupMessage(text) {
 
 async function load() {
   const need = Math.max(range, 62);
-  if (cache && cache.fetched >= need) {
+  if (cache && cache.fetched >= need && Date.now() - cache.at < 60e3) {
     render(cache.data);
     return true;
   }
@@ -552,7 +607,7 @@ async function load() {
     return false;
   }
   setupMessage('');
-  cache = { fetched: need, data: body };
+  cache = { fetched: need, data: body, at: Date.now() };
   show('dash');
   render(body);
   return true;
@@ -581,7 +636,7 @@ $('signout').addEventListener('click', () => { forget(); show('login'); });
 const rangeButtons = [...document.querySelectorAll('#range button')];
 function markRange() { for (const b of rangeButtons) b.setAttribute('aria-pressed', String(+b.dataset.days === range)); }
 for (const b of rangeButtons) b.addEventListener('click', () => { range = +b.dataset.days; markRange(); try { localStorage.setItem('elevenses.stats.range', range); } catch {} load(); });
-try { range = [7, 30, 90, 365].includes(+localStorage.getItem('elevenses.stats.range')) ? +localStorage.getItem('elevenses.stats.range') : 30; } catch {}
+try { range = [1, 7, 30, 90, 365].includes(+localStorage.getItem('elevenses.stats.range')) ? +localStorage.getItem('elevenses.stats.range') : 30; } catch {}
 markRange();
 
 key = remembered();

@@ -85,7 +85,9 @@ To see how many people play, the app sends small anonymous events to `/api/colle
   its country (Vercel's two-letter lookup), kind of device (iPhone, iPad, Android or
   computer) and whether it's the Home Screen app; a device's first ever open; for each
   game, puzzles started, finished and perfect (today's puzzle and archive kept apart); for
-  today's Spokes, each rank reached and Full Circle; and the UK hour of each open.
+  today's Spokes, each rank reached and Full Circle; for today's Rebus and Iconic, whether
+  any help was used and how each clue ended (solved alone, after a Letter, or given up); and
+  the UK hour of each open.
 - **Not stored:** names, IDs, cookies, IP addresses, user agents, points, words or answers. Each
   kind of total is kept separately, so they can't be combined into a picture of one player.
   The device itself only remembers when it was last counted, plus events waiting for a
