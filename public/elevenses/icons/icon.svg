@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="0" fill="#1f3a5f"/>
-  <g transform="translate(238 268)">
-    <path d="M-82 -150c-22 26 22 48 0 76M0 -172c-22 26 22 48 0 76M82 -150c-22 26 22 48 0 76" fill="none" stroke="#e8a33d" stroke-width="22" stroke-linecap="round"/>
-    <path d="M-150 -40h300v56a150 150 0 0 1-300 0z" fill="#fbf7f0"/>
-    <path d="M150 -10h22a48 48 0 0 1 0 96h-40" fill="none" stroke="#fbf7f0" stroke-width="30"/>
-    <path d="M-190 168h380" stroke="#fbf7f0" stroke-width="30" stroke-linecap="round"/>
-    <text x="0" y="62" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="120" fill="#1f3a5f">11</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1f3a5f"/><g transform="translate(232.24 276.68) scale(0.88)"><g transform="translate(84 -4) rotate(24)"><rect x="-28" y="-176" width="56" height="210" fill="#e8a33d"/><rect x="-8" y="-176" width="16" height="210" fill="#cf8a25"/><path d="M-28 -176L0 -250L28 -176z" fill="#fbf7f0"/><path d="M-10 -223L0 -250L10 -223z" fill="#1f3a5f"/></g><path d="M-96 -158c-20 24 20 44 0 70M-26 -158c-20 24 20 44 0 70" fill="none" stroke="#e8a33d" stroke-width="26" stroke-linecap="round"/><path d="M-150 -40h300v56a150 150 0 0 1-300 0z" fill="#fbf7f0"/><path d="M150 -10h24a46 46 0 0 1 0 92h-42" fill="none" stroke="#fbf7f0" stroke-width="30"/><path d="M-166 170h332" stroke="#fbf7f0" stroke-width="30" stroke-linecap="round"/><path d="M-5.2 84L-61.0 84L-61.0 80.7L-38.6 77.4L-27.7 77.4L-5.2 80.7L-5.2 84ZM-22.3 84L-43.9 84Q-43.6 80.1-43.3 74.7Q-43.1 69.3-43.1 63.5Q-43.1 57.6-43.1 52.7L-43.1 52.7L-43.1 0.3L-58.4 1.7L-58.4-1.5L-24.7-12L-22.6-10.5L-23.2 19.8L-23.2 52.7Q-23.2 57.6-23.1 63.5Q-23.0 69.3-22.9 74.7Q-22.7 80.1-22.3 84L-22.3 84ZM67.0 84L11.3 84L11.3 80.7L33.6 77.4L44.5 77.4L67.0 80.7L67.0 84ZM49.9 84L28.3 84Q28.6 80.1 28.9 74.7Q29.1 69.3 29.1 63.5Q29.1 57.6 29.1 52.7L29.1 52.7L29.1 0.3L13.8 1.7L13.8-1.5L47.5-12L49.6-10.5L49.0 19.8L49.0 52.7Q49.0 57.6 49.1 63.5Q49.2 69.3 49.4 74.7Q49.5 80.1 49.9 84L49.9 84Z" fill="#1f3a5f"/></g></svg>

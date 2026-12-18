@@ -1,6 +1,8 @@
 // Game icons (inline SVG). Colours come from CSS custom properties so they adapt to themes.
 export const LOGO = `<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
-  <path d="M17 6c-2 2.5 2 4.5 0 7M24 4c-2 2.5 2 4.5 0 7M31 6c-2 2.5 2 4.5 0 7" fill="none" stroke="var(--brand-2)" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="translate(31.4 21.6) rotate(24)"><rect x="-2.9" y="-17.6" width="5.8" height="21" fill="#e8a33d"/><rect x="-0.8" y="-17.6" width="1.6" height="21" fill="#cf8a25"/>
+    <path d="M-2.9 -17.6L0 -25L2.9 -17.6z" fill="#d9c3a0"/><path d="M-1 -22.3L0 -25L1 -22.3z" fill="var(--brand)"/></g>
+  <path d="M13.4 6.2c-2 2.4 2 4.4 0 7M20.4 6.2c-2 2.4 2 4.4 0 7" fill="none" stroke="var(--brand-2)" stroke-width="2.4" stroke-linecap="round"/>
   <path d="M8 18h30v6a15 15 0 0 1-30 0z" fill="var(--brand)"/>
   <path d="M38 21h2.5a5 5 0 0 1 0 10H36" fill="none" stroke="var(--brand)" stroke-width="3.2"/>
   <path d="M5 42h36" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round"/>
