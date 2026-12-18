@@ -238,5 +238,7 @@ original to this project.
 
 Draft social media posts live in `elevenses-src/social/`. `capture.cjs` screenshots each
 game from a week-old puzzle (never today's), `tiles.cjs` draws the 1080×1350 posts into
-`tiles/`, and `grid.cjs` previews them as a profile grid. All three need the app served at
-localhost:8790.
+`tiles/`, and `grid.cjs` previews them as a profile grid. `video.cjs` draws the 28-second
+pinned demo video (`elevenses-demo.mp4`, 1080×1920) frame by frame from a timeline, with
+`elevenses-demo-cover.png` as its thumbnail; it needs ffmpeg and the screenshots from
+`capture.cjs`. All of these need the app served at localhost:8790.

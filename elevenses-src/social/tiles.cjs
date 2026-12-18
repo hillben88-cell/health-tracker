@@ -49,8 +49,8 @@ const TILES = [
   ['06-iconic', 'var(--iconic-tint)', `
     <p class="kicker" style="color:var(--iconic)">Iconic · In the kitchen</p>
     <h1>Name the kitchen&nbsp;item</h1>
-    <div class="emoji-clue">😰 👨‍🍳</div>
-    <p class="hint">8, 6</p>
+    <div class="emoji-clue">🥚 🏆</div>
+    <p class="hint">3, 3</p>
     <p class="swipe">Answer on the next slide →</p>${foot(false)}`],
   ['07-pub-quiz', 'var(--brand)', `
     <p class="kicker amber-t">Pub Quiz · Music</p>
@@ -71,15 +71,18 @@ const TILES = [
     <p class="swipe light">Every word uses the O. Go for the Yellow Jersey.</p>${foot(true)}`],
 ];
 
-const wheel = (() => {
-  const outer = ['R', 'N', 'T', 'P', 'E', 'Y'];
-  const R = 190, C = 230;
-  const pts = outer.map((l, i) => { const a = (-90 + i * 60) * Math.PI / 180; return [C + R * Math.cos(a), C + R * Math.sin(a), l]; });
-  const spokes = [0, 1, 2].map((i) => { const a = (-60 + i * 60) * Math.PI / 180; return `<line x1="${C - 228 * Math.cos(a)}" y1="${C - 228 * Math.sin(a)}" x2="${C + 228 * Math.cos(a)}" y2="${C + 228 * Math.sin(a)}" stroke="#e7ddd0" stroke-width="5"/>`; }).join('');
-  return `<svg viewBox="0 0 460 460" width="460" height="460"><circle cx="${C}" cy="${C}" r="228" fill="#fbf7f0"/>${spokes}
-    <circle cx="${C}" cy="${C}" r="74" fill="var(--spokes)"/><text x="${C}" y="${C + 24}" text-anchor="middle" font-family="Source Serif 4" font-weight="700" font-size="68" fill="#fff">O</text>
-    ${pts.map(([x, y, l]) => `<text x="${x}" y="${y + 22}" text-anchor="middle" font-family="Source Serif 4" font-weight="700" font-size="62" fill="var(--brand)">${l}</text>`).join('')}</svg>`;
-})();
+// The Spokes wheel, drawn the way the app draws it (js/games/spokes.js): six ring segments with gaps, letters centred in each.
+const spokesWheel = (centre, outer, gap = 'var(--brand)') => {
+  const R1 = 104, R0 = 42, pt = (r, a) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
+  const segs = [...outer].map((l, k) => {
+    const a0 = (-120 + k * 60) * Math.PI / 180, a1 = a0 + Math.PI / 3, am = a0 + Math.PI / 6;
+    return `<path d="M ${pt(R0, a0)} L ${pt(R1, a0)} A ${R1} ${R1} 0 0 1 ${pt(R1, a1)} L ${pt(R0, a1)} A ${R0} ${R0} 0 0 0 ${pt(R0, a0)} Z" fill="#fbf7f0" stroke="${gap}" stroke-width="3.5"/>
+      <text x="${(73 * Math.cos(am)).toFixed(2)}" y="${(73 * Math.sin(am)).toFixed(2)}" dominant-baseline="central" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="var(--ink)">${l.toUpperCase()}</text>`;
+  }).join('');
+  return `<svg viewBox="-110 -110 220 220">${segs}<circle r="${R0 - 4}" fill="var(--spokes)" stroke="${gap}" stroke-width="4"/>
+    <text x="0" y="0" dominant-baseline="central" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#fff">${centre.toUpperCase()}</text></svg>`;
+};
+const wheel = spokesWheel('o', 'rntpey');
 
 (async () => {
   const b = await chromium.launch();
@@ -134,7 +137,7 @@ const wheel = (() => {
         .opts div { display: flex; align-items: center; gap: 24px; padding: 28px 30px; border-radius: 24px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); font: 600 38px/1.2 Inter, sans-serif; color: #fbf7f0; }
         .opts b { flex: none; width: 56px; height: 56px; border-radius: 50%; background: #fbf7f0; color: var(--brand); display: grid; place-items: center; font: 700 28px/1 Inter, sans-serif; }
         .wheel { margin-top: 64px; display: grid; place-items: center; }
-        .wheel svg { width: 560px; height: 560px; }
+        .wheel svg { width: 600px; height: 600px; }
       </style>`);
   });
   await p.evaluate(() => document.fonts.ready);
