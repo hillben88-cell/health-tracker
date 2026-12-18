@@ -1,3 +1,20 @@
 {
-  "redirects": [{ "source": "/", "destination": "/elevenses/", "permanent": false }]
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/elevenses/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/elevenses/:dir(js|css|icons|data)/:file*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600"
+        }
+      ]
+    }
+  ]
 }

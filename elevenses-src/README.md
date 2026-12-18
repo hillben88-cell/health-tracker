@@ -42,7 +42,9 @@ On the iPhone:
 2. Tap **Share** → **Add to Home Screen** → **Add**.
 3. Launch Elevenses from the new icon.
 
-It caches itself for offline play (iOS 15.4 or later; iOS 16.2+ recommended). Progress is stored on the device; use
+It saves itself on the phone and opens from that copy, online or offline (iOS 15.4 or later; iOS 16.2+ recommended).
+Opening it only asks the server whether there's a new version, and an update downloads just the files that
+changed, which keeps each player to a few requests a day on Vercel's free plan. Progress is stored on the device; use
 **Settings → Back up your progress → Export** now and then.
 
 ## Sharing with friends and family
@@ -95,8 +97,9 @@ To see how many people play, the app sends small anonymous events to `/api/colle
   tapped on it; and the UK hour of each open.
 - **Not stored:** names, IDs, cookies, IP addresses, user agents, words or answers. Each
   kind of total is kept separately, so they can't be combined into a picture of one player.
-  The device itself only remembers when it was last counted, plus events waiting for a
-  signal while offline.
+  The device itself only remembers when it was last counted, plus the events waiting to be
+  sent: they go in one message when the player leaves the app (or after ten minutes of play),
+  and if the counter is down the app waits 15 minutes before trying again.
 - **Off switch:** Settings → *Share anonymous usage counts*. Browsers sending Global Privacy
   Control (or Do Not Track) never send anything. Under the UK's Data (Use and Access) Act 2025,
   analytics used only for aggregate statistics to improve a service don't need a consent
@@ -204,8 +207,17 @@ node elevenses-src/scripts/build.mjs clues      # re-export edited clue text wit
 
 To extend past 2030, change `END` in `scripts/lib/util.mjs` and `LAST` in
 `public/elevenses/js/core.js`, then rebuild. Adding categories, themes or clues and
-rebuilding gives more variety. After changing app code, bump `VERSION` in
-`public/elevenses/sw.js` so installed copies update.
+rebuilding gives more variety.
+
+**After changing any file in `public/elevenses`, run `node elevenses-src/scripts/stamp-sw.mjs`**
+(the build does this for you). It writes each file's fingerprint into `sw.js`, which is how
+installed copies notice an update and fetch only what changed. Without it, phones keep the
+old copy. `stamp-sw.mjs --check` fails if `sw.js` is out of date. New scripts must also be
+added to `SHELL` in `sw.js` (the stamp script checks this).
+
+The link preview card (`public/elevenses/og-image.png`, used by WhatsApp, Facebook and
+others) is drawn by `node elevenses-src/scripts/render-og-image.cjs` from the app's own
+icons; rerun it if the games or colours change.
 
 Note: rebuilding regenerates *every* day, including past ones. Do it before you've
 played much, or accept that archive puzzles will change.

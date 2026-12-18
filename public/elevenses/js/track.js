@@ -8,7 +8,8 @@
 // The server adds each event to daily totals and keeps nothing else (see /api/collect.mjs).
 //
 // The only thing remembered on this device is when this phone was last counted (so a player is
-// counted once a day, week and month) and any events waiting for a signal.
+// counted once a day, week and month) and the events waiting to be sent. They go in one message when
+// the player leaves the app (or after ten minutes of play), so a visit costs the server one request.
 // Off when Settings → "Share anonymous usage counts" is off, or the browser sends Global Privacy Control.
 import { store, today, isStandalone } from './core.js';
 
@@ -58,10 +59,25 @@ function isoWeek(d = new Date()) {
   return `${y}-W${String(Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7)).padStart(2, '0')}`;
 }
 
+const MAX_WAIT = 10 * 60e3; // longest an event waits while the app stays open
+const RETRY_AFTER = 15 * 60e3; // after the counter fails, e.g. its database is over its monthly allowance
+const BATCH = 60; // the most /api/collect takes at once
+
+/** Remove the first n events, once they have been sent. */
+function drop(n) {
+  const s = readState();
+  s.out = (s.out || []).slice(n);
+  if (s.out.length) s.since = Date.now();
+  else delete s.since;
+  writeState(s);
+}
+
 let sending = false;
 async function send() {
-  if (sending) return;
-  const batch = (readState().out || []).slice(0, 30);
+  if (sending || !on()) return;
+  const s0 = readState();
+  if (s0.retryAt > Date.now()) return;
+  const batch = (s0.out || []).slice(0, BATCH);
   if (!batch.length) return;
   sending = true;
   let done = false;
@@ -79,19 +95,55 @@ async function send() {
   }
   sending = false;
   if (done) {
+    drop(batch.length);
+    if (readState().out?.length) send();
+  } else {
     const s = readState();
-    s.out = (s.out || []).slice(batch.length);
+    s.retryAt = Date.now() + RETRY_AFTER; // don't keep knocking: try again later
     writeState(s);
-    if (s.out.length) send();
   }
+}
+
+/** The app is being hidden or closed: send what's waiting in one go, in a way that survives the page going. */
+function flush() {
+  if (!on()) return;
+  const s = readState();
+  if (s.retryAt > Date.now()) return;
+  const batch = (s.out || []).slice(0, BATCH);
+  if (!batch.length) return;
+  let queued = false;
+  try {
+    // text/plain keeps it a simple request; the counter reads it as JSON either way.
+    queued = !!navigator.sendBeacon?.(ENDPOINT, new Blob([JSON.stringify({ v: 1, ev: batch })], { type: 'text/plain' }));
+  } catch {}
+  if (queued) drop(batch.length);
+  else send();
+}
+
+let timer = null;
+function schedule() {
+  if (timer) return;
+  const s = readState();
+  if (!s.out?.length) return;
+  timer = setTimeout(() => {
+    timer = null;
+    send();
+  }, Math.max(1000, (s.since || Date.now()) + MAX_WAIT - Date.now()));
 }
 
 function queue(ev) {
   if (!on()) return;
   const s = readState();
-  s.out = [...(s.out || []), ev].slice(-60);
+  const out = s.out || [];
+  // Levels and results for the same game and day travel as one event.
+  const same = ev.t === 'm' && out.find((x) => x.t === 'm' && x.g === ev.g && x.d === ev.d);
+  if (same) same.k = [...new Set([...same.k, ...ev.k])];
+  else out.push(ev);
+  s.out = out.slice(-120);
+  s.since ||= Date.now();
   writeState(s);
-  send();
+  if (document.hidden) flush();
+  else schedule();
 }
 
 let lastOpen = 0;
@@ -139,5 +191,6 @@ export const trackPrompt = (k) => queue({ t: 'p', k, d: today() });
 export const trackMilestones = (game, keys) => queue({ t: 'm', g: game, d: today(), k: keys });
 export const trackFinish = (game, isToday, perfect) => queue({ t: 'f', g: game, d: today(), ...(isToday ? {} : { x: 1 }), ...(perfect ? { p: 1 } : {}) });
 
-addEventListener('online', send);
-document.addEventListener('visibilitychange', () => !document.hidden && trackOpen());
+addEventListener('online', schedule);
+addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => (document.hidden ? flush() : trackOpen()));

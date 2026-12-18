@@ -876,7 +876,16 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker
     .register('sw.js')
-    .then((reg) => document.addEventListener('visibilitychange', () => !document.hidden && reg.update().catch(() => {})))
+    .then((reg) => {
+      // Opening the app checks for a new version by itself; when it's brought back from the background,
+      // check at most once an hour (each check is a request to the server).
+      let checked = Date.now();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden || Date.now() - checked < 60 * 60e3) return;
+        checked = Date.now();
+        reg.update().catch(() => {});
+      });
+    })
     .catch(() => {});
   // A new version has taken over: reload into it now, or as soon as the current game is left.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
