@@ -133,6 +133,8 @@ export function trackStart(game, isToday, { yesterday = false } = {}) {
 }
 /** The Share button on a result was tapped. */
 export const trackShare = (game) => queue({ t: 'h', g: game, d: today() });
+/** A one-off prompt was shown or acted on (Home Screen reminders, the share prompt): no game, no detail. */
+export const trackPrompt = (k) => queue({ t: 'p', k, d: today() });
 /** New levels reached on today's puzzle, e.g. Spokes ranks. */
 export const trackMilestones = (game, keys) => queue({ t: 'm', g: game, d: today(), k: keys });
 export const trackFinish = (game, isToday, perfect) => queue({ t: 'f', g: game, d: today(), ...(isToday ? {} : { x: 1 }), ...(perfect ? { p: 1 } : {}) });

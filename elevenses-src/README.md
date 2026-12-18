@@ -89,7 +89,9 @@ To see how many people play, the app sends small anonymous events to `/api/colle
   whether it played that game the day before, and a banded result once finished (time band,
   checks and reveals, guesses, mistakes, hints, quiz scores, medals; see `MILESTONES` in
   `public/api/_db.mjs`); Spokes ranks reached; for Rebus and Iconic, how each clue ended;
-  result shares; and the UK hour of each open.
+  result shares; games started from the home screen's *Today's picks*; how often the
+  one-off prompts were shown (the two Home Screen reminders and the share prompt) and Share
+  tapped on it; and the UK hour of each open.
 - **Not stored:** names, IDs, cookies, IP addresses, user agents, words or answers. Each
   kind of total is kept separately, so they can't be combined into a picture of one player.
   The device itself only remembers when it was last counted, plus events waiting for a

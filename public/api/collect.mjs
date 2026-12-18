@@ -7,7 +7,7 @@
 // combined into a picture of any one player. Players can switch this off in Settings.
 //
 // Without a connected database this does nothing and returns 204.
-import { GAMES, DEVICES, MILESTONES, database, pipeline, ukNow, addDays } from './_db.mjs';
+import { GAMES, DEVICES, MILESTONES, PROMPTS, database, pipeline, ukNow, addDays } from './_db.mjs';
 
 const games = new Set(GAMES);
 const devices = new Set(DEVICES);
@@ -72,6 +72,8 @@ export default async function handler(req, res) {
       }
     } else if (e.t === 'h' && games.has(e.g)) {
       add(key, `sh:${e.g}`); // a result was shared
+    } else if (e.t === 'p' && PROMPTS.includes(e.k)) {
+      add(key, `pr:${e.k}`); // e.g. "the share prompt was shown"
     } else if (e.t === 'm' && Object.hasOwn(MILESTONES, e.g) && Array.isArray(e.k)) {
       // Levels reached on the day's puzzle, e.g. "a Spokes player reached Yellow Jersey".
       for (const k of new Set(e.k.slice(0, 40))) if (MILESTONES[e.g].includes(k)) add(key, `m:${e.g}:${k}`);
