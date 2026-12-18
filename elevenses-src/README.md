@@ -219,6 +219,13 @@ The link preview card (`public/elevenses/og-image.png`, used by WhatsApp, Facebo
 others) is drawn by `node elevenses-src/scripts/render-og-image.cjs` from the app's own
 icons; rerun it if the games or colours change.
 
+The Elevenses mark (a cup of tea with a pencil in it) is drawn by
+`node elevenses-src/scripts/render-icons.cjs`. It writes the tab icon (`icons/icon.svg`), the
+Home Screen icons (`icons/icon-*.png`) and the social media profile picture
+(`elevenses-src/brand/profile-picture.png`, 1080×1080, sized for a circle crop). The small
+header logo is a simplified copy, `LOGO` in `js/icons.js`. After changing the mark, rerun
+`render-icons.cjs`, then `render-og-image.cjs`, then `stamp-sw.mjs`.
+
 Note: rebuilding regenerates *every* day, including past ones. Do it before you've
 played much, or accept that archive puzzles will change.
 

@@ -7,7 +7,7 @@
 // FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
 // in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
 // FILES:START
-const VERSION = 'elevenses-ef291e14d887';
+const VERSION = 'elevenses-e76dc16f13f9';
 const FILES = {
   'css/app.css': '05ddfb1a1821',
   'data/clues-mini.json': 'ab94462bdf27',
@@ -72,11 +72,11 @@ const FILES = {
   'data/spokes/2030.json': 'b1c229453fdf',
   'data/words.txt': 'cc02d62f1d03',
   'data/words5.txt': '90176f6c5897',
-  'icons/icon-180.png': 'eb293e00ae4d',
-  'icons/icon-192.png': 'aef79526f0dd',
-  'icons/icon-512.png': 'fa9669107cbd',
-  'icons/icon-maskable-512.png': 'c88ce6d8b039',
-  'icons/icon.svg': '65848743bdc4',
+  'icons/icon-180.png': 'add0f9986ab6',
+  'icons/icon-192.png': 'e9b949089dee',
+  'icons/icon-512.png': '9e9c8c219687',
+  'icons/icon-maskable-512.png': 'fa6885dd333f',
+  'icons/icon.svg': '67208c34f30b',
   'index.html': 'b2a07b62aab5',
   'js/app.js': 'e64d4984a0db',
   'js/core.js': '27415b21a7de',
@@ -95,10 +95,10 @@ const FILES = {
   'js/games/rebus-scene.js': 'ef8fcc03a82b',
   'js/games/rebus.js': '48ead551d8de',
   'js/games/spokes.js': '89907721009e',
-  'js/icons.js': 'a2c72c4fe7ce',
+  'js/icons.js': '6d69c341f32f',
   'js/track.js': '93f987f83085',
   'manifest.webmanifest': 'e5ab47176050',
-  'og-image.png': '404fda463a0e',
+  'og-image.png': '7d829cd31cf0',
 };
 // FILES:END
 
