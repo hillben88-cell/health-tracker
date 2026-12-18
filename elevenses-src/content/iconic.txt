@@ -1016,3 +1016,199 @@
 1 | coronation street | 👑 🛣️
 2 | hollyoaks | 🎄 🌳🌳
 1 | casualty | 🚑
+
+# ---- December 2026: more themes so clues and themes come round less often. Add new themes below this line only.
+== Jobs
+1 | firefighter | 🔥 🥊
+1 | plumber | 🔧 🚽
+1 | postman | 📮 👨
+1 | milkman | 🥛 👨
+1 | lollipop lady | 🍭 👩
+2 | chimney sweep | 🏭 🧹
+2 | bodyguard | 🧍 💂
+2 | locksmith | 🔒 ⚒️
+1 | fisherman | 🎣 👨
+1 | window cleaner | 🪟 🧽
+2 | hairdresser | 💇 👗
+2 | tree surgeon | 🌳 👨‍⚕️
+3 | life coach | 🛟 🚌
+1 | weatherman | 🌦️ 👨
+2 | handyman | ✋ 👨
+1 | dentist | 🦷 🪥
+3 | barrister | 🍺 👭
+3 | pharmacist | 🚜 🤝
+== Superheroes and villains
+1 | batman | 🦇 👨
+1 | spider-man | 🕷️ 👨
+2 | superman | {red}S 👨
+2 | wonder woman | 🤔 👩
+2 | hulk | {green}💪
+1 | thor | 🔨 ⚡
+1 | catwoman | 🐈 👩
+1 | the joker | 🃏
+2 | the riddler | ❓❓❓
+2 | aquaman | 💧 👨
+2 | black widow | {black}🕷️
+2 | captain america | 👨‍✈️ 🇺🇸
+1 | ant-man | 🐜 👨
+3 | wolverine | 🐺 🍇
+2 | the flash | 📸
+1 | green lantern | 🟢 🏮
+2 | doctor strange | 👨‍⚕️ 👽
+2 | deadpool | 💀 🎱
+2 | hawkeye | 🦅 👁️
+3 | magneto | 🧲 0
+1 | iceman | 🧊 👨
+2 | silver surfer | 🥈 🏄
+1 | doctor octopus | 👨‍⚕️ 🐙
+2 | poison ivy | ☠️ 🌿
+3 | judge dredd | ⚖️ 😱
+== Nursery rhymes
+1 | humpty dumpty | 🥚 🧱
+1 | twinkle twinkle little star | ✨ ✨ {xs}⭐
+1 | baa baa black sheep | 💬💬 {black}🐑
+2 | hickory dickory dock | 🐭 🕰️
+1 | jack and jill | 👦 👧 ⛰️ 🪣
+3 | little bo peep | {xs}🎀 👀
+2 | mary had a little lamb | 👩 {xs}🐑
+3 | old king cole | 👴 👑 ⚫
+2 | ring a ring o roses | 💍 💍 🌹
+1 | this little piggy | 👉 {xs}🐷
+2 | hey diddle diddle | 🐄 ⤴️ 🌙
+2 | incy wincy spider | {xs}🕷️ ☔
+1 | row row row your boat | 🚣 🚣 🚣
+2 | sing a song of sixpence | 🎤 🎵 6️⃣ 🪙
+1 | oranges and lemons | 🍊 🍋 🔔
+2 | little miss muffet | {xs}👧 🕷️ 🥣
+2 | polly put the kettle on | 🦜 🫖
+1 | the wheels on the bus | 🛞 🛞 🚌
+2 | old mother hubbard | 👵 🦴 🗄️
+3 | doctor foster | 👨‍⚕️ ☔ 💦
+2 | ding dong bell | 🔔 🔔 🐈
+3 | mary mary quite contrary | 👩 👩 🐚 🔔 🌼
+1 | the queen of hearts | 👸 ❤️❤️
+2 | little boy blue | {xs}👦 💙
+== Fairy tales and fables
+1 | cinderella | 👠 🎃 🕛
+1 | snow white | ❄️ ⬜
+1 | sleeping beauty | 😴 👸
+3 | aladdin | A 🪜 IN
+1 | jack and the beanstalk | 👦 🫘 🌱
+1 | puss in boots | 🐈 👢
+2 | goldilocks | {gold}🔒🔒
+2 | little red riding hood | {red}🧥 🐺 🧺
+2 | hansel and gretel | 👦 👧 🍬 🏠
+2 | rapunzel | 👸 🗼 💇‍♀️
+1 | the frog prince | 🐸 🤴
+1 | beauty and the beast | 👸 & 👹
+1 | the little mermaid | 🤏 🧜‍♀️
+2 | the ugly duckling | 🤢 🐥
+2 | the gingerbread man | 👩‍🦰 🍞 👨
+2 | the princess and the pea | 👸 & P
+1 | pinocchio | 🤥 🪵
+3 | the emperors new clothes | 🐧 🆕 👕
+3 | tom thumb | 🐈 👍
+2 | the pied piper | 🥧 🎶 🐀
+1 | the tortoise and the hare | 🐢 & 🐇
+1 | the boy who cried wolf | 👦 😭 🐺
+== Drinks
+1 | port | 🚢 ⚓
+1 | bitter | 😬 🍋
+1 | cider | 🍎 🍺
+2 | shandy | 🍺 🍋
+2 | mead | 🍯 🍺
+3 | bloody mary | 🩸 👸
+1 | pina colada | 🍍 🥥 🍹
+3 | margarita | 🍕 🍹
+2 | snowball | ❄️ ⚽
+2 | bucks fizz | 🦌 🫧
+1 | hot chocolate | 🔥 🍫
+2 | ginger beer | 👩‍🦰 🍺
+2 | flat white | 🫓 ⬜
+1 | punch | 👊
+2 | old fashioned | 👴 👗
+3 | manhattan | 👨 🎩 🟫
+== Artists | Painters and sculptors
+2 | constable | 👮
+3 | turner | 🔄
+3 | hockney | 🏒 🦵
+2 | monet | 💰
+2 | van gogh | 🚐 🏃
+2 | banksy | 🏦 🏦
+2 | warhol | ⚔️ 🕳️
+3 | degas | ⛽
+2 | munch | 😋 😱
+1 | bacon | 🥓
+3 | da vinci | 🖼️ 😏
+3 | rodin | 🤔
+3 | hirst | 🦈 🫙
+3 | emin | 🛏️
+3 | magritte | 🍏 🎩
+3 | botticelli | 🐚 👩
+== Composers
+2 | bach | 🔙
+3 | handel | 🚪 ✊
+2 | chopin | 🪓 📌
+3 | haydn | 🙈
+2 | liszt | 📝
+2 | britten | 🇬🇧
+3 | holst | 🪐
+3 | debussy | 🚌
+2 | vivaldi | 🌸 ☀️ 🍂 ❄️
+3 | beethoven | 🦻 🎹
+2 | mozart | MOZ 🎨
+2 | tchaikovsky | 🦢 🩰
+3 | ravel | 🧶
+== Phonetic alphabet | Alpha, Bravo, Charlie…
+2 | echo | 🏔️ 🗣️ 🗣️
+1 | hotel | 🏨
+2 | india | 🐘 🍛 🏏
+2 | juliet | 🌹 💔 👩
+2 | romeo | 🌹 💔 👨
+2 | kilo | 1000g
+2 | mike | 🎤
+1 | oscar | 🏆 🎬
+1 | papa | 👨‍👧
+3 | sierra | ⛰️⛰️⛰️
+2 | uniform | 👮 👕
+2 | victor | ✌️
+1 | whiskey | 🥃
+1 | x-ray | 🩻
+2 | yankee | ⚾ 🗽
+2 | delta | Δ
+2 | alpha | 🐺 1️⃣
+1 | bravo | 👏 👏
+2 | charlie | 🍫 🏭
+2 | november | 🎆 🍂
+== Music genres
+1 | rock | 🪨
+1 | pop | 💥
+1 | blues | 🔵 🔵
+2 | soul | 👻
+1 | disco | 💿 🕺
+2 | folk | 👨‍👩‍👧‍👦
+2 | country | 🌾 🚜
+2 | rap | 🌯
+1 | garage | 🚗 🏠
+1 | house | 🏠
+2 | classical | 🏛️
+1 | gospel | ⛪ 🎤
+2 | swing | 🏌️
+2 | heavy metal | 🏋️ 🔩
+2 | drum and bass | 🥁 🐟
+2 | trance | 😵‍💫
+2 | britpop | 🇬🇧 💥
+== Monopoly | The London board
+2 | pall mall | 👫 🛍️
+1 | whitehall | ⬜ 🏛️
+2 | strand | 🧵
+2 | fleet street | 🚢🚢🚢 🛣️
+2 | mayfair | 🌸 🎡
+1 | free parking | 🆓 🅿️
+1 | go to jail | GO 2 ⛓️
+1 | chance | 🎲
+2 | community chest | 🏘️ 💪
+1 | water works | 💧 ⚙️
+1 | electric company | ⚡ 👥
+1 | vine street | 🍇 🛣️
+3 | marylebone | 👸 🦴

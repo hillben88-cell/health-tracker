@@ -165,26 +165,32 @@ The generators:
   Answers are common words only: plurals, technical and old-fashioned words, and anything
   unsuitable for a relaxed game are left out. The final conundrum comes from the commoner half
   of the Conundrum list and never repeats that day's Conundrum words.
-- **Rebus** — 447 hand-written puzzles in `elevenses-src/content/rebus.txt`, one per line:
+- **Rebus** — 636 hand-written puzzles in `elevenses-src/content/rebus.txt`, one per line:
   `difficulty | category | answer | scene`. A scene is a small layout language (rows split by
   ` / `, words styled with modifiers such as `{red}`, `{rev}`, `{stairs}`, `{x3}`, letter grids
   starting `# `); `js/games/rebus-scene.js` parses and draws it, and the generator rejects any
-  line it can't parse. Puzzles are ranked by difficulty into three equal tiers and each day
-  takes three from each tier's shuffled cycle, so a puzzle doesn’t come back for about 49 days. Every puzzle needs a real leap: cards you can simply read aloud (a coloured word, a big word, two pictures that spell the answer) are left out.
-- **Iconic** — 931 emoji clues in 40 themes in `elevenses-src/content/iconic.txt`: a theme line
+  line it can't parse. Puzzles sit in three tiers by difficulty (a new puzzle's tier is its
+  difficulty) and each day takes three from each tier, easiest first. A puzzle never comes back
+  within 60 days. Every puzzle needs a real leap: cards you can simply read aloud (a coloured word, a big word, two pictures that spell the answer) are left out.
+- **Iconic** — 1,115 emoji clues in 50 themes in `elevenses-src/content/iconic.txt`: a theme line
   `== Name` (optionally `| note` and `@12-24,12-25` to pin it to dates, as Christmas is), then
   `difficulty | answer | scene` lines in the Rebus scene format. The build rejects unparseable
   scenes, duplicate answers and emoji newer than Unicode 14 (older phones can't draw them).
-  Themes run in a shuffled cycle and never come back within ten days; each theme deals its clues
-  in an order that spreads the easy, medium and hard ones evenly, so every day gets a mix and
-  nothing repeats until the theme has used them all. No answer appears in both Iconic and Rebus.
+  A theme never comes back within 30 days (dated ones aside), and a clue never within 60;
+  each day's eight clues mix easy, medium and hard. No answer appears in both Iconic and Rebus.
   Rebus and Iconic share their play screen (`js/games/picture-play.js`).
 - **Spokes word lists** — the letters are chosen from a tight vocabulary; the counted list then
   adds everyday words and inflections, and anything else in the dictionary is a bonus word.
 - **Pub Quiz** — three quizzes of ten a day. Each quiz takes one question from every round:
-  four rounds give a medium question and six a hard one (medium first). Each round and level
-  works through its own shuffled cycle, so a question doesn't come back until its pile is used
-  up (roughly a month). Answer order is shuffled per day.
+  four rounds give a medium question and six a hard one (medium first). About 2,000 questions
+  across `pubquiz.txt`, `pubquiz-more.txt` and `pubquiz-2027.txt`, and no question comes back
+  within 60 days. Answer order is shuffled per day.
+- **No repeats within 60 days** (Pub Quiz, Rebus, Iconic) — the builders keep every day up to
+  `PUBLISHED_TO` (in `scripts/lib/util.mjs`) exactly as already published, then schedule the rest
+  so nothing returns within `REPEAT_GAP` days, picking from the longest-unused items. Items are
+  numbered by their position in the content files, so add new questions, puzzles and themes at
+  the END of a file only (the build stops if a published day would change). Before rebuilding
+  later on, move `PUBLISHED_TO` to the last day players may already have seen.
 
 ### Rebuilding or adding puzzles
 
