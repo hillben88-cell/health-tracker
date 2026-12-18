@@ -1,9 +1,9 @@
-// Rebus: nine picture-word puzzles (dingbats) a day. The bank is split into three equal tiers by
-// difficulty; each day takes three from each, easiest first, working through every tier in a
-// shuffled cycle so nothing repeats until its tier is used up.
+// Rebus: nine picture-word puzzles (dingbats) a day, three from each of three tiers, easiest first.
+// No puzzle comes back within REPEAT_GAP days, and days already published are kept as they were.
+// Puzzle ids are line positions in rebus.txt, so new puzzles go at the end of the file.
 import fs from 'node:fs';
 import path from 'node:path';
-import { CONTENT, rng, hash, shuffle } from './lib/util.mjs';
+import { CONTENT, rng, hash, freshPicker, publishedDays, readPublished } from './lib/util.mjs';
 import { parseScene } from '../../public/elevenses/js/games/rebus-scene.js';
 
 export const PER_TIER = 3;
@@ -41,39 +41,44 @@ export function loadRebus() {
 export function genRebus(N) {
   const items = loadRebus();
   const cats = [...new Set(items.map((x) => x.cat))].sort();
-  // Rank by difficulty (ties broken by a fixed hash), then cut into three equal tiers.
-  const ranked = items.map((x, id) => ({ ...x, id })).sort((a, b) => a.d - b.d || hash(`rb-${a.answer}`) - hash(`rb-${b.answer}`));
+  // Tiers: puzzles already published keep theirs; new ones go by their difficulty. (With nothing
+  // published, rank everything by difficulty, ties broken by a fixed hash, and cut into thirds.)
+  const prev = readPublished('rebus/bank.json');
+  const same = (id) => prev?.q[id] && items[id] && prev.q[id][1] === items[id].answer;
   const tierOf = new Map();
-  const tiers = Array.from({ length: TIERS }, () => []);
-  ranked.forEach((x, k) => {
-    const t = Math.min(TIERS - 1, Math.floor((k * TIERS) / ranked.length));
-    tiers[t].push(x.id);
-    tierOf.set(x.id, t);
-  });
+  if (prev) items.forEach((x, id) => tierOf.set(id, same(id) ? prev.q[id][3] : x.d - 1));
+  else {
+    const ranked = items.map((x, id) => ({ ...x, id })).sort((a, b) => a.d - b.d || hash(`rb-${a.answer}`) - hash(`rb-${b.answer}`));
+    ranked.forEach((x, k) => tierOf.set(x.id, Math.min(TIERS - 1, Math.floor((k * TIERS) / ranked.length))));
+  }
+  const tiers = Array.from({ length: TIERS }, (_, t) => items.map((x, id) => id).filter((id) => tierOf.get(id) === t));
   const bank = { c: cats, q: items.map((x, id) => [cats.indexOf(x.cat), x.answer, x.scene, tierOf.get(id)]) };
 
-  const queues = tiers.map(() => []);
-  const cycles = tiers.map(() => 0);
-  const take = (t, today) => {
-    for (let guard = 0; guard < 4; guard++) {
-      if (!queues[t].length) queues[t] = shuffle(tiers[t], rng(hash(`rebus-tier-${t}`) + ++cycles[t] * 7919));
-      const id = queues[t].shift();
-      if (!today.includes(id)) return id;
-      queues[t].push(id); // came round again within the day: save it for later
-    }
-    throw new Error('rebus: tier too small');
-  };
-  const days = [];
-  for (let day = 0; day < N; day++) {
+  // Days already published stay as they were; after that, nothing comes back within REPEAT_GAP days.
+  const days = publishedDays('rebus', same);
+  const picker = freshPicker('rebus3');
+  days.forEach((d, day) => d.forEach((id) => picker.use(id, day)));
+  let late = 0;
+  for (let day = days.length; day < N; day++) {
+    const rand = rng(hash('rebus3-day') + day * 2654435761);
     const today = [];
-    for (let t = 0; t < TIERS; t++) for (let k = 0; k < PER_TIER; k++) today.push(take(t, today));
+    for (let t = 0; t < TIERS; t++)
+      for (let k = 0; k < PER_TIER; k++) {
+        let id = picker.pick(tiers[t], day, rand);
+        if (id == null) {
+          late++; // the tier has nothing free: use its longest-unused puzzle not already in today's set
+          id = tiers[t].filter((x) => !today.includes(x)).sort((a, b) => picker.last.get(a) - picker.last.get(b))[0];
+          picker.use(id, day);
+        }
+        today.push(id);
+      }
     days.push(today);
   }
-  return { bank, days, sizes: tiers.map((t) => t.length) };
+  return { bank, days, sizes: tiers.map((t) => t.length), late };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const { bank, days, sizes } = genRebus(+process.argv[2] || 3);
-  console.log(`puzzles ${bank.q.length} | tiers ${sizes.join('/')} | a repeat about every ${Math.floor(Math.min(...sizes) / PER_TIER)} days`);
-  for (const d of days.slice(0, 3)) console.log(d.map((id) => bank.q[id][1]).join(' · '));
+  const { bank, days, sizes, late } = genRebus(+process.argv[2] || 113);
+  console.log(`puzzles ${bank.q.length} | tiers ${sizes.join('/')} | late repeats ${late}`);
+  for (const d of days.slice(-3)) console.log(d.map((id) => bank.q[id][1]).join(' · '));
 }

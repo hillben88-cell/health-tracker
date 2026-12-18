@@ -3,7 +3,7 @@
 //   node elevenses-src/scripts/build.mjs quartets   (just one game: inkling|spokes|quartets|ramble|quiz|conundrum|crossings|rebus|iconic|crossword|dict)
 import fs from 'node:fs';
 import path from 'node:path';
-import { EPOCH, END, OUT, dayCount, dateOf, writeJSON } from './lib/util.mjs';
+import { EPOCH, END, OUT, REPEAT_GAP, dayCount, dateOf, writeJSON } from './lib/util.mjs';
 import { genInkling, genSpokes, buildDictionary } from './gen-words.mjs';
 import { genQuartets } from './gen-quartets.mjs';
 import { genRamble } from './gen-ramble.mjs';
@@ -53,9 +53,9 @@ if (want('ramble')) {
   writeByYear('ramble', days.map((d) => ({ n: themes[d.t].n, c: themes[d.t].c, g: d.g, w: d.w, p: d.p })));
 }
 if (want('quiz')) {
-  const { bank, days } = genQuiz(N);
+  const { bank, days, late } = genQuiz(N);
   writeByYear('quiz', days); // clears data/quiz first, so the bank is written after
-  console.log(`  quiz bank: ${bank.q.length} questions, ${(writeJSON('quiz/bank.json', bank) / 1024).toFixed(0)} KB`);
+  console.log(`  quiz bank: ${bank.q.length} questions, ${(writeJSON('quiz/bank.json', bank) / 1024).toFixed(0)} KB, repeats within ${REPEAT_GAP} days: ${late}`);
 }
 if (want('conundrum')) {
   const { days, pool } = genConundrum(N);
@@ -64,14 +64,14 @@ if (want('conundrum')) {
 }
 if (want('crossings')) writeByYear('crossings', genCrossings(N));
 if (want('rebus')) {
-  const { bank, days, sizes } = genRebus(N);
+  const { bank, days, sizes, late } = genRebus(N);
   writeByYear('rebus', days); // clears data/rebus first, so the bank is written after
-  console.log(`  rebus bank: ${bank.q.length} puzzles (tiers ${sizes.join('/')}), ${(writeJSON('rebus/bank.json', bank) / 1024).toFixed(0)} KB`);
+  console.log(`  rebus bank: ${bank.q.length} puzzles (tiers ${sizes.join('/')}), ${(writeJSON('rebus/bank.json', bank) / 1024).toFixed(0)} KB, repeats within ${REPEAT_GAP} days: ${late}`);
 }
 if (want('iconic')) {
-  const { bank, days, themes } = genIconic(N);
+  const { bank, days, themes, late } = genIconic(N);
   writeByYear('iconic', days); // clears data/iconic first, so the bank is written after
-  console.log(`  iconic bank: ${themes.length} themes, ${bank.q.length} clues, ${(writeJSON('iconic/bank.json', bank) / 1024).toFixed(0)} KB`);
+  console.log(`  iconic bank: ${themes.length} themes, ${bank.q.length} clues, ${(writeJSON('iconic/bank.json', bank) / 1024).toFixed(0)} KB, repeats within ${REPEAT_GAP} days: ${late}`);
 }
 if (want('crossword')) {
   const { mini, midi, clues, cluesMini } = genCrosswords(N, { log: console.log });

@@ -478,3 +478,194 @@
 3 | Animal | robin | {box}ROB
 3 | Animal | antelope | 🐜 💍🏃
 2 | Flower | forget-me-not | 4GET ME 🚫
+
+# ---- December 2026: more puzzles so none comes back within 60 days. Add new ones below this line only.
+1 | Phrase | piggy in the middle | MID^🐷^DLE
+1 | Phrase | bear in mind | MI^🐻^ND
+1 | Phrase | a bird in the hand | HA^🐦^ND
+1 | Phrase | hand in hand | HA^{red}HAND^ND
+1 | Food & drink | toad in the hole | HO^🐸^LE
+1 | Song | candle in the wind | WI^🕯️^ND
+1 | Song | message in a bottle | BOT^✉️^TLE
+1 | Song | born in the usa | US^👶^A
+1 | Song | lady in red | RE^{red}LADY^D
+1 | Book | three men in a boat | BO^👨👨👨^AT
+1 | Phrase | a fork in the road | RO^🍴^AD
+1 | Phrase | a spanner in the works | WOR^🔧^KS
+1 | Phrase | a shot in the arm | AR^💉^M
+1 | Phrase | a face in the crowd | 👤👤^🙂^👤👤
+1 | Phrase | fly on the wall | 🪰 / 🧱🧱🧱
+1 | Song | smoke on the water | {grey}SMOKE / 🌊🌊🌊
+1 | Phrase | icing on the cake | ICING / 🎂
+1 | Phrase | head above water | {xl}HEAD / ___ / 🌊🌊🌊
+1 | Phrase | on the rocks | ON / 🪨🪨🪨
+1 | Phrase | on the house | ON / 🏠
+1 | Food & drink | chocolate orange | {brown}🍊
+1 | Food & drink | pale ale | {faint}ALE
+1 | Food & drink | coronation chicken | 👑 🐔
+1 | Food & drink | afternoon tea | NOON ☕
+1 | Phrase | upside down | {up}DOWN
+1 | Phrase | bottoms up | {up}BOTTOMS
+1 | Sport | backhand | {rev}HAND
+1 | Phrase | mirror image | {rev}IMAGE
+1 | Word | backwards | SDRAWKCAB
+1 | Place | down under | {vert}UNDER
+1 | Phrase | chin up | {vertup}CHIN
+1 | Phrase | rising star | {stairsup}STAR
+1 | Word | scatterbrain | {scatter}BRAIN
+1 | Phrase | wave goodbye | {wave}GOODBYE
+1 | Song | blurred lines | {blur}LINES
+1 | Phrase | half-hearted | {half}❤️
+1 | Phrase | arch-enemy | {arc}ENEMY
+1 | Sport | triple jump | JUMP JUMP JUMP
+1 | Song | three times a lady | LADY LADY LADY
+1 | Phrase | an eye for an eye | 👁️ 4 👁️
+1 | Phrase | all for one | ALL 4 1
+1 | Song | tea for two | ☕ 4 2
+1 | Phrase | time is money | ⏰ = 💰
+1 | Phrase | cool as a cucumber | 😎 = 🥒
+1 | Phrase | holy cow | 😇 🐄
+1 | Phrase | dear me | 🦌 ME
+1 | Phrase | a piece of cake | 🧩 🎂
+1 | Phrase | counting sheep | 🐑 1 🐑 2 🐑 3
+1 | Phrase | boiling point | 100°C
+1 | Phrase | leap year | 29_FEB
+1 | Phrase | full of beans | FU^🫘🫘🫘^LL
+1 | Animal | seahorse | C 🐴
+1 | Flower | sweet pea | 🍬 P
+1 | TV show | blind date | 🙈 📅
+1 | Word | pinpoint | 📌 •
+1 | Phrase | zebra crossing | # ..Z.. / ..E.. / ZEBRA / ..R.. / ..A..
+1 | Phrase | hugs and kisses | XOXOXO
+2 | Phrase | in a nutshell | NUT^{red}IN^SHELL
+2 | Phrase | in between jobs | JOB IN JOB
+2 | Phrase | between you and me | U 🤫 ME
+2 | Phrase | ghost in the machine | MACH^👻^INE
+2 | Phrase | a wolf in sheeps clothing | SHE^🐺^EP
+2 | Song | islands in the stream | STR^🏝️🏝️^EAM
+2 | Place | marble arch | {arc}MARBLE
+2 | Place | hyde park | 🙈 🅿️
+2 | Place | bolton | ⚡ ON
+2 | Place | cowes | 🐄🐄
+2 | Place | exmouth | X 👄
+2 | Word | canine | K9
+2 | Word | tutu | 2 2
+2 | Word | together | 2^GET^HER
+2 | Word | forty | 4^T
+2 | Sport | tennis | 10^S
+2 | Phrase | seven seas | C C C C C C C
+2 | Song | nine to five | 9 2 5
+2 | Phrase | red letter day | {red}D^AY
+2 | TV show | the weakest link | LINK LINK {faint}LINK LINK
+2 | TV show | the sky at night | {inv}SKY
+2 | Song | dancing in the dark | {inv}💃
+2 | Song | dancing on the ceiling | --- / {up}💃
+2 | Song | its raining men | {fall}👨👨👨👨
+2 | Phrase | the penny dropped | {fall}PENNY
+2 | Song | endless love | LOV
+2 | Phrase | the last straw | 🥤 🥤 🥤 {red}🥤
+2 | Sport | a game of two halves | GAME ½ ½
+2 | Phrase | hidden agenda | {faint}AGENDA
+2 | Song | ghost town | {faint}TOWN
+2 | Phrase | air guitar | {faint}🎸
+2 | Phrase | stretching the truth | {wide}TRUTH
+2 | Phrase | service with a smile | {smile}SERVICE
+2 | Word | outstanding | {r-90}OUT
+2 | Phrase | standing ovation | {r-90}OVATION
+2 | Word | clockwise | ⏰ 🦉
+2 | Word | lighthouse | 🪶 🏠
+2 | Word | blueprint | {blue}👣
+2 | Word | turncoat | {up}COAT
+2 | Phrase | stepping stones | {stairsup}🪨🪨🪨🪨
+2 | Film | the third man | MAN MAN {red}MAN
+2 | Phrase | second fiddle | 🎻 {red}🎻
+2 | Film | kill bill | {strike}BILL
+2 | Film | turning red | {r45}RED
+2 | Film | about a boy | {circle}👦
+2 | Book | a clockwork orange | {orange}⏰
+2 | TV show | the thick of it | {heavy,xl}IT
+2 | TV show | a touch of frost | ☝️ ❄️
+2 | TV show | house of cards | 🃏 / 🃏 🃏 / 🃏 🃏 🃏
+2 | Phrase | long weekend | SAT SUN MON
+2 | Phrase | bare bones | 🐻 🦴
+2 | Phrase | dead ringer | 💀 🔔
+2 | Phrase | bowled over | {up}🎳
+2 | Sport | figure skating | 8 ⛸️
+2 | Sport | match point | MATCH^{xl}.
+2 | Food & drink | double gloucester | GLOUCESTER / GLOUCESTER
+2 | Food & drink | pear drops | {fall}🍐🍐🍐
+2 | Phrase | the world is your oyster | 🌍 = 🦪
+2 | Phrase | cancel culture | {strike}CULTURE
+2 | Phrase | fuzzy logic | {blur}LOGIC
+2 | Phrase | all over the place | {scatter}PLACE
+2 | Phrase | off balance | {tilt}BALANCE
+2 | Phrase | thumbs up | {up}👎
+2 | Phrase | stick in the mud | MU^🥢^D
+2 | Phrase | keep it under your hat | 🎩 / IT
+2 | Phrase | pull the wool over your eyes | 🧶 / 👀
+2 | Phrase | out of order | ODRER
+2 | Phrase | rain on my parade | 🌧️ / PARADE
+2 | TV show | news at ten | 📰 @ 10
+2 | TV show | loose women | {sp}WOMEN
+2 | Food & drink | hundreds and thousands | 100s & 1000s
+2 | Phrase | to infinity and beyond | ∞ ➡️
+2 | Phrase | pound for pound | £ 4 £
+2 | Phrase | in for a penny in for a pound | IN 4 1p / IN 4 £1
+2 | Phrase | the quick brown fox | ⏩ {brown}🦊
+2 | Phrase | the world at your feet | 🌍 / 🦶🦶
+2 | Phrase | double vision | VVIISSIIOONN
+2 | Phrase | sealed with a kiss | 🦭 X
+2 | Phrase | pop the question | 💥 ❓
+2 | Phrase | speak volumes | 📢 📚
+2 | Phrase | the plot thickens | {light}PLOT PLOT {heavy}PLOT
+2 | Word | nobody | 🚫 🧍
+2 | Word | insight | IN 👁️
+3 | Song | eye of the tiger | T^{red}I^GER
+3 | Film | groundhog day | 2_FEB / 2_FEB / 2_FEB
+3 | Book | middlemarch | JAN FEB {red}MAR APR MAY
+3 | Word | underscore | {under}20
+3 | Word | benign | B9
+3 | Place | essex | SX
+3 | Sport | fell running | {fall}RUNNING
+3 | TV show | top of the pops | # p / O / P / S
+3 | Play | look back in anger | AN^{red}KOOL^GER
+3 | Phrase | a month of sundays | SUN SUN SUN SUN
+3 | Song | eight days a week | MON TUE WED THU / FRI SAT SUN MON
+3 | Song | life on mars | LIFE / ♂
+3 | Word | grandstand | £1000 🧍
+3 | Food & drink | champagne | FAKE 🤕
+3 | Phrase | star-crossed | # ..S. / ..T. / STAR / ..R.
+3 | Phrase | iron lady | Fe 👩
+3 | Phrase | lead balloon | Pb 🎈
+3 | Phrase | gold rush | Au 🏃💨
+3 | Phrase | flat out | {short}OUT
+3 | Place | looe | 🚽^E
+3 | Place | peckham | 😘 🍖
+3 | Place | swanage | 🦢 AGE
+3 | Place | andover | AND / ---
+3 | Phrase | make ends meet | END^DNE
+3 | Phrase | beside yourself | U U
+3 | Book | long john silver | {wide,silver}JOHN
+3 | Word | underhand | --- / ✋
+3 | Phrase | the great unknown | {xxl,ital}x
+3 | Place | times square | × ■
+3 | Word | tenacity | 10 A 🏙️
+3 | Word | nonsense | 🚫 👁️👂👃👅✋
+3 | Word | innocent | IN^0^¢
+3 | Film | east is east | E = E
+3 | Phrase | poles apart | 🇵🇱 ___ ___ 🇵🇱
+3 | Word | outline | {hollow}LINE
+3 | Phrase | in writing | {script}IN
+3 | Phrase | a figure of speech | 8 💬
+3 | Sport | silly point | 🤪 •
+3 | Sport | square leg | {box}🦵
+3 | Food & drink | devils on horseback | 😈😈 / 🐎
+3 | Phrase | brownie points | {brown,xxl}• {brown,xxl}• {brown,xxl}•
+3 | Book | jane eyre | JANE 💨
+3 | TV show | red dwarf | {red,xs}⭐
+3 | Phrase | nosey parker | 👃 🅿️
+3 | Word | cartoon | 🚗 2
+3 | Phrase | high spirits | 👻👻 / ___ / ---
+3 | Word | bookends | {red}B^OO^{red}K
+3 | Food & drink | hotpot | 🌶️ 🪴
+3 | Book | atonement | AT^1^MENT
