@@ -1,5 +1,5 @@
 // Shared crossword engine for the Mini (5x5) and the Midi (9x9 British-style).
-import { h, dayData, fetchJSON, hash, keyboard, onPhysicalKeys, toast, statRow, streaks, puzzleNo, fmtClock, ICON, modal, closeModal, confetti, fadeIn } from '../core.js';
+import { h, dayData, fetchJSON, hash, keyboard, onPhysicalKeys, toast, statRow, streaks, puzzleNo, fmtClock, ICON, modal, closeModal, confetti, fadeIn, bandIndex } from '../core.js';
 
 /** Derive numbered entries from a flat grid string. */
 export function buildEntries(grid, size) {
@@ -43,6 +43,12 @@ export function createCrossword({ id, name, size, blurb, tagline, color, tint, s
     short: name.replace(' Crossword', ''),
     perfectLabel: 'Solved without help',
     perfect: (r) => r.win && !r.revealed && !r.checked,
+    // For the anonymous counts, once finished: time band (t0–t6), whether Check was used, and which reveals.
+    outcome: (r) => [
+      `t${bandIndex(r.elapsed || 0, size <= 5 ? [30, 60, 120, 180, 300, 600] : [60, 120, 240, 360, 600, 1200])}`,
+      ...(r.checked ? ['chk'] : []),
+      ...(r.rvs ? Object.keys(r.rvs).map((s) => ({ cell: 'rvs', word: 'rvw', all: 'rvp' })[s]).filter(Boolean) : r.revealed ? ['rv'] : []),
+    ],
 
     async load(date) {
       // The Mini uses its own, trickier clues where it has one, and the plain bank otherwise.
@@ -322,6 +328,7 @@ function mountCrossword(ctx, { id, name, size, style }) {
     toast(bad ? `${bad} square${bad > 1 ? 's' : ''} not right, marked in red` : empty ? `${what} is right so far` : `${what} is right`);
   }
   function reveal(scope) {
+    (r.rvs ||= {})[scope] = 1;
     for (const c of cellsFor(scope)) {
       if (r.fill[c] !== grid[c]) {
         r.fill[c] = grid[c];

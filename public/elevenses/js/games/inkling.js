@@ -49,6 +49,7 @@ export default {
   tint: 'var(--inkling-tint)',
   perfectLabel: 'In three or fewer',
   perfect: (r) => r.win && r.guesses.length <= 3,
+  outcome: (r) => [r.win ? `g${r.guesses.length}` : 'x', ...(r.hard ? ['hard'] : [])],
 
   async load(date) {
     const [answer, words] = await Promise.all([dayData('inkling', date), wordSet('words5.txt')]);
@@ -194,6 +195,7 @@ export default {
       }
       const ri = r.guesses.length;
       const marks = evaluate(current, answer);
+      if (hard) r.hard = true;
       r.guesses.push(current);
       const word = current;
       current = '';

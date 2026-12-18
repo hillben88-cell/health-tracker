@@ -1,9 +1,10 @@
 // Anonymous usage counts, so we can see how many people play and which games they finish.
 //
-// What is sent: small events like "a Quartets puzzle was started today" or "today's Spokes reached
-// Yellow Jersey", plus once a day the kind of device (iPhone, iPad, Android or computer) and
-// whether it's the installed app.
-// What is never sent: names, IDs, points, words, answers or anything else from your stats.
+// What is sent: small events like "a Quartets puzzle was started today", "today's Quartets was finished
+// with one mistake" or "today's Spokes reached Yellow Jersey", plus once a day the kind of device
+// (iPhone, iPad, Android or computer) and whether it's the installed app. Results are sent as bands
+// (e.g. "1–2 minutes"), and each lands in a separate daily total.
+// What is never sent: names, IDs, words, answers or anything else from your stats.
 // The server adds each event to daily totals and keeps nothing else (see /api/collect.mjs).
 //
 // The only thing remembered on this device is when this phone was last counted (so a player is
@@ -118,7 +119,20 @@ export function trackOpen() {
   queue(ev);
 }
 
-export const trackStart = (game, isToday) => queue({ t: 's', g: game, d: today(), ...(isToday ? {} : { x: 1 }) });
+/** A puzzle was started. For today's: which of the day's starts it was on this device (1 = first), and whether
+ *  this game was also played yesterday (a sign people come back to it). */
+export function trackStart(game, isToday, { yesterday = false } = {}) {
+  if (!on()) return;
+  const d = today();
+  if (!isToday) return queue({ t: 's', g: game, d, x: 1 });
+  const s = readState();
+  const n = (s.seq?.d === d ? s.seq.n : 0) + 1;
+  s.seq = { d, n };
+  writeState(s);
+  queue({ t: 's', g: game, d, n, ...(yesterday ? { ry: 1 } : {}) });
+}
+/** The Share button on a result was tapped. */
+export const trackShare = (game) => queue({ t: 'h', g: game, d: today() });
 /** New levels reached on today's puzzle, e.g. Spokes ranks. */
 export const trackMilestones = (game, keys) => queue({ t: 'm', g: game, d: today(), k: keys });
 export const trackFinish = (game, isToday, perfect) => queue({ t: 'f', g: game, d: today(), ...(isToday ? {} : { x: 1 }), ...(perfect ? { p: 1 } : {}) });

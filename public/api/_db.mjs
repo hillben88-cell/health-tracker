@@ -7,7 +7,25 @@ export const DEVICES = ['iphone', 'ipad', 'android', 'computer'];
 /** Levels counted for some games: Spokes ranks r0 (Stabilisers) to r8 (Hors Catégorie), and Full Circle;
  *  for Rebus and Iconic, started, any help used, and each clue solved alone (c), after a Letter (h) or given up (g). */
 const clues = (n) => ['st', 'help', ...Array.from({ length: n }, (_, i) => ['c', 'h', 'g'].map((t) => t + (i + 1))).flat()];
-export const MILESTONES = { spokes: ['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'full'], rebus: clues(9), iconic: clues(8) };
+const run = (pre, from, to) => Array.from({ length: to - from + 1 }, (_, i) => `${pre}${from + i}`);
+// Results sent once a puzzle is finished (see each game's outcome()):
+// crosswords: time band t0–t6, Check used, reveals (square, word, whole puzzle); Inkling: guesses or X, hard mode;
+// Quartets: mistakes or X, hint; Ramble: hints (h3 = 3+); Pub Quiz: each quiz's score and 50:50, day total;
+// Conundrum: solved, hint, time band; Crossings: medal, grid and conundrum stars, clue bought; Rebus/Iconic: score, time band.
+const crossword = ['chk', 'rvs', 'rvw', 'rvp', 'rv', ...run('t', 0, 6)];
+export const MILESTONES = {
+  spokes: ['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'full'],
+  rebus: [...clues(9), ...run('s', 0, 9), ...run('t', 0, 6)],
+  iconic: [...clues(8), ...run('s', 0, 8)],
+  mini: crossword,
+  midi: crossword,
+  inkling: [...run('g', 1, 6), 'x', 'hard'],
+  quartets: [...run('m', 0, 3), 'x', 'hint'],
+  ramble: run('h', 0, 3),
+  quiz: [...[1, 2, 3].flatMap((q) => [...run(`q${q}s`, 0, 10), `q${q}f`]), ...run('t', 0, 30)],
+  conundrum: [...run('s', 0, 5), 'hint', ...run('t', 0, 5)],
+  crossings: ['gold', 'silver', 'bronze', 'none', ...run('g', 0, 3), ...run('c', 0, 3), 'clue'],
+};
 
 export function database() {
   const env = process.env;

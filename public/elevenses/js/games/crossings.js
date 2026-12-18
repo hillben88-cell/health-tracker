@@ -27,6 +27,7 @@ export default {
   tint: 'var(--crossings-tint)',
   perfectLabel: 'Gold medal',
   perfect: (r) => r.medal === 'gold',
+  outcome: (r) => (r.medal ? [r.medal, `g${r.gridStars || 0}`, `c${r.cnStars || 0}`, ...(r.clues?.length ? ['clue'] : [])] : []),
 
   async load(date) {
     const [p, dict] = await Promise.all([dayData('crossings', date), wordSet('words.txt')]);
