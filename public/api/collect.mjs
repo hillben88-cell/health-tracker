@@ -62,7 +62,7 @@ export default async function handler(req, res) {
       if (e.t === 'f' && e.p && !e.x) add(key, `p:${e.g}`);
     } else if (e.t === 'm' && Object.hasOwn(MILESTONES, e.g) && Array.isArray(e.k)) {
       // Levels reached on the day's puzzle, e.g. "a Spokes player reached Yellow Jersey".
-      for (const k of new Set(e.k.slice(0, 20))) if (MILESTONES[e.g].includes(k)) add(key, `m:${e.g}:${k}`);
+      for (const k of new Set(e.k.slice(0, 40))) if (MILESTONES[e.g].includes(k)) add(key, `m:${e.g}:${k}`);
     }
   }
 

@@ -8,6 +8,15 @@ export const lettersOf = (a) => a.replace(/[^a-z]/g, '');
 export const enumeration = (a) => a.split(' ').map((w) => w.split('-').map((p) => p.length).join('-')).join(',');
 export const solvedCount = (r) => (r?.p || []).filter((x) => x.state === 'solved').length;
 export const cleanCount = (r) => (r?.p || []).filter((x) => x.state === 'solved' && !x.k?.length).length;
+/** For the anonymous counts: started (st), any help used (help), and how each clue ended:
+ *  c3 = clue 3 solved without help, h3 = solved after a Letter, g3 = gave up. */
+export function milestones(r) {
+  if (!r?.p) return [];
+  const out = ['st'];
+  if (r.p.some((x) => x.k?.length || x.state === 'revealed')) out.push('help');
+  r.p.forEach((x, i) => x.state && out.push(`${x.state === 'revealed' ? 'g' : x.k?.length ? 'h' : 'c'}${i + 1}`));
+  return out;
+}
 
 /** A scene drawn at a fixed size, for help text. */
 export function sceneFor(src, size = 22) {
