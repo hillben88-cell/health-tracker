@@ -1,15 +1,15 @@
-// Iconic: one theme a day and eight emoji clues from it, gentlest first. Themes run in a shuffled
-// cycle (a theme doesn't come back until the others have had a turn); within a theme, clues are
-// dealt in an order that spreads the easy, medium and hard ones evenly, so every day gets a mix and
-// nothing repeats until the theme has used up all its clues. A theme pinned to dates ("@12-24,12-25")
-// appears on those dates only.
+// Iconic: one theme a day and eight emoji clues from it, gentlest first. The theme is one of the
+// longest-rested, and never one seen in the last THEME_GAP days; its clues mix easy, medium and hard,
+// and no clue comes back within REPEAT_GAP days. A theme pinned to dates ("@12-24,12-25") appears on
+// those dates only. Days already published are kept as they were. Clue and theme ids follow file
+// order, so new themes go at the end of iconic.txt.
 import fs from 'node:fs';
 import path from 'node:path';
-import { CONTENT, rng, hash, shuffle, dateOf } from './lib/util.mjs';
+import { CONTENT, rng, hash, dateOf, freshPicker, publishedDays, readPublished } from './lib/util.mjs';
 import { parseScene } from '../../public/elevenses/js/games/rebus-scene.js';
 
 export const PER_DAY = 8;
-const MIN_GAP = 10; // a theme never returns within this many days
+const THEME_GAP = 30; // a theme never returns within this many days (dated themes aside)
 
 // Emoji added in Unicode 15 and later, which older phones show as empty boxes.
 const TOO_NEW = new Set([
@@ -69,14 +69,6 @@ export function loadIconic() {
   return themes;
 }
 
-/** One pass through a theme's clues: each difficulty shuffled, then interleaved evenly. */
-function dealOrder(ids, diffOf, rand) {
-  const byD = [1, 2, 3].map((d) => shuffle(ids.filter((id) => diffOf(id) === d), rand));
-  const keyed = [];
-  for (const group of byD) group.forEach((id, k) => keyed.push([(k + 0.25 + rand() * 0.5) / group.length, id]));
-  return keyed.sort((a, b) => a[0] - b[0]).map(([, id]) => id);
-}
-
 export function genIconic(N) {
   const themes = loadIconic();
   const q = [];
@@ -84,60 +76,55 @@ export function genIconic(N) {
   const bank = { t: themes.map((t) => [t.name, t.note]), q };
   const diffOf = (id) => q[id][3];
 
-  const regular = themes.map((t, i) => i).filter((i) => !themes[i].dates);
-  let cycle = [];
-  let cycles = 0;
-  const recent = [];
-  const nextTheme = () => {
-    if (!cycle.length) {
-      const rand = rng(hash('iconic-themes') + ++cycles * 104729);
-      cycle = shuffle(regular, rand);
-      // Anything from the end of the last cycle moves past the first MIN_GAP slots of this one.
-      const blocked = new Set(recent.slice(-MIN_GAP));
-      for (let i = 0; i < MIN_GAP; i++) {
-        if (!blocked.has(cycle[i])) continue;
-        const free = cycle.map((t, j) => j).filter((j) => j >= MIN_GAP && !blocked.has(cycle[j]));
-        const j = free[Math.floor(rand() * free.length)];
-        [cycle[i], cycle[j]] = [cycle[j], cycle[i]];
-      }
-    }
-    return cycle.shift();
-  };
-  const queues = themes.map(() => []);
-  const deals = themes.map(() => 0);
-  const lastTime = themes.map(() => []);
-  const take = (ti) => {
-    const today = [];
-    while (today.length < PER_DAY) {
-      if (!queues[ti].length) {
-        // A fresh pass: clues shown last time (or already today) wait until the end of it.
-        const fresh = dealOrder(ids[ti], diffOf, rng(hash(`iconic-${themes[ti].name}`) + ++deals[ti] * 7919));
-        const hold = new Set([...lastTime[ti], ...today]);
-        queues[ti] = [...fresh.filter((id) => !hold.has(id)), ...fresh.filter((id) => hold.has(id))];
-      }
-      const id = queues[ti].shift();
-      if (!today.includes(id)) today.push(id);
-    }
-    lastTime[ti] = today.slice();
-    return today.sort((a, b) => diffOf(a) - diffOf(b) || a - b);
-  };
+  // Days already published stay as they were.
+  const prev = readPublished('iconic/bank.json');
+  const same = (id) => prev?.q[id] && q[id] && prev.q[id][1] === q[id][1] && prev.t[prev.q[id][0]][0] === bank.t[q[id][0]][0];
+  const days = publishedDays('iconic', same, (d) => d[1]);
+  const clues = freshPicker('iconic3');
+  const themeLast = new Map();
+  days.forEach(([ti, list], day) => {
+    themeLast.set(ti, day);
+    list.forEach((id) => clues.use(id, day));
+  });
 
-  const days = [];
-  for (let day = 0; day < N; day++) {
+  // Eight clues that haven't been seen for REPEAT_GAP days, spread across easy, medium and hard the
+  // way the theme's own free clues are, and the longest unused first within each level.
+  const deal = (ti, day, rand) => {
+    const byD = [1, 2, 3].map((d) => clues.ranked(ids[ti].filter((id) => diffOf(id) === d), day));
+    const keyed = [];
+    for (const group of byD) group.forEach((id, k) => keyed.push([(k + 0.25 + rand() * 0.5) / group.length, id]));
+    return keyed.sort((a, b) => a[0] - b[0]).slice(0, PER_DAY).map(([, id]) => id);
+  };
+  const regular = themes.map((t, i) => i).filter((i) => !themes[i].dates);
+  let late = 0;
+  for (let day = days.length; day < N; day++) {
+    const rand = rng(hash('iconic3-day') + day * 2654435761);
     const md = dateOf(day).slice(5);
     let ti = themes.findIndex((t) => t.dates?.includes(md));
     if (ti < 0) {
-      ti = nextTheme();
-      recent.push(ti);
+      // The longest-rested themes that are out of their THEME_GAP and have eight clues free.
+      const ok = regular
+        .filter((i) => !themeLast.has(i) || day - themeLast.get(i) >= THEME_GAP)
+        .filter((i) => clues.free(ids[i], day).length >= PER_DAY)
+        .sort((a, b) => (themeLast.get(a) ?? -1e9) - (themeLast.get(b) ?? -1e9) || hash(`ic-${a}-${day}`) - hash(`ic-${b}-${day}`));
+      ti = ok.length ? ok[Math.floor(rand() * Math.min(3, ok.length))] : regular.sort((a, b) => themeLast.get(a) - themeLast.get(b))[0];
     }
-    days.push([ti, take(ti)]);
+    let list = deal(ti, day, rand);
+    if (list.length < PER_DAY) {
+      late += PER_DAY - list.length; // not enough free: top up with the theme's longest-unused clues
+      const rest = ids[ti].filter((id) => !list.includes(id)).sort((a, b) => (clues.last.get(a) ?? -1e9) - (clues.last.get(b) ?? -1e9));
+      list = [...list, ...rest.slice(0, PER_DAY - list.length)];
+    }
+    list.forEach((id) => clues.use(id, day));
+    themeLast.set(ti, day);
+    days.push([ti, list.sort((a, b) => diffOf(a) - diffOf(b) || a - b)]);
   }
-  return { bank, days, themes };
+  return { bank, days, themes, late };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const { bank, days, themes } = genIconic(+process.argv[2] || 5);
-  console.log(`${themes.length} themes, ${bank.q.length} clues`);
+  const { bank, days, themes, late } = genIconic(+process.argv[2] || 115);
+  console.log(`${themes.length} themes, ${bank.q.length} clues, late repeats ${late}`);
   for (const t of themes) console.log(`  ${t.name.padEnd(26)} ${String(t.items.length).padStart(3)}  (${[1, 2, 3].map((d) => t.items.filter((x) => x.d === d).length).join('/')})${t.dates ? '  ' + t.dates.join(',') : ''}`);
-  for (const [i, [ti, list]] of days.slice(0, 5).entries()) console.log(`${dateOf(i)} ${bank.t[ti][0]}: ${list.map((id) => bank.q[id][1]).join(' · ')}`);
+  for (const [i, [ti, list]] of days.entries()) if (i >= days.length - 5) console.log(`${dateOf(i)} ${bank.t[ti][0]}: ${list.map((id) => bank.q[id][1]).join(' · ')}`);
 }
