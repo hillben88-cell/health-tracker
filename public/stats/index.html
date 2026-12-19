@@ -1126,7 +1126,8 @@ function render(data) {
   // Table view
   $('daily').replaceChildren(
     el('thead', {}, el('tr', {}, el('th', {}, 'Day'), el('th', {}, 'Players'), el('th', {}, 'Opens'), el('th', {}, 'New'), el('th', {}, 'Started'), el('th', {}, 'Finished'))),
-    el('tbody', {}, [...rows].filter((r) => !tot.since || r.d >= tot.since).reverse().map((r) => {
+    // Always at least today and the 7 days before it, whatever range is picked above.
+    el('tbody', {}, all.slice(-Math.max(range, 8)).filter((r) => !tot.since || r.d >= tot.since).reverse().map((r) => {
       const st = Object.values(byPrefix([r], 's:')).reduce((a, b) => a + b, 0) + Object.values(byPrefix([r], 'xs:')).reduce((a, b) => a + b, 0);
       const fi = Object.values(byPrefix([r], 'f:')).reduce((a, b) => a + b, 0) + Object.values(byPrefix([r], 'xf:')).reduce((a, b) => a + b, 0);
       return el('tr', {}, el('td', {}, longDate(r.d)), el('td', {}, fmt(num(r.dau))), el('td', {}, fmt(num(r.open))), el('td', {}, fmt(num(r.first))), el('td', {}, fmt(st)), el('td', {}, fmt(fi)));
