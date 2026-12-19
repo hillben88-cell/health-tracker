@@ -30,6 +30,7 @@ export function sceneFor(src, size = 22) {
  * cfg: {
  *   name, list: [{answer, scene, tier}], group (dots per cluster), levels (tier labels), praise[],
  *   titleOf(score), metaFor(item) → extra meta nodes, header (node above the dots, optional),
+ *   bandFor(item) → nodes shown large in a tinted band between the arrows, above the meta line (optional; Rebus's category),
  *   confetti (colours), shareRows (squares per line), shareHead(r) → first line, reviewNote, reviewCols,
  *   recExtra (fields stored on a new day's record), cardBase / miniBase (picture size as a share of card width),
  *   timer (true: a clock in the header counts up while playing, with no time limit)
@@ -53,7 +54,9 @@ export function mountPicturePuzzles(ctx, cfg) {
   const prevBtn = h('button', { class: 'rb-nav', 'aria-label': 'Previous puzzle', html: chevron(-1), onclick: () => move((cur + COUNT - 1) % COUNT, -1) });
   const nextBtn = h('button', { class: 'rb-nav', 'aria-label': 'Next puzzle', html: chevron(1), onclick: () => move((cur + 1) % COUNT, 1) });
   const metaText = h('div', { class: 'rb-meta-text' });
-  const meta = h('div', { class: 'rb-meta' }, prevBtn, metaText, nextBtn);
+  const bandTop = cfg.bandFor ? h('div', { class: 'rb-band-top' }) : null;
+  const band = bandTop ? h('div', { class: 'rb-band' }, bandTop, metaText) : null;
+  const meta = h('div', { class: 'rb-meta' }, prevBtn, band || metaText, nextBtn);
   const card = h('div', { class: 'rb-card rb-main' });
   const badge = h('div', { class: 'rb-badge' });
   const boxes = h('div', { class: 'rb-boxes', role: 'group', 'aria-label': 'Answer' });
@@ -91,11 +94,28 @@ export function mountPicturePuzzles(ctx, cfg) {
     if (sceneEl && card.isConnected) fitScene(sceneEl, card, { base: cfg.cardBase || 0.15 });
     sizeBoxes();
   }
+  // Answer boxes: as big as fits (up to 40px), but small enough that a long answer wraps onto few
+  // rows and leaves room for the picture and keyboard on a small phone.
   function sizeBoxes() {
-    const words = list[cur].answer.split(/[ -]/);
-    const longest = Math.max(...words.map((w) => w.length));
+    const words = list[cur].answer.split(' ').map((w) => ({ n: w.replace(/-/g, '').length, hy: (w.match(/-/g) || []).length }));
     const W = boxes.clientWidth || 340;
-    const size = Math.floor(Math.max(22, Math.min(40, (W - (longest - 1) * 4) / longest)));
+    const budget = Math.max(80, Math.min(150, innerHeight * 0.2 - 15)); // px of height for all the rows
+    const widthOf = (w, s) => w.n * s + (w.n - 1 + w.hy * 2) * 3 + w.hy * 8;
+    const rowsAt = (s) => {
+      let rows = 1, x = 0;
+      for (const w of words) {
+        const ww = widthOf(w, s);
+        if (ww > W) return Infinity;
+        if (x && x + 14 + ww > W) { rows++; x = ww; } else x += (x ? 14 : 0) + ww;
+      }
+      return rows;
+    };
+    const longest = Math.max(...words.map((w) => w.n));
+    let size = Math.max(16, Math.min(22, Math.floor((W - (longest - 1) * 3) / longest)));
+    for (let s = 40; s > size; s--) {
+      const rows = rowsAt(s);
+      if (rows * s * 1.12 + (rows - 1) * 8 <= budget) { size = s; break; }
+    }
     boxes.style.setProperty('--bs', `${size}px`);
   }
   function renderDots() {
@@ -143,6 +163,10 @@ export function mountPicturePuzzles(ctx, cfg) {
       h('span', { class: `rb-level t${x.tier}` }, cfg.levels[x.tier] || ''),
       ...[].concat(cfg.metaFor(x)),
     );
+    if (bandTop && bandTop.dataset.for !== String(cur)) {
+      bandTop.dataset.for = cur;
+      bandTop.replaceChildren(...[].concat(cfg.bandFor(x)));
+    }
     const s = st();
     badge.className = `rb-badge ${s.state === 'solved' ? (s.k.length ? 'hinted' : 'solved') : s.state || ''}`;
     badge.innerHTML = s.state === 'solved' ? ICON.check || '✓' : s.state === 'revealed' ? '<span>Answer shown</span>' : '';
@@ -272,6 +296,7 @@ export function mountPicturePuzzles(ctx, cfg) {
     clearTimeout(confirmGiveUp);
     confirmGiveUp = 0;
     render({ card: true });
+    if (band) fadeIn(band, { dx: dir * 16, dy: 0, duration: 280 });
     fadeIn(card, { dx: dir * 30, dy: 0, duration: 320 });
     fadeIn(boxes, { dx: dir * 16, dy: 0, duration: 280 });
   }
