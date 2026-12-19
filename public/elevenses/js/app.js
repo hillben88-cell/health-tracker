@@ -201,14 +201,12 @@ async function installApp() {
 }
 
 /* ---------------- Browser notice ---------------- */
-// Shown on the home screen to people playing in a phone or tablet's browser rather than from the
-// Home Screen icon: once on their first visit, and once more on their third separate day in a
-// browser tab after that. Browser-tab storage can be cleared (Safari wipes a site's data after
-// about a week unused), and on iPhone it isn't shared with the Home Screen app.
-const NOTICE_KEY = 'elevenses.browserNotice';
-const NOTICE2_KEY = 'elevenses.browserNotice2';
-const TAB_DAYS_KEY = 'elevenses.browserDays'; // { d: last day counted, n: separate days since the first notice }
-const REMIND_AFTER_DAYS = 3;
+// Shown on the home screen every time someone opens Elevenses in a phone or tablet's browser
+// rather than from the Home Screen icon: once per open (or return to the tab after half an hour),
+// not each time they come back to the home screen. Browser-tab storage can be cleared (Safari wipes a site's data after about a week unused),
+// and on iPhone it isn't shared with the Home Screen app.
+const NOTICE_KEY = 'elevenses.browserNotice'; // the day it was first shown on this device
+let noticeShown = false; // already shown since the app was opened
 const ls = {
   get(k) {
     try {
@@ -241,31 +239,32 @@ const iosBrowser = () => {
 };
 const finishedCount = () => GAMES.reduce((n, g) => n + Object.values(store.all(g.id)).filter((r) => r?.done).length, 0);
 
-/** Show the first or second Home Screen reminder if one is due. Returns true if a sheet opened. */
+/** Show the Home Screen notice if this browser tab hasn't had it since the app was opened. Returns true if a sheet opened. */
 function browserNotice() {
   const os = mobileOs();
-  if (!os || isStandalone() || !appUrl() || parse()[0] || modalOpen()) return false;
-  const first = ls.get(NOTICE_KEY);
-  if (!first) {
-    if (!ls.set(NOTICE_KEY, today())) return false;
-    showNotice(os, false);
-    trackPrompt('home1');
-    return true;
-  }
-  if (ls.get(NOTICE2_KEY)) return false;
-  let days = {};
-  try {
-    days = JSON.parse(ls.get(TAB_DAYS_KEY)) || {};
-  } catch {}
-  if (days.d !== today() && first !== today()) {
-    days = { d: today(), n: (days.n || 0) + 1 };
-    ls.set(TAB_DAYS_KEY, JSON.stringify(days));
-  }
-  if ((days.n || 0) < REMIND_AFTER_DAYS || !ls.set(NOTICE2_KEY, today())) return false;
-  showNotice(os, true);
-  trackPrompt('home2');
+  if (noticeShown || !os || isStandalone() || !appUrl() || parse()[0] || modalOpen()) return false;
+  noticeShown = true;
+  const first = !ls.get(NOTICE_KEY);
+  if (first) ls.set(NOTICE_KEY, today());
+  showNotice(os, !first);
+  trackPrompt(first ? 'home1' : 'home2'); // home2: any later open
   return true;
 }
+// Coming back to a browser tab after half an hour or more counts as opening the app again: phones
+// keep tabs in memory for hours, so the page often isn't reloaded.
+const REOPEN_AFTER = 30 * 60e3;
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    hiddenAt = Date.now();
+    return;
+  }
+  if (hiddenAt && Date.now() - hiddenAt >= REOPEN_AFTER) {
+    noticeShown = false;
+    setTimeout(browserNotice, 900); // on the home screen now, or the next time they reach it
+  }
+  hiddenAt = 0;
+});
 
 function showNotice(os, second) {
   const done = finishedCount();
@@ -883,7 +882,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       document.addEventListener('visibilitychange', () => {
         if (document.hidden || Date.now() - checked < 60 * 60e3) return;
         checked = Date.now();
-        reg.update().catch(() => {});
+        reg?.update().catch(() => {});
       });
     })
     .catch(() => {});

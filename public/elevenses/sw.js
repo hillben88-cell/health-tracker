@@ -7,7 +7,7 @@
 // FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
 // in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
 // FILES:START
-const VERSION = 'elevenses-463062d0d8ef';
+const VERSION = 'elevenses-6b34edbe3454';
 const FILES = {
   'css/app.css': '6bc168bcb5fa',
   'data/clues-mini.json': 'ab94462bdf27',
@@ -78,7 +78,7 @@ const FILES = {
   'icons/icon-maskable-512.png': 'fa6885dd333f',
   'icons/icon.svg': '67208c34f30b',
   'index.html': 'b2a07b62aab5',
-  'js/app.js': 'e64d4984a0db',
+  'js/app.js': '561c15323710',
   'js/core.js': '27415b21a7de',
   'js/games/anagram.js': 'e6669500b59d',
   'js/games/conundrum.js': 'd700ffe5ad44',
