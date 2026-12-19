@@ -33,6 +33,11 @@ for (const g of Object.keys(MILESTONES)) MILESTONES[g] = [...MILESTONES[g], 'pic
 /** One-off prompts: the two Home Screen reminders (shown), the share prompt (shown, and Share tapped). */
 export const PROMPTS = ['home1', 'home2', 'share', 'shareTap'];
 
+/** Where a visit came from: a tag on the link (?from=bluesky), the app whose built-in browser opened it,
+ *  or the kind of site that linked to it. "app" is a new player's first open from the Home Screen icon;
+ *  "direct" is typed in, saved, or from an app that doesn't say (WhatsApp, texts and most email apps). */
+export const SOURCES = ['bluesky', 'threads', 'instagram', 'facebook', 'whatsapp', 'x', 'reddit', 'tiktok', 'linkedin', 'email', 'search', 'website', 'other', 'app', 'direct'];
+
 export function database() {
   const env = process.env;
   let url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;

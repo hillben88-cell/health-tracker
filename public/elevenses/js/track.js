@@ -3,7 +3,8 @@
 // What is sent: small events like "a Quartets puzzle was started today", "today's Quartets was finished
 // with one mistake" or "today's Spokes reached Yellow Jersey", plus once a day the kind of device
 // (iPhone, iPad, Android or computer) and whether it's the installed app. Results are sent as bands
-// (e.g. "1–2 minutes"), and each lands in a separate daily total.
+// (e.g. "1–2 minutes"), and each lands in a separate daily total. When someone arrives by a link, the
+// name of where it came from (such as "bluesky" or "whatsapp", from a fixed list) is sent too.
 // What is never sent: names, IDs, words, answers or anything else from your stats.
 // The server adds each event to daily totals and keeps nothing else (see /api/collect.mjs).
 //
@@ -51,6 +52,53 @@ function device() {
   if (/Android/.test(ua)) return 'android';
   return 'computer';
 }
+
+// Where this visit came from, worked out once when the page loads, as one name from a fixed list:
+// a tag on the link (elevenses-puzzles.vercel.app/?from=bluesky), else the app whose built-in browser
+// opened it (Instagram, Threads, Facebook), else the kind of site that linked here. WhatsApp, texts
+// and most email apps don't say, so their links only show up when tagged. Null: typed in or unknown.
+const SOURCES = ['bluesky', 'threads', 'instagram', 'facebook', 'whatsapp', 'x', 'reddit', 'tiktok', 'linkedin', 'email', 'search', 'website', 'other'];
+const TAG_ALIASES = { bsky: 'bluesky', ig: 'instagram', insta: 'instagram', fb: 'facebook', wa: 'whatsapp', twitter: 'x', mail: 'email', newsletter: 'email', google: 'search' };
+function arrivalSource() {
+  let tag = '';
+  try {
+    const u = new URL(location.href);
+    for (const k of ['from', 'utm_source', 'ref', 'src']) tag ||= (u.searchParams.get(k) || '').toLowerCase().replace(/[^a-z]/g, '');
+    // Tidy the address, so a Home Screen icon or a copied link doesn't carry the tag.
+    const drop = [...u.searchParams.keys()].filter((k) => /^(from|ref|src|utm_\w+|fbclid|igsh(id)?|gclid)$/.test(k));
+    if (drop.length) {
+      drop.forEach((k) => u.searchParams.delete(k));
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    }
+  } catch {}
+  if (tag) return SOURCES.includes(tag) ? tag : TAG_ALIASES[tag] || 'other';
+  const ua = navigator.userAgent;
+  if (/Barcelona/.test(ua)) return 'threads'; // Threads' built-in browser
+  if (/Instagram/.test(ua)) return 'instagram';
+  if (/FBAN|FBAV|FB_IAB|FBIOS/.test(ua)) return 'facebook';
+  if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return 'tiktok';
+  if (/LinkedInApp/.test(ua)) return 'linkedin';
+  let host = '';
+  try {
+    host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+  } catch {}
+  if (!host || host === location.hostname) return null;
+  const is = (...ds) => ds.some((d) => host === d || host.endsWith('.' + d));
+  if (is('bsky.app', 'bsky.social')) return 'bluesky';
+  if (is('threads.net', 'threads.com')) return 'threads';
+  if (is('instagram.com')) return 'instagram';
+  if (is('facebook.com', 'fb.com', 'messenger.com')) return 'facebook';
+  if (is('whatsapp.com')) return 'whatsapp';
+  if (is('t.co', 'x.com', 'twitter.com')) return 'x';
+  if (is('reddit.com')) return 'reddit';
+  if (is('tiktok.com')) return 'tiktok';
+  if (is('linkedin.com', 'lnkd.in')) return 'linkedin';
+  if (/(^|\.)(google|bing|yahoo|duckduckgo|ecosia|qwant)\.|^search\.brave\.com$/.test(host)) return 'search';
+  if (/(^|\.)mail\.|^outlook\.(live|office)\.com$/.test(host)) return 'email';
+  return 'website';
+}
+const ARRIVAL = arrivalSource();
+let arrivalCounted = false;
 
 function isoWeek(d = new Date()) {
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -165,8 +213,12 @@ export function trackOpen() {
   if (!s.counted) {
     ev.first = 1;
     if (!store.hasAny()) ev.fresh = 1; // brand new, not someone who played before counting began
+    ev.src = isStandalone() ? 'app' : ARRIVAL || 'direct';
     s.counted = d;
   }
+  // Each page load that arrived by a link counts once as a visit from there.
+  if (!arrivalCounted && ARRIVAL && !isStandalone()) ev.via = ARRIVAL;
+  arrivalCounted = true;
   writeState(s);
   queue(ev);
 }
