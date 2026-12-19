@@ -94,8 +94,14 @@ To see how many people play, the app sends small anonymous events to `/api/colle
   result shares; games started from the home screen's *Today's picks* or from *Play next*
   on a result screen; how often the
   one-off prompts were shown (the Home Screen reminder, shown each time Elevenses is opened in a phone browser, and the share prompt) and Share
-  tapped on it; and the UK hour of each open.
-- **Not stored:** names, IDs, cookies, IP addresses, user agents, words or answers. Each
+  tapped on it; the UK hour of each open; and where a visit came from, as one name from
+  `SOURCES` in `public/api/_db.mjs` (counted for a new player's first open, and for every visit
+  that arrived by a link). The app works it out from a tag on the link
+  (`elevenses-puzzles.vercel.app/?from=bluesky`, also `utm_source`), else from the app whose
+  built-in browser opened it (Instagram, Threads, Facebook), else from the kind of site that
+  linked here. It then removes the tag from the address. WhatsApp, texts and most email apps
+  don't pass anything on, so their links only show up when tagged.
+- **Not stored:** names, IDs, cookies, IP addresses, user agents, referring pages, words or answers. Each
   kind of total is kept separately, so they can't be combined into a picture of one player.
   The device itself only remembers when it was last counted, plus the events waiting to be
   sent: they go in one message when the player leaves the app (or after ten minutes of play),

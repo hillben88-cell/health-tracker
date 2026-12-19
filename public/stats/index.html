@@ -191,6 +191,25 @@
   .pair .st { background: var(--started); }
   .pair .fi { background: var(--finished); }
   .meta { display: none; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+  /* Where players came from */
+  #sources td.src { min-width: 140px; white-space: normal; }
+  #sources .one { position: relative; height: 8px; margin-top: 5px; }
+  #sources .one span { position: absolute; left: 0; top: 0; height: 100%; border-radius: 0 4px 4px 0; background: var(--started); }
+  #sources tr.quiet td { color: var(--ink-2); }
+  .sfoot { margin-top: 10px; font-size: 12.5px; }
+  .taglinks { margin-top: 12px; border-top: 1px solid var(--grid); padding-top: 10px; }
+  .taglinks summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .taglinks ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  .taglinks li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--grid); }
+  .taglinks li:last-child { border-bottom: 0; }
+  .taglinks .tname { width: 84px; flex: none; font-weight: 600; font-size: 14px; }
+  .taglinks code { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 12.5px; color: var(--ink-2); }
+  .taglinks button { flex: none; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  #sources tr.quiet .one span { background: var(--grid-strong, var(--ink-2)); opacity: 0.45; }
+  @media (max-width: 560px) {
+    .taglinks li { display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
+    .taglinks code { grid-column: 1 / -1; grid-row: 2; }
+  }
   @media (max-width: 560px) {
     table { font-size: 13px; }
     #games .wide { display: none; }
@@ -281,6 +300,18 @@
       </section>
     </div>
 
+    <section class="card" id="sourceCard">
+      <h2>Where players came from</h2>
+      <p class="note" id="sourceNote"></p>
+      <div class="tscroll"><table id="sources"></table></div>
+      <p class="note sfoot">WhatsApp, texts and most email apps don’t say where a link came from, so those visits show as <b>Direct or unknown</b> unless the link is tagged. Instagram, Threads and Facebook are spotted from their built-in browsers even without a tag.</p>
+      <details class="taglinks">
+        <summary>Your tagged links</summary>
+        <p class="note">Use these when you post or send the link, and each place gets its own row above.</p>
+        <ul id="tagLinks"></ul>
+      </details>
+    </section>
+
     <section class="card">
       <h2>When people play</h2>
       <p class="note" id="hoursNote">App opens by hour, UK time</p>
@@ -318,6 +349,11 @@
 <script type="module">
 const NAMES = { mini: 'Mini Crossword', midi: 'Midi Crossword', inkling: 'Inkling', spokes: 'Spokes', quartets: 'Quartets', ramble: 'Ramble', quiz: 'Pub Quiz', conundrum: 'Conundrum', crossings: 'Crossings', rebus: 'Rebus', iconic: 'Iconic' };
 const DEVICES = [['iphone', 'iPhone', '--s1'], ['ipad', 'iPad', '--s2'], ['android', 'Android', '--s3'], ['computer', 'Computer', '--s4']];
+// Where a visit came from (SOURCES in /api/_db.mjs), in the order to list them when counts tie.
+const SOURCE_NAMES = { bluesky: 'Bluesky', threads: 'Threads', instagram: 'Instagram', facebook: 'Facebook', whatsapp: 'WhatsApp', x: 'X (Twitter)', reddit: 'Reddit', tiktok: 'TikTok', linkedin: 'LinkedIn', email: 'Email', search: 'Search engines', website: 'Other websites', other: 'Other tagged links', app: 'Home Screen app (first open)', direct: 'Direct or unknown' };
+const QUIET_SOURCES = ['app', 'direct']; // listed last, as they don't say where someone came from
+const SHORT_LINK = 'https://elevenses-puzzles.vercel.app/';
+const TAGGED = [['bluesky', 'Bluesky'], ['threads', 'Threads'], ['instagram', 'Instagram'], ['whatsapp', 'WhatsApp'], ['facebook', 'Facebook']];
 // Spokes ranks with the share of the day's points each needs (r1 … r8), as in the game.
 const SPOKES_RANKS = [['Pootling', '2%'], ['Freewheeling', '5%'], ['Club Run', '10%'], ['Peloton', '18%'], ['Breakaway', '28%'], ['Polka Dot', '40%'], ['Yellow Jersey', '55%'], ['Hors Catégorie', 'every word']];
 const STORE = 'elevenses.stats.key';
@@ -464,6 +500,49 @@ function shareBar(title, parts, unit) {
   );
   return box;
 }
+
+/* ---------- Where players came from ---------- */
+function sourceRows(rows) {
+  const ns = byPrefix(rows, 'ns:'), vs = byPrefix(rows, 'vs:');
+  const keys = Object.keys(SOURCE_NAMES).filter((k) => ns[k] || vs[k]);
+  const order = Object.keys(SOURCE_NAMES);
+  return keys.map((k) => ({ k, name: SOURCE_NAMES[k], n: ns[k] || 0, v: vs[k] || 0 }))
+    .sort((a, b) => QUIET_SOURCES.includes(a.k) - QUIET_SOURCES.includes(b.k) || b.n - a.n || b.v - a.v || order.indexOf(a.k) - order.indexOf(b.k));
+}
+function renderSources(rows, tot) {
+  const items = sourceRows(rows);
+  const newTotal = items.reduce((a, x) => a + x.n, 0);
+  const since = tot.srcSince ? `Counting since ${shortDate(tot.srcSince)}. ` : '';
+  $('sourceNote').textContent = tot.srcSince
+    ? `${since}New players, and visits that arrived by a link (from new or returning players), ${range === 1 ? 'today' : `over the ${span()}`}.`
+    : 'This starts counting when people open the updated app: new players, and visits that arrived by a link.';
+  const maxN = Math.max(1, ...items.map((x) => x.n));
+  $('sources').replaceChildren(...(items.length
+    ? [
+        el('thead', {}, el('tr', {}, el('th', {}, 'Came from'), el('th', {}, 'New players'), el('th', {}, 'Share'), el('th', {}, 'Visits by link'))),
+        el('tbody', {}, items.map((x) => el('tr', { class: QUIET_SOURCES.includes(x.k) ? 'quiet' : null },
+          el('td', { class: 'src' }, x.name, el('div', { class: 'one', 'aria-hidden': 'true' }, el('span', { style: { width: (x.n / maxN) * 100 + '%' } }))),
+          el('td', {}, fmt(x.n)),
+          el('td', {}, newTotal ? pctLabel(x.n, newTotal) : '–'),
+          el('td', {}, QUIET_SOURCES.includes(x.k) ? '–' : fmt(x.v)),
+        ))),
+      ]
+    : [el('tbody', {}, el('tr', {}, el('td', { class: 'empty' }, tot.srcSince ? `No one counted ${range === 1 ? 'today' : `in the ${span()}`}.` : 'No one counted yet.')))]));
+}
+function renderTagLinks() {
+  $('tagLinks').replaceChildren(...TAGGED.map(([k, name]) => {
+    const url = `${SHORT_LINK}?from=${k}`;
+    const btn = el('button', { type: 'button' }, 'Copy');
+    btn.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(url); ok = true; } catch {}
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+      setTimeout(() => (btn.textContent = 'Copy'), 1800);
+    });
+    return el('li', {}, el('span', { class: 'tname' }, name), el('code', {}, url.replace('https://', '')), btn);
+  }));
+}
+renderTagLinks();
 
 /* ---------- Per-game figures ---------- */
 const ORDER = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings', 'rebus', 'iconic'];
@@ -807,6 +886,20 @@ function buildInsights(rows, data, M, tot) {
   if (pr.home1 || pr.home2) R.push(`Home Screen reminders shown: **${fmt(pr.home1 || 0)}** first time, **${fmt(pr.home2 || 0)}** again (it now shows every time someone opens Elevenses in a browser).`);
   out.push(['Picks, Play next and prompts', R]);
 
+  // Where new players came from
+  const W = [], src = sourceRows(rows), srcNew = total(src.map((x) => x.n));
+  const traced = src.filter((x) => !QUIET_SOURCES.includes(x.k) && x.n);
+  const directN = src.find((x) => x.k === 'direct')?.n || 0, appN = src.find((x) => x.k === 'app')?.n || 0;
+  if (srcNew) {
+    if (traced.length) W.push(`Of **${fmt(srcNew)}** new player${srcNew === 1 ? '' : 's'} ${when}, **${fmt(total(traced.map((x) => x.n)))}** came from places we can name: ${list(traced.slice(0, 4).map((x) => `${x.name} **${fmt(x.n)}**`))}.`);
+    else W.push(`None of the **${fmt(srcNew)}** new player${srcNew === 1 ? '' : 's'} ${when} came from a place we can name yet.`);
+    if (directN) W.push(`**${fmt(directN)}** (${pctLabel(directN, srcNew)}) arrived directly or from an app that doesn’t say, such as an untagged WhatsApp link or a text.${pct(directN, srcNew) >= 50 ? ' Using your tagged links (Overview → Where players came from) when you post or send the link will show where they’re from.' : ''}`);
+    if (appN) W.push(`**${fmt(appN)}** first opened from the Home Screen icon. On iPhone the Home Screen app keeps its own storage, so these are mostly people already counted in their browser who then added it.`);
+  }
+  const visits = src.filter((x) => x.v).sort((a, b) => b.v - a.v);
+  if (visits.length) W.push(`Visits by link, new or returning: ${list(visits.slice(0, 5).map((x) => `${x.name} **${fmt(x.v)}**`))}.`);
+  out.push(['Where new players came from', W]);
+
   // What people play first
   const F = [];
   const firsts = M[0]?.firsts || 0;
@@ -906,6 +999,8 @@ function summaryText(rows, data, M, tot) {
   L.push(`Devices (player-days): ${DEVICES.map(([id, name]) => `${name} ${dv[id] || 0}`).join(', ')}.`);
   L.push(`Countries (all-time players): ${Object.entries(byPrefix([tot], 'c:')).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} ${n}`).join(', ') || '–'}.`);
   L.push(`App opens by UK hour: ${Object.entries(byPrefix(rows, 'h:')).sort().map(([h, n]) => `${h}:00 ${n}`).join(', ') || '–'}.`);
+  const src = sourceRows(rows);
+  L.push(`Where new players came from (counting since ${tot.srcSince || '–'}): ${src.filter((x) => x.n).map((x) => `${x.name} ${x.n}`).join(', ') || '–'}. Visits that arrived by a link (new or returning): ${src.filter((x) => x.v).map((x) => `${x.name} ${x.v}`).join(', ') || '–'}.`);
   L.push('', 'Per game (today’s puzzle played on its own day). Home-screen order is the order listed.');
   for (const x of M) L.push(`- ${x.name}: started ${x.s}, finished ${x.f} (${P(x.finishRate)}), perfect ${x.p}, first game of the day ${x.o1} times (${P(x.firstShare)}), usual order ${x.avgOrder == null ? '–' : fixed(x.avgOrder)}, also played the day before ${P(x.backAgain)}, shared ${x.sh}, archive puzzles started ${x.xs}.`);
   const pr = byPrefix(rows, 'pr:');
@@ -1016,6 +1111,8 @@ function render(data) {
     shareBar('How they open it', [{ name: 'Home Screen app', value: sum(rows, 'app'), color: '--s1' }, { name: 'Browser', value: sum(rows, 'web'), color: '--s2' }], 'player-days'),
   );
 
+  renderSources(rows, tot);
+
   // Hours
   $('hoursNote').textContent = `App opens by hour, UK time, ${span()}`;
   const hrs = byPrefix(rows, 'h:');
@@ -1029,7 +1126,8 @@ function render(data) {
   // Table view
   $('daily').replaceChildren(
     el('thead', {}, el('tr', {}, el('th', {}, 'Day'), el('th', {}, 'Players'), el('th', {}, 'Opens'), el('th', {}, 'New'), el('th', {}, 'Started'), el('th', {}, 'Finished'))),
-    el('tbody', {}, [...rows].filter((r) => !tot.since || r.d >= tot.since).reverse().map((r) => {
+    // Always at least today and the 7 days before it, whatever range is picked above.
+    el('tbody', {}, all.slice(-Math.max(range, 8)).filter((r) => !tot.since || r.d >= tot.since).reverse().map((r) => {
       const st = Object.values(byPrefix([r], 's:')).reduce((a, b) => a + b, 0) + Object.values(byPrefix([r], 'xs:')).reduce((a, b) => a + b, 0);
       const fi = Object.values(byPrefix([r], 'f:')).reduce((a, b) => a + b, 0) + Object.values(byPrefix([r], 'xf:')).reduce((a, b) => a + b, 0);
       return el('tr', {}, el('td', {}, longDate(r.d)), el('td', {}, fmt(num(r.dau))), el('td', {}, fmt(num(r.open))), el('td', {}, fmt(num(r.first))), el('td', {}, fmt(st)), el('td', {}, fmt(fi)));

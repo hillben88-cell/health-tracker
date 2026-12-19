@@ -7,10 +7,11 @@
 // combined into a picture of any one player. Players can switch this off in Settings.
 //
 // Without a connected database this does nothing and returns 204.
-import { GAMES, DEVICES, MILESTONES, PROMPTS, database, pipeline, ukNow, addDays } from './_db.mjs';
+import { GAMES, DEVICES, MILESTONES, PROMPTS, SOURCES, database, pipeline, ukNow, addDays } from './_db.mjs';
 
 const games = new Set(GAMES);
 const devices = new Set(DEVICES);
+const sources = new Set(SOURCES);
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -55,7 +56,11 @@ export default async function handler(req, res) {
         add(key, 'first');
         add('tot', 'players');
         add('tot', `c:${country}`);
+        // Where a new player came from (just a name from SOURCES, never the page or address).
+        if (sources.has(e.src)) add(key, `ns:${e.src}`), add('tot', `ns:${e.src}`);
       }
+      // A visit (new or returning player) that arrived by a link from somewhere.
+      if (sources.has(e.via) && e.via !== 'app' && e.via !== 'direct') add(key, `vs:${e.via}`);
       if (e.fresh) add(key, 'fresh');
     } else if ((e.t === 's' || e.t === 'f') && games.has(e.g)) {
       add(key, `${e.x ? 'x' : ''}${e.t}:${e.g}`);
@@ -83,6 +88,7 @@ export default async function handler(req, res) {
   const commands = [];
   for (const [key, fields] of totals) for (const [field, n] of fields) commands.push(['HINCRBY', key, field, n]);
   if (totals.has('tot')) commands.push(['HSETNX', 'tot', 'since', now.date]);
+  if (events.some((e) => sources.has(e?.src))) commands.push(['HSETNX', 'tot', 'srcSince', now.date]);
   if (commands.length) {
     try {
       await pipeline(db, commands);
