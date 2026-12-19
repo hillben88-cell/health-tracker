@@ -7,9 +7,9 @@
 // FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
 // in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
 // FILES:START
-const VERSION = 'elevenses-e76dc16f13f9';
+const VERSION = 'elevenses-463062d0d8ef';
 const FILES = {
-  'css/app.css': '05ddfb1a1821',
+  'css/app.css': '6bc168bcb5fa',
   'data/clues-mini.json': 'ab94462bdf27',
   'data/clues.json': 'e58f1ab094b8',
   'data/conundrum/2026.json': '045e86dec8f7',
@@ -59,12 +59,12 @@ const FILES = {
   'data/ramble/2028.json': '762fc60ebb88',
   'data/ramble/2029.json': '8122e09b95d4',
   'data/ramble/2030.json': '54abfbff2606',
-  'data/rebus/2026.json': 'bbad0e09e050',
-  'data/rebus/2027.json': 'dcb9b9df79f9',
-  'data/rebus/2028.json': 'c56354a01eb3',
-  'data/rebus/2029.json': '9579eb562e5b',
-  'data/rebus/2030.json': '8820e06652e4',
-  'data/rebus/bank.json': 'effee74ee140',
+  'data/rebus/2026.json': '73ccb4a0f49d',
+  'data/rebus/2027.json': 'c404925f5d6c',
+  'data/rebus/2028.json': 'd977b8b6262a',
+  'data/rebus/2029.json': '0ae959f2bc98',
+  'data/rebus/2030.json': '32ae96f3ff02',
+  'data/rebus/bank.json': 'c35b85b14257',
   'data/spokes/2026.json': '74ca231f1346',
   'data/spokes/2027.json': 'e7f7f2f9868f',
   'data/spokes/2028.json': 'e7467cf76387',
@@ -88,12 +88,12 @@ const FILES = {
   'js/games/inkling.js': 'dcb9269331d8',
   'js/games/midi.js': 'd8f42096d7ff',
   'js/games/mini.js': '165224d66fd7',
-  'js/games/picture-play.js': 'f731802cfc98',
+  'js/games/picture-play.js': '9af2a4e5429a',
   'js/games/quartets.js': '217a51c679e2',
   'js/games/quiz.js': '5946ebfa5484',
   'js/games/ramble.js': '9cea5b9cb45d',
-  'js/games/rebus-scene.js': 'ef8fcc03a82b',
-  'js/games/rebus.js': '48ead551d8de',
+  'js/games/rebus-scene.js': 'b4ab2f110709',
+  'js/games/rebus.js': '17ccb4b04170',
   'js/games/spokes.js': '89907721009e',
   'js/icons.js': '6d69c341f32f',
   'js/track.js': '93f987f83085',

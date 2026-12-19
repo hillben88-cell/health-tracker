@@ -18,7 +18,7 @@ export const COLOUR_MODS = {
   purple: '#7d3cc6', grey: '#8d939c', brown: '#8a5a2b', gold: '#c99a16', silver: '#9aa3ad', black: '#111',
 };
 const STYLE_MODS = ['heavy', 'light', 'thin', 'ital', 'serif', 'script', 'mono', 'under', 'over', 'strike', 'box', 'circle', 'inv', 'hi',
-  'sh', 'hollow', 'blur', 'faint', 'half', 'lowhalf', 'tall', 'short', 'wide', 'sp', 'tight', 'r90', 'r-90'];
+  'sh', 'hollow', 'blur', 'faint', 'half', 'lowhalf', 'tall', 'short', 'fat', 'wide', 'sp', 'tight', 'r90', 'r-90'];
 // r90 / r-90 (a word standing on end) are styles, not transforms, so the layout makes room for them.
 const TRANSFORM_MODS = { rev: 'scaleX(-1)', up: 'rotate(180deg)', flip: 'scaleY(-1)', r45: 'rotate(45deg)', 'r-45': 'rotate(-45deg)', tilt: 'rotate(-14deg)', tiltr: 'rotate(14deg)', high: 'translateY(-0.55em)', low: 'translateY(0.55em)' };
 const LETTER_MODS = ['vert', 'vertup', 'stairs', 'stairsup', 'scatter', 'fall', 'arc', 'smile', 'wave', 'grow', 'shrink', 'fade'];

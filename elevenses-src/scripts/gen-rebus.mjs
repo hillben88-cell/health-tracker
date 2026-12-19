@@ -9,7 +9,9 @@ import { parseScene } from '../../public/elevenses/js/games/rebus-scene.js';
 export const PER_TIER = 3;
 const TIERS = 3;
 
-/** Parse content/rebus.txt: "difficulty | category | answer | scene". Throws on any problem. */
+/** Parse content/rebus.txt: "difficulty | category | answer | scene". Throws on any problem.
+ *  A difficulty with an "x" in front (x2) retires the puzzle: it stays in the bank for days already
+ *  published, and is never picked again. */
 export function loadRebus() {
   const problems = [];
   const items = [];
@@ -23,7 +25,7 @@ export function loadRebus() {
       continue;
     }
     const [d, cat, answer, scene] = parts.map((s) => s.trim());
-    if (!/^[123]$/.test(d)) problems.push(`bad difficulty: ${line}`);
+    if (!/^x?[123]$/.test(d)) problems.push(`bad difficulty: ${line}`);
     if (!/^[a-z]+([ -][a-z]+)*$/.test(answer)) problems.push(`answer must be lower-case words: ${line}`);
     if (seen.has(answer)) problems.push(`duplicate answer: ${answer}`);
     seen.add(answer);
@@ -32,7 +34,7 @@ export function loadRebus() {
     } catch (e) {
       problems.push(`${e.message}: ${line}`);
     }
-    items.push({ d: +d, cat, answer, scene });
+    items.push({ d: +d.replace('x', ''), retired: d.startsWith('x'), cat, answer, scene });
   }
   if (problems.length) throw new Error('Rebus bank problems:\n' + problems.join('\n'));
   return items;
@@ -51,7 +53,7 @@ export function genRebus(N) {
     const ranked = items.map((x, id) => ({ ...x, id })).sort((a, b) => a.d - b.d || hash(`rb-${a.answer}`) - hash(`rb-${b.answer}`));
     ranked.forEach((x, k) => tierOf.set(x.id, Math.min(TIERS - 1, Math.floor((k * TIERS) / ranked.length))));
   }
-  const tiers = Array.from({ length: TIERS }, (_, t) => items.map((x, id) => id).filter((id) => tierOf.get(id) === t));
+  const tiers = Array.from({ length: TIERS }, (_, t) => items.map((x, id) => id).filter((id) => tierOf.get(id) === t && !items[id].retired));
   const bank = { c: cats, q: items.map((x, id) => [cats.indexOf(x.cat), x.answer, x.scene, tierOf.get(id)]) };
 
   // Days already published stay as they were; after that, nothing comes back within REPEAT_GAP days.
@@ -79,6 +81,6 @@ export function genRebus(N) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { bank, days, sizes, late } = genRebus(+process.argv[2] || 113);
-  console.log(`puzzles ${bank.q.length} | tiers ${sizes.join('/')} | late repeats ${late}`);
+  console.log(`puzzles ${bank.q.length} | in play by tier ${sizes.join('/')} | late repeats ${late}`);
   for (const d of days.slice(-3)) console.log(d.map((id) => bank.q[id][1]).join(' · '));
 }

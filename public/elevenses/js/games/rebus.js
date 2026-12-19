@@ -1,5 +1,6 @@
 // Rebus — nine picture-word puzzles (dingbats) a day, easiest first. Each one is a phrase, title or
 // word drawn with letters, positions, colours and pictures; type the answer into the boxes.
+// Each puzzle has a category (a theme such as Film, Animal or Saying), shown in a band above the picture.
 import { h, dayData, fetchJSON, statRow, distribution, streaks, fmtClock, bandIndex } from '../core.js';
 import { mountPicturePuzzles, enumeration, solvedCount, sceneFor, milestones } from './picture-play.js';
 
@@ -59,7 +60,7 @@ export default {
   },
   help() {
     return [
-      h('p', null, 'Nine dingbats a day: each picture hides a phrase, a saying, a title, a place or a word. Three easy, three medium, three hard.'),
+      h('p', null, 'Nine dingbats a day: each picture hides an answer from the category shown above it, such as a phrase, a film, a song, a place or an animal. Three easy, three medium, three hard.'),
       h('div', { class: 'rb-help-ex' }, h('div', { class: 'rb-card rb-help-card' }, sceneFor('MIND / --- / MATTER')), h('p', null, h('b', null, 'MIND OVER MATTER'), ' (4,4,6): ', 'the word ', h('i', null, 'mind'), ' sits over the word ', h('i', null, 'matter'), '.')),
       h('ul', null,
         h('li', null, 'Look at where the words sit, how big they are, their colours, which way round they are, and what’s missing.'),
@@ -79,7 +80,8 @@ export default {
       levels: LEVELS,
       praise: PRAISE,
       titleOf,
-      metaFor: (x) => h('span', { class: 'rb-cat' }, `${x.cat} (${enumeration(x.answer)})`),
+      metaFor: (x) => h('span', { class: 'rb-cat' }, `(${enumeration(x.answer)})`),
+      bandFor: (x) => [h('span', { class: 'rb-band-label' }, 'Category'), h('span', { class: 'rb-band-name' }, x.cat)],
       confetti: ['#B8336A', '#F3C14B', '#2A62D6', '#2E9A4B', '#FFFFFF'],
       shareRows: 3,
       reviewNote: 'Today’s nine',
