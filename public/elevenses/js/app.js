@@ -202,8 +202,8 @@ async function installApp() {
 
 /* ---------------- Browser notice ---------------- */
 // Shown on the home screen every time someone opens Elevenses in a phone or tablet's browser
-// rather than from the Home Screen icon: once per open, not each time they come back to the home
-// screen. Browser-tab storage can be cleared (Safari wipes a site's data after about a week unused),
+// rather than from the Home Screen icon: once per open (or return to the tab after half an hour),
+// not each time they come back to the home screen. Browser-tab storage can be cleared (Safari wipes a site's data after about a week unused),
 // and on iPhone it isn't shared with the Home Screen app.
 const NOTICE_KEY = 'elevenses.browserNotice'; // the day it was first shown on this device
 let noticeShown = false; // already shown since the app was opened
@@ -250,6 +250,21 @@ function browserNotice() {
   trackPrompt(first ? 'home1' : 'home2'); // home2: any later open
   return true;
 }
+// Coming back to a browser tab after half an hour or more counts as opening the app again: phones
+// keep tabs in memory for hours, so the page often isn't reloaded.
+const REOPEN_AFTER = 30 * 60e3;
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    hiddenAt = Date.now();
+    return;
+  }
+  if (hiddenAt && Date.now() - hiddenAt >= REOPEN_AFTER) {
+    noticeShown = false;
+    setTimeout(browserNotice, 900); // on the home screen now, or the next time they reach it
+  }
+  hiddenAt = 0;
+});
 
 function showNotice(os, second) {
   const done = finishedCount();
@@ -867,7 +882,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       document.addEventListener('visibilitychange', () => {
         if (document.hidden || Date.now() - checked < 60 * 60e3) return;
         checked = Date.now();
-        reg.update().catch(() => {});
+        reg?.update().catch(() => {});
       });
     })
     .catch(() => {});
