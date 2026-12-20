@@ -462,6 +462,15 @@ a { color: inherit; }
 .gh-title span { font-size: 12px; color: var(--ink-3); }
 .gh-extra:empty { display: none; }
 .game-body { flex: 1 1 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; width: 100%; max-width: var(--max); margin: 0 auto; padding-bottom: var(--safe-b); }
+/* A finished puzzle's way back to its result sheet. */
+.result-bar { flex: none; display: flex; justify-content: center; padding: 10px 16px calc(10px + var(--safe-b)); background: var(--bg); border-top: 1px solid var(--line); animation: rb-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.result-bar-btn { width: 100%; max-width: 380px; justify-content: center; gap: 6px; }
+.result-bar-btn .rb-go { display: inline-flex; margin-right: -6px; }
+.result-bar-btn .rb-go svg { width: 18px; height: 18px; }
+.screen.play:has(.result-bar) .game-body { padding-bottom: 0; }
+.game-quartets:has(.result-bar) .q-controls { display: none; } /* nothing left to shuffle or submit */
+@keyframes rb-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .result-bar { animation: none; } }
 .loading { margin: auto; padding: 40px 20px; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; animation: fadein 0.3s 0.3s both; }
 .loading.err { animation: none; }
 .spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin 0.8s linear infinite; }
@@ -658,6 +667,7 @@ input[role='switch']:checked::after { transform: translateX(20px); }
 .ink-note i.near { background: var(--ink-near); }
 .ink-note .icon-btn { flex: none; width: 34px; height: 34px; }
 .ink-noted .ink-board { width: min(330px, calc(100vw - 48px), calc((100dvh - 372px) * 0.83)); }
+.game-inkling:has(.result-bar) .ink-board { width: min(330px, calc(100vw - 48px), calc((100dvh - 320px - 67px - var(--safe-b)) * 0.83)); } /* room for See results */
 .ink-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .ink-row.sm { width: 220px; gap: 4px; }
 .ink-row.sm .ink-tile { font-size: 22px; }

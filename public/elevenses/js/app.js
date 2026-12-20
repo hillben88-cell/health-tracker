@@ -164,7 +164,7 @@ function homeScreen() {
         h('h1', { class: 'hero-date' }, dayMonth(d)),
         h('div', { class: 'hero-progress' }, h('div', { class: 'pips' }, GAMES.map((g) => h('i', { class: rec(g, d)?.done ? 'on' : rec(g, d) ? 'half' : '', style: { '--accent': g.color } }))), h('span', null, done === GAMES.length ? 'All done for today — lovely work.' : `${done} of ${GAMES.length} played today`)),
       ),
-      streakCard(),
+      safely(streakCard),
       installTip(),
       picksSection(d),
       h('section', { class: 'cards' }, cards),
@@ -492,6 +492,16 @@ function personalBest(g, date) {
   return now >= 2 && now > before ? `🏅 Your longest ${g.name} streak yet: ${now} days` : null;
 }
 
+/** Runs an optional extra (such as the streak strip): if it fails, it's left out rather than stopping the screen. */
+function safely(fn) {
+  try {
+    return fn();
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
 /** Result screen: the daily streak, progress to the next milestone and any badges just earned. */
 function streakStrip(g, date) {
   const p = progress(GAMES);
@@ -784,7 +794,7 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
     h('h2', { class: 'result-head' }, headline),
     sub ? h('p', { class: 'result-sub' }, sub) : null,
     extra || null,
-    streakStrip(g, date),
+    safely(() => streakStrip(g, date)),
     h('div', { class: 'stats-body' }, g.stats(store.all(g.id), date)),
     h(
       'div',
@@ -813,6 +823,16 @@ function playScreen(g, date, pending) {
     iconBtn('gear', 'Settings', settingsModal),
   );
   const screen = h('div', { class: `screen play game-${g.id}`, style: { '--accent': g.color, '--tint': g.tint } }, header, body);
+  // A finished puzzle keeps a "See results" button, so its result sheet (and Play next) is never lost:
+  // e.g. after leaving before it appeared, or closing it by mistake.
+  const reopenResult = () => {
+    const r = rec(g, date);
+    if (!r?.done) return;
+    const kept = r.result || {};
+    resultModal(g, date, { headline: kept.headline || 'Puzzle complete', sub: kept.sub || g.summary?.(r, date), shareText: kept.shareText });
+  };
+  const resultBar = h('div', { class: 'result-bar' }, h('button', { class: 'btn primary result-bar-btn', onclick: reopenResult }, h('span', null, 'See results'), h('span', { class: 'rb-go', html: ICON.chevR })));
+  const showResultBar = () => resultBar.isConnected || screen.append(resultBar);
   let alive = true;
   let unmount = null;
   cleanup = () => {
@@ -883,14 +903,22 @@ function playScreen(g, date, pending) {
         r.done = true;
         r.onDay = today() === date;
         r.finishedAt = Date.now();
+        // Kept so the result sheet can be opened again later ("See results").
+        if (result) r.result = { headline: result.headline, sub: result.sub, shareText: result.shareText };
         ctx.save(r);
         if (!already) trackFinish(g.id, ctx.isToday, !!g.perfect?.(r));
-        if (result) setTimeout(() => alive && resultModal(g, date, result), result.delay ?? 900);
+        if (result) setTimeout(() => {
+          if (!alive) return;
+          showResultBar();
+          resultModal(g, date, result);
+        }, result.delay ?? 900);
+        else showResultBar();
       },
       showResult: (result) => resultModal(g, date, result),
       settings: store.settings(),
     };
     unmount = g.mount(ctx);
+    if (rec(g, date)?.done) showResultBar();
     // If the puzzle took a while (the spinner showed), ease the game in.
     if (performance.now() - t0 > 60) fadeIn(body, { dy: 8 });
     let seen = true;
