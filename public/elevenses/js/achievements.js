@@ -112,7 +112,9 @@ export function progress(games) {
       days.set(day, e);
       total++;
       tried.add(g.id);
-      if (r.done && g.perfect?.(r)) perfect++;
+      try {
+        if (r.done && g.perfect?.(r)) perfect++;
+      } catch {} // an unreadable old record just doesn't count as perfect
       if (at) {
         const hr = new Date(at).getHours();
         if (hr >= 4 && hr < 7) early++;

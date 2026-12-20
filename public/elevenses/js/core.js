@@ -302,7 +302,10 @@ export function modal(content, { title, label, cls = '', onClose } = {}) {
     title ? h('h2', { class: 'sheet-title' }, title) : null,
     content,
   );
-  const backdrop = h('div', { class: 'backdrop', onclick: (e) => e.target === backdrop && close() }, sheet);
+  // Taps on the dimmed background close the sheet, but not while it's still sliding up: a tap meant for the
+  // game underneath shouldn't dismiss a sheet the player hasn't seen yet.
+  const opened = Date.now();
+  const backdrop = h('div', { class: 'backdrop', onclick: (e) => e.target === backdrop && Date.now() - opened > 700 && close() }, sheet);
   document.body.append(backdrop);
   void backdrop.offsetWidth; // commit the starting style so the sheet slides up rather than snapping
   backdrop.classList.add('in');
