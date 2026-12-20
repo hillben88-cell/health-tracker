@@ -197,6 +197,7 @@
   #sources .one span { position: absolute; left: 0; top: 0; height: 100%; border-radius: 0 4px 4px 0; background: var(--started); }
   #sources tr.quiet td { color: var(--ink-2); }
   .sfoot { margin-top: 10px; font-size: 12.5px; }
+  .ssub { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 16px 0 8px; }
   .taglinks { margin-top: 12px; border-top: 1px solid var(--grid); padding-top: 10px; }
   .taglinks summary { cursor: pointer; font-weight: 600; font-size: 14px; }
   .taglinks ul { list-style: none; margin: 8px 0 0; padding: 0; }
@@ -310,6 +311,15 @@
         <p class="note">Use these when you post or send the link, and each place gets its own row above.</p>
         <ul id="tagLinks"></ul>
       </details>
+    </section>
+
+    <section class="card" id="streakCard">
+      <h2>Streaks and badges</h2>
+      <p class="note" id="streakNote"></p>
+      <div id="streakBands"></div>
+      <h3 class="ssub">Badges earned</h3>
+      <div class="tscroll"><table id="badgeTable"></table></div>
+      <p class="note sfoot">The daily streak counts days in a row with at least one finished puzzle (any game). Every 7 days in a row earns a rest day, up to 2, which covers a missed day. Badges count when they’re earned; ones players already had when badges arrived aren’t counted.</p>
     </section>
 
     <section class="card">
@@ -478,13 +488,13 @@ function columnChart(items, labels) {
   return [plot, xl];
 }
 
-function hbars(items, total) {
+function hbars(items, total, unit = ['player', 'players'], of = 'of everyone') {
   if (!items.length) return el('p', { class: 'empty' }, 'No one counted yet.');
   const max = Math.max(...items.map((i) => i.value));
   return el('div', { class: 'hbars' }, items.map((it) =>
     withTip(
       el('div', { class: 'hrow', 'aria-label': `${it.name}: ${it.value}` }, el('span', { class: 'hname' }, it.name), el('span', { class: 'htrack' }, el('span', { class: 'hbar', style: { width: (it.value / max) * 100 + '%' } })), el('span', { class: 'hval' }, fmt(it.value))),
-      it.name, [[fmt(it.value), it.value === 1 ? 'player' : 'players'], [pct(it.value, total) + '%', 'of everyone']],
+      it.name, [[fmt(it.value), it.value === 1 ? unit[0] : unit[1]], [pct(it.value, total) + '%', of]],
     ),
   ));
 }
@@ -543,6 +553,46 @@ function renderTagLinks() {
   }));
 }
 renderTagLinks();
+
+/* ---------- Streaks and badges ---------- */
+// The same ladders as the app (elevenses/js/achievements.js): [id, [[step, name]], what it takes].
+const BADGE_LADDERS = [
+  ['streak', [[2, 'Back for More'], [3, 'Hat-trick'], [5, 'High Five'], [7, 'Full Week'], [10, 'Double Figures'], [14, 'Fortnight'], [21, 'Three-Week Wonder'], [30, 'Full Month'], [50, 'Half Century'], [100, 'Century'], [200, 'Double Century'], [365, 'Year of Elevenses']], (n) => `${n} days in a row`],
+  ['five', [[1, 'Five a Day'], [2, 'Second Helping'], [3, 'Hearty Appetite'], [7, 'Balanced Diet'], [14, 'Fortnight Feast'], [30, 'Puzzle Gourmet']], (n) => (n === 1 ? '5 puzzles in a day' : `5 a day, ${n} days running`)],
+  ['house', [[1, 'Full House'], [5, 'Clean Sweep'], [20, 'House Proud']], (n) => (n === 1 ? 'all 11 games in a day' : `all 11 in a day, ${n} times`)],
+  ['explore', [[5, 'Pick and Mix'], [11, 'The Full Set']], (n) => `${n} different games`],
+  ['total', [[1, 'First Cuppa'], [10, 'Warming Up'], [25, 'Regular'], [50, 'Fifty Up'], [100, 'Ton Up'], [250, 'Old Hand'], [500, 'Puzzle Master'], [1000, 'Living Legend']], (n) => `${n} puzzle${n === 1 ? '' : 's'} finished`],
+  ['perfect', [[1, 'Flawless'], [10, 'Perfect Ten'], [50, 'Immaculate']], (n) => `${n} perfect game${n === 1 ? '' : 's'}`],
+  ['comeback', [[1, 'Back in the Saddle']], () => 'back after a week away, 3 days running'],
+  ['early', [[1, 'Early Bird']], () => 'a puzzle between 4am and 7am'],
+  ['tea', [[1, 'Elevenses']], () => 'a puzzle between 11am and noon'],
+  ['owl', [[1, 'Night Owl']], () => 'a puzzle between 11pm and 4am'],
+];
+const BADGES = BADGE_LADDERS.flatMap(([id, steps, what]) => steps.map(([n, name]) => ({ id: id + n, name, what: what(n) })));
+const STREAK_BANDS = [['0', 'No streak'], ['1', '1 day'], ['2-6', '2–6 days'], ['7-13', '7–13 days'], ['14-29', '14–29 days'], ['30+', '30 days or more']];
+function streakFigures(rows, tot) {
+  const sk = byPrefix(rows, 'sk:'), b = byPrefix(rows, 'b:'), all = byPrefix([tot], 'b:');
+  const counted = STREAK_BANDS.reduce((a, [k]) => a + (sk[k] || 0), 0);
+  const on = (from) => STREAK_BANDS.slice(from).reduce((a, [k]) => a + (sk[k] || 0), 0);
+  return {
+    sk, counted, two: on(2), seven: on(3),
+    bands: STREAK_BANDS.map(([k, name]) => ({ name, value: sk[k] || 0 })),
+    badges: BADGES.map((x) => ({ ...x, n: b[x.id] || 0, all: all[x.id] || 0 })).filter((x) => x.n || x.all),
+  };
+}
+function renderStreaks(rows, tot) {
+  const S = streakFigures(rows, tot);
+  $('streakNote').textContent = S.counted
+    ? `Each player’s daily streak when they first opened Elevenses that day, ${range === 1 ? 'today' : `over the ${span()} (counted as ${pdWord()})`}.`
+    : 'This starts counting when people open the updated app.';
+  $('streakBands').replaceChildren(S.counted ? hbars(S.bands, S.counted, range === 1 ? ['player', 'players'] : ['player-day', 'player-days'], range === 1 ? 'of players' : 'of player-days') : el('p', { class: 'empty' }, 'No streaks counted yet.'));
+  $('badgeTable').replaceChildren(...(S.badges.length
+    ? [
+        el('thead', {}, el('tr', {}, el('th', {}, 'Badge'), el('th', {}, range === 1 ? 'Today' : `Last ${range} days`), el('th', {}, 'All time'))),
+        el('tbody', {}, S.badges.map((x) => el('tr', {}, el('td', { class: 'src' }, el('b', {}, x.name), el('div', { class: 'note' }, x.what)), el('td', {}, fmt(x.n)), el('td', {}, fmt(x.all))))),
+      ]
+    : [el('tbody', {}, el('tr', {}, el('td', { class: 'empty' }, 'No badges earned yet.')))]));
+}
 
 /* ---------- Per-game figures ---------- */
 const ORDER = ['mini', 'midi', 'inkling', 'spokes', 'quartets', 'ramble', 'quiz', 'conundrum', 'crossings', 'rebus', 'iconic'];
@@ -900,6 +950,18 @@ function buildInsights(rows, data, M, tot) {
   if (visits.length) W.push(`Visits by link, new or returning: ${list(visits.slice(0, 5).map((x) => `${x.name} **${fmt(x.v)}**`))}.`);
   out.push(['Where new players came from', W]);
 
+  // Streaks and badges
+  const K = [], SK = streakFigures(rows, tot);
+  if (SK.counted >= 10) {
+    K.push(`**${P(SK.two / SK.counted)}** of ${pdWord()} began the day on a streak of 2 days or more, and **${P(SK.seven / SK.counted)}** on 7 or more.`);
+    const none = (SK.sk['0'] || 0) / SK.counted;
+    if (none >= 0.5) K.push(`**${P(none)}** had no streak going. Most of them are new or occasional players; the home screen card invites them to start one, and two days in a row earns the first badge.`);
+    else if (SK.seven / SK.counted >= 0.25) K.push('A good core of regulars is keeping long streaks going. Keeping each day’s puzzles fresh matters most for them.');
+  } else K.push(SK.counted ? `Only **${fmt(SK.counted)}** streaks counted so far: too few to judge.` : 'Streaks start counting when people open the updated app.');
+  const earnedB = SK.badges.filter((x) => x.n).sort((a, b) => b.n - a.n);
+  if (earnedB.length) K.push(`Badges earned ${when}: **${fmt(total(earnedB.map((x) => x.n)))}**. Most often: ${list(earnedB.slice(0, 3).map((x) => `${x.name} (${x.what}) **${fmt(x.n)}**`))}.`);
+  out.push(['Streaks and badges', K]);
+
   // What people play first
   const F = [];
   const firsts = M[0]?.firsts || 0;
@@ -1001,6 +1063,8 @@ function summaryText(rows, data, M, tot) {
   L.push(`App opens by UK hour: ${Object.entries(byPrefix(rows, 'h:')).sort().map(([h, n]) => `${h}:00 ${n}`).join(', ') || '–'}.`);
   const src = sourceRows(rows);
   L.push(`Where new players came from (counting since ${tot.srcSince || '–'}): ${src.filter((x) => x.n).map((x) => `${x.name} ${x.n}`).join(', ') || '–'}. Visits that arrived by a link (new or returning): ${src.filter((x) => x.v).map((x) => `${x.name} ${x.v}`).join(', ') || '–'}.`);
+  const SK = streakFigures(rows, tot);
+  L.push(`Daily streak when players first opened the app each day (${pdWord()}): ${SK.bands.map((x) => `${x.name} ${x.value}`).join(', ')}. Badges earned (this period / all time): ${SK.badges.map((x) => `${x.name} [${x.what}] ${x.n}/${x.all}`).join(', ') || '–'}.`);
   L.push('', 'Per game (today’s puzzle played on its own day). Home-screen order is the order listed.');
   for (const x of M) L.push(`- ${x.name}: started ${x.s}, finished ${x.f} (${P(x.finishRate)}), perfect ${x.p}, first game of the day ${x.o1} times (${P(x.firstShare)}), usual order ${x.avgOrder == null ? '–' : fixed(x.avgOrder)}, also played the day before ${P(x.backAgain)}, shared ${x.sh}, archive puzzles started ${x.xs}.`);
   const pr = byPrefix(rows, 'pr:');
@@ -1112,6 +1176,7 @@ function render(data) {
   );
 
   renderSources(rows, tot);
+  renderStreaks(rows, tot);
 
   // Hours
   $('hoursNote').textContent = `App opens by hour, UK time, ${span()}`;

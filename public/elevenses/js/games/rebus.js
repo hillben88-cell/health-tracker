@@ -20,6 +20,8 @@ export default {
   tint: 'var(--rebus-tint)',
   perfectLabel: 'All nine, no hints',
   perfect: (r) => r.score === COUNT && !r.hintsUsed,
+  /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+  streakRule: (r) => r.done,
   milestones,
   outcome: (r) => [`s${r.score || 0}`, ...(r.elapsed != null && !r.untimed ? [`t${bandIndex(r.elapsed, [120, 240, 360, 600, 900, 1200])}`] : [])],
 
@@ -39,7 +41,7 @@ export default {
   statsSummary(records) {
     const all = Object.values(records).filter((r) => r.done);
     const s = streaks(records, (r) => r.done);
-    return [[all.length, 'Played'], [all.length ? (all.reduce((n, r) => n + r.score, 0) / all.length).toFixed(1) : '–', 'Average'], [s.current, 'Streak']];
+    return [[all.length, 'Played'], [all.length ? (all.reduce((n, r) => n + r.score, 0) / all.length).toFixed(1) : '–', 'Average'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
   stats(records, date) {
     const all = Object.values(records).filter((r) => r.done);

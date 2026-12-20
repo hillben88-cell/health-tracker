@@ -4,7 +4,8 @@
 // with one mistake" or "today's Spokes reached Yellow Jersey", plus once a day the kind of device
 // (iPhone, iPad, Android or computer) and whether it's the installed app. Results are sent as bands
 // (e.g. "1–2 minutes"), and each lands in a separate daily total. When someone arrives by a link, the
-// name of where it came from (such as "bluesky" or "whatsapp", from a fixed list) is sent too.
+// name of where it came from (such as "bluesky" or "whatsapp", from a fixed list) is sent too. Once a day
+// the length of the player's daily streak goes as a band ("2–6 days"), and when a badge is earned, its name.
 // What is never sent: names, IDs, words, answers or anything else from your stats.
 // The server adds each event to daily totals and keeps nothing else (see /api/collect.mjs).
 //
@@ -194,6 +195,10 @@ function queue(ev) {
   else schedule();
 }
 
+// The daily streak as a band ("0", "1", "2-6", "7-13", "14-29", "30+"), supplied by the app.
+let streakOf = null;
+export const setStreakSource = (fn) => (streakOf = fn);
+
 let lastOpen = 0;
 /** The app was opened (or brought back after a while). */
 export function trackOpen() {
@@ -206,6 +211,9 @@ export function trackOpen() {
   const ev = { t: 'o', d };
   if (s.day !== d) {
     Object.assign(ev, { day: 1, dv: device(), app: isStandalone() ? 1 : 0 });
+    try {
+      if (streakOf) ev.sk = streakOf();
+    } catch {}
     s.day = d;
   }
   if (s.week !== wk) (ev.wk = 1), (s.week = wk);
@@ -241,6 +249,8 @@ export const trackShare = (game) => queue({ t: 'h', g: game, d: today() });
 export const trackPrompt = (k) => queue({ t: 'p', k, d: today() });
 /** New levels reached on today's puzzle, e.g. Spokes ranks. */
 export const trackMilestones = (game, keys) => queue({ t: 'm', g: game, d: today(), k: keys });
+/** Badges just earned (their names, from a fixed list). */
+export const trackBadges = (ids) => queue({ t: 'b', k: ids, d: today() });
 export const trackFinish = (game, isToday, perfect) => queue({ t: 'f', g: game, d: today(), ...(isToday ? {} : { x: 1 }), ...(perfect ? { p: 1 } : {}) });
 
 addEventListener('online', schedule);

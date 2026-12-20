@@ -77,6 +77,36 @@ Export** first, then **Import** on the new phone. Installing to the Home Screen
 matters on iPhone: Safari can clear a website's saved data if it hasn't been opened
 for about a week, but Home Screen apps keep theirs.
 
+## Daily streak and badges
+
+`js/achievements.js` works everything out from the scores already saved on the device, so it
+works offline and players who were here before badges arrived get credit for what they'd done.
+The only extra thing stored is which badges have been celebrated (`elevenses.badges`).
+
+- **Daily streak:** days in a row with at least one finished puzzle, in any game, win or lose.
+  Spokes counts from Club Run. An archive puzzle counts on the day it's played.
+- **Rest days:** every 7 days in a row banks one (up to 2); a missed day uses one automatically.
+- **Badges:** ladders for the daily streak, Five a Day (5+ puzzles a day, days in a row),
+  Full House (all 11 in a day), Explorer, puzzles finished and perfect games, plus a comeback
+  badge and three hidden ones. Each game's own streak (`streakRule` in each game) still shows
+  on the Stats screen, with its best.
+
+Why it's built this way:
+
+- **Any finished puzzle counts, and rest days cover a slip.** Broken streaks sap motivation more
+  than unbroken ones help, but much less so when the streak can be repaired (Silverman and
+  Barasch, *Journal of Consumer Research*, 2023). Duolingo found the same in practice: allowing
+  a second streak freeze raised daily active learners.
+- **Early milestones close together (2, 3, 5, 7 days), then spaced out,** with a progress bar to
+  the next one. People speed up as a goal gets close (the goal-gradient effect), and feel
+  further along when the bar starts part-filled (Nunes and Drèze's endowed progress effect, 2006).
+- **After a break, the home card talks about what's been built** (puzzles and badges) and offers a
+  fresh start on Mondays and the 1st, rather than showing the lost number.
+- **Gentle, gain-framed wording** ("Finish any puzzle today to make it 12"), never
+  "you'll lose your streak". Heavily fear-based streak designs get criticised for turning play
+  into a chore.
+- **Beat your own best:** once a streak falls behind your best, the target becomes beating it.
+
 ## Usage counts (anonymous)
 
 To see how many people play, the app sends small anonymous events to `/api/collect`
@@ -100,7 +130,9 @@ To see how many people play, the app sends small anonymous events to `/api/colle
   (`elevenses-puzzles.vercel.app/?from=bluesky`, also `utm_source`), else from the app whose
   built-in browser opened it (Instagram, Threads, Facebook), else from the kind of site that
   linked here. It then removes the tag from the address. WhatsApp, texts and most email apps
-  don't pass anything on, so their links only show up when tagged.
+  don't pass anything on, so their links only show up when tagged. Once a day, the player's
+  daily streak as a band (`STREAK_BANDS`: 0, 1, 2–6, 7–13, 14–29, 30+ days), and the name of
+  each badge as it's earned (`BADGES`).
 - **Not stored:** names, IDs, cookies, IP addresses, user agents, referring pages, words or answers. Each
   kind of total is kept separately, so they can't be combined into a picture of one player.
   The device itself only remembers when it was last counted, plus the events waiting to be

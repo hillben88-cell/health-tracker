@@ -27,6 +27,8 @@ export default {
   tint: 'var(--crossings-tint)',
   perfectLabel: 'Gold medal',
   perfect: (r) => r.medal === 'gold',
+  /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+  streakRule: (r) => r.done,
   outcome: (r) => (r.medal ? [r.medal, `g${r.gridStars || 0}`, `c${r.cnStars || 0}`, ...(r.clues?.length ? ['clue'] : [])] : []),
 
   async load(date) {
@@ -43,7 +45,7 @@ export default {
   statsSummary(records) {
     const all = Object.values(records).filter((r) => r.done);
     const s = streaks(records, (r) => r.done);
-    return [[all.length, 'Played'], [all.filter((r) => r.medal === 'gold').length, 'Golds'], [s.current, 'Streak']];
+    return [[all.length, 'Played'], [all.filter((r) => r.medal === 'gold').length, 'Golds'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
   stats(records, date) {
     const all = Object.values(records).filter((r) => r.done);
