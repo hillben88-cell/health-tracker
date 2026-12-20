@@ -29,6 +29,9 @@
   --ink-correct-2: #64b087;
   --ink-present: #e09b2d;
   --ink-absent: #7c828d;
+  /* Inkling's own tiles: ink blue for the right spot, marmalade for in the word */
+  --ink-hit: #2b5ea7;
+  --ink-near: #d9761f;
   --spokes: #d9483b;
   --spokes-tint: #fbe1dd;
   --sp-seg: #e4dccd;
@@ -127,6 +130,8 @@
     --iconic-tint: #3d2716;
     --rb-paper: #f1ece2;
     --ink-absent: #4b505b;
+    --ink-hit: #4a7fd0;
+    --ink-near: #e0862a;
     color-scheme: dark;
   }
 }
@@ -174,6 +179,8 @@
   --iconic-tint: #3d2716;
   --rb-paper: #f1ece2;
   --ink-absent: #4b505b;
+  --ink-hit: #4a7fd0;
+  --ink-near: #e0862a;
   color-scheme: dark;
 }
 
@@ -468,8 +475,8 @@ a { color: inherit; }
 .kb-key.wide { flex: 1.55; font-size: 12.5px; letter-spacing: 0.02em; }
 .kb-key.wider { flex: 2; }
 .kb-key.down { transform: scale(0.94); filter: brightness(0.92); }
-.kb-key.correct { background: var(--ink-correct); color: #fff; }
-.kb-key.present { background: var(--ink-present); color: #fff; }
+.kb-key.correct { background: var(--ink-hit); color: #fff; }
+.kb-key.present { background: var(--ink-near); color: #fff; }
 .kb-key.absent { background: var(--key-absent); color: var(--key-absent-ink); }
 
 /* ---------- Toasts ---------- */
@@ -635,6 +642,18 @@ input[role='switch']:checked::after { transform: translateX(20px); }
 /* ======================= INKLING ======================= */
 .ink-wrap { flex: 1 1 0; display: grid; place-items: center; padding: 10px 0; min-height: 0; }
 .ink-board { display: grid; gap: 6px; width: min(330px, calc(100vw - 48px), calc((100dvh - 320px) * 0.83)); }
+/* A short note about the new colours, for a few days */
+.ink-note {
+  display: flex; align-items: center; gap: 10px; margin: 8px 12px 0; padding: 8px 6px 8px 12px; border-radius: 12px;
+  background: var(--surface-2); font-size: 13.5px; line-height: 1.35; color: var(--ink-2);
+}
+.ink-note > span { flex: 1; }
+.ink-note b { color: var(--ink); }
+.ink-note i { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 2px; border-radius: 3px; vertical-align: -1px; }
+.ink-note i.hit { background: var(--ink-hit); }
+.ink-note i.near { background: var(--ink-near); }
+.ink-note .icon-btn { flex: none; width: 34px; height: 34px; }
+.ink-noted .ink-board { width: min(330px, calc(100vw - 48px), calc((100dvh - 372px) * 0.83)); }
 .ink-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .ink-row.sm { width: 220px; gap: 4px; }
 .ink-row.sm .ink-tile { font-size: 22px; }
@@ -645,8 +664,8 @@ input[role='switch']:checked::after { transform: translateX(20px); }
 .ink-tile.filled { border-color: var(--ink-3); }
 .ink-tile { backface-visibility: hidden; transition: border-color 0.12s ease; }
 .ink-tile.correct, .ink-tile.present, .ink-tile.absent { color: #fff; border-color: transparent; }
-.ink-tile.correct { background: var(--ink-correct); }
-.ink-tile.present { background: var(--ink-present); }
+.ink-tile.correct { background: var(--ink-hit); }
+.ink-tile.present { background: var(--ink-near); }
 .ink-tile.absent { background: var(--ink-absent); }
 .ink-tile.pop { animation: inkpop 0.16s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .ink-tile.bounce { animation: bounce 0.7s cubic-bezier(0.3, 0.7, 0.4, 1); }

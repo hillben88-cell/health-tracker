@@ -1,11 +1,41 @@
 // Inkling — crack the five-letter word in six goes.
-import { h, dayData, wordSet, keyboard, onPhysicalKeys, toast, statRow, distribution, streaks, puzzleNo, confetti, reduceMotion } from '../core.js';
+import { h, dayData, wordSet, keyboard, onPhysicalKeys, toast, statRow, distribution, streaks, puzzleNo, confetti, reduceMotion, store, today, ICON } from '../core.js';
 
 // Tile reveal timing: each tile turns away for HALF ms, changes colour edge-on, then turns back.
 const HALF = 270;
 const STAGGER = 330;
 
 const ROWS = 6, LEN = 5;
+
+// The tiles changed colour in December 2026 (blue for the right spot, orange for in the word).
+// Players who'd played before see a short note about it, until 23 December or until they close it.
+const NOTE_KEY = 'elevenses.inklingColours';
+const NOTE_UNTIL = '2026-12-23';
+function colourNote(ctx, wrap) {
+  if (today() > NOTE_UNTIL) return null;
+  try {
+    if (localStorage.getItem(NOTE_KEY)) return null;
+  } catch {
+    return null;
+  }
+  const before = Object.entries(store.all('inkling')).some(([d, r]) => d !== ctx.date && r?.guesses?.length);
+  if (!before && !ctx.rec?.guesses?.length) return null; // new players: nothing has changed for them
+  const close = () => {
+    try {
+      localStorage.setItem(NOTE_KEY, today());
+    } catch {}
+    note.remove();
+    wrap.classList.remove('ink-noted');
+  };
+  const note = h(
+    'div',
+    { class: 'ink-note', role: 'status' },
+    h('span', null, h('b', null, 'New colours: '), h('i', { class: 'hit' }), 'blue is the right spot, ', h('i', { class: 'near' }), 'orange is in the word but elsewhere.'),
+    h('button', { class: 'icon-btn', 'aria-label': 'Close', html: ICON.close, onclick: close }),
+  );
+  wrap.classList.add('ink-noted');
+  return note;
+}
 const PRAISE = ['Unbelievable!', 'Brilliant!', 'Smashing!', 'Lovely stuff', 'Phew!', 'By a whisker!'];
 
 export function evaluate(guess, answer) {
@@ -118,7 +148,8 @@ export default {
       }),
     );
     const kb = keyboard(onKey);
-    ctx.root.append(h('div', { class: 'ink-wrap' }, board), kb.el);
+    const note = r.done ? null : colourNote(ctx, ctx.root);
+    ctx.root.append(...(note ? [note] : []), h('div', { class: 'ink-wrap' }, board), kb.el);
 
     function paintKeys() {
       const best = {};
@@ -175,7 +206,7 @@ export default {
       }
     }
     function shareText() {
-      const icon = { correct: '🟩', present: '🟧', absent: '⬜' };
+      const icon = { correct: '🟦', present: '🟧', absent: '⬜' };
       const grid = r.guesses.map((g) => evaluate(g, answer).map((e) => icon[e]).join('')).join('\n');
       return `Inkling No. ${puzzleNo(ctx.date)} ${r.win ? r.guesses.length : 'X'}/6${hard ? '*' : ''}\n\n${grid}`;
     }
@@ -199,6 +230,12 @@ export default {
       const marks = evaluate(current, answer);
       if (hard) r.hard = true;
       r.guesses.push(current);
+      if (note) {
+        // Seen the new colours in action: the note stays for now, but won't come back.
+        try {
+          localStorage.setItem(NOTE_KEY, today());
+        } catch {}
+      }
       const word = current;
       current = '';
       busy = true;
