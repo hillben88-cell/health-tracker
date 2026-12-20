@@ -23,15 +23,17 @@
   --mini-tint: #dbe6fd;
   --midi: #2c7387;
   --midi-tint: #d2eaef;
-  --inkling: #3e8e63;
-  --inkling-tint: #d8eee1;
+  --inkling: #2b5ea7;
+  --inkling-tint: #dde7f7;
+  --ok: #3e8e63; /* ticks, switches and right answers */
+  --ok-tint: #d8eee1;
   --ink-correct: #3e8e63;
-  --ink-correct-2: #64b087;
   --ink-present: #e09b2d;
   --ink-absent: #7c828d;
   /* Inkling's own tiles: ink blue for the right spot, marmalade for in the word */
   --ink-hit: #2b5ea7;
   --ink-near: #d9761f;
+  --ink-hit-2: #9dbdf0; /* pale blue tile in the Inkling icon */
   --spokes: #d9483b;
   --spokes-tint: #fbe1dd;
   --sp-seg: #e4dccd;
@@ -93,7 +95,8 @@
     --xw-ok: #7da2ff;
     --mini-tint: #253552;
     --midi-tint: #1d3a42;
-    --inkling-tint: #1f3a2c;
+    --inkling-tint: #1d2b45;
+    --ok-tint: #1f3a2c;
     --spokes-tint: #47231f;
     --sp-seg: #363b47;
     --sp-seg-on: #4a505e;
@@ -156,7 +159,8 @@
   --xw-ok: #7da2ff;
   --mini-tint: #253552;
   --midi-tint: #1d3a42;
-  --inkling-tint: #1f3a2c;
+  --inkling-tint: #1d2b45;
+  --ok-tint: #1f3a2c;
   --spokes-tint: #47231f;
   --sp-seg: #363b47;
   --sp-seg-on: #4a505e;
@@ -390,8 +394,8 @@ a { color: inherit; }
 .badge-detail h2 { margin: 0; font: 700 24px/1.2 var(--serif); }
 .bd-group { margin: 2px 0 10px; font-size: 13px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; }
 .bd-how { margin: 0 auto 14px; max-width: 30ch; font-size: 15.5px; line-height: 1.4; color: var(--ink-2); }
-.bd-status { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 700; color: var(--inkling); }
-.bd-status .tick { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--inkling); color: #fff; }
+.bd-status { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 700; color: var(--ok); }
+.bd-status .tick { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); color: #fff; }
 .bd-status .tick svg { width: 13px; height: 13px; }
 .bd-progress { max-width: 260px; margin: 0 auto; font-size: 14px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
 .bd-progress .sk-bar { margin: 0 0 2px; }
@@ -579,7 +583,7 @@ a { color: inherit; }
 .seg button.on { background: var(--surface); box-shadow: var(--shadow); }
 input[role='switch'] { appearance: none; -webkit-appearance: none; width: 50px; height: 30px; border-radius: 99px; background: var(--line-2); position: relative; flex: none; transition: background 0.2s; margin: 0; }
 input[role='switch']::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.2s; }
-input[role='switch']:checked { background: var(--inkling); }
+input[role='switch']:checked { background: var(--ok); }
 input[role='switch']:checked::after { transform: translateX(20px); }
 .settings .btn.danger { align-self: flex-start; margin-top: 14px; }
 
@@ -716,7 +720,7 @@ input[role='switch']:checked::after { transform: translateX(20px); }
 .sp-list li { padding: 5px 0; border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 15px; }
 .sp-list li.full { color: var(--hub); font-weight: 800; }
 .sp-list li.bonus::after { content: ' +'; color: var(--ink-3); font-weight: 700; }
-.sp-list li.got::before { content: '✓ '; color: var(--inkling); font-weight: 800; }
+.sp-list li.got::before { content: '✓ '; color: var(--ok); font-weight: 800; }
 .sp-list li.miss { color: var(--ink-3); }
 .sp-ranks ul { list-style: none; padding: 0; margin: 10px 0; }
 .sp-ranks li { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; }
@@ -944,13 +948,13 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 .sp-hint-grid tbody th { text-align: left; font-weight: 800; }
 .sp-hint-grid td { font-weight: 700; }
 .sp-hint-grid td.none { color: var(--line-2); font-weight: 400; }
-.sp-hint-grid td.done { color: var(--inkling); }
+.sp-hint-grid td.done { color: var(--ok); }
 .sp-hint-grid tr.sum th, .sp-hint-grid tr.sum td { border-top: 2px solid var(--line-2); border-bottom: 0; }
 .sp-twos { display: flex; flex-wrap: wrap; gap: 6px 12px; font-weight: 700; margin: 0; }
 .sp-twos b { color: var(--ink-2); font-weight: 600; }
 .sp-nudges { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
 .sp-nudges li { font: 700 18px/1.2 var(--sans); letter-spacing: 0.12em; }
-.sp-nudges li.got { color: var(--inkling); letter-spacing: 0.02em; }
+.sp-nudges li.got { color: var(--ok); letter-spacing: 0.02em; }
 .sp-nudges li.got::after { content: '  ✓'; }
 
 /* ---------- Quartets hints ---------- */
@@ -996,7 +1000,7 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 .qz-go { margin-top: 14px; }
 .qz-progress i { height: 6px; border-radius: 3px; background: var(--line); display: block; }
 .qz-progress i.cur { background: var(--ink-3); }
-.qz-progress i.right { background: var(--inkling); }
+.qz-progress i.right { background: var(--ok); }
 .qz-progress i.wrong { background: var(--spokes); }
 .qz-play { display: flex; flex-direction: column; gap: 14px; }
 .qz-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
@@ -1013,8 +1017,8 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 }
 .qz-opt b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: var(--surface-2); color: var(--ink-2); }
 .qz-opt:active:not(:disabled) { transform: scale(0.985); }
-.qz-opt.right { background: var(--inkling-tint); border-color: var(--inkling); }
-.qz-opt.right b { background: var(--inkling); color: #fff; }
+.qz-opt.right { background: var(--ok-tint); border-color: var(--ok); }
+.qz-opt.right b { background: var(--ok); color: #fff; }
 .qz-opt.wrong { background: var(--spokes-tint); border-color: var(--spokes); }
 .qz-opt.wrong b { background: var(--spokes); color: #fff; }
 .qz-opt.dim { opacity: 0.55; }
@@ -1033,10 +1037,10 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 .qz-review li p { margin: 2px 0 0; font-size: 14.5px; }
 .qz-review .qz-ans { color: var(--ink-2); }
 .qz-review .qz-ans s { color: var(--spokes); }
-.qz-review .qz-ans b { color: var(--inkling); }
+.qz-review .qz-ans b { color: var(--ok); }
 .qz-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; margin-top: 2px; }
 .qz-mark svg { width: 13px; height: 13px; }
-.qz-review li.right .qz-mark { background: var(--inkling); }
+.qz-review li.right .qz-mark { background: var(--ok); }
 .qz-review li.wrong .qz-mark { background: var(--spokes); }
 
 /* ---------- Conundrum ---------- */
