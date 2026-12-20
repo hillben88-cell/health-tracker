@@ -20,6 +20,8 @@ export default {
   tint: 'var(--ramble-tint)',
   perfectLabel: 'No hints used',
   perfect: (r) => r.win && !r.hintsUsed,
+  /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+  streakRule: (r) => r.win,
   outcome: (r) => [`h${Math.min(3, r.hintsUsed || 0)}`],
 
   async load(date) {
@@ -34,7 +36,7 @@ export default {
   statsSummary(records) {
     const all = Object.values(records).filter((r) => r.done);
     const s = streaks(records, (r) => r.win);
-    return [[all.length, 'Completed'], [all.filter((r) => !r.hintsUsed).length, 'No-hint'], [s.current, 'Streak']];
+    return [[all.length, 'Completed'], [all.filter((r) => !r.hintsUsed).length, 'No-hint'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
   stats(records) {
     const all = Object.values(records).filter((r) => r.done);

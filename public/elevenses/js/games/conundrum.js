@@ -22,6 +22,8 @@ export default {
   tint: 'var(--conundrum-tint)',
   perfectLabel: 'All five, no hints',
   perfect: (r) => r.score === COUNT && !r.hintsUsed,
+  /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+  streakRule: (r) => r.done,
   outcome: (r) => (r.v === VERSION ? [`s${r.score}`, ...(r.hintsUsed ? ['hint'] : []), `t${bandIndex(r.time || 0, [60, 120, 180, 300, 600])}`] : []),
 
   load: (date) => dayData('conundrum', date),
@@ -34,7 +36,7 @@ export default {
   statsSummary(records) {
     const all = Object.values(records).filter((r) => r.done);
     const s = streaks(records, (r) => r.done);
-    return [[all.length, 'Played'], [all.length ? (all.reduce((n, r) => n + r.score, 0) / all.length).toFixed(1) : '–', 'Average'], [s.current, 'Streak']];
+    return [[all.length, 'Played'], [all.length ? (all.reduce((n, r) => n + r.score, 0) / all.length).toFixed(1) : '–', 'Average'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
   stats(records, date) {
     const all = Object.values(records).filter((r) => r.done);

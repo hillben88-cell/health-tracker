@@ -49,6 +49,8 @@ export default {
   tint: 'var(--inkling-tint)',
   perfectLabel: 'In three or fewer',
   perfect: (r) => r.win && r.guesses.length <= 3,
+  /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+  streakRule: (r) => r.win,
   outcome: (r) => [r.win ? `g${r.guesses.length}` : 'x', ...(r.hard ? ['hard'] : [])],
 
   async load(date) {
@@ -66,7 +68,7 @@ export default {
     const all = Object.values(records).filter((r) => r.done);
     const wins = all.filter((r) => r.win).length;
     const s = streaks(records, (r) => r.win);
-    return [[all.length, 'Played'], [all.length ? Math.round((wins / all.length) * 100) + '%' : '–', 'Win %'], [s.current, 'Streak']];
+    return [[all.length, 'Played'], [all.length ? Math.round((wins / all.length) * 100) + '%' : '–', 'Win %'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
 
   stats(records, date) {

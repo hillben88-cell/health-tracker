@@ -2,10 +2,11 @@
 import {
   h, svg, store, today, addDays, longDate, dayMonth, monthName, shortDate, puzzleNo, isPlayable, EPOCH, LAST,
   modal, closeModal, modalOpen, toast, share, countdownEl, ICON, iconBtn, flush, appUrl, persistStorage, isStandalone,
-  reduceMotion, wait, fadeIn, hash, seeded, APP_PITCH,
+  reduceMotion, wait, fadeIn, hash, seeded, APP_PITCH, confetti, streaks,
 } from './core.js';
+import { progress, badges, GROUPS, nextGoal, unseen, markSeen, notViewed, markViewed, introCount, counts, playedTodayExcept, plural, streakBand, resetBadges, MAX_RESTS, REST_EVERY } from './achievements.js';
 import { GAME_ICONS, LOGO } from './icons.js';
-import { trackOpen, trackStart, trackFinish, trackMilestones, trackShare, trackPrompt, browserOptOut } from './track.js';
+import { trackOpen, trackStart, trackFinish, trackMilestones, trackShare, trackPrompt, trackBadges, setStreakSource, browserOptOut } from './track.js';
 import mini from './games/mini.js';
 import midi from './games/midi.js';
 import inkling from './games/inkling.js';
@@ -163,6 +164,7 @@ function homeScreen() {
         h('h1', { class: 'hero-date' }, dayMonth(d)),
         h('div', { class: 'hero-progress' }, h('div', { class: 'pips' }, GAMES.map((g) => h('i', { class: rec(g, d)?.done ? 'on' : rec(g, d) ? 'half' : '', style: { '--accent': g.color } }))), h('span', null, done === GAMES.length ? 'All done for today — lovely work.' : `${done} of ${GAMES.length} played today`)),
       ),
+      streakCard(),
       installTip(),
       picksSection(d),
       h('section', { class: 'cards' }, cards),
@@ -359,6 +361,241 @@ function sharePrompt() {
   return true;
 }
 
+/* ---------------- Streaks and badges ---------------- */
+// The daily streak counts any finished puzzle. Badges are worked out from saved scores (achievements.js).
+let justExtended = null; // "game/date" of the puzzle that just kept the daily streak going
+const STREAK_STEPS = GROUPS[0].steps;
+const barPct = (a, b) => `${Math.max(0, Math.min(100, (a / b) * 100))}%`;
+const shortNum = (n) => (n >= 1000 ? `${n / 1000}k` : String(n));
+// Bronze, silver and gold by how far up its ladder a badge sits; one-off badges are special.
+function tierOf(b) {
+  const k = b.group.steps.length;
+  if (k === 1) return 'special';
+  const f = b.step / (k - 1);
+  return f < 0.34 ? 'bronze' : f < 0.67 ? 'silver' : 'gold';
+}
+
+/** Badges earned since last time: noted as celebrated, and counted anonymously. */
+function claimNew(list) {
+  const fresh = unseen(list);
+  if (fresh.length) {
+    markSeen(fresh.map((b) => b.id));
+    trackBadges(fresh.map((b) => b.id));
+  }
+  return fresh;
+}
+
+function badgeToken(b, { size = '', isNew = false } = {}) {
+  const mystery = !b.earned && b.hidden;
+  return h(
+    'span',
+    { class: `bt ${size} tier-${tierOf(b)} ${b.earned ? '' : 'locked'} ${isNew ? 'new' : ''}`, 'aria-hidden': 'true' },
+    h('span', { class: 'bt-icon' }, mystery ? '?' : b.icon),
+    b.group.steps.length > 1 ? h('span', { class: 'bt-n' }, shortNum(b.n)) : null,
+  );
+}
+const badgeName = (b) => (b.earned || !b.hidden ? b.name : 'Hidden badge');
+
+function badgeModal(b) {
+  const unit = b.group.unit ? b.group.unit(b.n) : String(b.n);
+  const left = b.n - b.progress;
+  modal(
+    h(
+      'div',
+      { class: 'badge-detail' },
+      badgeToken(b, { size: 'xl' }),
+      h('h2', null, badgeName(b)),
+      h('p', { class: 'bd-group' }, b.hidden ? 'Hidden badge' : b.group.name),
+      h('p', { class: 'bd-how' }, b.earned || !b.hidden ? b.how : 'A surprise. Keep playing to find it.'),
+      b.earned
+        ? h('p', { class: 'bd-status' }, h('span', { class: 'tick', html: ICON.check }), 'Earned')
+        : b.hidden
+          ? null
+          : h(
+              'div',
+              { class: 'bd-progress' },
+              h('div', { class: 'sk-bar' }, h('i', { style: { width: barPct(b.progress, b.n) } })),
+              h('span', null, `${b.progress} of ${unit}`, left > 0 && b.progress > 0 ? ` · ${left} to go` : ''),
+              b.group.id === 'streak' || b.group.id === 'five' ? h('small', null, 'Your current run counts towards this.') : null,
+            ),
+    ),
+    { label: badgeName(b), cls: 'badge-sheet' },
+  );
+}
+
+/** Home screen: the daily streak, what it's heading for, and any new badges. */
+function streakCard() {
+  const p = progress(GAMES);
+  const list = badges(p);
+  const earned = list.filter((b) => b.earned).length;
+  const fresh = notViewed(list);
+  const intro = introCount();
+  const now = new Date();
+  let title, msg, goal = null;
+  if (!p.total) {
+    title = 'Start a streak';
+    msg = 'Finish any puzzle today. Two days in a row earns your first badge.';
+    goal = { target: 2, label: '2 days in a row for Back for More' };
+  } else if (!p.current) {
+    // After a break, talk about what's been built rather than the streak that ended.
+    title = now.getDate() === 1 ? 'New month, fresh start' : now.getDay() === 1 ? 'New week, fresh start' : 'Today’s a fresh start';
+    msg = `You’ve finished ${plural(p.total, 'puzzle')} and earned ${plural(earned, 'badge')}. Finish one today to start a new streak.`;
+  } else {
+    title = `${p.current}-day streak`;
+    goal = nextGoal(p);
+    const next = p.current + 1;
+    const step = STREAK_STEPS.find(([n]) => n === next && n > p.best);
+    if (p.playedToday) {
+      msg =
+        p.todayCount >= 2 && p.todayCount < 5 ? `Played today ✓ ${5 - p.todayCount} more today for Five a Day.`
+        : step ? `Played today ✓ Come back tomorrow to earn ${step[1]}.`
+        : `Played today ✓ See you tomorrow for day ${next}.`;
+    } else {
+      const lead = p.restSaved ? 'A rest day kept your streak safe. ' : now.getHours() >= 18 ? 'Still time today. ' : '';
+      msg = lead + (step ? `Finish any puzzle today to earn ${step[1]}.` : `Finish any puzzle today to make it ${next}.`);
+    }
+  }
+  const banner = intro
+    ? `New: badges to collect. You’ve already earned ${earned}.`
+    : fresh.length === 1 ? `New badge: ${fresh[0].name}`
+    : fresh.length ? `${fresh.length} new badges`
+    : null;
+  return h(
+    'button',
+    { class: `streak-card ${p.playedToday ? 'lit' : ''} ${p.current ? '' : 'cold'}`, onclick: () => go('stats') },
+    banner ? h('span', { class: 'sk-banner' }, h('span', null, '🎉 ', banner), h('span', { class: 'sk-see' }, 'See them', h('span', { html: ICON.chevR }))) : null,
+    h(
+      'span',
+      { class: 'sk-main' },
+      h('span', { class: 'sk-flame', 'aria-hidden': 'true' }, h('span', { class: 'sk-emoji' }, '🔥'), h('b', null, p.current)),
+      h(
+        'span',
+        { class: 'sk-body' },
+        h('span', { class: 'sk-title' }, title),
+        h('span', { class: 'sk-msg' }, msg),
+        goal ? h('span', { class: 'sk-bar' }, h('i', { style: { width: barPct(p.current, goal.target) } })) : null,
+        h(
+          'span',
+          { class: 'sk-meta' },
+          h('span', null, goal ? goal.label : ''),
+          h('span', { class: 'sk-side' }, p.best > p.current ? `Best ${p.best}` : null, p.rests ? h('span', { class: 'sk-rest' }, `🛋️ ${plural(p.rests, 'rest day')}`) : null),
+        ),
+      ),
+    ),
+  );
+}
+
+/** "Your longest Inkling streak yet": this game's own streak beat its previous best today. */
+function personalBest(g, date) {
+  const rule = g.streakRule;
+  const r = rec(g, date);
+  if (!rule || date !== today() || !r?.onDay || !rule(r)) return null;
+  const all = store.all(g.id);
+  const now = streaks(all, rule).current;
+  const before = streaks({ ...all, [date]: null }, rule).max;
+  return now >= 2 && now > before ? `🏅 Your longest ${g.name} streak yet: ${now} days` : null;
+}
+
+/** Result screen: the daily streak, progress to the next milestone and any badges just earned. */
+function streakStrip(g, date) {
+  const p = progress(GAMES);
+  if (!p.playedToday) return null;
+  const fresh = claimNew(badges(p));
+  const extendedNow = justExtended === `${g.id}/${date}`;
+  if (extendedNow) justExtended = null;
+  const goal = nextGoal(p);
+  const newBest = extendedNow && p.current >= 2 && p.current > p.prevBest;
+  // The bar fills to today's mark once the sheet is up.
+  const bar = h('i', { style: { width: barPct(extendedNow ? p.current - 1 : p.current, goal.target) } });
+  if (extendedNow) setTimeout(() => (bar.style.width = barPct(p.current, goal.target)), reduceMotion() ? 0 : 550);
+  if (fresh.length) setTimeout(() => confetti(), 600);
+  const note = newBest ? 'New best streak!' : extendedNow ? (p.current === 1 ? 'Streak started' : 'Streak extended') : `${plural(p.todayCount, 'puzzle')} today`;
+  const five = p.todayCount >= 2 && p.todayCount < 5 ? `🍎 ${p.todayCount} of 5 today for Five a Day` : null;
+  const best = personalBest(g, date);
+  return h(
+    'div',
+    { class: `rs-streak ${extendedNow ? 'extended' : ''}` },
+    h(
+      'div',
+      { class: 'rs-top' },
+      h('span', { class: 'rs-flame', 'aria-hidden': 'true' }, '🔥'),
+      h('strong', null, extendedNow ? `Day ${p.current}` : `${p.current}-day streak`),
+      h('span', { class: `rs-note ${newBest ? 'best' : ''}` }, note),
+      p.best > p.current ? h('span', { class: 'rs-best' }, `Best ${p.best}`) : null,
+    ),
+    h('div', { class: 'sk-bar' }, bar),
+    h('div', { class: 'rs-goal' }, goal.label),
+    five ? h('div', { class: 'rs-line' }, five) : null,
+    best ? h('div', { class: 'rs-line' }, best) : null,
+    fresh.length
+      ? h(
+          'div',
+          { class: 'rs-badges' },
+          fresh.map((b, i) =>
+            h('div', { class: 'badge-chip', style: { '--i': i } }, badgeToken(b), h('span', { class: 'bc-text' }, h('small', null, 'New badge'), h('b', null, b.name), h('span', null, b.how))),
+          ),
+        )
+      : null,
+  );
+}
+
+/** A puzzle started counting with no result screen to follow (Spokes at Club Run): a short message. */
+function quietCelebrate(g, date) {
+  const p = progress(GAMES);
+  const fresh = claimNew(badges(p));
+  const parts = [];
+  if (justExtended === `${g.id}/${date}`) {
+    justExtended = null;
+    parts.push(p.current === 1 ? '🔥 Streak started' : `🔥 Day ${p.current}: streak extended`);
+  }
+  if (fresh.length) parts.push(fresh.length === 1 ? `New badge: ${fresh[0].name}` : `${fresh.length} new badges`);
+  if (parts.length) toast(parts.join(' · '), { ms: 3200 });
+}
+
+/** Stats screen: streak tiles, rest days and the badge collection. */
+function achievementsSection() {
+  const p = progress(GAMES);
+  const list = badges(p);
+  const isNew = new Set(notViewed(list).map((b) => b.id));
+  claimNew(list);
+  markViewed(list);
+  const earned = list.filter((b) => b.earned).length;
+  const goal = p.current ? nextGoal(p) : null;
+  const tile = (icon, v, label) => h('div', { class: 'ach-tile' }, h('span', { class: 'ach-icon', 'aria-hidden': 'true' }, icon), h('b', null, v), h('span', null, label));
+  const groupRow = (title, items) => {
+    const got = items.filter((b) => b.earned).length;
+    const next = items.find((b) => !b.earned && !b.hidden);
+    return h(
+      'div',
+      { class: 'bg' },
+      h('div', { class: 'bg-head' }, h('strong', null, title), h('span', null, `${got} of ${items.length}`)),
+      h(
+        'div',
+        { class: 'bg-grid' },
+        items.map((b) =>
+          h(
+            'button',
+            { class: `bg-item ${b === next ? 'next' : ''}`, onclick: () => badgeModal(b), 'aria-label': `${badgeName(b)}${b.earned ? ', earned' : ''}` },
+            badgeToken(b, { isNew: isNew.has(b.id) }),
+            h('span', { class: 'bg-name' }, b.earned || !b.hidden ? b.name : '???'),
+            b === next ? h('span', { class: 'bg-prog' }, h('i', { style: { width: barPct(b.progress, b.n) } })) : null,
+          ),
+        ),
+      ),
+    );
+  };
+  return h(
+    'section',
+    { class: 'ach' },
+    h('div', { class: 'ach-tiles' }, tile('🔥', p.current, 'Day streak'), tile('🏆', p.best, 'Best streak'), tile('☕', p.total, 'Puzzles finished'), tile('🎖️', `${earned}/${list.length}`, 'Badges')),
+    goal ? h('div', { class: 'ach-goal' }, h('div', { class: 'sk-bar' }, h('i', { style: { width: barPct(p.current, goal.target) } })), h('span', null, goal.label)) : null,
+    h('p', { class: 'ach-rest' }, `🛋️ ${p.rests ? `${plural(p.rests, 'rest day')} saved. ` : ''}Every ${REST_EVERY} days in a row earns a rest day (you can save ${MAX_RESTS}). Miss a day and one is used for you, so your streak stays safe.`),
+    h('h2', { class: 'ach-h' }, 'Badges'),
+    GROUPS.filter((grp) => !grp.hidden).map((grp) => groupRow(`${grp.icon} ${grp.name}`, list.filter((b) => b.group === grp))),
+    groupRow('🔍 Hidden', list.filter((b) => b.hidden)),
+  );
+}
+
 /* ---------------- Today's picks ---------------- */
 // Three games to try, chosen once a day for each player from what they have and haven't played.
 const PICKS_KEY = 'elevenses.picks';
@@ -551,6 +788,7 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
     h('h2', { class: 'result-head' }, headline),
     sub ? h('p', { class: 'result-sub' }, sub) : null,
     extra || null,
+    streakStrip(g, date),
     h('div', { class: 'stats-body' }, g.stats(store.all(g.id), date)),
     h(
       'div',
@@ -611,6 +849,7 @@ function playScreen(g, date, pending) {
       sessionStorage.removeItem(PICK_TAP);
       sessionStorage.removeItem(NEXT_TAP);
     } catch {}
+    let counted = counts(g.id, rec(g, date)); // already counting towards the daily streak?
     const ctx = {
       root: body,
       date,
@@ -621,8 +860,19 @@ function playScreen(g, date, pending) {
       alive: () => alive,
       save(r) {
         const fresh = !ctx.rec;
+        // The first time this puzzle counts towards the daily streak (finished, or Spokes at Club Run).
+        const nowCounts = !counted && counts(g.id, r);
+        let extended = false;
+        if (nowCounts) {
+          counted = true;
+          r.solvedAt ??= Date.now();
+          extended = !playedTodayExcept(GAMES, g.id, date);
+        }
         ctx.rec = r;
         store.set(g.id, date, r);
+        if (extended) justExtended = `${g.id}/${date}`;
+        // No result screen for this one (e.g. Spokes reaching Club Run): celebrate with a message instead.
+        if (nowCounts && !r.done) setTimeout(() => alive && quietCelebrate(g, date), 2600);
         if (fresh) trackStart(g.id, ctx.isToday, { yesterday: !!rec(g, addDays(date, -1)) });
         if (ctx.isToday) {
           const now = keysOf(r).filter((k) => !reached.has(k));
@@ -746,7 +996,10 @@ function statsScreen() {
     h(
       'div',
       { class: 'screen stats-screen' },
-      h('header', { class: 'page-head' }, h('h1', null, 'Stats'), h('p', null, 'Streaks count puzzles finished on their own day.')),
+      h('header', { class: 'page-head' }, h('h1', null, 'Stats'), h('p', null, 'Finish any puzzle to keep your daily streak going.')),
+      achievementsSection(),
+      h('h2', { class: 'ach-h' }, 'Games'),
+      h('p', { class: 'ach-sub' }, 'Each game’s streak counts its puzzles finished on their own day.'),
       GAMES.map((g) =>
         h(
           'button',
@@ -782,6 +1035,7 @@ function settingsModal() {
       if (!f) return;
       try {
         store.importJSON(await f.text());
+        resetBadges(); // badges in the backup are introduced afresh, not each celebrated
         toast('Progress restored');
         closeModal();
         route();
@@ -830,7 +1084,7 @@ function settingsModal() {
         h('p', null, h('b', null, 'Android')),
         h('ol', null, h('li', null, 'Open the Elevenses link in Chrome.'), h('li', null, 'Tap Install on the home screen tip, or ⋮ → “Install app”.')),
         h('p', null, 'Then open Elevenses from its icon. It runs full-screen and works offline.')),
-      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “today’s Quartets was finished with one mistake”, “the Mini took 1–2 minutes” or “someone reached Yellow Jersey in Spokes” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). If you arrived by a link, the name of where it came from (such as Bluesky or WhatsApp) is counted too. They are added to daily totals. No names, IDs, words, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.')),
+      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “today’s Quartets was finished with one mistake”, “the Mini took 1–2 minutes” or “someone reached Yellow Jersey in Spokes” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). If you arrived by a link, the name of where it came from (such as Bluesky or WhatsApp) is counted too, as are the length of your daily streak as a range (such as “2–6 days”) and the name of any badge you earn. They are added to daily totals. No names, IDs, words, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.')),
       h('button', {
         class: 'btn danger sm',
         onclick: (e) => {
@@ -838,6 +1092,7 @@ function settingsModal() {
           const b = e.currentTarget;
           if (b.dataset.armed) {
             store.reset();
+            resetBadges();
             toast('Progress reset');
             closeModal();
             route();
@@ -854,6 +1109,8 @@ function settingsModal() {
 }
 
 /* ---------------- Boot ---------------- */
+unseen(badges(progress(GAMES))); // first run after badges arrived: note those already earned
+setStreakSource(() => streakBand(progress(GAMES).current));
 route();
 trackOpen();
 addEventListener('pointerdown', persistStorage, { once: true });

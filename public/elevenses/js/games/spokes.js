@@ -47,6 +47,8 @@ export default {
   tint: 'var(--spokes-tint)',
   perfectLabel: 'Went Full Circle',
   perfect: (r) => r.full > 0,
+  /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+  streakRule: (r) => r.v === VERSION && r.yellow,
   // For the anonymous counts: every rank reached so far (r0 = Stabilisers … r8 = Hors Catégorie), and Full Circle.
   milestones(r) {
     if (!r) return [];
@@ -66,7 +68,7 @@ export default {
   statsSummary(records) {
     const all = current(records).filter((r) => r.found?.length);
     const s = streaks(records, (r) => r.v === VERSION && r.yellow);
-    return [[all.length, 'Played'], [all.filter((r) => r.yellow).length, 'Yellow'], [s.current, 'Streak']];
+    return [[all.length, 'Played'], [all.filter((r) => r.yellow).length, 'Yellow'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
 
   stats(records) {

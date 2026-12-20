@@ -42,6 +42,8 @@ export default {
   tint: 'var(--quiz-tint)',
   perfectLabel: '90% or more',
   perfect: (r) => pctOf(r) >= 0.9,
+  /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+  streakRule: (r) => r.done,
   milestones: (r) => (r?.v === VERSION ? r.q.flatMap((x, i) => (x.done ? [`q${i + 1}s${x.score}`, ...(x.fifty != null ? [`q${i + 1}f`] : [])] : [])) : []),
   outcome: (r) => (r.v === VERSION ? [`t${dayTotal(r)}`] : []),
 
@@ -69,7 +71,7 @@ export default {
   statsSummary(records) {
     const all = Object.values(records).filter((r) => r.done);
     const s = streaks(records, (r) => r.done);
-    return [[all.length, 'Played'], [all.length ? `${Math.round((all.reduce((n, r) => n + pctOf(r), 0) / all.length) * 100)}%` : '–', 'Average'], [s.current, 'Streak']];
+    return [[all.length, 'Played'], [all.length ? `${Math.round((all.reduce((n, r) => n + pctOf(r), 0) / all.length) * 100)}%` : '–', 'Average'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
   stats(records, date) {
     const all = Object.values(records).filter((r) => r.done);

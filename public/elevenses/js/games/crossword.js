@@ -43,6 +43,8 @@ export function createCrossword({ id, name, size, blurb, tagline, color, tint, s
     short: name.replace(' Crossword', ''),
     perfectLabel: 'Solved without help',
     perfect: (r) => r.win && !r.revealed && !r.checked,
+    /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+    streakRule: (r) => r.win && !r.revealed,
     // For the anonymous counts, once finished: time band (t0–t6), whether Check was used, and which reveals.
     outcome: (r) => [
       `t${bandIndex(r.elapsed || 0, size <= 5 ? [30, 60, 120, 180, 300, 600] : [60, 120, 240, 360, 600, 1200])}`,
@@ -71,7 +73,7 @@ export function createCrossword({ id, name, size, blurb, tagline, color, tint, s
     },
     statsSummary(records) {
       const { solved, times, s } = statsOf(records);
-      return [[solved.length, 'Solved'], [times.length ? fmtClock(Math.min(...times)) : '–', 'Best'], [s.current, 'Streak']];
+      return [[solved.length, 'Solved'], [times.length ? fmtClock(Math.min(...times)) : '–', 'Best time'], [s.current, 'Streak'], [s.max, 'Best streak']];
     },
     stats(records, date) {
       const { solved, clean, times, s } = statsOf(records);

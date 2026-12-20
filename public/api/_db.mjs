@@ -38,6 +38,17 @@ export const PROMPTS = ['home1', 'home2', 'share', 'shareTap'];
  *  "direct" is typed in, saved, or from an app that doesn't say (WhatsApp, texts and most email apps). */
 export const SOURCES = ['bluesky', 'threads', 'instagram', 'facebook', 'whatsapp', 'x', 'reddit', 'tiktok', 'linkedin', 'email', 'search', 'website', 'other', 'app', 'direct'];
 
+/** Badges (see elevenses/js/achievements.js): a ladder name plus its step, e.g. streak7 = 7 days in a row. */
+export const BADGES = [
+  'streak2', 'streak3', 'streak5', 'streak7', 'streak10', 'streak14', 'streak21', 'streak30',
+  'streak50', 'streak100', 'streak200', 'streak365', 'five1', 'five2', 'five3', 'five7',
+  'five14', 'five30', 'house1', 'house5', 'house20', 'explore5', 'explore11', 'total1',
+  'total10', 'total25', 'total50', 'total100', 'total250', 'total500', 'total1000', 'perfect1',
+  'perfect10', 'perfect50', 'comeback1', 'early1', 'tea1', 'owl1',
+];
+/** The daily streak, sent once a day as a band rather than the exact number. */
+export const STREAK_BANDS = ['0', '1', '2-6', '7-13', '14-29', '30+'];
+
 export function database() {
   const env = process.env;
   let url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;

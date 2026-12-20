@@ -20,6 +20,8 @@ export default {
   tint: 'var(--quartets-tint)',
   perfectLabel: 'No mistakes, no hints',
   perfect: (r) => r.win && r.mistakes === 0 && !r.hints,
+  /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
+  streakRule: (r) => r.win,
   outcome: (r) => [r.win ? `m${Math.min(3, r.mistakes || 0)}` : 'x', ...(r.hints ? ['hint'] : [])],
 
   load: (date) => dayData('quartets', date),
@@ -33,7 +35,7 @@ export default {
   statsSummary(records) {
     const all = Object.values(records).filter((r) => r.done);
     const s = streaks(records, (r) => r.win);
-    return [[all.length, 'Played'], [all.length ? Math.round((all.filter((r) => r.win).length / all.length) * 100) + '%' : '–', 'Win %'], [s.current, 'Streak']];
+    return [[all.length, 'Played'], [all.length ? Math.round((all.filter((r) => r.win).length / all.length) * 100) + '%' : '–', 'Win %'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
   stats(records, date) {
     const all = Object.values(records).filter((r) => r.done);

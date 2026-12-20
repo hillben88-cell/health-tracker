@@ -7,7 +7,7 @@
 // combined into a picture of any one player. Players can switch this off in Settings.
 //
 // Without a connected database this does nothing and returns 204.
-import { GAMES, DEVICES, MILESTONES, PROMPTS, SOURCES, database, pipeline, ukNow, addDays } from './_db.mjs';
+import { GAMES, DEVICES, MILESTONES, PROMPTS, SOURCES, BADGES, STREAK_BANDS, database, pipeline, ukNow, addDays } from './_db.mjs';
 
 const games = new Set(GAMES);
 const devices = new Set(DEVICES);
@@ -49,6 +49,7 @@ export default async function handler(req, res) {
         add(key, `c:${country}`);
         add(key, `dv:${devices.has(e.dv) ? e.dv : 'computer'}`);
         add(key, e.app ? 'app' : 'web');
+        if (STREAK_BANDS.includes(e.sk)) add(key, `sk:${e.sk}`); // the player's daily streak, as a band
       }
       if (e.wk) add(key, 'wau');
       if (e.mo) add(key, 'mau');
@@ -82,6 +83,9 @@ export default async function handler(req, res) {
     } else if (e.t === 'm' && Object.hasOwn(MILESTONES, e.g) && Array.isArray(e.k)) {
       // Levels reached on the day's puzzle, e.g. "a Spokes player reached Yellow Jersey".
       for (const k of new Set(e.k.slice(0, 40))) if (MILESTONES[e.g].includes(k)) add(key, `m:${e.g}:${k}`);
+    } else if (e.t === 'b' && Array.isArray(e.k)) {
+      // Badges earned, e.g. "someone reached a 7-day streak".
+      for (const k of new Set(e.k.slice(0, 40))) if (BADGES.includes(k)) add(key, `b:${k}`), add('tot', `b:${k}`);
     }
   }
 
