@@ -49,9 +49,9 @@ require('fs').mkdirSync(OUT, { recursive: true });
   await page.waitForTimeout(2400);
   await shot('quartets-one');
 
-  // Inkling: three guesses, not yet solved.
+  // Inkling: four guesses, not yet solved, so both tile colours show.
   await open('inkling');
-  for (const w of ['crane', 'pilot', 'shady']) { await page.keyboard.type(w); await page.keyboard.press('Enter'); await page.waitForTimeout(2600); }
+  for (const w of ['crane', 'pilot', 'shady', 'hurls']) { await page.keyboard.type(w); await page.keyboard.press('Enter'); await page.waitForTimeout(2600); }
   await shot('inkling');
 
   // Mini: top two rows filled in.

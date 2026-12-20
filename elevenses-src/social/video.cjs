@@ -316,7 +316,7 @@ function setup() {
 
   // ---------- S3/S4 phone: Inkling then Quartets ----------
   const phone = $('phone'), scInk = $('sc-ink'), scQ = $('sc-q');
-  const STATE = { c: '#3e8e63', p: '#e09b2d', a: '#7c828d' };
+  const STATE = { c: '#2b5ea7', p: '#d9761f', a: '#7c828d' };
   const renderPhone = (t) => {
     if (t < 6.1 || t > 13.8) { op(phone, 0); return; }
     const pin = eo(P(t, 6.15, 6.95)), pout = eio(P(t, 13.15, 13.7)), sw = eio(P(t, 10.2, 10.95));
