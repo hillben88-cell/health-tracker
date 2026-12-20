@@ -434,12 +434,12 @@ function streakCard() {
   let title, msg, goal = null;
   if (!p.total) {
     title = 'Start a streak';
-    msg = 'Finish any puzzle today. Two days in a row earns your first badge.';
-    goal = { target: 2, label: '2 days in a row for Back for More' };
+    msg = 'Finish any puzzle today to begin.';
+    goal = { target: 2, label: '2 days in a row earns your first badge' };
   } else if (!p.current) {
     // After a break, talk about what's been built rather than the streak that ended.
     title = now.getDate() === 1 ? 'New month, fresh start' : now.getDay() === 1 ? 'New week, fresh start' : 'Today’s a fresh start';
-    msg = `You’ve finished ${plural(p.total, 'puzzle')} and earned ${plural(earned, 'badge')}. Finish one today to start a new streak.`;
+    msg = `${plural(p.total, 'puzzle')}, ${plural(earned, 'badge')} so far. Finish one today for a new streak.`;
   } else {
     title = `${p.current}-day streak`;
     goal = nextGoal(p);
@@ -451,36 +451,32 @@ function streakCard() {
         : step ? `Played today ✓ Come back tomorrow to earn ${step[1]}.`
         : `Played today ✓ See you tomorrow for day ${next}.`;
     } else {
-      const lead = p.restSaved ? 'A rest day kept your streak safe. ' : now.getHours() >= 18 ? 'Still time today. ' : '';
+      const lead = p.restSaved ? 'A rest day saved your streak. ' : now.getHours() >= 18 ? 'Still time today. ' : '';
       msg = lead + (step ? `Finish any puzzle today to earn ${step[1]}.` : `Finish any puzzle today to make it ${next}.`);
     }
   }
-  const banner = intro
-    ? `New: badges to collect. You’ve already earned ${earned}.`
-    : fresh.length === 1 ? `New badge: ${fresh[0].name}`
-    : fresh.length ? `${fresh.length} new badges`
-    : null;
+  // New badges get a small tag beside the title; otherwise that spot shows the best streak and rest days.
+  const tag = intro ? `${earned} badges` : fresh.length === 1 ? 'New badge' : fresh.length ? `${fresh.length} new badges` : null;
+  const side = tag
+    ? h('span', { class: 'sk-pill' }, '🎉 ', tag, h('span', { html: ICON.chevR }))
+    : p.best > p.current || p.rests
+      ? h('span', { class: 'sk-side' }, p.best > p.current ? `Best ${p.best}` : null, p.rests ? `🛋️ ${plural(p.rests, 'rest day')}` : null)
+      : null;
   return h(
     'button',
-    { class: `streak-card ${p.playedToday ? 'lit' : ''} ${p.current ? '' : 'cold'}`, onclick: () => go('stats') },
-    banner ? h('span', { class: 'sk-banner' }, h('span', null, '🎉 ', banner), h('span', { class: 'sk-see' }, 'See them', h('span', { html: ICON.chevR }))) : null,
+    {
+      class: `streak-card ${p.playedToday ? 'lit' : ''} ${p.current ? '' : 'cold'}`,
+      onclick: () => go('stats'),
+      'aria-label': `${title}. ${msg}${goal ? ` ${goal.label}.` : ''}${tag ? ` ${tag}: see them.` : ''}`,
+    },
+    h('span', { class: 'sk-flame', 'aria-hidden': 'true' }, h('span', { class: 'sk-emoji' }, '🔥'), h('b', null, p.current)),
     h(
       'span',
-      { class: 'sk-main' },
-      h('span', { class: 'sk-flame', 'aria-hidden': 'true' }, h('span', { class: 'sk-emoji' }, '🔥'), h('b', null, p.current)),
-      h(
-        'span',
-        { class: 'sk-body' },
-        h('span', { class: 'sk-title' }, title),
-        h('span', { class: 'sk-msg' }, msg),
-        goal ? h('span', { class: 'sk-bar' }, h('i', { style: { width: barPct(p.current, goal.target) } })) : null,
-        h(
-          'span',
-          { class: 'sk-meta' },
-          h('span', null, goal ? goal.label : ''),
-          h('span', { class: 'sk-side' }, p.best > p.current ? `Best ${p.best}` : null, p.rests ? h('span', { class: 'sk-rest' }, `🛋️ ${plural(p.rests, 'rest day')}`) : null),
-        ),
-      ),
+      { class: 'sk-body', 'aria-hidden': 'true' },
+      h('span', { class: 'sk-top' }, h('span', { class: 'sk-title' }, title), side),
+      h('span', { class: 'sk-msg' }, msg),
+      goal ? h('span', { class: 'sk-bar' }, h('i', { style: { width: barPct(p.current, goal.target) } })) : null,
+      goal ? h('span', { class: 'sk-goal' }, goal.label) : null,
     ),
   );
 }
