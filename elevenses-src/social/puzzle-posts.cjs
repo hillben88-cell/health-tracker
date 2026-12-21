@@ -39,6 +39,9 @@ const xmas = (leaf, vein) => FLAKES.map((f) => flake(...f)).join('') + holly(lea
 const XRED = 'radial-gradient(120% 80% at 50% 0%, #a8283a 0%, #861a2a 55%, #6e1422 100%)';
 const XGREEN = 'radial-gradient(120% 80% at 50% 0%, #22573f 0%, #18432f 55%, #113424 100%)';
 
+// Most people won't know the word "rebus", so the question slides say how these puzzles work.
+const explain = (dark) => `<div class="explain ${dark ? 'dark' : ''}"><b>New to picture puzzles?</b>Each picture hides a word or phrase. Look at the letters, where they sit, and anything odd or missing.</div>`;
+
 // [file name, background, html]
 const POSTS = [
   // 10: Rebus
@@ -47,6 +50,7 @@ const POSTS = [
     <h1>What phrase is&nbsp;this?</h1>
     <div class="scene-card" data-scene="{tiltr}TE _ {tilt,low}A"></div>
     <p class="hint">Two words</p>
+    ${explain(false)}
     <p class="swipe">Answer on the next slide →</p>${foot(false)}`],
   ['10b-rebus-tea-break-answer', 'var(--rebus-tint)', `
     <p class="kicker" style="color:var(--rebus)">Rebus · The answer</p>
@@ -104,16 +108,17 @@ const POSTS = [
 
   // 15: Christmas Rebus
   ['15-christmas-rebus', XRED, `${xmas('#2f8a55', '#1f6b3f')}
-    <p class="kicker gold">Christmas Rebus</p>
+    <p class="kicker gold">Christmas picture puzzle</p>
     <h1 class="light narrow">What festive word is&nbsp;this?</h1>
-    <div class="scene-card" data-scene="ABCDEFGHIJKM / NOPQRSTUVWXYZ"></div>
+    <div class="scene-card" style="margin-top:60px" data-scene="ABCDEFGHIJKM / NOPQRSTUVWXYZ"></div>
     <p class="hint light">One word, four letters</p>
+    ${explain(true)}
     <p class="swipe light">Answer on the next slide →</p>${foot(true)}`],
   ['15b-christmas-rebus-answer', XRED, `${xmas('#2f8a55', '#1f6b3f')}
-    <p class="kicker gold">Christmas Rebus · The answer</p>
+    <p class="kicker gold">Picture puzzle · The answer</p>
     <h1 class="light narrow">Noel</h1>
     <div class="scene-card" data-scene="ABCDEFGHIJK^{red,strike}L^M / NOPQRSTUVWXYZ"></div>
-    <p class="note light">It's the whole alphabet with No L. Merry Christmas from all of us at&nbsp;Elevenses!</p>${foot(true)}`],
+    <p class="note light">It's the whole alphabet with No L, so: Noel. Merry Christmas from all of us at&nbsp;Elevenses!</p>${foot(true)}`],
 ];
 
 const CSS = `
@@ -152,6 +157,10 @@ const CSS = `
   .opts .right b { background: #1f3a5f; color: #fbf7f0; }
   .opts .dim { opacity: .45; }
   .flake { position: absolute; pointer-events: none; }
+  .explain { position: relative; margin: 40px auto 0; max-width: 860px; padding: 26px 40px; border-radius: 28px; background: rgba(255,255,255,.6); text-align: center; font: 500 30px/1.4 Inter, sans-serif; color: var(--ink-2); }
+  .explain b { display: block; margin-bottom: 8px; font: 700 26px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--rebus); }
+  .explain.dark { background: rgba(255,255,255,.1); color: #efe6da; }
+  .explain.dark b { color: #f0c35a; }
   .holly { position: absolute; right: 26px; top: 40px; width: 230px; transform: rotate(-14deg); }
 `;
 
