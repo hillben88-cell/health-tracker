@@ -380,7 +380,7 @@ export function distribution(rows) {
     'div',
     { class: 'dist' },
     rows.map(([label, n, hi]) =>
-      h('div', { class: 'dist-row' }, h('span', { class: 'dist-l' }, label), h('div', { class: 'dist-bar-wrap' }, h('div', { class: `dist-bar ${hi ? 'hi' : ''}`, style: { width: `${Math.max(7, (n / max) * 100)}%` } }, n))),
+      h('div', { class: 'dist-row' }, h('span', { class: 'dist-l' }, label), h('div', { class: 'dist-bar-wrap' }, h('div', { class: `dist-bar ${hi ? 'hi' : ''}`, style: { width: `${Math.max(7, (n / max) * 100)}%`, '--f': (n / max).toFixed(3) } }, n))),
     ),
   );
 }

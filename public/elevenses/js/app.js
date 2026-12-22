@@ -151,9 +151,9 @@ function weekStrip(g, d) {
         return h(
           'a',
           { class: `wk ${state}`, role: 'listitem', href: hashFor(`play/${g.id}/${day}`), 'aria-label': `${g.name}, ${longDate(day)}${r?.done ? ', finished' : r ? ', in progress' : ''}` },
-          h('span', { class: 'wk-day' }, day === addDays(d, -1) ? 'Yest.' : WEEKDAY(day)),
+          h('span', { class: 'wk-day' }, WEEKDAY(day)),
           h('span', { class: 'wk-num' }, String(+day.slice(8))),
-          h('span', { class: 'wk-state', html: r?.done ? ICON.check : '' }, r?.done ? null : r ? 'Resume' : 'Play'),
+          r?.done ? h('span', { class: 'wk-state', html: ICON.check }) : r ? h('span', { class: 'wk-dot', 'aria-hidden': 'true' }) : null,
         );
       }),
     ),
@@ -823,6 +823,7 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
   const body = h(
     'div',
     { class: 'result' },
+    h('div', { class: 'result-brand' }, brandLock()),
     h('div', { class: 'result-icon', html: GAME_ICONS[g.id], style: { '--accent': g.color, '--tint': g.tint } }),
     h('h2', { class: 'result-head' }, headline),
     sub ? h('p', { class: 'result-sub' }, sub) : null,
@@ -837,14 +838,16 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
     ),
     isToday ? h('p', { class: 'result-next' }, 'New ', g.name, ' in ', countdownEl()) : null,
     playNextTile(g, date, () => (leaving = true)),
-    h('div', { class: 'result-brand' }, brandLock(), h('em', null, 'Eleven daily British puzzles')),
   );
   modal(body, { cls: 'result-sheet', onClose: () => !leaving && setTimeout(sharePrompt, 450) });
 }
 
 function playScreen(g, date, pending) {
   const body = h('main', { class: 'game-body' }, h('div', { class: 'loading' }, h('span', { class: 'loading-cup', html: LOGO }), 'Brewing your puzzle…'));
-  const title = h('div', { class: 'gh-title' }, h('strong', null, g.name), h('span', null, date === today() ? shortDate(date) : `${shortDate(date)} · No. ${puzzleNo(date)}`));
+  // The teacup sits beside every game's name, and the line under it carries the Elevenses name.
+  const title = h('div', { class: 'gh-title' },
+    h('strong', null, h('span', { class: 'gh-logo', html: LOGO, 'aria-hidden': 'true' }), g.name),
+    h('span', null, h('b', { class: 'gh-brand' }, 'Elevenses'), ' · ', date === today() ? shortDate(date) : `${shortDate(date)} · No. ${puzzleNo(date)}`));
   const extraSlot = h('div', { class: 'gh-extra' });
   const header = h(
     'header',

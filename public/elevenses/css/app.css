@@ -265,21 +265,21 @@ a { color: inherit; }
 .card-group::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent); z-index: 1; }
 .card-group > .card { border: 0; box-shadow: none; border-radius: 0; }
 .card-group > .card::before { display: none; }
-.week { padding: 0 0 12px; }
-.week-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 16px 8px 20px; font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.week { padding: 0 0 10px; }
+.week-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 16px 6px 20px; font-size: 12px; font-weight: 700; color: var(--ink-3); }
 .week-head a { color: var(--accent); text-decoration: none; }
-.week-row { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; padding: 0 16px 2px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.week-row { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; padding: 0 16px 2px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .week-row::-webkit-scrollbar { display: none; }
-.wk { flex: none; scroll-snap-align: start; width: 64px; padding: 9px 0 8px; border-radius: 14px; background: var(--tint); color: var(--ink); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform 0.12s; }
+/* Compact day pills: "MON 21", filled in the game's colour with a tick once finished. */
+.wk { flex: none; scroll-snap-align: start; height: 32px; padding: 0 11px; border-radius: 16px; background: var(--tint); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: transform 0.12s; }
 .wk:active { transform: scale(0.94); }
-.wk-day { font-size: 11px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; }
-.wk-num { font: 700 22px/1.1 var(--serif); }
-.wk-state { height: 18px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--accent); }
-.wk-state svg { width: 14px; height: 14px; }
+.wk-day { font-size: 10.5px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.wk-num { font: 700 15px/1 var(--serif); }
+.wk-state { width: 15px; height: 15px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.28); color: #fff; }
+.wk-state svg { width: 11px; height: 11px; }
+.wk-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .wk.done { background: var(--accent); color: #fff; }
 .wk.done .wk-day { color: rgba(255, 255, 255, 0.85); }
-.wk.done .wk-state { width: 18px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); color: #fff; }
-.wk.started .wk-state { color: var(--ink-2); }
 .card:active { transform: scale(0.985); }
 .card-icon { --icon-bg: var(--accent); width: 58px; height: 58px; display: block; }
 .card-icon svg { width: 100%; height: 100%; display: block; }
@@ -298,8 +298,9 @@ a { color: inherit; }
 .brand-lock { display: inline-flex; align-items: center; gap: 6px; font: 700 16px/1 var(--serif); color: var(--brand); letter-spacing: -0.01em; }
 .brand-lock .logo svg { width: 22px; height: 22px; display: block; }
 .splash-brand { margin-bottom: 18px; opacity: 0.9; }
-.result-brand { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 22px 0 4px; padding-top: 16px; border-top: 1px solid var(--line); }
-.result-brand em { font-style: normal; font-size: 12.5px; color: var(--ink-3); }
+.result-brand { position: absolute; top: 19px; left: 20px; }
+.result-brand .brand-lock { font-size: 15px; }
+.result-brand .brand-lock .logo svg { width: 20px; height: 20px; }
 .page-head h1 { display: flex; align-items: center; gap: 10px; }
 .page-head h1 .logo svg { width: 30px; height: 30px; display: block; }
 /* Loading: the teacup with its steam rising. */
@@ -492,7 +493,10 @@ a { color: inherit; }
   padding: calc(var(--safe-t) + 4px) 6px 4px; background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .gh-title { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; padding-left: 2px; }
-.gh-title strong { font: 700 18px/1.2 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gh-title strong { display: flex; align-items: center; gap: 6px; font: 700 18px/1.2 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gh-logo { flex: none; display: inline-flex; }
+.gh-logo svg { width: 20px; height: 20px; display: block; }
+.gh-brand { font-weight: 700; color: var(--brand); }
 .gh-title span { font-size: 12px; color: var(--ink-3); }
 .gh-extra:empty { display: none; }
 .game-body { flex: 1 1 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; width: 100%; max-width: var(--max); margin: 0 auto; padding-bottom: var(--safe-b); }
@@ -1196,39 +1200,39 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 /* The word being spelled. */
 .cx-word { min-height: 36px; display: flex; align-items: center; justify-content: center; gap: 2px; font-weight: 700; font-size: 24px; letter-spacing: 0.1em; }
 .cx-word span { display: inline-block; }
-.cx-word.empty::before { content: 'Drag across the letters, or tap them'; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.cx-word.empty::before { content: 'Tap the letters to make a word'; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
 .cx-word.shake { animation: shake 0.45s; }
-.cx-controls { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 4px; }
-/* A flat, quiet wheel: letters only, filling with colour as they're chosen. */
-.cx-wheel {
-  position: relative; width: min(176px, 46vw); aspect-ratio: 1; border-radius: 50%; background: var(--surface-2);
-  touch-action: none; -webkit-user-select: none; user-select: none;
-}
+.cx-controls { display: flex; flex-direction: column; gap: 8px; padding-bottom: 2px; }
+.cx-wordrow { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 330px; margin: 0 auto; }
+.cx-wordrow .cx-word { flex: 1; min-width: 0; }
+/* Two rows of four letter keys in the game's soft blue; chosen letters fill solid. */
+.cx-pad { display: grid; grid-template-columns: repeat(4, 56px); justify-content: center; gap: 8px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .cx-key {
-  position: absolute; width: 25%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 0; padding: 0;
-  background: transparent; color: var(--ink); font-weight: 700; font-size: clamp(20px, 6vw, 25px); touch-action: none;
-  transition: background 0.16s ease, color 0.16s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  height: 52px; border: 0; padding: 0; border-radius: 12px; background: var(--crossings-tint); color: var(--crossings);
+  font-weight: 800; font-size: 22px; -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s ease, color 0.12s ease, transform 0.2s cubic-bezier(0.3, 1.7, 0.5, 1);
 }
-.cx-key:active { transform: translate(-50%, -50%) scale(0.92); }
-.cx-key.on { background: var(--crossings); color: var(--cx-on); }
-.cx-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.cx-line { fill: none; stroke: var(--crossings); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.35; }
-/* Delete · shuffle · clue · Enter, like a daily word game's control row. */
-.cx-buttons { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.cx-key:active { transform: scale(0.93); }
+.cx-key.on { background: var(--crossings); color: var(--cx-on); transform: scale(1.04); transition: transform 0.07s ease-out, background 0.05s; }
 .cx-pill {
-  min-width: 92px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
-  color: var(--ink); font-weight: 600; font-size: 15px; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
+  height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
+  color: var(--ink); font-weight: 700; font-size: 14px; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
 }
 .cx-pill:active { transform: scale(0.96); }
 .cx-pill:disabled { opacity: 0.4; }
 .cx-pill.cx-enter:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.cx-links { display: flex; justify-content: center; gap: 20px; }
+.cx-link { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 4px 6px; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.cx-link svg { width: 15px; height: 15px; }
+.cx-link:disabled { opacity: 0.4; }
+.cx-link:active { transform: scale(0.95); }
 .cx-icon {
-  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
   display: grid; place-items: center; padding: 0; transition: transform 0.12s ease, opacity 0.2s ease;
 }
 .cx-icon:active { transform: scale(0.92); }
 .cx-icon:disabled { opacity: 0.4; }
-.cx-icon svg { width: 19px; height: 19px; }
+.cx-icon svg { width: 18px; height: 18px; }
 .cx-done .cx-gridbox { padding-top: 10px; }
 /* The result: three stars that land one after another, in the app's warm gold. */
 .cx-result { display: flex; gap: 10px; margin-top: 8px; }
@@ -1412,3 +1416,34 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 @media (max-height: 560px) {
   .rb-cardbox { min-height: 72px; }
 }
+
+/* Result sheet: compact so it fits one screen without scrolling (the brand sits top left, beside the close button). */
+.result-sheet { padding-top: 16px; }
+.result-sheet .result-icon { width: 46px; height: 46px; margin: 6px auto 4px; }
+.result-sheet .result-head { margin: 2px 0; font-size: 26px; }
+.result-sheet .result-sub { margin: 0 0 10px; font-size: 15px; }
+.result-sheet .rs-streak { margin: 0 0 10px; padding: 9px 12px; }
+.result-sheet .rs-top strong { font-size: 16px; }
+.result-sheet .rs-flame { font-size: 19px; }
+.result-sheet .sk-bar { margin-top: 5px; }
+.result-sheet .stat-row { margin: 2px 0 6px; }
+.result-sheet .stat-v { font-size: 24px; }
+.result-sheet .stat-l { font-size: 11.5px; }
+.result-sheet .sub-head { margin: 10px 0 6px; font-size: 12px; }
+.result-sheet .dist { gap: 3px 8px; font-size: 13px; }
+.result-sheet .dist-bar { padding: 0 7px; font-size: 12px; line-height: 19px; }
+.result-sheet .result-actions { margin: 12px 0 4px; }
+.result-sheet .result-next { margin: 4px 0; font-size: 13px; }
+.result-sheet .upnext-dock { margin-top: 10px; padding-top: 8px; padding-bottom: calc(10px + var(--safe-b)); }
+.result-sheet .upnext { padding: 8px 10px 8px 14px; }
+.result-sheet .upnext-icon { width: 38px; height: 38px; }
+.result-sheet .upnext-name { font-size: 17px; }
+.sheet.result-sheet { max-height: 94dvh; }
+.result-sheet .result-actions .btn { min-height: 42px; padding-top: 8px; padding-bottom: 8px; }
+/* On the result sheet the distribution turns into short columns, so ten rows take no more room than six. */
+.result-sheet .fine { display: none; }
+.result-sheet .dist { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 92px; }
+.result-sheet .dist-row { display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; flex: 1; max-width: 42px; height: 100%; }
+.result-sheet .dist-l { min-width: 0; text-align: center; font-size: 12px; color: var(--ink-2); }
+.result-sheet .dist-bar-wrap { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.result-sheet .dist-bar { width: 100% !important; min-width: 0; height: calc(18px + var(--f, 0) * 52px); padding: 0; display: flex; align-items: flex-start; justify-content: center; line-height: 18px; text-align: center; border-radius: 4px; }
