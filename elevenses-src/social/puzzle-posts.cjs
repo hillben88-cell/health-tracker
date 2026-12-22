@@ -1,5 +1,5 @@
-// More puzzle posts (1080x1350), each with an answer slide to follow it in a carousel: Rebus, Inkling and Pub Quiz,
-// two of them Christmas themed. Same look as tiles.cjs. Needs the app served at localhost:8790.
+// More puzzle posts (1080x1350), most with an answer slide to follow in a carousel: Rebus, Inkling and Pub Quiz,
+// plus a Christmas set. Same look as tiles.cjs. Needs the app served at localhost:8790.
 // The puzzles are written for social media and are not in the app's banks, so posting them spoils nothing.
 // The Inkling boards were checked so that exactly one word in the app's word list fits each one.
 // Writes social/tiles/NN-name.png and NNb-name-answer.png.
@@ -19,6 +19,8 @@ const board = (rows, answer) => `<div class="ik-board">${rows.map(([w, p]) => ro
 const legend = `<p class="legend"><i style="background:${COLOUR.c}"></i>Right spot <i style="background:${COLOUR.p}"></i>In the word <i style="background:${COLOUR.a}"></i>Not in it</p>`;
 const PRAWN = [['crash', 'accaa'], ['women', 'paaac'], ['party', 'cppaa']];
 const BLUFF = [['route', 'aacaa'], ['fault', 'pacpa'], ['brush', 'cacaa']];
+const DUNKS = [['chord', 'aaaap'], ['lunch', 'accaa'], ['snake', 'ppaca']];
+const ELVES = [['swamp', 'paaaa'], ['duvet', 'aacca'], ['alien', 'acaca']];
 
 // ---------- Pub Quiz options ----------
 const opts = (list, right) => `<div class="opts">${list.map((o, i) => `<div class="${right == null ? '' : i === right ? 'right' : 'dim'}"><b>${'ABCD'[i]}</b>${o}</div>`).join('')}</div>`;
@@ -119,6 +121,107 @@ const POSTS = [
     <h1 class="light narrow">Noel</h1>
     <div class="scene-card" data-scene="ABCDEFGHIJK^{red,strike}L^M / NOPQRSTUVWXYZ"></div>
     <p class="note light">It's the whole alphabet with No L, so: Noel. Merry Christmas from all of us at&nbsp;Elevenses!</p>${foot(true)}`],
+
+  // ---------- Second batch (22 Dec): 16-18 everyday, 19-23 Christmas ----------
+  // 16: Rebus
+  ['16-rebus-upside-down-cake', 'var(--rebus-tint)', `
+    <p class="kicker" style="color:var(--rebus)">Picture puzzle · Rebus</p>
+    <h1>Fancy a slice of&nbsp;this?</h1>
+    <div class="scene-card" data-scene="{xl,up}CAKE"></div>
+    <p class="hint">A classic bake</p>
+    ${explain(false)}
+    <p class="swipe">Answer on the next slide →</p>${foot(false)}`],
+  ['16b-rebus-upside-down-cake-answer', 'var(--rebus-tint)', `
+    <p class="kicker" style="color:var(--rebus)">Rebus · The answer</p>
+    <h1>Upside-down cake</h1>
+    <div class="scene-card" data-scene="{xl,up}CAKE"></div>
+    <p class="note">CAKE, the wrong way up. Pineapple, ideally. Nine new picture puzzles every day on&nbsp;Elevenses.</p>${foot(false)}`],
+
+  // 17: Inkling, DUNKS
+  ['17-inkling-dunks', 'var(--inkling-tint)', `
+    <p class="kicker" style="color:var(--inkling)">Inkling · Can you crack it?</p>
+    <h1>Only one word fits. Got&nbsp;it?</h1>
+    ${board(DUNKS)}${legend}
+    <p class="swipe">Answer on the next slide →</p>${foot(false)}`],
+  ['17b-inkling-dunks-answer', 'var(--inkling-tint)', `
+    <p class="kicker" style="color:var(--inkling)">Inkling · The answer</p>
+    <h1>DUNKS</h1>
+    ${board(DUNKS, 'dunks')}
+    <p class="note">U and N from LUNCH, K fourth from SNAKE, and the S and D still to place. The perfect word for elevenses. How many dunks does your biscuit&nbsp;survive?</p>${foot(false)}`],
+
+  // 18: Pub Quiz
+  ['18-pub-quiz-scotland', 'var(--brand)', `
+    <p class="kicker amber-t">Pub Quiz · Britain</p>
+    <h1 class="light">What is the national animal of&nbsp;Scotland?</h1>
+    ${opts(['The stag', 'The unicorn', 'The golden eagle', 'The red squirrel'])}
+    <p class="swipe light">No phones under the table →</p>${foot(true)}`],
+  ['18b-pub-quiz-scotland-answer', 'var(--brand)', `
+    <p class="kicker amber-t">Pub Quiz · The answer</p>
+    <h1 class="light">B. The unicorn</h1>
+    ${opts(['The stag', 'The unicorn', 'The golden eagle', 'The red squirrel'], 1)}
+    <p class="note light">It has been a symbol of Scotland since the 1300s, and it still holds up one side of the royal coat of arms. Three quizzes of ten every&nbsp;day.</p>${foot(true)}`],
+
+  // 19: Christmas Inkling, ELVES
+  ['19-christmas-inkling-elves', XGREEN, `${xmas('#3f9a62', '#2b7a4b')}
+    <p class="kicker gold">Christmas Inkling</p>
+    <h1 class="light narrow">Santa's little helpers. Can you spell&nbsp;them?</h1>
+    ${board(ELVES)}${legend.replace('class="legend"', 'class="legend light"')}
+    <p class="swipe light">Answer on the next slide →</p>${foot(true)}`],
+  ['19b-christmas-inkling-elves-answer', XGREEN, `${xmas('#3f9a62', '#2b7a4b')}
+    <p class="kicker gold">Christmas Inkling · The answer</p>
+    <h1 class="light narrow">ELVES</h1>
+    ${board(ELVES, 'elves')}
+    <p class="note light">The V and E from DUVET, the L from ALIEN and an S from SWAMP. They're busy this week, so we've left the puzzles to&nbsp;you.</p>${foot(true)}`],
+
+  // 20: Christmas Pub Quiz, the Twelve Days
+  ['20-christmas-pub-quiz-twelve-days', XRED, `${xmas('#2f8a55', '#1f6b3f')}
+    <p class="kicker gold">Christmas Pub Quiz</p>
+    <h1 class="light narrow">Add up every gift in The Twelve Days of Christmas. How many&nbsp;are&nbsp;there?</h1>
+    ${opts(['78', '144', '364', '365'])}
+    <p class="swipe light">Answer on the next slide →</p>${foot(true)}`],
+  ['20b-christmas-pub-quiz-twelve-days-answer', XRED, `${xmas('#2f8a55', '#1f6b3f')}
+    <p class="kicker gold">Christmas Pub Quiz · The answer</p>
+    <h1 class="light narrow">C. 364</h1>
+    ${opts(['78', '144', '364', '365'], 2)}
+    <p class="note light">The gifts repeat each day, so the partridge arrives twelve times. That's 364 presents: one for nearly every day of the&nbsp;year.</p>${foot(true)}`],
+
+  // 21: Christmas Rebus, mistletoe
+  ['21-christmas-rebus-mistletoe', XGREEN, `${xmas('#3f9a62', '#2b7a4b')}
+    <p class="kicker gold">Christmas picture puzzle</p>
+    <h1 class="light narrow">What festive phrase is&nbsp;this?</h1>
+    <div class="scene-card" style="margin-top:60px" data-scene="{green}MISTLETOE / --- / {red}KISS"></div>
+    <p class="hint light">Four words</p>
+    ${explain(true)}
+    <p class="swipe light">Answer on the next slide →</p>${foot(true)}`],
+  ['21b-christmas-rebus-mistletoe-answer', XGREEN, `${xmas('#3f9a62', '#2b7a4b')}
+    <p class="kicker gold">Picture puzzle · The answer</p>
+    <h1 class="light narrow">Kiss under the mistletoe</h1>
+    <div class="scene-card" data-scene="{green}MISTLETOE / --- / {red}KISS"></div>
+    <p class="note light">KISS sits under MISTLETOE. Tag the person you'd stand under it&nbsp;with.</p>${foot(true)}`],
+
+  // 22: Christmas Pub Quiz, the royal broadcast
+  ['22-christmas-pub-quiz-broadcast', XRED, `${xmas('#2f8a55', '#1f6b3f')}
+    <p class="kicker gold">Christmas Pub Quiz</p>
+    <h1 class="light narrow">Which monarch gave the first royal Christmas broadcast, in&nbsp;1932?</h1>
+    ${opts(['Edward VII', 'George V', 'Edward VIII', 'George VI'])}
+    <p class="swipe light">Answer on the next slide →</p>${foot(true)}`],
+  ['22b-christmas-pub-quiz-broadcast-answer', XRED, `${xmas('#2f8a55', '#1f6b3f')}
+    <p class="kicker gold">Christmas Pub Quiz · The answer</p>
+    <h1 class="light narrow">B. George V</h1>
+    ${opts(['Edward VII', 'George V', 'Edward VIII', 'George VI'], 1)}
+    <p class="note light">He spoke live on the radio from Sandringham, in words written by Rudyard Kipling. It went on to become the King's Christmas&nbsp;message.</p>${foot(true)}`],
+
+  // 23: Christmas opening hours (a single slide)
+  ['23-christmas-every-day', XRED, `${xmas('#2f8a55', '#1f6b3f')}
+    <p class="kicker gold">Open all Christmas</p>
+    <h1 class="light narrow">Eleven puzzles every day, Christmas Day&nbsp;included.</h1>
+    <div class="days">
+      <div><b>24</b><span>Christmas Eve</span></div>
+      <div><b>25</b><span>Christmas Day</span></div>
+      <div><b>26</b><span>Boxing Day</span></div>
+      <div><b>1</b><span>New Year's Day</span></div>
+    </div>
+    <p class="note light">For the lull between lunch and the film. New puzzles at midnight, free as always. Link in&nbsp;bio.</p>${foot(true)}`],
 ];
 
 const CSS = `
@@ -161,6 +264,11 @@ const CSS = `
   .explain b { display: block; margin-bottom: 8px; font: 700 26px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--rebus); }
   .explain.dark { background: rgba(255,255,255,.1); color: #efe6da; }
   .explain.dark b { color: #f0c35a; }
+  .legend.light { color: #efe6da; }
+  .days { position: relative; margin-top: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .days div { padding: 30px 34px; border-radius: 28px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); display: flex; align-items: center; gap: 26px; }
+  .days b { flex: none; width: 96px; height: 96px; border-radius: 22px; background: #fbf7f0; color: #861a2a; display: grid; place-items: center; font: 700 52px/1 'Source Serif 4', serif; }
+  .days span { font: 600 34px/1.2 Inter, sans-serif; color: #fbf7f0; }
   .holly { position: absolute; right: 26px; top: 40px; width: 230px; transform: rotate(-14deg); }
 `;
 
