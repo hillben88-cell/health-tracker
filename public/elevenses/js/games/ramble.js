@@ -150,7 +150,9 @@ export default {
       counter.textContent = `${r.found.length} of ${p.w.length} theme words found`;
       const avail = hintsEarned() - r.hintsUsed;
       const progress = r.bonus.length % PER_HINT;
-      hintBtn.innerHTML = `${ICON.bulb}<span>Hint</span><small>${avail > 0 ? `${avail} ready` : `${progress}/${PER_HINT}`}</small>`;
+      // Progress towards the next hint shows as pips that fill with each bonus word.
+      const pips = `<span class="rb-pips" aria-label="${progress} of ${PER_HINT} words towards a hint">${Array.from({ length: PER_HINT }, (_, k) => `<i class="${k < progress ? 'on' : ''}"></i>`).join('')}</span>`;
+      hintBtn.innerHTML = `${ICON.bulb}<span>Hint</span>${avail > 0 ? `<small>${avail} ready</small>` : pips}`;
       hintBtn.classList.toggle('ready', avail > 0);
       hintBtn.disabled = r.done;
       slots.replaceChildren(
@@ -190,8 +192,8 @@ export default {
     // shoots across to it in a few frames rather than easing in.
     function snap() {
       const i = path[path.length - 1];
-      const sp = cells[i].firstChild;
-      if (!reduceMotion() && sp.animate) sp.animate([{ transform: 'scale(0.84)' }, { transform: 'scale(1.1)', offset: 0.55 }, { transform: 'none' }], { duration: 150, easing: 'ease-out' });
+      // Each new letter snaps up (CSS grows it, bolds it and lights it green); Android also gets a tick.
+      try { navigator.vibrate?.(6); } catch { /* iPhones ignore it */ }
       const line = selLine;
       if (!line || reduceMotion()) return;
       const pts = path.map(center);
@@ -252,6 +254,16 @@ export default {
     gridEl.addEventListener('pointerup', end);
     gridEl.addEventListener('pointercancel', end);
 
+    // A bonus word flies a "+1" up from the Hint button, which bounces; a full set of three makes it glow.
+    function bumpHint(ready) {
+      hintBtn.classList.remove('bump', 'earned');
+      void hintBtn.offsetWidth;
+      hintBtn.classList.add(ready ? 'earned' : 'bump');
+      if (reduceMotion()) return;
+      const plus = h('span', { class: 'rb-plus' }, ready ? '💡' : '+1');
+      hintBtn.append(plus);
+      setTimeout(() => plus.remove(), 900);
+    }
     function flash(cls) {
       const els = path.map((i) => cells[i]);
       els.forEach((el) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); });
@@ -297,8 +309,14 @@ export default {
         else {
           r.bonus.push(word);
           const ready = r.bonus.length % PER_HINT === 0;
-          toast(ready ? 'Hint earned!' : `Not a theme word — ${PER_HINT - (r.bonus.length % PER_HINT)} more for a hint`);
+          const left = PER_HINT - (r.bonus.length % PER_HINT);
+          flash('bonus');
+          toast(ready ? '💡 Hint earned! Tap Hint to use it' : `Bonus word! ${left} more for a hint`, ready ? { tone: 'hint', ms: 2400 } : undefined);
           ctx.save(r);
+          path = [];
+          render();
+          bumpHint(ready);
+          return;
         }
       } else {
         flash('nope');

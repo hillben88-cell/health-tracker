@@ -534,6 +534,7 @@ a { color: inherit; }
 }
 .toast.in { opacity: 1; transform: none; }
 .toast.big { font-size: 18px; background: var(--hub); color: #fff; }
+.toast.hint { font-size: 17px; background: #e3b23c; color: #1c1f2a; }
 
 /* ---------- Modal sheet ---------- */
 /* Only the dimming fades; the sheet itself stays solid as it slides. */
@@ -838,13 +839,28 @@ input[role='switch']:checked::after { transform: translateX(20px); }
 .rb-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .rb-lines polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: calc(var(--size) * 0.42); }
 .rb-lines polyline.found { stroke: var(--ramble-found); }
-.rb-lines polyline.sel { stroke: var(--ramble-path); opacity: 0.6; }
+.rb-lines polyline.sel { stroke: var(--ramble); opacity: 0.8; }
 .rb-cell { position: relative; z-index: 1; display: grid; place-items: center; font-weight: 800; font-size: calc(var(--size) * 0.47); }
-.rb-cell span { width: 86%; height: 86%; border-radius: 50%; display: grid; place-items: center; transition: background 0.14s ease, color 0.14s ease; }
+.rb-cell { font-weight: 700; }
+.rb-cell span { width: 86%; height: 86%; border-radius: 50%; display: grid; place-items: center; transition: transform 0.28s cubic-bezier(0.3, 1.7, 0.5, 1), background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease; }
 .rb-cell.found span { transition-duration: 0.28s; }
 .rb-lines polyline.found.new { animation: fadein 0.5s 0.1s ease both; }
-.rb-cell.found span { background: var(--ramble-found); color: var(--ramble-found-ink); }
-.rb-cell.sel span { background: var(--ramble-path); color: #1c1f2a; transition: none; }
+.rb-cell.found span { background: var(--ramble-found); color: var(--ramble-found-ink); font-weight: 900; }
+.rb-cell.sel span { background: var(--ramble); color: #fff; font-weight: 900; transform: scale(1.14); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ramble) 30%, transparent); transition: transform 0.07s ease-out, background 0.05s, color 0.05s; }
+/* A bonus word (not a theme word) flashes gold, and the Hint button counts it. */
+.rb-cell.bonus span { animation: rbbonus 0.7s ease; }
+@keyframes rbbonus { 30% { background: #e3b23c; color: #1c1f2a; transform: scale(1.12); } }
+.rb-hint { position: relative; overflow: visible; }
+.rb-pips { display: inline-flex; gap: 4px; margin-left: 2px; }
+.rb-pips i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); transition: background 0.3s; }
+.rb-pips i.on { background: #e3b23c; }
+.rb-hint.bump { animation: rbbump 0.45s cubic-bezier(0.3, 1.7, 0.5, 1); }
+@keyframes rbbump { 40% { transform: scale(1.12); } }
+.rb-hint.earned { animation: rbearned 0.9s ease 2; }
+@keyframes rbearned { 30% { transform: scale(1.15); box-shadow: 0 0 0 8px color-mix(in srgb, #e3b23c 35%, transparent); } }
+.rb-plus { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); font: 800 16px/1 var(--sans); color: #b8841d; pointer-events: none; animation: rbplus 0.9s ease-out forwards; }
+@keyframes rbplus { from { opacity: 0; transform: translate(-50%, 6px); } 25% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -26px); } }
+@media (prefers-reduced-motion: reduce) { .rb-cell span { transition: background 0.1s; } .rb-cell.sel span { transform: none; } .rb-hint.bump, .rb-hint.earned { animation: none; } }
 .rb-cell.hint-start span { box-shadow: 0 0 0 3px var(--ramble-path); animation: glow 1.4s ease-in-out infinite; }
 .rb-cell.hint-path span { box-shadow: 0 0 0 2px dashed var(--ramble-path); outline: 2px dashed var(--ramble-path); outline-offset: -2px; }
 .rb-cell.pop span { animation: pop 0.25s; }
