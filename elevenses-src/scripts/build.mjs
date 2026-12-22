@@ -51,7 +51,14 @@ if (want('spokes')) writeByYear('spokes', genSpokes(N));
 if (want('quartets')) writeByYear('quartets', genQuartets(N));
 if (want('ramble')) {
   const { themes, days } = genRamble(N);
-  writeByYear('ramble', days.map((d) => ({ n: themes[d.t].n, c: themes[d.t].c, g: d.g, w: d.w, p: d.p })));
+  // Days up to 22 Dec 2026 stay as published; later ones are built so every word has exactly one trail.
+  const kept = new Map();
+  const rdir = path.join(OUT, 'ramble');
+  if (fs.existsSync(rdir)) for (const f of fs.readdirSync(rdir).filter((x) => /^\d{4}\.json$/.test(x))) {
+    const { first, days: list } = JSON.parse(fs.readFileSync(path.join(rdir, f), 'utf8'));
+    list.forEach((d, i) => { const date = new Date(Date.parse(first) + i * 864e5).toISOString().slice(0, 10); if (date <= '2026-12-22') kept.set(date, d); });
+  }
+  writeByYear('ramble', days.map((d, i) => kept.get(dateOf(i)) || { n: themes[d.t].n, c: themes[d.t].c, g: d.g, w: d.w, p: d.p }));
 }
 if (want('quiz')) {
   const { bank, days, late } = genQuiz(N);

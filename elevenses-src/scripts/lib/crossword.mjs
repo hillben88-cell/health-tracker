@@ -3,8 +3,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONTENT, lexicon, shuffle, pick } from './util.mjs';
 
+// A clue must not give its answer away: no clue word may contain the answer (MASON in "stonemason"), and no clue
+// word may be most of the answer (EVER for NEVER). Such clues are dropped when the bank loads.
+export function cluesAnswer(word, clue) {
+  const a = word.toLowerCase();
+  return (clue.toLowerCase().match(/[a-z]+/g) || []).some((w) => (a.length >= 3 && w.includes(a)) || (w.length >= 4 && a.includes(w) && w.length >= a.length - 2));
+}
+
 function readClueFiles(files) {
   const bank = new Map();
+  let dropped = 0;
   for (const f of files) {
     for (const raw of fs.readFileSync(path.join(CONTENT, f), 'utf8').split('\n')) {
       const line = raw.trim();
@@ -14,10 +22,14 @@ function readClueFiles(files) {
       const word = m[1].toLowerCase();
       const clues = m[2].split('|').map((c) => c.trim()).filter(Boolean);
       const list = bank.get(word) || [];
-      for (const c of clues) if (!list.includes(c)) list.push(c);
-      bank.set(word, list);
+      for (const c of clues) {
+        if (cluesAnswer(word, c)) dropped++;
+        else if (!list.includes(c)) list.push(c);
+      }
+      if (list.length) bank.set(word, list);
     }
   }
+  if (dropped && !readClueFiles.quiet) console.log(`  (skipped ${dropped} clue${dropped > 1 ? 's' : ''} that contain their answer)`);
   return bank;
 }
 

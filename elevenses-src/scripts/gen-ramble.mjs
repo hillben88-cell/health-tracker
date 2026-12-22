@@ -23,6 +23,21 @@ const NEIGH = Array.from({ length: CELLS }, (_, i) => {
   return out;
 });
 
+/** How many ways a word can be traced through the grid (neighbouring cells, each used once). */
+export function tracings(grid, word, cap = 2) {
+  let n = 0;
+  const used = new Uint8Array(CELLS);
+  const walk = (i, k) => {
+    if (n >= cap) return;
+    if (k === word.length - 1) { n++; return; }
+    used[i] = 1;
+    for (const j of NEIGH[i]) if (!used[j] && grid[j] === word[k + 1]) walk(j, k + 1);
+    used[i] = 0;
+  };
+  for (let i = 0; i < CELLS; i++) if (grid[i] === word[0]) walk(i, 0);
+  return n;
+}
+
 /** Pick a subset of words whose lengths sum to CELLS. */
 function chooseWords(words, rand) {
   for (let t = 0; t < 4000; t++) {
@@ -92,8 +107,14 @@ export function tile(words, rand, maxNodes = 60000) {
     on ? diag.add(key) : diag.delete(key);
   };
 
+  const unique = () => {
+    const g = new Array(CELLS);
+    words.forEach((w, i) => paths[i].forEach((cell, k) => (g[cell] = w[k])));
+    return words.every((w) => tracings(g, w) === 1);
+  };
   function place(remaining) {
-    if (!remaining.length) return true;
+    // A full tiling only counts if every word has exactly one trail; otherwise keep searching nearby.
+    if (!remaining.length) return unique();
     if (++nodes > maxNodes) return false;
     // most constrained empty cell
     let start = -1, best = 9;
@@ -113,6 +134,11 @@ export function tile(words, rand, maxNodes = 60000) {
           const comps = components(owner).map((c) => c.length);
           if (!partitionable(comps, rest.map((x) => words[x].length))) return false;
           paths[wi] = p;
+          // Letters only ever add trails, so a placed word that already has two can be abandoned now.
+          const g = new Array(CELLS).fill('');
+          words.forEach((w, i) => i !== wi && !rest.includes(i) && paths[i] && paths[i].forEach((cell, k) => (g[cell] = w[k])));
+          p.forEach((cell, k) => (g[cell] = word[k]));
+          if (words.some((w, i) => !rest.includes(i) && paths[i] && tracings(g, w) > 1)) return false;
           return place(rest);
         });
         owner[start] = -1;
@@ -155,15 +181,16 @@ export function genRamble(N) {
   for (let day = 0; day < N; day++) {
     const rand = rng(hash('ramble-day') + day * 7919);
     let made = null;
-    for (let attempt = 0; attempt < themes.length * 3 && !made; attempt++) {
+    for (let attempt = 0; attempt < themes.length * 6 && !made; attempt++) {
       if (cursor >= order.length) { order = shuffle(order, rand); cursor = 0; }
       const ti = order[cursor++];
       if (lastUsed.has(ti) && day - lastUsed.get(ti) < Math.min(60, themes.length - 5)) continue;
       const theme = themes[ti];
-      for (let k = 0; k < 6 && !made; k++) {
+      for (let k = 0; k < 24 && !made; k++) {
         const words = chooseWords(theme.words, rand);
         if (!words) break;
         const t = tile(words, rand);
+        // Every theme word must have exactly one trail, so a find can never light up the wrong letters.
         if (t) made = { t: ti, g: t.grid, w: words, p: t.paths };
       }
       if (made) lastUsed.set(ti, day);

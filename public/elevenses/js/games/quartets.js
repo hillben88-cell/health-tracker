@@ -9,6 +9,14 @@ const fitClass = (word) => {
   if (word.length > 10 || longest > 7) return 'sm';
   return '';
 };
+// Last resort for a word still too wide for its tile (a narrow phone, a long name): shrink it until it fits.
+const fitTiles = (root) => requestAnimationFrame(() => {
+  for (const t of root.querySelectorAll('.q-tile')) {
+    t.style.fontSize = '';
+    let px = parseFloat(getComputedStyle(t).fontSize);
+    while (t.scrollWidth > t.clientWidth + 0.5 && px > 8) t.style.fontSize = `${(px -= 0.5)}px`;
+  }
+});
 
 export default {
   id: 'quartets',
@@ -131,6 +139,7 @@ export default {
           h('button', { class: `q-tile ${fitClass(w)} ${selected.has(w) ? 'sel' : ''} ${marked.has(w) ? `marked q${marked.get(w)}` : ''}`, 'data-w': w, 'aria-pressed': selected.has(w) ? 'true' : 'false', disabled: r.done || null, onclick: () => toggle(w) }, w),
         ),
       );
+      fitTiles(grid);
       const open = Object.keys(r.hinted).map(Number).filter((gi) => !r.solved.includes(gi)).sort();
       hintHost.replaceChildren(
         ...open.map((gi) =>
