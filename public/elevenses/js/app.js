@@ -133,7 +133,7 @@ const rec = (g, d) => store.get(g.id, d);
 
 /* ---------------- Home ---------------- */
 // The most-played games carry a strip of the past week's puzzles under their card, to swipe through.
-const WEEK_GAMES = new Set(['spokes', 'inkling', 'rebus', 'mini']);
+const WEEK_GAMES = new Set(['spokes', 'inkling', 'rebus']);
 const WEEKDAY = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
 function weekStrip(g, d) {
   const days = [1, 2, 3, 4, 5, 6, 7].map((n) => addDays(d, -n)).filter(isPlayable);
