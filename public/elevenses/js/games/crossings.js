@@ -1,19 +1,16 @@
 // Crossings — fill a criss-cross grid with words spelled from one wheel of eight letters,
-// against a five-minute clock; then a seven-letter conundrum against thirty seconds.
-// Stars for each part add up to a bronze, silver or gold medal.
+// against a five-minute clock, for up to three stars. (Days played before 22 Dec 2026 also had a
+// seven-letter conundrum and a medal; those records still show their grid stars.)
 import {
   h, dayData, wordSet, toast, statRow, distribution, streaks, puzzleNo, confetti, ICON, onPhysicalKeys, fmtClock,
   fadeIn, reduceMotion, EASE,
 } from '../core.js';
-import { anagramBoard } from './anagram.js';
 
 const GRID_TIME = 300;
-const CN_TIME = 30;
 const CLUE_COST = 15;
 const gridStars = (left) => (left >= 120 ? 3 : left >= 60 ? 2 : left > 0 ? 1 : 0);
-const cnStars = (left) => (left >= 20 ? 3 : left >= 10 ? 2 : left > 0 ? 1 : 0);
-const MEDALS = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze', none: 'No medal' };
-const medalOf = (stars) => (stars >= 5 ? 'gold' : stars >= 3 ? 'silver' : stars >= 1 ? 'bronze' : 'none');
+const starsOf = (r) => r.gridStars || 0;
+const HEADLINES = ['Out of time', 'Done in time!', 'Great work!', 'Perfect!'];
 const starText = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 const PRAISE = ['Nice!', 'Lovely!', 'Great!', 'Spot on!', 'Cracking!'];
 
@@ -21,15 +18,15 @@ export default {
   id: 'crossings',
   name: 'Crossings',
   short: 'Crossings',
-  blurb: 'Fill the word grid, then crack the conundrum.',
-  tagline: 'Every word comes from one wheel of letters. Five minutes for the grid, thirty seconds for the final conundrum.',
+  blurb: 'Fill the word grid from one wheel of letters.',
+  tagline: 'Every word comes from one wheel of letters. Fill the grid in five minutes for three stars.',
   color: 'var(--crossings)',
   tint: 'var(--crossings-tint)',
-  perfectLabel: 'Gold medal',
-  perfect: (r) => r.medal === 'gold',
+  perfectLabel: 'Three stars',
+  perfect: (r) => starsOf(r) === 3,
   /** What keeps this game's own streak going (the overall daily streak counts any finished puzzle). */
   streakRule: (r) => r.done,
-  outcome: (r) => (r.medal ? [r.medal, `g${r.gridStars || 0}`, `c${r.cnStars || 0}`, ...(r.clues?.length ? ['clue'] : [])] : []),
+  outcome: (r) => (r.done ? [`g${starsOf(r)}`, ...(r.clues?.length ? ['clue'] : [])] : []),
 
   async load(date) {
     const [p, dict] = await Promise.all([dayData('crossings', date), wordSet('words.txt')]);
@@ -37,28 +34,27 @@ export default {
   },
 
   summary(r, date) {
-    if (!r) return 'A word grid, then a final conundrum';
-    if (r.done) return `${MEDALS[r.medal]} · ${r.stars} of 6 stars`;
-    if (r.stage === 'grid') return `${r.found?.length || 0} words found`;
-    return 'The final conundrum awaits';
+    if (!r) return 'One wheel of letters, one word grid';
+    if (r.done) return `${starText(starsOf(r))} · ${starsOf(r)} of 3 stars`;
+    return `${r.found?.length || 0} words found`;
   },
   statsSummary(records) {
     const all = Object.values(records).filter((r) => r.done);
     const s = streaks(records, (r) => r.done);
-    return [[all.length, 'Played'], [all.filter((r) => r.medal === 'gold').length, 'Golds'], [s.current, 'Streak'], [s.max, 'Best streak']];
+    return [[all.length, 'Played'], [all.filter((r) => starsOf(r) === 3).length, 'Three stars'], [s.current, 'Streak'], [s.max, 'Best streak']];
   },
   stats(records, date) {
     const all = Object.values(records).filter((r) => r.done);
     const s = streaks(records, (r) => r.done);
     const today = date && records[date];
-    const n = (m) => all.filter((r) => r.medal === m).length;
+    const n = (k) => all.filter((r) => starsOf(r) === k).length;
     return h(
       'div',
       null,
-      statRow([[all.length, 'Played'], [n('gold'), 'Gold'], [n('silver'), 'Silver'], [n('bronze'), 'Bronze']]),
-      statRow([[s.current, 'Current streak'], [s.max, 'Max streak'], [all.length ? (all.reduce((t, r) => t + r.stars, 0) / all.length).toFixed(1) : '–', 'Average stars']]),
-      h('h3', { class: 'sub-head' }, 'Medals'),
-      distribution(['gold', 'silver', 'bronze', 'none'].map((m) => [MEDALS[m], n(m), today?.done && today.medal === m])),
+      statRow([[all.length, 'Played'], [n(3), 'Three stars'], [all.length ? (all.reduce((t, r) => t + starsOf(r), 0) / all.length).toFixed(1) : '–', 'Average stars']]),
+      statRow([[s.current, 'Current streak'], [s.max, 'Max streak']]),
+      h('h3', { class: 'sub-head' }, 'Stars'),
+      distribution([3, 2, 1, 0].map((k) => [starText(k), n(k), today?.done && starsOf(today) === k])),
     );
   },
   help() {
@@ -68,22 +64,23 @@ export default {
         h('li', null, 'Drag across the letters, or tap them one by one and press ', h('b', null, 'Enter'), '. You can type too.'),
         h('li', null, 'A word that fits goes into the grid, and its letters help you with the words that cross it. Words completed by crossing letters fill themselves in.'),
         h('li', null, h('b', null, 'Clue'), ' fills in a square, but costs 15 seconds.'),
-        h('li', null, 'Then one seven-letter conundrum, with 30 seconds on the clock.')),
-      h('p', null, h('b', null, 'Stars: '), 'grid finished with 2:00 left ★★★, 1:00 left ★★, in time ★. Conundrum with 20 seconds left ★★★, 10 seconds ★★, in time ★.'),
-      h('p', null, h('b', null, 'Medals: '), '5–6 stars gold, 3–4 silver, 1–2 bronze.'),
+      ),
+      h('p', null, h('b', null, 'Stars: '), 'finish the grid with 2:00 left for ★★★, 1:00 left for ★★, or in time for ★.'),
       h('p', null, 'The clock pauses if you leave the app.'),
     ];
   },
 
   mount(ctx) {
-    const p = ctx.data; // {l: wheel letters, W, H, g: [[word, r, c, 'a'|'d']], v: revealed cells, n: conundrum, s: its scramble, dict}
-    // Grids were refreshed with more familiar words: a game saved against an older grid keeps its
-    // medal if it was finished, and otherwise starts again on the new one.
+    const p = ctx.data; // {l: wheel letters, W, H, g: [[word, r, c, 'a'|'d']], v: revealed cells, dict}
+    // A game saved against an older grid keeps its stars if it was finished, and otherwise starts
+    // again on the new one.
     const sig = p.g.map((x) => x[0]).join(',');
-    const fresh = () => ({ v: 1, sig, stage: 'grid', found: [], clues: [], left: GRID_TIME, cn: {}, cnLeft: CN_TIME });
+    const fresh = () => ({ v: 2, sig, stage: 'grid', found: [], clues: [], left: GRID_TIME });
     const stale = !!ctx.rec && ctx.rec.sig !== sig;
     const legacy = stale && !!ctx.rec.done;
     const r = !ctx.rec ? fresh() : stale ? (legacy ? ctx.rec : fresh()) : ctx.rec;
+    // A game left between the old grid and conundrum stages is finished on its grid stars.
+    if (!r.done && (r.stage === 'break' || r.stage === 'cn')) queueMicrotask(() => finishGame());
     const entries = p.g.map(([w, row, col, d]) => ({ w, cells: [...w].map((_, i) => (row + (d === 'd' ? i : 0)) * p.W + col + (d === 'a' ? i : 0)) }));
     const letterAt = new Map();
     entries.forEach((e) => e.cells.forEach((cell, i) => letterAt.set(cell, e.w[i])));
@@ -135,20 +132,6 @@ export default {
     const controls = h('div', { class: 'cx-controls' }, wheelEl, h('div', { class: 'cx-buttons' }, delBtn, shuffleBtn, clueBtn, enterBtn));
     const gridStage = h('div', { class: 'cx-stage-grid' }, gridBox, wordEl, controls);
 
-    // ----- conundrum stage
-    const board = anagramBoard({
-      scramble: p.s,
-      answer: p.n,
-      st: r.cn,
-      onChange: () => { ctx.save(r); renderCnTools(); },
-      onWrong: () => toast('Not quite'),
-      onSolved: () => endConundrum(true),
-    });
-    const cnShuffle = h('button', { class: 'btn ghost sm', onclick: () => board.shuffle() }, 'Shuffle');
-    const cnClear = h('button', { class: 'btn ghost sm', onclick: () => board.clear() }, 'Clear');
-    const cnGiveUp = h('button', { class: 'btn ghost sm cn-reveal', onclick: giveUpCn }, 'Give up');
-    const cnStage = h('div', { class: 'cx-stage-cn' }, board.el, h('div', { class: 'cn-tools' }, cnShuffle, cnClear, cnGiveUp));
-
     // ----- helpers
     const known = (cell) => given.has(cell) || r.clues.includes(cell) || r.found.some((i) => entries[i].cells.includes(cell));
     const isFound = (cell) => r.found.some((i) => entries[i].cells.includes(cell));
@@ -169,15 +152,13 @@ export default {
       });
     }
     function renderBar() {
-      const grid = r.stage === 'grid';
-      const left = grid ? r.left : r.cnLeft;
-      const total = grid ? GRID_TIME : CN_TIME;
-      timeText.textContent = grid ? fmtClock(left) : `0:${String(Math.ceil(left)).padStart(2, '0')}`;
-      trackFill.style.transform = `scaleX(${Math.max(0, left / total)})`;
-      bar.classList.toggle('low', left <= (grid ? 30 : 10));
-      bar.hidden = r.stage === 'done' || r.stage === 'break';
-      stageLabel.textContent = grid ? `${r.found.length} of ${entries.length} words` : 'Final conundrum: 30 seconds';
-      const n = grid ? gridStars(Math.max(1, r.left)) : cnStars(Math.max(1, r.cnLeft));
+      const left = r.left;
+      timeText.textContent = fmtClock(left);
+      trackFill.style.transform = `scaleX(${Math.max(0, left / GRID_TIME)})`;
+      bar.classList.toggle('low', left <= 30);
+      bar.hidden = r.stage !== 'grid';
+      stageLabel.textContent = `${r.found.length} of ${entries.length} words`;
+      const n = gridStars(Math.max(1, r.left));
       starsEl.replaceChildren(...[0, 1, 2].map((i) => h('i', { class: i < n ? 'on' : '' }, '★')));
     }
     function renderSel() {
@@ -324,82 +305,31 @@ export default {
       stopClock();
       r.gridStars = complete ? gridStars(r.left) : 0;
       r.gridComplete = complete;
-      r.stage = 'break';
-      ctx.save(r);
-      renderGrid();
       if (complete && r.gridStars === 3) confetti(['#3D55B8', '#F3C14B', '#FFFFFF']);
-      setTimeout(() => ctx.alive() && show(), complete ? 500 : 900);
+      finishGame(complete ? 500 : 900);
     }
-
-    // ----- between the stages
-    function breakCard() {
-      const msg = r.gridComplete ? `Grid done with ${fmtClock(r.left)} to spare.` : 'Out of time on the grid; the answers are shown.';
-      return h('div', { class: 'cx-break' },
-        h('div', { class: 'cx-break-stars' }, starText(r.gridStars)),
-        h('p', { class: 'cx-break-msg' }, msg),
-        h('div', { class: 'cx-break-next' }, h('strong', null, 'Final conundrum'), h('span', null, 'Seven letters, thirty seconds. ★★★ if you solve it with 20 seconds left.')),
-        h('button', { class: 'btn primary big', onclick: startCn }, 'Start the clock'),
-        h('details', { class: 'cx-peek' }, h('summary', null, 'See the grid'), gridBox));
-    }
-    function startCn() {
-      r.stage = 'cn';
-      r.cnLeft = CN_TIME;
-      ctx.save(r);
-      show();
-    }
-    function giveUpCn() {
-      if (r.stage !== 'cn') return;
-      if (!confirmGiveUp) {
-        confirmGiveUp = setTimeout(() => { confirmGiveUp = 0; renderCnTools(); }, 3000);
-        return renderCnTools();
-      }
-      clearTimeout(confirmGiveUp);
-      confirmGiveUp = 0;
-      endConundrum(false);
-    }
-    function renderCnTools() {
-      const open = board.open;
-      cnShuffle.disabled = !open;
-      cnClear.disabled = !board.canClear;
-      cnGiveUp.disabled = !open;
-      cnGiveUp.textContent = confirmGiveUp ? 'Sure?' : 'Give up';
-      cnGiveUp.classList.toggle('armed', !!confirmGiveUp);
-    }
-    function endConundrum(solved) {
-      if (r.stage !== 'cn') return;
-      stopClock();
-      if (!solved) board.reveal();
-      r.cnStars = solved ? cnStars(r.cnLeft) : 0;
+    function finishGame(delay = 0) {
       r.stage = 'done';
-      r.stars = (r.gridStars || 0) + r.cnStars;
-      r.medal = medalOf(r.stars);
-      r.win = r.medal !== 'none';
-      if (solved) toast(r.cnStars === 3 ? 'Lightning!' : 'Got it!');
-      if (r.medal === 'gold') setTimeout(() => confetti(['#E6B422', '#F3D27A', '#3D55B8', '#FFFFFF']), 400);
+      r.stars = starsOf(r);
+      r.win = r.stars > 0;
+      renderGrid();
       ctx.finish(r, {
-        headline: r.medal === 'none' ? 'No medal this time' : `${MEDALS[r.medal]}!`,
-        sub: `Grid ${starText(r.gridStars)} · Conundrum ${starText(r.cnStars)}`,
+        headline: HEADLINES[r.stars],
+        sub: r.gridComplete ? `Grid done with ${fmtClock(r.left)} to spare · ${starText(r.stars)}` : 'Out of time on the grid. The answers are shown.',
         shareText: shareText(),
-        delay: 1200,
+        delay: delay + 700,
       });
-      setTimeout(() => ctx.alive() && show(), 900);
+      setTimeout(() => ctx.alive() && show(), delay);
     }
     function shareText() {
-      const icon = { gold: '🥇', silver: '🥈', bronze: '🥉', none: '🧩' }[r.medal];
-      return `Crossings No. ${puzzleNo(ctx.date)} ${icon} ${MEDALS[r.medal]}\nGrid ${starText(r.gridStars)} · Conundrum ${starText(r.cnStars)}`;
+      return `Crossings No. ${puzzleNo(ctx.date)} ${starText(starsOf(r))}\n${r.found.length} of ${entries.length} words${r.gridComplete ? ` · ${fmtClock(r.left)} to spare` : ''}`;
     }
     function doneView() {
-      if (legacy) {
-        return h('div', { class: 'cx-done' },
-          h('div', { class: `cx-medal ${r.medal}` }, h('span', null, MEDALS[r.medal])),
-          h('div', { class: 'cx-done-stars' }, h('span', null, 'Grid ', h('b', null, starText(r.gridStars || 0))), h('span', null, 'Conundrum ', h('b', null, starText(r.cnStars || 0)))),
-          h('p', { class: 'fine' }, 'You played an earlier version of this grid. It has since been redesigned with more words to find.'));
-      }
+      const n = starsOf(r);
       return h('div', { class: 'cx-done' },
-        h('div', { class: `cx-medal ${r.medal}` }, h('span', null, MEDALS[r.medal])),
-        h('div', { class: 'cx-done-stars' }, h('span', null, 'Grid ', h('b', null, starText(r.gridStars || 0))), h('span', null, 'Conundrum ', h('b', null, starText(r.cnStars || 0)))),
-        gridBox,
-        h('div', { class: 'cx-done-cn' }, h('small', null, 'Final conundrum'), board.el));
+        h('div', { class: 'cx-result', 'aria-label': `${n} of 3 stars` }, [0, 1, 2].map((i) => h('i', { class: i < n ? 'on' : '', style: { '--d': `${i * 120}ms` } }, '★'))),
+        h('p', { class: 'cx-result-msg' }, HEADLINES[n]),
+        legacy ? h('p', { class: 'fine' }, 'You played an earlier version of this grid. It has since been redesigned with more words to find.') : gridBox);
     }
 
     // ----- clocks: run only while the app is in view
@@ -408,17 +338,11 @@ export default {
       if (r.stage === 'grid') {
         r.left = Math.max(0, r.left - 1);
         if (r.left <= 0) endGrid(false);
-      } else if (r.stage === 'cn') {
-        r.cnLeft = Math.max(0, r.cnLeft - 1);
-        if (r.cnLeft <= 0) {
-          toast('Time’s up!');
-          endConundrum(false);
-        }
       }
       renderBar();
       ctx.save(r);
     }
-    const startClock = () => { if (!timer && (r.stage === 'grid' || r.stage === 'cn') && !document.hidden) timer = setInterval(tick, 1000); };
+    const startClock = () => { if (!timer && r.stage === 'grid' && !document.hidden) timer = setInterval(tick, 1000); };
     const stopClock = () => { clearInterval(timer); timer = null; };
     const vis = () => (document.hidden ? stopClock() : startClock());
     document.addEventListener('visibilitychange', vis);
@@ -441,13 +365,10 @@ export default {
         body.replaceChildren(gridStage);
         if (gridBox.parentNode !== gridStage) gridStage.prepend(gridBox);
         gridStage.classList.remove('static');
-      } else if (r.stage === 'break') body.replaceChildren(breakCard());
-      else if (r.stage === 'cn') body.replaceChildren(cnStage);
-      else body.replaceChildren(doneView());
+      } else body.replaceChildren(doneView());
       renderGrid();
       renderSel();
       renderBar();
-      renderCnTools();
       requestAnimationFrame(fit);
       fit();
       if (r.stage !== 'grid') fadeIn(body.firstChild, { dy: 14, duration: 360 });
@@ -455,11 +376,6 @@ export default {
     }
 
     const off = onPhysicalKeys((k) => {
-      if (r.stage === 'cn') {
-        if (k === 'back') return board.back();
-        if (/^[a-z]$/.test(k)) return board.type(k);
-        return false;
-      }
       if (r.stage !== 'grid') return false;
       if (k === 'enter') return submit();
       if (k === 'back') {

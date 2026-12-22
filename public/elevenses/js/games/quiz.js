@@ -1,9 +1,13 @@
-// Pub Quiz: three quizzes of ten a day. Each quiz has one question from every round,
+// Pub Quiz: two quizzes of ten a day (three before 22 Dec 2026). Each quiz has one question from every round,
 // four medium to start and six hard to finish.
 import { h, dayData, fetchJSON, hash, seeded, toast, clearToasts, statRow, distribution, streaks, puzzleNo, confetti, ICON, fadeIn } from '../core.js';
 
 const VERSION = 2; // v1 was a single 20-question quiz
-const QUIZZES = 3;
+// Days before TWO_FROM had three quizzes, and a record keeps the number it was started with.
+// The data still holds three a day; from TWO_FROM only the first two are played.
+const TWO_FROM = '2026-12-22';
+const quizzesFor = (date) => (date < TWO_FROM ? 3 : 2);
+const countOf = (r) => r?.q?.length || 2;
 const PER = 10;
 // Titles for a quiz of ten, lowest first: [minimum score, title].
 const RANKS = [
@@ -18,7 +22,7 @@ const RANKS = [
 const rankOf = (score) => RANKS.filter(([min]) => score >= min).at(-1)[1];
 const dayTotal = (r) => r.q.reduce((n, x) => n + (x.score || 0), 0);
 /** A finished day's share of questions right, either version (v1 days were out of 20). */
-const pctOf = (r) => (r.v === VERSION ? dayTotal(r) / (QUIZZES * PER) : (r.score || 0) / 20);
+const pctOf = (r) => (r.v === VERSION ? dayTotal(r) / (countOf(r) * PER) : (r.score || 0) / 20);
 const BANDS = [[0, '0–29%'], [0.3, '30–49%'], [0.5, '50–69%'], [0.7, '70–89%'], [0.9, '90%+']];
 const bandOf = (p) => BANDS.filter(([min]) => p >= min - 1e-9).length - 1;
 
@@ -36,8 +40,8 @@ export default {
   id: 'quiz',
   name: 'Pub Quiz',
   short: 'Quiz',
-  blurb: 'Three quizzes of ten, every round covered.',
-  tagline: 'Three quizzes of ten a day, medium to hard. No phones under the table.',
+  blurb: 'Two quizzes of ten, every round covered.',
+  tagline: 'Two quizzes of ten a day, medium to hard. No phones under the table.',
   color: 'var(--quiz)',
   tint: 'var(--quiz-tint)',
   perfectLabel: '90% or more',
@@ -62,11 +66,11 @@ export default {
   },
 
   summary(r) {
-    if (!r) return 'Three quizzes of ten, ready when you are';
-    if (r.v !== VERSION) return r.done ? `${r.score}/20 · the old 20-question quiz` : 'Three quizzes of ten, ready when you are';
-    if (r.done) return `${dayTotal(r)}/30 · ${rankOf(Math.round(dayTotal(r) / QUIZZES))}`;
+    if (!r) return 'Two quizzes of ten, ready when you are';
+    if (r.v !== VERSION) return r.done ? `${r.score}/20 · the old 20-question quiz` : 'Two quizzes of ten, ready when you are';
+    if (r.done) return `${dayTotal(r)}/${countOf(r) * PER} · ${rankOf(Math.round(dayTotal(r) / countOf(r)))}`;
     const done = r.q.filter((x) => x.done).length;
-    return done ? `${done} of 3 quizzes · ${dayTotal(r)} so far` : `Quiz 1 under way`;
+    return done ? `${done} of ${countOf(r)} quizzes · ${dayTotal(r)} so far` : `Quiz 1 under way`;
   },
   statsSummary(records) {
     const all = Object.values(records).filter((r) => r.done);
@@ -86,27 +90,28 @@ export default {
       statRow([[s.current, 'Current streak'], [s.max, 'Max streak']]),
       h('h3', { class: 'sub-head' }, 'Your days'),
       distribution(BANDS.map(([, label], i) => [label, all.filter((r) => bandOf(pctOf(r)) === i).length, today?.done && bandOf(pctOf(today)) === i])),
-      h('p', { class: 'fine' }, 'Your streak counts the days you finish all three quizzes on the day.'),
+      h('p', { class: 'fine' }, 'Your streak counts the days you finish both quizzes on the day.'),
     );
   },
   help() {
     return [
-      h('p', null, 'Three quizzes of ten every day. Each quiz has one question from every round: general knowledge, history, geography, science, music, TV and film, sport, books, food and drink, and Britain. Each starts with four medium questions and finishes with six hard ones.'),
+      h('p', null, 'Two quizzes of ten every day. Each quiz has one question from every round: general knowledge, history, geography, science, music, TV and film, sport, books, food and drink, and Britain. Each starts with four medium questions and finishes with six hard ones.'),
       h('ul', null,
         h('li', null, 'Tap the answer you think is right. You can’t change it once it’s in.'),
         h('li', null, 'You have one ', h('b', null, '50:50'), ' per quiz, which removes two wrong answers.'),
-        h('li', null, 'Play the three in one go or come back later.')),
+        h('li', null, 'Play both in one go or come back later.')),
       h('p', null, h('b', null, 'Each quiz: '), RANKS.map(([min, name], i) => `${name} ${min}${i < RANKS.length - 1 && RANKS[i + 1][0] - 1 > min ? `–${RANKS[i + 1][0] - 1}` : ''}`).join(' · '), '.'),
     ];
   },
 
   mount(ctx) {
-    const all = ctx.data.quizzes;
+    const count = ctx.rec?.v === VERSION && ctx.rec.q?.length ? ctx.rec.q.length : quizzesFor(ctx.date);
+    const all = ctx.data.quizzes.slice(0, count);
     // Days finished in the old 20-question format keep their score; anything else starts afresh.
     const legacy = ctx.rec && ctx.rec.v !== VERSION;
     const r = legacy && ctx.rec.done ? ctx.rec : !legacy && ctx.rec ? ctx.rec : { v: VERSION, q: all.map(() => ({ answers: Array(PER).fill(null), fifty: null })) };
     let n = r.v === VERSION ? Math.max(0, r.q.findIndex((x) => !x.done)) : 0; // which quiz
-    if (r.v === VERSION && r.done) n = QUIZZES - 1;
+    if (r.v === VERSION && r.done) n = count - 1;
     let cur = 0; // which question
     let revealed = false;
 
@@ -170,7 +175,7 @@ export default {
       fiftyBtn.disabled = revealed || q.fifty != null;
       fiftyBtn.textContent = q.fifty != null ? '50:50 used' : '50:50';
       nextBtn.hidden = !revealed;
-      nextBtn.textContent = cur === PER - 1 ? (n === QUIZZES - 1 ? 'See your day' : 'See your score') : 'Next question';
+      nextBtn.textContent = cur === PER - 1 ? (n === count - 1 ? 'See your day' : 'See your score') : 'Next question';
       renderProgress();
       renderTabs();
     }
@@ -221,14 +226,14 @@ export default {
     }
     function shareText() {
       const rows = all.map((list, k) => list.map((item, i) => (r.q[k].answers[i] === item.answer ? '🟩' : '🟥')).join('')).join('\n');
-      return `Pub Quiz No. ${puzzleNo(ctx.date)}: ${dayTotal(r)}/30\n${rows}`;
+      return `Pub Quiz No. ${puzzleNo(ctx.date)}: ${dayTotal(r)}/${count * PER}\n${rows}`;
     }
     function finishDay() {
       r.score = dayTotal(r);
       r.win = true;
       if (r.score >= 27) confetti();
       ctx.finish(r, {
-        headline: rankOf(Math.round(r.score / QUIZZES)),
+        headline: rankOf(Math.round(r.score / count)),
         sub: `${r.score} out of 30 today: ${r.q.map((x) => x.score).join(', ')}.`,
         shareText: shareText(),
         delay: 700,
@@ -262,7 +267,7 @@ export default {
         tabs.hidden = progress.hidden = true;
         summaryEl.hidden = false;
         return summaryEl.replaceChildren(
-          h('div', { class: 'qz-final' }, h('div', { class: 'qz-big' }, r.score, h('small', null, '/20')), h('p', { class: 'fine' }, 'You played this day as a single 20-question quiz. Pub Quiz is now three quizzes of ten.')),
+          h('div', { class: 'qz-final' }, h('div', { class: 'qz-big' }, r.score, h('small', null, '/20')), h('p', { class: 'fine' }, 'You played this day as a single 20-question quiz. Pub Quiz is now two quizzes of ten.')),
         );
       }
       const q = quiz();

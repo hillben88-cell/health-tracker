@@ -82,7 +82,7 @@ const POSTS = [
     <p class="kicker amber-t">Pub Quiz · The answer</p>
     <h1 class="light">B. Cornwall</h1>
     ${opts(['Kent', 'Cornwall', 'Norfolk', 'Cumbria'], 1)}
-    <p class="note light">Its only neighbour is Devon, with the River Tamar marking most of the border. Three quizzes of ten every&nbsp;day.</p>${foot(true)}`],
+    <p class="note light">Its only neighbour is Devon, with the River Tamar marking most of the border. Two quizzes of ten everyThree quizzes of ten every&nbsp;day.nbsp;day.</p>${foot(true)}`],
 
   // 13: Inkling, BLUFF
   ['13-inkling-bluff', 'var(--inkling-tint)', `
@@ -159,7 +159,7 @@ const POSTS = [
     <p class="kicker amber-t">Pub Quiz · The answer</p>
     <h1 class="light">B. The unicorn</h1>
     ${opts(['The stag', 'The unicorn', 'The golden eagle', 'The red squirrel'], 1)}
-    <p class="note light">It has been a symbol of Scotland since the 1300s, and it still holds up one side of the royal coat of arms. Three quizzes of ten every&nbsp;day.</p>${foot(true)}`],
+    <p class="note light">It has been a symbol of Scotland since the 1300s, and it still holds up one side of the royal coat of arms. Two quizzes of ten everyThree quizzes of ten every&nbsp;day.nbsp;day.</p>${foot(true)}`],
 
   // 19: Christmas Inkling, ELVES
   ['19-christmas-inkling-elves', XGREEN, `${xmas('#3f9a62', '#2b7a4b')}

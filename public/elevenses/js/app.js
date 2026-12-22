@@ -132,6 +132,33 @@ function greeting() {
 const rec = (g, d) => store.get(g.id, d);
 
 /* ---------------- Home ---------------- */
+// The most-played games carry a strip of the past week's puzzles under their card, to swipe through.
+const WEEK_GAMES = new Set(['spokes', 'inkling', 'rebus', 'mini']);
+const WEEKDAY = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+function weekStrip(g, d) {
+  const days = [1, 2, 3, 4, 5, 6, 7].map((n) => addDays(d, -n)).filter(isPlayable);
+  if (!days.length) return null;
+  return h(
+    'div',
+    { class: 'week' },
+    h('div', { class: 'week-head' }, h('span', null, 'The past week'), h('a', { href: hashFor(`archive/${g.id}`) }, 'Archive')),
+    h(
+      'div',
+      { class: 'week-row', role: 'list' },
+      days.map((day) => {
+        const r = rec(g, day);
+        const state = r?.done ? 'done' : r ? 'started' : '';
+        return h(
+          'a',
+          { class: `wk ${state}`, role: 'listitem', href: hashFor(`play/${g.id}/${day}`), 'aria-label': `${g.name}, ${longDate(day)}${r?.done ? ', finished' : r ? ', in progress' : ''}` },
+          h('span', { class: 'wk-day' }, day === addDays(d, -1) ? 'Yest.' : WEEKDAY(day)),
+          h('span', { class: 'wk-num' }, String(+day.slice(8))),
+          h('span', { class: 'wk-state', html: r?.done ? ICON.check : '' }, r?.done ? null : r ? 'Resume' : 'Play'),
+        );
+      }),
+    ),
+  );
+}
 function homeScreen() {
   const d = today();
   const done = GAMES.filter((g) => rec(g, d)?.done || (g.id === 'spokes' && rec(g, d)?.found?.length)).length;
@@ -139,13 +166,14 @@ function homeScreen() {
     const r = rec(g, d);
     const status = g.summary(r, d);
     const finished = r?.done;
-    return h(
+    const card = h(
       'a',
       { class: `card game-${g.id}`, href: hashFor(`play/${g.id}/${d}`), style: { '--accent': g.color, '--tint': g.tint } },
       h('div', { class: 'card-icon', html: GAME_ICONS[g.id] }),
       h('div', { class: 'card-body' }, h('div', { class: 'card-name' }, g.name), h('div', { class: 'card-blurb' }, g.blurb), h('div', { class: `card-status ${finished ? 'done' : ''}` }, finished ? h('span', { class: 'tick', html: ICON.check }) : null, status)),
       h('div', { class: `card-cta ${finished ? 'ghost' : ''}` }, finished ? 'View' : r ? 'Resume' : 'Play'),
     );
+    return WEEK_GAMES.has(g.id) ? h('div', { class: 'card-group', style: { '--accent': g.color, '--tint': g.tint } }, card, weekStrip(g, d)) : card;
   });
   app.replaceChildren(
     h(
@@ -168,7 +196,7 @@ function homeScreen() {
       installTip(),
       picksSection(d),
       h('section', { class: 'cards' }, cards),
-      h('p', { class: 'home-foot' }, 'New puzzles every day at midnight. Puzzle No. ', puzzleNo(d), '.'),
+      h('footer', { class: 'home-foot' }, brandLock(), h('p', null, 'New puzzles every day at midnight. Puzzle No. ', puzzleNo(d), '.')),
     ),
     tabBar('home'),
   );
@@ -754,6 +782,10 @@ function installTip() {
   return tip;
 }
 
+/* ---------------- Brand ---------------- */
+// The teacup mark and wordmark, used small on the game screens so the brand travels with every puzzle.
+const brandLock = (cls = '') => h('span', { class: `brand-lock ${cls}` }, h('span', { class: 'logo', html: LOGO }), h('span', null, 'Elevenses'));
+
 /* ---------------- Play ---------------- */
 function splash(g, date, onPlay) {
   const r = rec(g, date);
@@ -764,6 +796,7 @@ function splash(g, date, onPlay) {
     h(
       'div',
       { class: 'splash-inner' },
+      brandLock('splash-brand'),
       h('div', { class: 'splash-icon', html: GAME_ICONS[g.id] }),
       h('h1', { class: 'splash-name' }, g.name),
       h('p', { class: 'splash-blurb' }, g.tagline || g.blurb),
@@ -804,12 +837,13 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
     ),
     isToday ? h('p', { class: 'result-next' }, 'New ', g.name, ' in ', countdownEl()) : null,
     playNextTile(g, date, () => (leaving = true)),
+    h('div', { class: 'result-brand' }, brandLock(), h('em', null, 'Eleven daily British puzzles')),
   );
   modal(body, { cls: 'result-sheet', onClose: () => !leaving && setTimeout(sharePrompt, 450) });
 }
 
 function playScreen(g, date, pending) {
-  const body = h('main', { class: 'game-body' }, h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Brewing your puzzle…'));
+  const body = h('main', { class: 'game-body' }, h('div', { class: 'loading' }, h('span', { class: 'loading-cup', html: LOGO }), 'Brewing your puzzle…'));
   const title = h('div', { class: 'gh-title' }, h('strong', null, g.name), h('span', null, date === today() ? shortDate(date) : `${shortDate(date)} · No. ${puzzleNo(date)}`));
   const extraSlot = h('div', { class: 'gh-extra' });
   const header = h(
@@ -1004,7 +1038,7 @@ function archiveScreen(gameId, month) {
     h(
       'div',
       { class: 'screen archive', style: { '--accent': g.color, '--tint': g.tint } },
-      h('header', { class: 'page-head' }, h('h1', null, 'Archive'), h('p', null, 'Every puzzle since 1 September 2026.')),
+      h('header', { class: 'page-head' }, h('h1', null, h('span', { class: 'logo', html: LOGO }), 'Archive'), h('p', null, 'Every puzzle since 1 September 2026.')),
       chips,
       h('div', { class: 'cal-card' }, h('div', { class: 'cal-nav' }, prev, title, next), cal, h('div', { class: 'cal-legend' }, h('span', null, h('i', { class: 'lg won' }), 'Solved'), h('span', null, h('i', { class: 'lg started' }), 'In progress'), h('span', null, h('i', { class: 'lg lost' }), 'Not solved'), g.perfect ? h('span', null, '★ ', g.perfectLabel) : null)),
       h('p', { class: 'archive-sum' }, `You’ve finished ${total} of ${avail} ${g.name} puzzles.`),
@@ -1020,7 +1054,7 @@ function statsScreen() {
     h(
       'div',
       { class: 'screen stats-screen' },
-      h('header', { class: 'page-head' }, h('h1', null, 'Stats'), h('p', null, 'Finish any puzzle to keep your daily streak going.')),
+      h('header', { class: 'page-head' }, h('h1', null, h('span', { class: 'logo', html: LOGO }), 'Stats'), h('p', null, 'Finish any puzzle to keep your daily streak going.')),
       achievementsSection(),
       h('h2', { class: 'ach-h' }, 'Games'),
       h('p', { class: 'ach-sub' }, 'Each game’s streak counts its puzzles finished on their own day.'),

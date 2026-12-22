@@ -1,17 +1,20 @@
-// Crossings: a criss-cross grid of 10–13 closely interlocked words, all spelled from one wheel of
-// eight letters, then a final seven-letter conundrum. Some grid letters start revealed: exactly
+// Crossings: a criss-cross grid of 13–16 closely interlocked words, all spelled from one wheel of
+// eight letters. (Until 22 Dec 2026 it was 10–13 words and a final conundrum; those days are kept as
+// published.) Some grid letters start revealed: exactly
 // enough (plus a little help) that every entry has only ONE word in the dictionary that fits it;
 // the rest appear as crossing words are solved.
-import { lexicon, blocklist, rng, hash, shuffle } from './lib/util.mjs';
-import { conundrumWords, scramble, genConundrum } from './gen-conundrum.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { lexicon, blocklist, rng, hash, shuffle, OUT, dateOf } from './lib/util.mjs';
 
 const MAX_W = 10; // the grid must fit a phone above the wheel: at most 10 columns and 9 rows
 const MAX_H = 9;
-const MIN_WORDS = 10; // 10–13 words, closely interlocked
-const MAX_WORDS = 13;
+const MIN_WORDS = 13; // 13–16 words, closely interlocked
+const MAX_WORDS = 16;
+const KEEP_TO = '2026-12-22'; // days up to here stay exactly as published (the old 10–13 word grids)
 const MAX_THREES = 1; // short words need the most letters shown to be unique, so keep them few
-const MAX_FOURS = 4;
-const ATTEMPTS = 30; // layouts tried per letter set; the most interlocked one wins
+const MAX_FOURS = 5;
+const ATTEMPTS = 40; // layouts tried per letter set; the most interlocked one wins
 const HELP = 0.14; // reveal at least this share of the grid's squares (crossings reveal the rest)
 
 const A = 97;
@@ -164,18 +167,33 @@ function reveal(words, W, cand, rand) {
   return [...shown].sort((a, b) => a - b);
 }
 
+/** Already-published days up to KEEP_TO, read back from data/crossings, by day index. */
+function keptDays() {
+  const dir = path.join(OUT, 'crossings');
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const f of fs.readdirSync(dir).filter((x) => /^\d{4}\.json$/.test(x))) {
+    const { first, days } = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    days.forEach((d, i) => {
+      const date = new Date(Date.parse(first) + i * 864e5).toISOString().slice(0, 10);
+      if (date <= KEEP_TO) out.push([date, d]);
+    });
+  }
+  return new Map(out);
+}
+
 export function genCrossings(N) {
+  const kept = keptDays();
   const { answers, check } = vocab();
   const bases = answers.filter((a) => a.w.length === 8 && a.zipf >= 3.0 && a.level <= 35);
-  // The commoner half (30 seconds is short), without the words kept out of the grid as too grim for a relaxed game.
-  const cnPool = conundrumWords(7).slice(0, 1800).map((x) => x.w).filter((w) => !AVOID.has(w));
-  const dailyCn = genConundrum(N).days; // never repeat the day's Conundrum words
   const days = [];
   let order = [];
   let cycle = 0;
-  let cnQueue = [];
-  let cnCycle = 0;
   for (let day = 0; day < N; day++) {
+    if (kept.has(dateOf(day))) {
+      days.push(kept.get(dateOf(day)));
+      continue;
+    }
     const rand = rng(hash('crossings-day') + day * 104729);
     let puzzle = null;
     for (let tries = 0; tries < 400 && !puzzle; tries++) {
@@ -208,15 +226,6 @@ export function genCrossings(N) {
       if (pick) puzzle = { l: shuffle([...base.w], rand).join(''), W: pick.W, H: pick.H, g: pick.placed.map((x) => [x.w, x.r, x.c, x.d]), v: pick.shown };
     }
     if (!puzzle) throw new Error(`Crossings: no grid for day ${day}`);
-    // The final conundrum.
-    let n;
-    for (let guard = 0; guard < 50; guard++) {
-      if (!cnQueue.length) cnQueue = shuffle(cnPool, rng(hash('crossings-cn') + cnCycle++));
-      n = cnQueue.pop();
-      if (!dailyCn[day].w.includes(n) && !puzzle.g.some(([w]) => w === n)) break;
-    }
-    puzzle.n = n;
-    puzzle.s = scramble(n, rand, new Set(cnPool));
     days.push(puzzle);
   }
   return days;
@@ -228,7 +237,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const grid = Array.from({ length: p.H }, () => Array(p.W).fill(' '));
     for (const [w, r, c, d] of p.g) for (let i = 0; i < w.length; i++) grid[r + (d === 'd' ? i : 0)][c + (d === 'a' ? i : 0)] = w[i];
     const shown = new Set(p.v);
-    console.log(`letters ${p.l.toUpperCase()}  ${p.W}x${p.H}  ${p.g.length} words: ${p.g.map((x) => x[0]).join(' ')}  | conundrum ${p.s} → ${p.n}`);
+    console.log(`letters ${p.l.toUpperCase()}  ${p.W}x${p.H}  ${p.g.length} words: ${p.g.map((x) => x[0]).join(' ')}  `);
     console.log(grid.map((row, r) => row.map((ch, c) => (ch === ' ' ? ' .' : shown.has(r * p.W + c) ? ' ' + ch.toUpperCase() : ' ' + ch)).join('')).join('\n'));
   }
 }
