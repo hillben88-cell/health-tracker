@@ -264,6 +264,22 @@ export default {
       hintBtn.append(plus);
       setTimeout(() => plus.remove(), 900);
     }
+    // Every letter of a bonus word, the last one included, glows gold in turn along the trail.
+    // Done with the Web Animations API rather than a CSS class, so it restarts reliably on iPhone.
+    function flashBonus(list) {
+      list.forEach((i, k) => {
+        const sp = cells[i].firstChild;
+        if (!sp.animate) return;
+        sp.animate(
+          [
+            { background: '#e3b23c', color: '#1c1f2a', transform: 'scale(1.12)', offset: 0.15 },
+            { background: '#e3b23c', color: '#1c1f2a', transform: 'none', offset: 0.7 },
+            { background: 'transparent', color: 'inherit', transform: 'none' },
+          ],
+          { duration: 900, delay: reduceMotion() ? 0 : k * 40, easing: 'ease-out' },
+        );
+      });
+    }
     function flash(cls) {
       const els = path.map((i) => cells[i]);
       els.forEach((el) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); });
@@ -310,7 +326,7 @@ export default {
           r.bonus.push(word);
           const ready = r.bonus.length % PER_HINT === 0;
           const left = PER_HINT - (r.bonus.length % PER_HINT);
-          flash('bonus');
+          flashBonus(path.slice());
           toast(ready ? '💡 Hint earned! Tap Hint to use it' : `Bonus word! ${left} more for a hint`, ready ? { tone: 'hint', ms: 2400 } : undefined);
           ctx.save(r);
           path = [];

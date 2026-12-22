@@ -836,7 +836,7 @@ input[role='switch']:checked::after { transform: translateX(20px); }
 .rb-current.empty { opacity: 0; }
 .rb-grid {
   /* As big as the screen allows: full width on phones, while keeping the Hint button in view. */
-  --size: min(66px, calc((100vw - 38px) / 6), calc((100dvh - 262px) / 7));
+  --size: min(64px, calc((100vw - 44px) / 6), calc((100dvh - 284px) / 7));
   position: relative; display: grid; grid-template-columns: repeat(6, var(--size)); grid-auto-rows: var(--size); gap: 2px;
   touch-action: none; -webkit-user-select: none; user-select: none;
 }
@@ -852,8 +852,6 @@ input[role='switch']:checked::after { transform: translateX(20px); }
 .rb-cell.found span { background: var(--ramble-found); color: var(--ramble-found-ink); font-weight: 900; }
 .rb-cell.sel span { background: var(--ramble); color: #fff; font-weight: 900; transform: scale(1.14); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ramble) 30%, transparent); transition: transform 0.07s ease-out, background 0.05s, color 0.05s; }
 /* A bonus word (not a theme word) flashes gold, and the Hint button counts it. */
-.rb-cell.bonus span { animation: rbbonus 0.7s ease; }
-@keyframes rbbonus { 30% { background: #e3b23c; color: #1c1f2a; transform: scale(1.12); } }
 .rb-hint { position: relative; overflow: visible; }
 .rb-pips { display: inline-flex; gap: 4px; margin-left: 2px; }
 .rb-pips i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); transition: background 0.3s; }
@@ -1352,7 +1350,7 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 .rb-boxes.solved.hinted .rb-box { background: var(--ink-present); border-color: var(--ink-present); }
 .rb-boxes.revealed .rb-box { background: var(--ink-absent); border-color: var(--ink-absent); color: #fff; }
 .rb-boxes.shake { animation: shake 0.45s; }
-.rb-tools { display: flex; justify-content: center; gap: 10px; }
+.rb-tools { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
 .rb-pill {
   height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
   font-weight: 600; font-size: 14.5px; display: inline-flex; align-items: center; gap: 6px;
