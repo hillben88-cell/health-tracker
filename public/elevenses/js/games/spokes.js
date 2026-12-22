@@ -132,7 +132,7 @@ export default {
       const path = S('path', { d: `M ${pt(R0, a0)} L ${pt(R1, a0)} A ${R1} ${R1} 0 0 1 ${pt(R1, a1)} L ${pt(R0, a1)} A ${R0} ${R0} 0 0 0 ${pt(R0, a0)} Z`, class: 'sp-seg' });
       const am = a0 + Math.PI / 6;
       const text = S('text', { x: (73 * Math.cos(am)).toFixed(2), y: (73 * Math.sin(am)).toFixed(2), class: 'sp-letter', 'dominant-baseline': 'central', 'text-anchor': 'middle' });
-      const g = S('g', { class: 'sp-g', 'data-i': k, role: 'button' }, path, text);
+      const g = S('g', { class: 'sp-g', 'data-i': k, role: 'button', style: `--px:${(6 * Math.cos(am)).toFixed(2)}px;--py:${(6 * Math.sin(am)).toFixed(2)}px` }, path, text);
       segs.push({ g, text });
       wheel.append(g);
     }
@@ -142,9 +142,17 @@ export default {
       const g = e.target.closest('.sp-g');
       if (!g) return;
       e.preventDefault();
-      g.classList.remove('tap');
-      void g.getBoundingClientRect();
-      g.classList.add('tap');
+      // Held down until the finger lifts, but for at least 90 ms so a quick tap still shows the pop.
+      g.classList.add('down');
+      const t0 = performance.now();
+      const up = () => {
+        removeEventListener('pointerup', up);
+        removeEventListener('pointercancel', up);
+        setTimeout(() => g.classList.remove('down'), Math.max(0, 90 - (performance.now() - t0)));
+      };
+      addEventListener('pointerup', up);
+      addEventListener('pointercancel', up);
+      try { navigator.vibrate?.(8); } catch { /* Android only; iPhones ignore it */ }
       add(g.dataset.i === 'hub' ? p.c : outer[+g.dataset.i]);
     });
 
