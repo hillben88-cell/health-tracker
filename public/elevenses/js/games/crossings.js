@@ -1,4 +1,4 @@
-// Crossings — fill a criss-cross grid with words spelled from one wheel of eight letters,
+// Crossings — fill a criss-cross grid with words spelled from one set of eight letters,
 // against a five-minute clock, for up to three stars. (Days played before 22 Dec 2026 also had a
 // seven-letter conundrum and a medal; those records still show their grid stars.)
 import {
@@ -18,8 +18,8 @@ export default {
   id: 'crossings',
   name: 'Crossings',
   short: 'Crossings',
-  blurb: 'Fill the word grid from one wheel of letters.',
-  tagline: 'Every word comes from one wheel of letters. Fill the grid in five minutes for three stars.',
+  blurb: 'Fill the word grid from one set of eight letters.',
+  tagline: 'Every word comes from one set of eight letters. Fill the grid in five minutes for three stars.',
   color: 'var(--crossings)',
   tint: 'var(--crossings-tint)',
   perfectLabel: 'Three stars',
@@ -34,7 +34,7 @@ export default {
   },
 
   summary(r, date) {
-    if (!r) return 'One wheel of letters, one word grid';
+    if (!r) return 'Eight letters, one word grid';
     if (r.done) return `${starText(starsOf(r))} · ${starsOf(r)} of 3 stars`;
     return `${r.found?.length || 0} words found`;
   },
@@ -59,9 +59,9 @@ export default {
   },
   help() {
     return [
-      h('p', null, 'Every word in the grid is spelled from the letters on the wheel, using each letter once at most. Some squares start filled in, so each word has only one answer.'),
+      h('p', null, 'Every word in the grid is spelled from the eight letters, using each letter once at most. Some squares start filled in, so each word has only one answer.'),
       h('ul', null,
-        h('li', null, 'Drag across the letters, or tap them one by one and press ', h('b', null, 'Enter'), '. You can type too.'),
+        h('li', null, 'Tap the letters one by one and press ', h('b', null, 'Enter'), '. You can type too.'),
         h('li', null, 'A word that fits goes into the grid, and its letters help you with the words that cross it. Words completed by crossing letters fill themselves in.'),
         h('li', null, h('b', null, 'Clue'), ' fills in a square, but costs 15 seconds.'),
       ),
@@ -113,24 +113,18 @@ export default {
     }
     const gridBox = h('div', { class: 'cx-gridbox' }, gridEl);
     const wordEl = h('div', { class: 'cx-word', 'aria-live': 'polite' });
-    const lines = svgEl('svg', { class: 'cx-lines', viewBox: '0 0 200 200' });
-    const lineEl = svgEl('polyline', { class: 'cx-line' });
-    lines.append(lineEl);
-    const keys = wheel.map((ch, k) => {
-      const a = (-90 + (k * 360) / wheel.length) * (Math.PI / 180);
-      return h('button', { class: 'cx-key', 'data-k': k, style: { left: `${50 + 37 * Math.cos(a)}%`, top: `${50 + 37 * Math.sin(a)}%` }, 'aria-label': ch.toUpperCase() }, ch.toUpperCase());
-    });
-    const wheelEl = h('div', { class: 'cx-wheel' }, lines, ...keys);
-    // One slim row of controls under the wheel, in the style of the best daily word games:
-    // text buttons at the ends, small icon buttons in the middle.
-    const pill = (cls, label, onclick) => h('button', { class: `cx-pill ${cls}`, onclick }, label);
-    const iconBtnSm = (label, html, onclick) => h('button', { class: 'cx-icon', 'aria-label': label, title: label, html, onclick });
-    const delBtn = pill('', 'Delete', () => { sel.pop(); renderSel(); });
-    const shuffleBtn = iconBtnSm('Shuffle the letters', ICON.shuffle, shuffleWheel);
-    const clueBtn = iconBtnSm('Clue: fill in a square (costs 15 seconds)', ICON.bulb, clue);
-    const enterBtn = pill('cx-enter', 'Enter', () => submit());
-    const controls = h('div', { class: 'cx-controls' }, wheelEl, h('div', { class: 'cx-buttons' }, delBtn, shuffleBtn, clueBtn, enterBtn));
-    const gridStage = h('div', { class: 'cx-stage-grid' }, gridBox, wordEl, controls);
+    // A low keypad of two rows of four letters, so the grid gets the height. Delete and Enter sit
+    // small either side of the word being built; shuffle and clue are quiet links underneath.
+    const keys = wheel.map((ch, k) => h('button', { class: 'cx-key', 'data-k': k, 'aria-label': ch.toUpperCase() }, ch.toUpperCase()));
+    const wheelEl = h('div', { class: 'cx-pad' }, ...keys);
+    const delBtn = h('button', { class: 'cx-icon', 'aria-label': 'Delete', title: 'Delete', html: ICON.backspace, onclick: () => { sel.pop(); renderSel(); } });
+    const enterBtn = h('button', { class: 'cx-pill cx-enter', onclick: () => submit() }, 'Enter');
+    const link = (label, html, onclick) => h('button', { class: 'cx-link', onclick, html: `${html}<span>${label}</span>` });
+    const shuffleBtn = link('Shuffle', ICON.shuffle, shuffleWheel);
+    const clueBtn = link('Clue (+15s)', ICON.bulb, clue);
+    const wordRow = h('div', { class: 'cx-wordrow' }, delBtn, wordEl, enterBtn);
+    const controls = h('div', { class: 'cx-controls' }, wordRow, wheelEl, h('div', { class: 'cx-links' }, shuffleBtn, clueBtn));
+    const gridStage = h('div', { class: 'cx-stage-grid' }, gridBox, controls);
 
     // ----- helpers
     const known = (cell) => given.has(cell) || r.clues.includes(cell) || r.found.some((i) => entries[i].cells.includes(cell));
@@ -168,12 +162,6 @@ export default {
       wordEl.replaceChildren(...sel.map((k) => h('span', null, wheel[k].toUpperCase())));
       if (sel.length > before && !reduceMotion()) wordEl.lastChild?.animate?.([{ transform: 'translateY(6px) scale(0.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: EASE });
       wordEl.classList.toggle('empty', !sel.length);
-      // a line through the chosen letters
-      const pts = sel.map((k) => {
-        const a = (-90 + (k * 360) / wheel.length) * (Math.PI / 180);
-        return `${100 + 74 * Math.cos(a)},${100 + 74 * Math.sin(a)}`;
-      });
-      lineEl.setAttribute('points', pts.join(' '));
       delBtn.disabled = !sel.length;
       enterBtn.disabled = sel.length < 2;
       clueBtn.disabled = r.stage !== 'grid';
@@ -182,48 +170,19 @@ export default {
       giveUpBtn.classList.toggle('armed', !!confirmGiveUp);
     }
 
-    // ----- grid input: tap, drag across the wheel, or type
-    let dragging = false;
-    let moved = false;
-    // While dragging, a letter only counts when the finger passes near its centre, so sweeping
-    // from one letter to another doesn't pick up the letter in between.
-    const keyAt = (x, y, strict) => {
-      const el = document.elementFromPoint(x, y)?.closest?.('.cx-key');
-      if (!el || !wheelEl.contains(el)) return -1;
-      if (strict) {
-        const b = el.getBoundingClientRect();
-        if (Math.hypot(x - (b.left + b.width / 2), y - (b.top + b.height / 2)) > b.width * 0.34) return -1;
-      }
-      return +el.dataset.k;
-    };
+    // ----- grid input: tap the keys (tap the last letter again to take it back), or type
     wheelEl.addEventListener('pointerdown', (e) => {
-      const k = keyAt(e.clientX, e.clientY);
-      if (k < 0 || r.stage !== 'grid') return;
+      const el = e.target.closest?.('.cx-key');
+      if (!el || r.stage !== 'grid') return;
       e.preventDefault();
-      wheelEl.setPointerCapture?.(e.pointerId);
-      dragging = true;
-      moved = false;
-      if (sel.at(-1) === k) sel.pop(); // tap the last letter again to take it back
-      else if (!sel.includes(k)) sel.push(k);
+      const k = +el.dataset.k;
+      if (sel.at(-1) === k) sel.pop();
+      else if (!sel.includes(k)) {
+        sel.push(k);
+        try { navigator.vibrate?.(6); } catch { /* iPhones ignore it */ }
+      } else return;
       renderSel();
     });
-    wheelEl.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const k = keyAt(e.clientX, e.clientY, true);
-      if (k < 0 || k === sel.at(-1)) return;
-      if (k === sel.at(-2)) sel.pop();
-      else if (!sel.includes(k)) sel.push(k);
-      else return;
-      moved = true;
-      renderSel();
-    });
-    const lift = () => {
-      if (!dragging) return;
-      dragging = false;
-      if (moved && sel.length > 1) submit(); // drag-and-release submits, like the real thing
-    };
-    wheelEl.addEventListener('pointerup', lift);
-    wheelEl.addEventListener('pointercancel', lift);
 
     function shuffleWheel() {
       if (r.stage !== 'grid') return;
@@ -233,7 +192,7 @@ export default {
       }
       sel = [];
       keys.forEach((el, k) => (el.textContent = wheel[k].toUpperCase()));
-      if (!reduceMotion()) wheelEl.animate?.([{ transform: 'rotate(-50deg)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: EASE });
+      if (!reduceMotion()) keys.forEach((el, k) => el.animate?.([{ transform: 'scale(0.6)', opacity: 0.3 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: k * 25, easing: EASE }));
       renderSel();
     }
     function submit() {

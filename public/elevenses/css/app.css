@@ -1200,39 +1200,39 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 /* The word being spelled. */
 .cx-word { min-height: 36px; display: flex; align-items: center; justify-content: center; gap: 2px; font-weight: 700; font-size: 24px; letter-spacing: 0.1em; }
 .cx-word span { display: inline-block; }
-.cx-word.empty::before { content: 'Drag across the letters, or tap them'; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.cx-word.empty::before { content: 'Tap the letters to make a word'; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
 .cx-word.shake { animation: shake 0.45s; }
-.cx-controls { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 4px; }
-/* A flat, quiet wheel: letters only, filling with colour as they're chosen. */
-.cx-wheel {
-  position: relative; width: min(176px, 46vw); aspect-ratio: 1; border-radius: 50%; background: var(--surface-2);
-  touch-action: none; -webkit-user-select: none; user-select: none;
-}
+.cx-controls { display: flex; flex-direction: column; gap: 8px; padding-bottom: 2px; }
+.cx-wordrow { display: flex; align-items: center; gap: 8px; }
+.cx-wordrow .cx-word { flex: 1; min-width: 0; }
+/* Two rows of four letter keys in the game's soft blue; chosen letters fill solid. */
+.cx-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .cx-key {
-  position: absolute; width: 25%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 0; padding: 0;
-  background: transparent; color: var(--ink); font-weight: 700; font-size: clamp(20px, 6vw, 25px); touch-action: none;
-  transition: background 0.16s ease, color 0.16s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  height: 48px; border: 0; padding: 0; border-radius: 12px; background: var(--crossings-tint); color: var(--crossings);
+  font-weight: 800; font-size: 22px; -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s ease, color 0.12s ease, transform 0.2s cubic-bezier(0.3, 1.7, 0.5, 1);
 }
-.cx-key:active { transform: translate(-50%, -50%) scale(0.92); }
-.cx-key.on { background: var(--crossings); color: var(--cx-on); }
-.cx-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.cx-line { fill: none; stroke: var(--crossings); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.35; }
-/* Delete · shuffle · clue · Enter, like a daily word game's control row. */
-.cx-buttons { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.cx-key:active { transform: scale(0.93); }
+.cx-key.on { background: var(--crossings); color: var(--cx-on); transform: scale(1.04); transition: transform 0.07s ease-out, background 0.05s; }
 .cx-pill {
-  min-width: 92px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
-  color: var(--ink); font-weight: 600; font-size: 15px; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
+  height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
+  color: var(--ink); font-weight: 700; font-size: 14px; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
 }
 .cx-pill:active { transform: scale(0.96); }
 .cx-pill:disabled { opacity: 0.4; }
 .cx-pill.cx-enter:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.cx-links { display: flex; justify-content: center; gap: 20px; }
+.cx-link { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 4px 6px; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.cx-link svg { width: 15px; height: 15px; }
+.cx-link:disabled { opacity: 0.4; }
+.cx-link:active { transform: scale(0.95); }
 .cx-icon {
-  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
   display: grid; place-items: center; padding: 0; transition: transform 0.12s ease, opacity 0.2s ease;
 }
 .cx-icon:active { transform: scale(0.92); }
 .cx-icon:disabled { opacity: 0.4; }
-.cx-icon svg { width: 19px; height: 19px; }
+.cx-icon svg { width: 18px; height: 18px; }
 .cx-done .cx-gridbox { padding-top: 10px; }
 /* The result: three stars that land one after another, in the app's warm gold. */
 .cx-result { display: flex; gap: 10px; margin-top: 8px; }
