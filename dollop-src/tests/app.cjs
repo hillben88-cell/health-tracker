@@ -669,7 +669,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
 
     ...[[320, 'small phone'], [768, 'tablet'], [1280, 'laptop']].map(([width, name]) =>
       group(name, { viewport: { width, height: 800 }, isMobile: width < 700 }, async ({ page, open, shot }) => {
-        for (const h of ['/', '/search', '/c/curry', '/r/lamb-shoulder-anchovy', '/cook/lamb-shoulder-anchovy?step=2', '/plan', '/shop', '/saved', '/saved?show=mine', '/skills', '/skills/sear', '/fridge', '/together', '/add', '/sync']) {
+        for (const h of ['/', '/search', '/c/curry', '/r/paneer-ruby--tofu', '/r/lamb-shoulder-anchovy', '/cook/lamb-shoulder-anchovy?step=2', '/plan', '/shop', '/saved', '/saved?show=mine', '/skills', '/skills/sear', '/fridge', '/together', '/add', '/sync']) {
           await open(h);
           const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
           check(`${name} ${h} fits`, wide <= 0, wide);
