@@ -1,22 +1,26 @@
-// The pink start screen: shown when the app is opened on Home, then the logo glides to its place at the top.
+// The pink start screen: shown when the app is opened on Home. Press its button and the logo glides to its place at the top.
 // Its markup and styles are in index.html, so it's there before anything else has loaded.
 const root = document.documentElement;
-const HOLD = 1700; // ms on screen, unless someone taps to skip it
 export const starting = () => root.classList.contains('starting');
 
-/** The screen underneath is ready: lift the pink off it. `now` skips the wait. */
+/** The screen underneath is ready: lift the pink off it once the button's been pressed. `now` doesn't wait for that. */
 export async function curtainUp(theme, now = false) {
   if (!starting()) return;
   const start = document.getElementById('start');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!now) await new Promise((done) => { setTimeout(done, Math.max(0, HOLD - (performance.now() - (window.dollopStart ?? 0)))); start.addEventListener('pointerdown', done, { once: true }); });
+  const under = ['app', 'dock', 'tabs'].map((id) => document.getElementById(id));
+  for (const el of under) el.inert = true;
+  // dollopGo: it was pressed before this file had loaded
+  if (!now && !window.dollopGo) await new Promise((done) => { start.querySelector('.go').addEventListener('click', done, { once: true }); });
+  for (const el of under) el.inert = false;
   theme.content = '#ffffff';
   root.classList.replace('starting', 'started');
   const ease = 'cubic-bezier(.6, 0, .1, 1)';
   const move = (el, frames, duration, delay = 0) => el.animate(frames, { duration: calm ? 180 : duration, delay: calm ? 0 : delay, easing: ease, fill: 'both' }).finished;
   const logo = start.querySelector('svg');
   const home = document.querySelector('.home .wordmark svg');
-  const all = [move(start.querySelector('.pink'), [{ opacity: 1 }, { opacity: 0 }], 420, 130), move(start.querySelector('p'), [{ opacity: 1 }, { opacity: 0 }], 160)];
+  const all = [move(start.querySelector('.pink'), [{ opacity: 1 }, { opacity: 0 }], 420, 130)];
+  for (const el of start.querySelectorAll('p, .go, .fade')) all.push(move(el, [{ opacity: 1 }, { opacity: 0 }], 160));
   if (calm || !home) all.push(move(start, [{ opacity: 1 }, { opacity: 0 }], 200));
   else {
     const a = logo.getBoundingClientRect(), b = home.getBoundingClientRect();
