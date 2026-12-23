@@ -4,10 +4,10 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-c4d2a2875c';
+const VERSION = 'dollop-473672b391';
 const FILES = {
   'css/app.css': '85139d78da',
-  'data/recipes.json': '8552df147e',
+  'data/recipes.json': 'c015d94684',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
   'icons/icon-180.png': '713d14222c',
@@ -114,6 +114,7 @@ const FILES = {
   'img/full/galbi-jjim.webp': 'e56baf9bb3',
   'img/full/galette.webp': 'c1a499c1ae',
   'img/full/gambas-al-ajillo.webp': '8bc27b2222',
+  'img/full/garlic-naan.webp': '9f3599e6d6',
   'img/full/gazpacho.webp': 'ca2e8ea910',
   'img/full/ghormeh-sabzi.webp': '2d9ef6a955',
   'img/full/gigantes.webp': '20120d6e89',
@@ -166,6 +167,7 @@ const FILES = {
   'img/full/mango-sticky-rice.webp': '9470db7d69',
   'img/full/mapo-tofu.webp': '0228102486',
   'img/full/massaman.webp': '537078de16',
+  'img/full/mint-raita.webp': '0cf53f4818',
   'img/full/misir-wat.webp': '16cb8667c2',
   'img/full/miso-almond-bites.webp': 'f956a090a8',
   'img/full/miso-butter-salmon.webp': 'f91b0b2ad2',
@@ -386,6 +388,7 @@ const FILES = {
   'img/thumb/galbi-jjim.webp': '5245928f5e',
   'img/thumb/galette.webp': 'c312b6d841',
   'img/thumb/gambas-al-ajillo.webp': '957a216ff6',
+  'img/thumb/garlic-naan.webp': '353f531b2e',
   'img/thumb/gazpacho.webp': '29834f2405',
   'img/thumb/ghormeh-sabzi.webp': 'bf27028813',
   'img/thumb/gigantes.webp': 'd63a7b7e07',
@@ -438,6 +441,7 @@ const FILES = {
   'img/thumb/mango-sticky-rice.webp': '9248771d05',
   'img/thumb/mapo-tofu.webp': '095ac8608b',
   'img/thumb/massaman.webp': 'f688c7c72c',
+  'img/thumb/mint-raita.webp': '8852d4c61d',
   'img/thumb/misir-wat.webp': 'd66d0d0cab',
   'img/thumb/miso-almond-bites.webp': '9377ab67a2',
   'img/thumb/miso-butter-salmon.webp': 'aebb9aa30d',
@@ -560,7 +564,7 @@ const FILES = {
   'img/thumb/zaatar-crackers.webp': 'c97d8580c5',
   'index.html': '1abd4c02ab',
   'js/app.js': '3ab0ca381f',
-  'js/collections.js': 'f018b374d4',
+  'js/collections.js': 'af394d7bd1',
   'js/core.js': 'e71e446c07',
   'js/data.js': '6ee46894af',
   'js/timers.js': '16e515408e',

@@ -1,0 +1,46 @@
+{
+  "title": "Garlic Naan",
+  "blurb": "Soft, blistered flatbreads made with yoghurt, cooked in a smoking-hot pan and brushed with garlic butter while they’re still puffed.",
+  "cuisine": "Indian",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 8,
+  "prep": 30,
+  "cook": 30,
+  "ahead": "1 to 1½ hours proving",
+  "nutrition": { "kcal": 212, "protein": 4, "carbs": 29, "fat": 9, "fibre": 1 },
+  "ingredients": [
+    ["90 ml", "warm water", "Cupboard"],
+    ["1 tsp", "caster sugar", "Bakery & baking"],
+    ["1.25 tsp", "dried active yeast", "Bakery & baking"],
+    ["80 g", "natural yoghurt", "Dairy & eggs"],
+    ["1 tbsp", "neutral oil", "Cupboard"],
+    ["280 g", "plain flour, plus extra for rolling", "Bakery & baking"],
+    ["0.25 tsp", "baking powder", "Bakery & baking"],
+    ["0.5 tsp", "fine salt", "Cupboard"],
+    ["12", "garlic cloves, finely chopped", "Fruit & veg"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["15 g", "coriander, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Stir the {1 tsp} sugar and {1.25 tsp} yeast into the {90 ml} warm water. Leave for 5 to 10 minutes, until frothy. No froth means the yeast has died, so start again with a new packet.",
+    "Stir in the {80 g} yoghurt and {1 tbsp} oil.",
+    "Mix the {280 g} flour, {0.25 tsp} baking powder, {0.5 tsp} salt and half the {12} garlic cloves in a large bowl. Pour in the yeast mixture, bring it together, then knead for 5 to 8 minutes until smooth and stretchy. It should be soft and slightly tacky. If it clings to your hands, work in another spoonful of flour.",
+    "Cover the bowl and leave it somewhere warm for 1 hour to 1 hour 30 minutes, until doubled in size.",
+    "Divide the dough into 8 and roll each piece into an oval about 15 to 20cm long.",
+    "Get a dry, heavy frying pan very hot. Cook the naan one at a time for 1 to 2 minutes a side, until puffed and charred in spots. You can also bake them on a hot tray in the oven at its highest setting for 5 to 7 minutes.",
+    "Meanwhile, melt the {60 g} butter with the rest of the garlic over low heat for 2 minutes, just to take off the raw edge. Brush it over each naan as it comes out of the pan and scatter with the {15 g} coriander."
+  ],
+  "why": {
+    "3": "knead",
+    "4": "prove",
+    "6": "hot-bread"
+  },
+  "tip": "Stack the cooked naan in a clean tea towel. The trapped steam keeps them soft while you finish the rest.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "Check your neutral oil isn’t groundnut, which is another name for peanut."
+  }
+}

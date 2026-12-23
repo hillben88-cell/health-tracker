@@ -1,0 +1,35 @@
+{
+  "title": "Fresh Mint Raita",
+  "blurb": "Bright green and properly minty, with fresh herbs instead of sauce from a jar. Made for dunking bhajis.",
+  "cuisine": "Indian",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 10,
+  "cook": 0,
+  "nutrition": { "kcal": 55, "protein": 3, "carbs": 4, "fat": 3, "fibre": 0 },
+  "ingredients": [
+    ["500 g", "natural yoghurt", "Dairy & eggs"],
+    ["15 g", "mint, leaves picked", "Fruit & veg"],
+    ["15 g", "coriander", "Fruit & veg"],
+    ["1", "small green chilli (optional)", "Fruit & veg"],
+    ["0.5 tsp", "ground cumin", "Herbs & spices"],
+    ["0.25 tsp", "fine salt", "Cupboard"],
+    ["1 tsp", "lemon juice", "Fruit & veg"]
+  ],
+  "method": [
+    "Blend the {15 g} mint, {15 g} coriander, {1} chilli, {0.5 tsp} cumin, {0.25 tsp} salt and {1 tsp} lemon juice with {2 tbsp} water to a rough, bright green paste.",
+    "Whisk the {500 g} yoghurt until smooth, then whisk in the paste until it’s evenly green.",
+    "Taste for salt and chill until you’re ready to serve."
+  ],
+  "why": {
+    "3": ["Why does yoghurt cool a curry?", "The heat in chilli doesn’t dissolve in water, which is why a drink barely helps. The fat and protein in yoghurt grab hold of it and carry it off your tongue."]
+  },
+  "tip": "Whisk the yoghurt, don’t blend it. A blender thins it out and you end up with a drink instead of a dip.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}
