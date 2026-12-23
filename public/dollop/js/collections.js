@@ -19,7 +19,8 @@ export const COLLECTIONS = {
   guests: { name: 'People coming over', short: 'People over', line: 'Recipes that get a noise when they hit the table.', cover: 'jewelled-rice', ...ids('salt-baked-bass porchetta roast-beef-yorkshires rack-lamb-flageolet paella-marisco lamb-shoulder-anchovy jewelled-rice bouillabaisse musakhan duck-cherry-star-anise boeuf-bourguignon venison-blackberry kleftiko galbi-jjim biryani moussaka crab-fennel-risotto cochinita') },
   bake: { name: 'Bake something', line: 'Bread, tarts, cakes and biscuits.', cover: 'basque-cheesecake', ...ids('focaccia garlic-naan basque-cheesecake rye-cookies orange-almond-cake khachapuri tahini-brownies bakewell-tart madeleines galette polenta-cake treacle-tart semolina-cake chocolate-torte scones-cream-tea sausage-rolls tarte-tatin pissaladiere gougeres quiche-lorraine baklava flourless-choc-cookies lahmacun zaatar-crackers clafoutis') },
   sweet: { name: 'Something sweet', line: 'Puddings, cakes and freezer treats.', cover: 'passionfruit-pavlova', ...rule((r) => r.course === 'sweet') },
-  bites: { name: 'Bites and sides', line: 'Dips, snacks and things for the middle of the table.', cover: 'whipped-ricotta-tomatoes', ...rule((r) => r.course === 'snack') },
+  sides: { name: 'Side dishes', line: 'Something to go with it. A few are dinner on their own too.', cover: 'patatas-bravas', ...rule((r) => r.course === 'side' || r.side) },
+  bites: { name: 'Bites and starters', short: 'Bites, starters', line: 'Dips, snacks and things for the middle of the table.', cover: 'whipped-ricotta-tomatoes', ...rule((r) => r.course === 'snack') },
 };
 export const collection = (key) => COLLECTIONS[key];
 

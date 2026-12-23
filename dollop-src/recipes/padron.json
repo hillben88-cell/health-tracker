@@ -3,6 +3,7 @@
   "blurb": "Three minutes in a screaming pan. The only difficulty is having the pan hot enough.",
   "cuisine": "Spanish",
   "course": "snack",
+  "side": true,
   "diet": ["vegetarian", "plant-based"],
   "skill": "Practised",
   "serves": 4,

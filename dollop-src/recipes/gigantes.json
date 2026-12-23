@@ -3,6 +3,7 @@
   "blurb": "Butter beans baked in a dill and tomato sauce until the top catches. Sixteen grams of fibre a portion.",
   "cuisine": "Greek",
   "course": "main",
+  "side": true,
   "diet": ["vegetarian", "plant-based"],
   "skill": "Practised",
   "serves": 4,

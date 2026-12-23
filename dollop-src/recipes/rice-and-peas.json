@@ -3,6 +3,7 @@
   "blurb": "Kidney beans cooked in coconut milk with thyme and a whole scotch bonnet, then the rice steamed in that liquid.",
   "cuisine": "Caribbean",
   "course": "main",
+  "side": true,
   "diet": ["vegetarian", "plant-based"],
   "skill": "Practised",
   "serves": 6,

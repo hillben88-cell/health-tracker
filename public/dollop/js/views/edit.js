@@ -28,7 +28,7 @@ export default function edit(params, id) {
       <div class="serves"><span>Serves</span><span data-n>${stepper(f.serves, 'servings')}</span></div>
       <div class="pair">${num('prep', 'Prep', 'min', f.prep)}${num('cook', 'Cook', 'min', f.cook)}</div>
       <p class="note">Leave the times blank and Dollop works them out from the method.</p>
-      <div class="pills" role="group" aria-label="What kind of thing is it?">${Object.entries(COURSE).map(([k, v]) => html`<button type="button" class="pill" data-course="${k}" aria-pressed="${k === f.course ? 'true' : 'false'}">${{ main: 'Main', snack: 'Bite or side', sweet: 'Sweet' }[k] ?? v}</button>`)}</div>
+      <div class="pills" role="group" aria-label="What kind of thing is it?">${Object.entries(COURSE).map(([k, v]) => html`<button type="button" class="pill" data-course="${k}" aria-pressed="${k === f.course ? 'true' : 'false'}">${{ main: 'Main', side: 'Side dish', snack: 'Bite or starter', sweet: 'Sweet' }[k] ?? v}</button>`)}</div>
       <label class="line-in"><span>Ingredients <i>one on each line</i></span><textarea name="ingredients" rows="8" placeholder="400g chicken thighs, sliced&#10;2 onions, chopped&#10;1 tbsp olive oil" autocapitalize="off">${f.ingredients}</textarea></label>
       <label class="line-in"><span>Method <i>a new line for each step</i></span><textarea name="method" rows="10" placeholder="Brown the chicken for 8 minutes.&#10;Add the onions and cook until soft.">${f.method}</textarea></label>
       <label class="line-in"><span>Tips <i>optional</i></span><textarea name="tip" rows="2">${f.tip}</textarea></label>

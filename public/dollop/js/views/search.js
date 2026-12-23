@@ -65,7 +65,7 @@ export default function search(params, key) {
     return base && sort === 'best' && !q ? set.list().filter((r) => l.includes(r)) : l;
   };
   const browsing = () => !set && !all && !q.trim() && !count(picks) && sort === 'best';
-  const quick = [['time', '30', '30 min'], ['macros', 'p40', '40g+ protein'], ['diet', 'vegetarian', 'Vegetarian'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']];
+  const quick = [['time', '30', '30 min'], ['macros', 'p40', '40g+ protein'], ['diet', 'vegetarian', 'Vegetarian'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'side', 'Sides'], ['course', 'sweet', 'Sweet']];
   const cover = set && set.list().find((r) => r.id === set.cover);
 
   return {

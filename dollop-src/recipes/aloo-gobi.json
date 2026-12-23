@@ -3,6 +3,7 @@
   "blurb": "Roasted rather than stewed, so the cauliflower keeps its edges. Bengali five-spice tempering does the heavy lifting.",
   "cuisine": "Indian",
   "course": "main",
+  "side": true,
   "diet": ["vegetarian"],
   "skill": "Practised",
   "serves": 4,

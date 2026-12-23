@@ -3,6 +3,7 @@
   "blurb": "Spinach blanched and refreshed so it stays green, chopped rather than puréed, with the paneer seared first.",
   "cuisine": "Indian",
   "course": "main",
+  "side": true,
   "diet": ["vegetarian"],
   "skill": "Practised",
   "serves": 4,

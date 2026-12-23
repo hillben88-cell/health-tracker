@@ -3,6 +3,7 @@
   "blurb": "Sweet and sour, with the aubergine fried separately and the vinegar cooked off hard at the end.",
   "cuisine": "Italian",
   "course": "main",
+  "side": true,
   "diet": ["vegetarian", "plant-based"],
   "skill": "Advanced",
   "serves": 4,

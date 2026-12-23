@@ -3,6 +3,7 @@
   "blurb": "Aubergine scored, roasted until custardy, then glazed with miso and grilled until it blisters.",
   "cuisine": "Japanese",
   "course": "main",
+  "side": true,
   "diet": ["vegetarian", "plant-based"],
   "skill": "Practised",
   "serves": 4,

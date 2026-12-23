@@ -3,6 +3,7 @@
   "blurb": "Chana and masoor cooked to collapse, finished with a two-stage tempering. Enormous fibre, genuinely satisfying protein.",
   "cuisine": "Indian",
   "course": "main",
+  "side": true,
   "diet": ["vegetarian", "plant-based"],
   "tomato": "cooked",
   "skill": "Advanced",

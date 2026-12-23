@@ -54,7 +54,7 @@ export function findRecipe(page) {
     const about = text(r.description).replace(/\s*\n\s*/g, ' ');
     return {
       title: text(r.name).slice(0, 90), about: about.length > 300 ? `${about.slice(0, 300).replace(/\s+\S*$/, '')}…` : about, serves: Math.min(24, number(r.recipeYield)), prep, cook,
-      course: /dessert|pudding|cake|sweet|baking|biscuit/i.test([r.recipeCategory].flat().join(' ')) ? 'sweet' : /side|snack|starter|appetizer|dip|sauce|condiment/i.test([r.recipeCategory].flat().join(' ')) ? 'snack' : 'main',
+      course: /dessert|pudding|cake|sweet|baking|biscuit/i.test([r.recipeCategory].flat().join(' ')) ? 'sweet' : /\bside|accompaniment/i.test([r.recipeCategory].flat().join(' ')) ? 'side' : /snack|starter|appetizer|dip|sauce|condiment/i.test([r.recipeCategory].flat().join(' ')) ? 'snack' : 'main',
       ingredients: ingredients.slice(0, 80).join('\n').slice(0, 6000), method: method.slice(0, 60).join('\n').slice(0, 15000),
       n: kcal >= 20 && kcal < 4000 ? [kcal, number(n.proteinContent), number(n.carbohydrateContent), number(n.fatContent), number(n.fiberContent)] : null,
     };
