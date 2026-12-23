@@ -1,6 +1,6 @@
 {
 "adana": [
-"#c2f6db",
+"#c2f6dc",
 "#bbf1d5"
 ],
 "affogato": [
@@ -24,12 +24,12 @@
 "#4166eb"
 ],
 "arancini": [
-"#47abaa",
-"#309795"
+"#48acab",
+"#309695"
 ],
 "arroz-pollo": [
-"#c2f6db",
-"#bbf1d4"
+"#c2f6dc",
+"#baf1d4"
 ],
 "baba-ganoush": [
 "#f99e86",
@@ -44,8 +44,8 @@
 "#f5c75a"
 ],
 "baked-feta-tomato-chickpea": [
-"#47abab",
-"#2f9594"
+"#48acac",
+"#2f9695"
 ],
 "baked-ricotta-honey": [
 "#965378",
@@ -56,8 +56,8 @@
 "#309796"
 ],
 "baklava": [
-"#488262",
-"#306f4e"
+"#488263",
+"#306e4e"
 ],
 "bang-bang-chicken": [
 "#f86e5f",
@@ -73,26 +73,26 @@
 ],
 "basque-cheesecake": [
 "#b7e0f7",
-"#afdaf1"
+"#afdaf2"
 ],
 "bbq-brisket": [
 "#f9cd70",
 "#f7c75a"
 ],
 "beef-black-bean-chilli": [
-"#c1f6db",
-"#b6edcf"
+"#c2f6dc",
+"#b7eed0"
 ],
 "beef-madras": [
 "#c2f6db",
 "#b7edd0"
 ],
 "beef-shin-stout": [
-"#f9cd6f",
-"#f5c453"
+"#f9cd70",
+"#f5c555"
 ],
 "beetroot-yoghurt-dip": [
-"#c2f6db",
+"#c2f6dc",
 "#bbf1d4"
 ],
 "bibimbap": [
@@ -108,20 +108,24 @@
 "#2a8e8c"
 ],
 "bistecca-rocket": [
-"#f86d5e",
+"#f86e5f",
 "#f45c47"
 ],
+"black-daal": [
+"#f9cd6f",
+"#f5c554"
+],
 "blanquette": [
-"#47acac",
-"#2a8d8c"
+"#48adac",
+"#2a8f8d"
 ],
 "bobotie": [
 "#47abaa",
 "#2e9493"
 ],
 "boeuf-bourguignon": [
-"#f9cd6f",
-"#f4c350"
+"#f9cd70",
+"#f5c452"
 ],
 "bolognese": [
 "#b7e0f7",
@@ -132,8 +136,8 @@
 "#f5c250"
 ],
 "bouillabaisse": [
-"#5a76f4",
-"#3a60e4"
+"#5a77f4",
+"#3b61e6"
 ],
 "bubble-squeak": [
 "#f99e86",
@@ -161,7 +165,7 @@
 ],
 "caldo-verde": [
 "#f86e5f",
-"#f2543d"
+"#f3563e"
 ],
 "caponata": [
 "#b8e1f7",
@@ -183,13 +187,17 @@
 "#965378",
 "#7b375c"
 ],
+"cauliflower-korma": [
+"#965478",
+"#803a61"
+],
 "cauliflower-rice-prawns": [
 "#f9b7be",
 "#f5adb3"
 ],
 "cauliflower-romesco": [
-"#47abab",
-"#319897"
+"#48acac",
+"#319796"
 ],
 "ceviche": [
 "#f99e86",
@@ -208,8 +216,8 @@
 "#f79479"
 ],
 "chermoula-bass": [
-"#f99e86",
-"#f79478"
+"#f99e87",
+"#f79479"
 ],
 "chettinad": [
 "#f9cd71",
@@ -220,12 +228,12 @@
 "#f79478"
 ],
 "chicken-parfait": [
-"#c2f6db",
+"#c2f6dc",
 "#bbf1d4"
 ],
 "chiles-rellenos": [
-"#47abaa",
-"#2d9291"
+"#48acab",
+"#2d9392"
 ],
 "chilli-tofu-noodles": [
 "#c2f6db",
@@ -236,8 +244,8 @@
 "#f79478"
 ],
 "choc-oliveoil-mousse": [
-"#f9b7be",
-"#f4aab0"
+"#f9b8be",
+"#f4aab1"
 ],
 "chocolate-torte": [
 "#f99e86",
@@ -245,7 +253,7 @@
 ],
 "chorizo-butterbean-spinach": [
 "#b8e1f7",
-"#aed9ee"
+"#aed9ef"
 ],
 "clafoutis": [
 "#ddf5b4",
@@ -269,7 +277,7 @@
 ],
 "cod-white-beans-chorizo": [
 "#f9cd70",
-"#f7c85d"
+"#f7c75d"
 ],
 "congee": [
 "#f86e5e",
@@ -277,7 +285,7 @@
 ],
 "coq-au-vin": [
 "#f8ead1",
-"#f1e1c5"
+"#f2e3c6"
 ],
 "coronation-chicken": [
 "#47abab",
@@ -288,16 +296,16 @@
 "#f79478"
 ],
 "crema-catalana": [
-"#f86d5e",
-"#f05137"
+"#f86e5f",
+"#f15239"
 ],
 "creme-caramel": [
 "#b7e0f7",
 "#b0dcf3"
 ],
 "cullen-skink": [
-"#f99d86",
-"#f48e6f"
+"#f99e86",
+"#f48e70"
 ],
 "cumin-lamb": [
 "#f86e5f",
@@ -320,56 +328,56 @@
 "#f45c47"
 ],
 "doro-wat": [
-"#47acab",
-"#319897"
+"#48acac",
+"#319796"
 ],
 "dosa-sambar": [
 "#48acab",
 "#329796"
 ],
 "duck-cherry-star-anise": [
-"#c2f6db",
+"#c2f6dc",
 "#bbf1d5"
 ],
 "duck-legs-lentils": [
 "#b7e0f7",
-"#b0dbf3"
+"#b0dcf3"
 ],
 "duck-orange": [
-"#488262",
-"#326f4f"
+"#488263",
+"#316f4f"
 ],
 "eton-mess": [
 "#b6dff7",
 "#a8d5ee"
 ],
 "fabada-butterbean": [
-"#478162",
-"#2b6747"
+"#488263",
+"#2b6849"
 ],
 "falafel": [
-"#f99e86",
+"#f99e87",
 "#f79478"
 ],
 "fattoush-halloumi": [
-"#5a76f4",
-"#3a60e4"
+"#5a77f4",
+"#3b61e6"
 ],
 "fesenjan": [
-"#f9b7be",
-"#f4acb3"
+"#f9b7bf",
+"#f5adb4"
 ],
 "fish-moilee": [
 "#f99e86",
 "#f59073"
 ],
 "fish-pie": [
-"#5976f4",
-"#3e64eb"
+"#5a77f4",
+"#3f65eb"
 ],
 "flourless-choc-cookies": [
-"#c2f6db",
-"#bbf1d4"
+"#c2f6dc",
+"#bbf1d5"
 ],
 "focaccia": [
 "#b7e0f7",
@@ -384,23 +392,23 @@
 "#d0e8a3"
 ],
 "galette": [
-"#488262",
-"#326f4f"
+"#488263",
+"#316f4f"
 ],
 "gambas-al-ajillo": [
-"#5976f4",
-"#4166eb"
+"#5a77f4",
+"#4166ec"
 ],
 "gazpacho": [
-"#c1f6db",
-"#b6edcf"
+"#c2f6dc",
+"#b7eed0"
 ],
 "ghormeh-sabzi": [
-"#f99e86",
-"#f58f72"
+"#f99e87",
+"#f69074"
 ],
 "gigantes": [
-"#488262",
+"#488263",
 "#316f4f"
 ],
 "gnocchi-sage-butter": [
@@ -416,7 +424,7 @@
 "#add9f0"
 ],
 "gougeres": [
-"#965377",
+"#965478",
 "#823c63"
 ],
 "gravadlax": [
@@ -424,15 +432,15 @@
 "#309896"
 ],
 "greek-lemon-chicken": [
-"#5976f4",
-"#3f65eb"
+"#5a77f4",
+"#4065eb"
 ],
 "green-curry": [
 "#f99e87",
 "#f69074"
 ],
 "green-shakshuka": [
-"#f99d86",
+"#f99e86",
 "#f79478"
 ],
 "gumbo": [
@@ -444,12 +452,12 @@
 "#d0bcf4"
 ],
 "halloumi-quinoa-roast-veg": [
-"#965478",
-"#7b375c"
+"#975478",
+"#7d385e"
 ],
 "harira": [
 "#b8e1f7",
-"#aed9ee"
+"#aed9ef"
 ],
 "harissa-chicken-chickpeas": [
 "#def5b4",
@@ -464,12 +472,12 @@
 "#cdb9f0"
 ],
 "hummus-proper": [
-"#f86d5e",
+"#f86e5f",
 "#f45b46"
 ],
 "imam-bayildi": [
 "#f9cd70",
-"#f7c85d"
+"#f7c75d"
 ],
 "jambalaya": [
 "#47abaa",
@@ -488,7 +496,7 @@
 "#f7c85d"
 ],
 "jewelled-rice": [
-"#47abab",
+"#48acab",
 "#319796"
 ],
 "jollof-rice": [
@@ -508,8 +516,8 @@
 "#ace6cc"
 ],
 "khachapuri": [
-"#5977f4",
-"#4266ec"
+"#5a77f4",
+"#4166ec"
 ],
 "khao-soi": [
 "#488263",
@@ -536,7 +544,7 @@
 "#f45c47"
 ],
 "lahmacun": [
-"#5976f4",
+"#5a77f4",
 "#4367ec"
 ],
 "lamb-chops-cannellini": [
@@ -549,11 +557,11 @@
 ],
 "lamb-kofta": [
 "#b7e0f7",
-"#b0dbf3"
+"#b0dcf3"
 ],
 "lamb-shoulder-anchovy": [
-"#def5b3",
-"#d6eda9"
+"#def5b4",
+"#d6eea9"
 ],
 "lasagne": [
 "#488263",
@@ -564,8 +572,8 @@
 "#b0dbf3"
 ],
 "lomo-saltado": [
-"#47abaa",
-"#2e9694"
+"#48acab",
+"#2e9594"
 ],
 "mac-and-cheese": [
 "#5976f4",
@@ -573,15 +581,15 @@
 ],
 "mackerel-beetroot": [
 "#f9cd70",
-"#f7c85e"
+"#f7c75e"
 ],
 "mackerel-pate": [
 "#f99e86",
 "#f79479"
 ],
 "madeleines": [
-"#d5c2f8",
-"#d0bcf3"
+"#d5c3f8",
+"#d0bcf4"
 ],
 "mango-kulfi": [
 "#f99e87",
@@ -600,7 +608,7 @@
 "#b7edd0"
 ],
 "misir-wat": [
-"#d4c2f8",
+"#d4c3f8",
 "#d0bcf4"
 ],
 "miso-almond-bites": [
@@ -616,7 +624,7 @@
 "#2b8f8d"
 ],
 "mole-rapido": [
-"#f99e86",
+"#f99e87",
 "#f79479"
 ],
 "momos": [
@@ -624,27 +632,27 @@
 "#f45c47"
 ],
 "moqueca": [
-"#ddf5b3",
-"#cee5a1"
+"#ddf5b4",
+"#d0e8a3"
 ],
 "moules": [
-"#f9cd6f",
-"#ecba4c"
+"#f9cd70",
+"#f4c34f"
 ],
 "moussaka": [
-"#47abab",
+"#48acab",
 "#2f9695"
 ],
 "muhammara": [
-"#c2f6db",
+"#c2f6dc",
 "#bbf1d4"
 ],
 "mujadara": [
 "#965478",
-"#833e64"
+"#823e63"
 ],
 "musakhan": [
-"#47abaa",
+"#48acab",
 "#309796"
 ],
 "mushroom-barley": [
@@ -664,11 +672,11 @@
 "#2e9594"
 ],
 "orange-almond-cake": [
-"#47abab",
+"#48acab",
 "#309796"
 ],
 "orecchiette-sausage": [
-"#f99e86",
+"#f99e87",
 "#f79478"
 ],
 "osso-buco": [
@@ -684,12 +692,12 @@
 "#4267ec"
 ],
 "padron": [
-"#f99e86",
+"#f99e87",
 "#f79479"
 ],
 "paella-marisco": [
-"#5976f4",
-"#4066ec"
+"#5a77f4",
+"#4166ec"
 ],
 "panang-beef": [
 "#f9cd70",
@@ -698,6 +706,10 @@
 "paneer-makhani": [
 "#b7e0f7",
 "#add8ef"
+],
+"paneer-ruby": [
+"#c1f6db",
+"#b7eed0"
 ],
 "panna-cotta": [
 "#488262",
@@ -720,8 +732,8 @@
 "#f5c555"
 ],
 "patatas-bravas": [
-"#488262",
-"#2f6e4d"
+"#488263",
+"#2e6d4d"
 ],
 "peanut-stew": [
 "#5976f4",
@@ -736,16 +748,16 @@
 "#f3563e"
 ],
 "pissaladiere": [
-"#5977f4",
+"#5a77f4",
 "#4367ec"
 ],
 "pisto-huevos": [
-"#5976f4",
+"#5a77f4",
 "#4166ec"
 ],
 "pluma-romesco": [
-"#47abab",
-"#319896"
+"#48acac",
+"#319796"
 ],
 "poached-pears": [
 "#f9cd70",
@@ -756,8 +768,8 @@
 "#4166ec"
 ],
 "pollo-cacciatore": [
-"#f9cd6f",
-"#f7c85c"
+"#f9cd70",
+"#f7c75d"
 ],
 "porchetta": [
 "#ddf5b4",
@@ -773,7 +785,7 @@
 ],
 "pots-de-creme": [
 "#fa9e87",
-"#f58e70"
+"#f58e71"
 ],
 "potted-shrimp": [
 "#488263",
@@ -804,7 +816,7 @@
 "#b0dcf3"
 ],
 "rack-lamb-flageolet": [
-"#f99e86",
+"#f99e87",
 "#f79479"
 ],
 "raita-kachumber": [
@@ -813,7 +825,7 @@
 ],
 "ratatouille": [
 "#f9cd70",
-"#f7c85d"
+"#f7c75d"
 ],
 "red-curry-duck": [
 "#c2f6dc",
@@ -828,8 +840,8 @@
 "#b5ebce"
 ],
 "ribollita": [
-"#d4c2f8",
-"#cdb8f0"
+"#d5c2f8",
+"#ceb9f1"
 ],
 "rice-and-peas": [
 "#f99d86",
@@ -857,15 +869,15 @@
 ],
 "salade-nicoise": [
 "#f99e86",
-"#f79478"
+"#f79479"
 ],
 "salmon-dill-potato-traybake": [
 "#f99e86",
 "#f79478"
 ],
 "salt-baked-bass": [
-"#f86d5e",
-"#f45c47"
+"#f86e5f",
+"#f45b46"
 ],
 "salt-pepper-squid": [
 "#488263",
@@ -908,40 +920,40 @@
 "#f7c75d"
 ],
 "shakshuka": [
-"#f9cd6f",
-"#f7c85d"
+"#f9cd70",
+"#f7c75d"
 ],
 "shepherds-pie": [
-"#c2f6db",
-"#bbf1d5"
+"#c2f6dc",
+"#bbf1d4"
 ],
 "shoyu-ramen": [
 "#f86e5e",
 "#f2543c"
 ],
 "smoky-aubergine-chickpea-bowl": [
-"#f9cd6f",
-"#f5c453"
+"#f9cd70",
+"#f5c555"
 ],
 "smoky-chickpeas": [
-"#5976f4",
-"#385edf"
+"#5a77f4",
+"#3a60e4"
 ],
 "sole-meuniere": [
-"#47abab",
-"#329897"
+"#48acac",
+"#319796"
 ],
 "som-tam": [
 "#f99e87",
 "#f79479"
 ],
 "soupe-a-loignon": [
-"#f9cb70",
-"#f5c150"
+"#f9cc70",
+"#f5c252"
 ],
 "soupe-pistou": [
-"#f99e86",
-"#f58f72"
+"#f99e87",
+"#f69074"
 ],
 "spiced-nut-seed-mix": [
 "#47abaa",
@@ -952,7 +964,7 @@
 "#f3e3c6"
 ],
 "steak-ale-pie": [
-"#488262",
+"#488263",
 "#316f4f"
 ],
 "steak-blue-cheese-salad": [
@@ -960,7 +972,7 @@
 "#f79479"
 ],
 "steak-poivre": [
-"#5976f4",
+"#5a77f4",
 "#4266ec"
 ],
 "sticky-toffee": [
@@ -976,11 +988,11 @@
 "#f7c85e"
 ],
 "tagine": [
-"#5976f4",
-"#385dde"
+"#5a77f4",
+"#395fe1"
 ],
 "tahini-brownies": [
-"#c2f6db",
+"#c2f6dc",
 "#baf0d4"
 ],
 "tarka-dal": [
@@ -988,11 +1000,11 @@
 "#7d385e"
 ],
 "tarte-tatin": [
-"#47abab",
-"#319896"
+"#48acac",
+"#319796"
 ],
 "tartiflette-greens": [
-"#965378",
+"#965478",
 "#813c62"
 ],
 "teriyaki-donburi": [
@@ -1032,7 +1044,7 @@
 "#baf0d4"
 ],
 "tortilla-espanola": [
-"#f86d5e",
+"#f86e5f",
 "#f45b46"
 ],
 "treacle-tart": [
@@ -1040,16 +1052,16 @@
 "#bbf1d4"
 ],
 "turkish-eggs": [
-"#47abab",
-"#2f9794"
+"#48acac",
+"#309795"
 ],
 "tzatziki": [
-"#5976f4",
-"#4166eb"
+"#5a77f4",
+"#4266ec"
 ],
 "venison-blackberry": [
 "#f9cd70",
-"#f7c85e"
+"#f7c75e"
 ],
 "vongole": [
 "#f86e5f",
@@ -1060,19 +1072,19 @@
 "#f45c47"
 ],
 "whipped-feta": [
-"#488262",
-"#306f4e"
+"#488263",
+"#316e4e"
 ],
 "whipped-ricotta-tomatoes": [
-"#5976f4",
-"#4166eb"
+"#5a77f4",
+"#4166ec"
 ],
 "yakitori": [
 "#488263",
 "#316f4f"
 ],
 "zaatar-crackers": [
-"#c2f6db",
+"#c2f6dc",
 "#bbf1d5"
 ]
 }

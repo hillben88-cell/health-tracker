@@ -18,7 +18,7 @@ a person saves stays on their own phone.
    - In `method`, put amounts that should scale in curly brackets: `"Beat the {3 tbsp} miso…"`. Leave
      temperatures and times bare. Times such as "12 minutes" become timers by themselves.
    - `ahead` is for waiting that isn't in `prep` or `cook`, such as `"overnight marinating"`.
-   - `swaps` says how to make it without gluten, onion and garlic, or peanut: `"free"` if it already is, a
+   - `swaps` says how to make it without gluten, onion or peanut: `"free"` if it already is, a
      sentence if there's a swap, or `null` if there isn't one.
    - `"added": "2027-01-31"` marks it as new.
 3. Give it a picture (below).

@@ -1,0 +1,49 @@
+{
+  "title": "Paneer Ruby",
+  "blurb": "A deep red, silky makhani finished with butter, cream and fenugreek. The paneer goes in at the end so it stays soft.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 40,
+  "nutrition": { "kcal": 645, "protein": 27, "carbs": 17, "fat": 52, "fibre": 4 },
+  "ingredients": [
+    ["450 g", "paneer, cubed", "Dairy & eggs"],
+    ["1 tbsp", "neutral oil", "Cupboard"],
+    ["1", "large onion, finely chopped", "Fruit & veg"],
+    ["20 g", "fresh ginger, grated", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "green chillies, slit lengthways", "Fruit & veg"],
+    ["2 tsp", "deggi mirch or Kashmiri chilli powder", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["250 g", "passata", "Cupboard"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["2 tsp", "dried fenugreek leaves (kasoori methi)", "World foods"],
+    ["2 tsp", "garam masala", "Herbs & spices"],
+    ["1.5 tsp", "fine salt", "Cupboard"],
+    ["25 g", "coriander, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the {1 tbsp} oil in a wide pan over medium-high heat. Cook the {1} onion for 8 to 10 minutes, until soft and golden.",
+    "Add the {20 g} ginger, {4} garlic cloves and {2} green chillies and cook for 2 minutes, until fragrant.",
+    "Add the {2 tsp} deggi mirch, {1 tsp} turmeric, {2 tsp} cumin and {2 tsp} ground coriander with a splash of water, so the spices don’t catch. Fry for 1 minute.",
+    "Stir in the {2 tbsp} tomato purée, {400 g} chopped tomatoes and {250 g} passata. Simmer, uncovered, for 20 to 25 minutes, until thick and dark.",
+    "Lift out the green chillies if you want it milder, then blend the sauce until completely smooth and return it to the pan.",
+    "Turn the heat right down and stir in the {40 g} butter and {100 ml} cream. Crush the {2 tsp} fenugreek leaves between your palms and add them with the {2 tsp} garam masala and {1.5 tsp} salt.",
+    "Add the {450 g} paneer and warm it through for 5 minutes. Keep it gentle: a hard boil makes paneer tough.",
+    "Scatter over the {25 g} coriander and serve with rice or naan."
+  ],
+  "tip": "The sauce freezes well. Stop after step 6, freeze it, then add fresh paneer when you reheat it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out and cook the tomatoes 5 minutes longer. The butter and cream give it enough body.",
+    "peanut": "Check your neutral oil isn’t groundnut, which is another name for peanut."
+  }
+}

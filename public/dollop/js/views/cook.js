@@ -5,7 +5,7 @@ import { icon, heart, thumb, sheet, toast } from '../ui.js';
 import { startTimer, clearTimers } from '../timers.js';
 import { servesFor, ingredientRows, stepHtml } from './recipe.js';
 
-const DONE = { main: 'That’s dinner.', snack: 'That’s the bites done.', sweet: 'That’s pudding.' };
+const DONE = { main: 'That’s dinner.', snack: 'That’s ready.', sweet: 'That’s pudding.' };
 
 export default function cook(params, id) {
   const r = recipe(id);
