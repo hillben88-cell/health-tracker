@@ -35,6 +35,10 @@
     "Whisk the {2 tbsp} flour into the reserved fat, cook 2 minutes, then whisk in the juices and enough water to make a gravy. Add the {1 tbsp} redcurrant jelly and {1 tbsp} red wine vinegar and simmer 5 minutes.",
     "Wilt the {500 g} spring greens. Pull the lamb apart in large pieces and serve with everything."
   ],
+  "why": {
+    "1": "umami",
+    "4": "low-slow"
+  },
   "tip": "Nobody will taste anchovy. What they will taste is lamb that seems more like itself, which is exactly the point.",
   "swaps": {
     "gluten": "Thicken the gravy with cornflour instead of plain flour.",

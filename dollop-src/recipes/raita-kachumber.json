@@ -33,6 +33,10 @@
     "Fold the {25 g} coriander through the kachumber.",
     "Finish the raita with the rest of the cumin and the {0.5 tsp} Kashmiri chilli."
   ],
+  "why": {
+    "1": "salt-draws",
+    "2": "toast-spices"
+  },
   "tip": "Toast and crush the cumin yourself. Ground cumin from a jar tastes flat and slightly dusty by comparison.",
   "swaps": {
     "gluten": "free",

@@ -34,6 +34,10 @@
     "Spread the onions right to the edges. Lay the {24} anchovies in a lattice and put an olive from the {80 g} in each diamond. Crumble over the {100 g} goat’s cheese, if you’re using it.",
     "Bake at 220°C fan for 22 to 25 minutes until the base is crisp underneath, lifting a corner to check. Serve warm with the {200 g} rocket dressed with the {1} lemon."
   ],
+  "why": {
+    "3": "brown-onions",
+    "5": "rest-dough"
+  },
   "tip": "The onions must be dry before they go on the dough. An hour is not an exaggeration and there is no shortcut.",
   "swaps": {
     "gluten": null,

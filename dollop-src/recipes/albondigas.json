@@ -38,6 +38,10 @@
     "Add the {500 ml} stock and the almond picada and simmer 5 minutes until it thickens.",
     "Return the meatballs and simmer gently for 20 minutes, adding the {200 g} peas for the last 5. Finish with the rest of the parsley and serve with {300 g} bread."
   ],
+  "why": {
+    "1": "panade",
+    "4": "brown-meat"
+  },
   "tip": "Picada – fried bread and nuts ground to a paste – is the Spanish answer to a roux. It thickens and seasons in one move.",
   "swaps": {
     "gluten": "Use gluten-free breadcrumbs in the meatballs and gluten-free bread in the picada.",

@@ -31,6 +31,10 @@
     "Cook the pasta 2 minutes short of the packet time, then drain and add it to the sauce with a ladle of its water.",
     "Toss over high heat for 2 minutes until the sauce clings, then finish off the heat with the {40 g} parsley and a squeeze of the {1} lemon."
   ],
+  "why": {
+    "2": "umami",
+    "6": "finish-pasta"
+  },
   "tip": "Melt the anchovies patiently over low heat. Rushed on high they seize into salty threads instead of dissolving.",
   "swaps": {
     "gluten": "Use gluten-free spaghetti.",

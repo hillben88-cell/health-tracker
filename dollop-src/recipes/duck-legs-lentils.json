@@ -36,6 +36,10 @@
     "Stir in the {2 tbsp} red wine vinegar and {2 tsp} Dijon, then wilt the {300 g} cavolo nero through.",
     "Rest the duck for 10 minutes, fold the {40 g} parsley and the juice of the {1} lemon through the lentils, and serve the legs on top with any tray juices."
   ],
+  "why": {
+    "1": "dry-skin",
+    "2": "low-slow"
+  },
   "tip": "Salt the legs uncovered overnight. It seasons the meat and dries the skin at the same time, and there is no substitute for it.",
   "swaps": {
     "gluten": "free",

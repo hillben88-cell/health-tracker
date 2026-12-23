@@ -33,6 +33,10 @@
     "Stir the {250 g} spinach through in handfuls until wilted, then add the {2 tbsp} sherry vinegar and the juice of the {1} lemon.",
     "Taste for salt – the chorizo usually brings enough – and serve with the {30 g} parsley and the {150 g} yoghurt."
   ],
+  "why": {
+    "1": "render-fat",
+    "5": "crush-beans"
+  },
   "tip": "The vinegar at the end is what stops this tasting heavy. Add it, taste, and add a little more if it still feels flat.",
   "swaps": {
     "gluten": "free",

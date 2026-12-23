@@ -34,6 +34,11 @@
     "Bake at 170°C fan for 22 to 25 minutes. The edges should be set and the middle should still wobble when you shake the tin.",
     "Cool completely in the tin, then chill for an hour before cutting. Sprinkle the {1 tsp} flaky salt over."
   ],
+  "why": {
+    "2": "chocolate",
+    "3": "eggs-air",
+    "7": "soft-middle"
+  },
   "tip": "A brownie that looks done in the oven is overdone on the plate. Pull it at the wobble and let the residual heat finish it.",
   "swaps": {
     "gluten": "Use a gluten-free plain flour blend.",

@@ -36,6 +36,11 @@
     "Lift out the ribs, pull the meat off the bones in large pieces and return it. Skim the fat from the surface, then season with the {3 tbsp} tamarind, {2 tbsp} fish sauce and {2 tbsp} palm sugar. Adjust until sweet, sour and salty are in balance.",
     "Steam the {200 g} tenderstem for 4 minutes. Serve scattered with the {60 g} peanuts, roughly crushed, and the {2} limes in wedges."
   ],
+  "why": {
+    "1": "brown-meat",
+    "2": "fry-paste",
+    "4": "low-slow"
+  },
   "tip": "Skim the fat before you season. Short rib renders a lot, and seasoning a fatty sauce leads you to over-salt it.",
   "swaps": {
     "gluten": "free",

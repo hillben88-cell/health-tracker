@@ -35,6 +35,9 @@
     "Add the {400 g} kidney beans and cook uncovered for 30 minutes more, until the stew is dark and thick and the oil has risen.",
     "Taste and sharpen with the juice of the {1} lemon if the dried limes have not brought enough sourness. Serve with the {300 g} rice."
   ],
+  "why": {
+    "6": "low-slow"
+  },
   "tip": "Frying the herbs down for twenty-five minutes is what people skip, and it is the entire difference between this and a green lamb stew.",
   "swaps": {
     "gluten": "free",

@@ -37,6 +37,11 @@
     "Roll two thirds out and line a 24cm pie dish. Fill with the cold filling, brush the rim with {1} beaten egg, and lid it with the remaining pastry. Crimp firmly and cut a steam hole.",
     "Glaze with the rest of the egg and bake at 200°C fan for 35 to 40 minutes until deep golden. Rest 10 minutes and serve with the {600 g} cabbage and peas."
   ],
+  "why": {
+    "1": "brown-meat",
+    "3": "low-slow",
+    "5": "cold-butter"
+  },
   "tip": "Cold filling, cold pastry, hot oven. Get any one of those wrong and the base is soggy.",
   "swaps": {
     "gluten": null,

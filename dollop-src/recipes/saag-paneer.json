@@ -37,6 +37,10 @@
     "Stir in the {100 ml} cream, the {1 tsp} garam masala and the {1 tsp} fenugreek crushed between your palms.",
     "Drain the paneer and fold it through. Finish with the juice of the {1} lemon and serve with the {4} chapatis."
   ],
+  "why": {
+    "1": "blanch",
+    "3": "paneer"
+  },
   "tip": "Blanch and refresh, then chop by hand. Those two steps are the entire difference between bright saag and grey sludge.",
   "swaps": {
     "gluten": "Serve with rice or gluten-free flatbreads instead of chapatis.",

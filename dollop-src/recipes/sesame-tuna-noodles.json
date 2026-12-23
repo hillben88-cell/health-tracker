@@ -35,6 +35,10 @@
     "Rest for 2 minutes, then slice thickly with a very sharp knife.",
     "Toss the noodles, {1} cucumber, edamame and broccoli with most of the dressing, top with the tuna, then the {1} red chilli, {30 g} coriander, the rest of the dressing and the second lime."
   ],
+  "why": {
+    "1": "rinse-noodles",
+    "3": "blanch"
+  },
   "tip": "A smoking pan and a dry crust. If the sesame seeds are damp they fall off, and if the pan is merely hot the tuna cooks through before it colours.",
   "swaps": {
     "gluten": "Use tamari in place of the light soy sauce.",

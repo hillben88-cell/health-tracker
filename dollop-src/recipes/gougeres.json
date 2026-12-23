@@ -31,6 +31,9 @@
     "Pipe or spoon walnut-sized mounds onto lined trays, well spaced. Top with the rest of the Cheddar and the {20 g} Parmesan.",
     "Bake at 200°C fan for 12 minutes, then drop to 180°C fan for 12 minutes more. Do not open the oven before the 20 minute mark or they collapse. Pierce each one and give them 3 minutes back in the switched-off oven to dry."
   ],
+  "why": {
+    "3": ["Why dry the dough on the heat?", "A drier dough can take in more egg. In the oven, the moisture inside turns to steam and blows each one up like a balloon."]
+  },
   "tip": "Judge the eggs by texture, not quantity. Egg size varies enough that a fixed number is always a guess.",
   "swaps": {
     "gluten": null,

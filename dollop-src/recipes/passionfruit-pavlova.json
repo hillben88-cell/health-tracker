@@ -33,6 +33,10 @@
     "Whip the {400 ml} cream to soft peaks and fold in the {200 g} yoghurt and {2 tbsp} icing sugar.",
     "Pile onto the meringue no more than an hour before serving, then spoon the {6} passionfruit over, add the {250 g} raspberries and finish with the zest of the {1} lime."
   ],
+  "why": {
+    "3": "meringue-sugar",
+    "6": "slow-cool"
+  },
   "tip": "Rub a little meringue between finger and thumb. If you can feel any grit, the sugar has not dissolved and it will leak in the oven.",
   "swaps": {
     "gluten": "free",

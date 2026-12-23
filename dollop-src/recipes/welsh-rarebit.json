@@ -32,6 +32,10 @@
     "Toast the {4} sourdough slices on both sides, then spread the paste right to the edges, thickly – 1cm is not too much.",
     "Grill on high for 3 to 4 minutes until blistered and dark brown in patches. Serve with the {200 g} watercress dressed with the {1 tbsp} cider vinegar."
   ],
+  "why": {
+    "1": "roux",
+    "3": "cheese-off-heat"
+  },
   "tip": "Take it to the edges of the toast. Any bare crust burns under the grill while the middle is still bubbling.",
   "swaps": {
     "gluten": "Use a gluten-free flour blend, a gluten-free beer and gluten-free bread.",

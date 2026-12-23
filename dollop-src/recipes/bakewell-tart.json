@@ -36,6 +36,10 @@
     "Press the {150 g} raspberries in lightly and scatter the {40 g} flaked almonds.",
     "Bake at 160°C fan for 40 to 45 minutes until golden and just firm in the centre. Cool completely in the tin and serve with the {200 g} crème fraîche."
   ],
+  "why": {
+    "2": "blind-bake",
+    "3": "cream-butter"
+  },
   "tip": "Spread the frangipane from the edges inwards. Starting in the middle drags jam through it and you get a muddy pink tart.",
   "swaps": {
     "gluten": "Use gluten-free pastry – the frangipane itself contains no wheat.",

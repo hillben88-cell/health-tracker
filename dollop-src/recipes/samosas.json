@@ -37,6 +37,9 @@
     "Fill the cone two-thirds full, brush the open edge with water and press it closed, making sure there is no gap anywhere.",
     "Heat the {1 l} oil to 160°C and fry in batches for 8 to 10 minutes, turning, until pale gold and blistered. Low and slow is what makes the pastry crisp all the way through rather than bubbled and soft."
   ],
+  "why": {
+    "1": "rest-dough"
+  },
   "tip": "160°C, not 180°C. Samosas fried hot go dark and blistered outside while the pastry inside stays raw and doughy.",
   "swaps": {
     "gluten": null,

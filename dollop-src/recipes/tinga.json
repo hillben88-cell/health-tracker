@@ -37,6 +37,10 @@
     "Add the shredded chicken and {200 ml} of the poaching liquid and simmer for 10 minutes until the chicken has drunk most of the sauce. Season well.",
     "Crisp the {8} tortillas in a dry pan or in the oven at 200°C fan for 6 minutes. Top with warmed {400 g} black beans, the tinga, {200 g} cabbage, sliced {1} avocado, crumbled {100 g} feta, {30 g} coriander and the {2} limes."
   ],
+  "why": {
+    "1": "poach-gentle",
+    "5": "fry-sauce"
+  },
   "tip": "Charring the tomatoes dry, with no oil, is the step people skip. It takes eight minutes and it is where the smoke comes from.",
   "swaps": {
     "gluten": "free",

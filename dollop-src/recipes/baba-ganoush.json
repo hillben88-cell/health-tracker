@@ -31,6 +31,9 @@
     "Season with the {1 tsp} flaky salt and more lemon until it tastes sharp; tahini flattens acidity as it sits.",
     "Spread on a plate, pour the {3 tbsp} olive oil over, and finish with the {2 tsp} sumac, {30 g} parsley and {2 tbsp} pomegranate seeds. Serve with the {4} flatbreads."
   ],
+  "why": {
+    "1": "char-aubergine"
+  },
   "tip": "Drain it, then chop it. Blended and undrained you get a pale, wet purée with none of the smoke you worked for.",
   "swaps": {
     "gluten": "Serve with gluten-free flatbread or raw vegetables.",

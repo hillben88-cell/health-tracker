@@ -35,6 +35,10 @@
     "Scatter the {150 g} feta over, then the {30 g} coriander and a squeeze of the {1} lemon.",
     "Serve straight from the pan with warm {4} flatbreads and the {100 g} yoghurt."
   ],
+  "why": {
+    "1": "soft-onions",
+    "2": "bloom-spices"
+  },
   "tip": "Crack each egg into a cup first and pour it into its well. Cracking straight into the pan is how you end up fishing out shell.",
   "swaps": {
     "gluten": "Serve with gluten-free flatbreads.",

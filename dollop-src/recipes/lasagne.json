@@ -40,6 +40,11 @@
     "Finish with béchamel and the rest of the {150 g} Parmesan, and bake at 180°C fan for 45 minutes until browned and bubbling.",
     "Rest for 30 minutes before cutting. Serve with the {400 g} salad."
   ],
+  "why": {
+    "1": "soft-onions",
+    "5": "roux",
+    "8": "rest-bake"
+  },
   "tip": "Thirty minutes of resting is what lets you cut a square slice instead of ladling out a heap.",
   "swaps": {
     "gluten": "Use gluten-free lasagne sheets and a gluten-free flour blend for the béchamel.",

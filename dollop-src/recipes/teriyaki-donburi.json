@@ -35,6 +35,11 @@
     "Blanch the {300 g} tenderstem and {200 g} edamame.",
     "Build bowls with rice, salmon, greens and cucumber, pour the pan sauce over, and finish with the {4} spring onions, {2 tbsp} sesame seeds and shredded {1 sheet} nori."
   ],
+  "why": {
+    "1": "rest-rice",
+    "3": "fish-skin",
+    "5": "glaze-late"
+  },
   "tip": "Reduce the sauce separately first. Trying to reduce it around the fish overcooks the salmon while the glaze is still thin.",
   "swaps": {
     "gluten": "Use tamari in place of the light soy sauce.",

@@ -36,6 +36,11 @@
     "Whisk in the remaining {20 g} cold butter off the heat and add the rest of the blackberries whole.",
     "Slice the venison thickly against the grain and serve with the celeriac, potatoes and wilted {400 g} cavolo nero."
   ],
+  "why": {
+    "3": "butter-baste",
+    "4": "carryover",
+    "7": "butter-off-heat"
+  },
   "tip": "Use a probe thermometer. Two minutes too long is the difference between this dish working and being liver-dry.",
   "swaps": {
     "gluten": "free",

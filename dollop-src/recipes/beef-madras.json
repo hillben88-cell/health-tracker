@@ -37,6 +37,11 @@
     "Uncover, stir in the {2 tbsp} tamarind and reduce over medium heat for 20 minutes until the sauce is thick, dark and clings to the meat. The shin should shred under light pressure.",
     "Blanch the {250 g} green beans for 3 minutes and stir them through at the last moment. Rest the curry 15 minutes before serving."
   ],
+  "why": {
+    "1": "toast-spices",
+    "2": "brown-meat",
+    "5": "low-slow"
+  },
   "tip": "Shin, not braising steak. The collagen is what makes the sauce glossy without any thickener at all.",
   "swaps": {
     "gluten": "free",

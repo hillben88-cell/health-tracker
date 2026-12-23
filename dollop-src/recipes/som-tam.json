@@ -34,6 +34,10 @@
     "Grill the prawns on a very hot griddle for 90 seconds a side until just opaque and lightly charred.",
     "Pile the salad onto plates, top with the prawns and the remaining peanuts roughly crushed, and serve with the rice."
   ],
+  "why": {
+    "1": "rest-rice",
+    "6": "prawns"
+  },
   "tip": "Taste the dressing in the mortar before any vegetables go in. Once the papaya is in you can only add, never adjust down.",
   "swaps": {
     "gluten": "free",

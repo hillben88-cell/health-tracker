@@ -32,6 +32,10 @@
     "Pile the peppers on the feta, drizzle the hot honey over, and scatter the {30 g} pistachios, {20 g} mint and {1 tsp} dried oregano.",
     "Serve with the {4} flatbreads, warmed and torn."
   ],
+  "why": {
+    "1": "char-peppers",
+    "3": "whip-cheese"
+  },
   "tip": "Two full minutes in the processor. Most versions stop at smooth, which is where the texture stops being interesting.",
   "swaps": {
     "gluten": "Serve with gluten-free flatbread or raw vegetables.",

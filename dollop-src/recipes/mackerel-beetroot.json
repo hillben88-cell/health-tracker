@@ -34,6 +34,9 @@
     "Toss the lentils with the beetroot, onion, {2} apples and half the {30 g} dill.",
     "Plate with the {100 g} watercress, top with the mackerel, spoon the dressing over, and finish with the {60 g} walnuts and the rest of the dill."
   ],
+  "why": {
+    "3": "onion-soak"
+  },
   "tip": "Dress the lentils hot. It is the single easiest way to make a lentil salad taste seasoned all the way through.",
   "swaps": {
     "gluten": "free",

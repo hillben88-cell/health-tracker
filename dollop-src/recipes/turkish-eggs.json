@@ -31,6 +31,10 @@
     "Toast the {2} sourdough slices and brush with the {1 tbsp} olive oil.",
     "Sit the eggs on the yoghurt, pour the chilli butter over so it pools red against the white, and scatter the {20 g} dill."
   ],
+  "why": {
+    "3": "poach-egg",
+    "5": "brown-butter"
+  },
   "tip": "Room-temperature yoghurt, hot butter, hot eggs. Get the temperatures right and this ten-minute dish looks like restaurant food.",
   "swaps": {
     "gluten": "Serve on gluten-free toast.",

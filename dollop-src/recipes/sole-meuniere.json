@@ -29,6 +29,10 @@
     "Kill the heat immediately with the juice of the {1} lemon, which will spit, then add the {1 tbsp} capers and {20 g} parsley.",
     "Pour foaming over the fish and serve at once with the potatoes and beans."
   ],
+  "why": {
+    "4": "butter-baste",
+    "5": "brown-butter"
+  },
   "tip": "Have plates warm and everything else finished before the fish goes in the pan. Meunière waits for no one.",
   "swaps": {
     "gluten": "Dust the fish in cornflour or a gluten-free flour blend.",

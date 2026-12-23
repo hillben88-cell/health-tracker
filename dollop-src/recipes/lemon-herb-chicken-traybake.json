@@ -33,6 +33,9 @@
     "Rest the tray for 5 minutes, then squeeze the juice of both {2} lemons over the whole thing and scrape up anything stuck to the base.",
     "Scatter the {1 tbsp} capers and {30 g} parsley over and serve straight from the tray."
   ],
+  "why": {
+    "3": "skin-up"
+  },
   "tip": "Stock into the tray, never over the chicken. Wet skin will not crisp, and the crisp skin is why you are roasting thighs.",
   "swaps": {
     "gluten": "free",

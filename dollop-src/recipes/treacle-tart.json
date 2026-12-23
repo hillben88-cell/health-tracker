@@ -35,6 +35,10 @@
     "Pour into the case and bake at 160°C fan for 35 to 40 minutes until set with the faintest wobble at the centre.",
     "Cool for at least an hour before cutting, and serve just warm with the {200 g} crème fraîche."
   ],
+  "why": {
+    "2": "rest-dough",
+    "3": "blind-bake"
+  },
   "tip": "Two lemons is not a misprint. Without that much acid the tart is unbearably sweet by the third mouthful.",
   "swaps": {
     "gluten": "Use gluten-free pastry and gluten-free breadcrumbs.",

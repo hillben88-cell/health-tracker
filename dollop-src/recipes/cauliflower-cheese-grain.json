@@ -36,6 +36,11 @@
     "Season the sauce firmly and loosen with a splash of milk; it should pour easily, since it will thicken on the plate.",
     "Spoon the grains into bowls, top with the cauliflower, pour the sauce over and finish with the {60 g} hazelnuts and {30 g} chives."
   ],
+  "why": {
+    "1": "roast-space",
+    "4": "roux",
+    "5": "cheese-off-heat"
+  },
   "tip": "Off the heat for the cheese, every time. Sixty degrees is all it takes for cheddar to split out of a béchamel.",
   "swaps": {
     "gluten": "Use quinoa in place of the spelt, and a gluten-free flour blend for the sauce.",

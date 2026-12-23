@@ -33,6 +33,10 @@
     "Warm the {4} flatbreads and lay them on a platter. Spread the sumac onions over, then the chicken, then pour every drop of the roasting juices over the top.",
     "Scatter with the pine nuts and {30 g} parsley, squeeze over the {1} lemon and serve with the {200 g} yoghurt and salad."
   ],
+  "why": {
+    "2": "soft-onions",
+    "5": "toast-nuts"
+  },
   "tip": "Four tablespoons of sumac is correct. The dish is defined by that sourness and half the amount makes a pleasant but pointless traybake.",
   "swaps": {
     "gluten": "Serve on gluten-free flatbreads.",

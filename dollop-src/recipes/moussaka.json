@@ -40,6 +40,11 @@
     "Layer: potatoes, half the aubergine, all the ragu, the rest of the aubergine, then the béchamel. Scatter the remaining cheese.",
     "Bake at 180°C fan for 45 minutes until deep golden. Rest for 30 minutes before cutting – this is what lets it hold a square."
   ],
+  "why": {
+    "1": "salt-draws",
+    "6": "roux",
+    "8": "rest-bake"
+  },
   "tip": "Egg yolks in the béchamel are what make it set into a firm custard layer rather than a sauce that runs off the slice.",
   "swaps": {
     "gluten": "Use a gluten-free flour blend for the béchamel.",

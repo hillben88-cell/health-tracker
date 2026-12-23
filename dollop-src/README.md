@@ -18,6 +18,11 @@ a person saves stays on their own phone.
    - In `method`, put amounts that should scale in curly brackets: `"Beat the {3 tbsp} miso…"`. Leave
      temperatures and times bare. Times such as "12 minutes" become timers by themselves.
    - `ahead` is for waiting that isn't in `prep` or `cook`, such as `"overnight marinating"`.
+   - `why` (optional) explains the science behind a step, for someone who wants to become a better cook:
+     `"why": { "2": "rest-meat" }` puts the note called `rest-meat` in `dollop-src/whys.json` under step 2. Use one from
+     there if it fits, add a new one if other recipes could use it, or write a one-off in the recipe as
+     `"2": ["Why …?", "Because …"]`. Keep to one or two plain sentences, no more than three notes a recipe, and skip
+     steps with nothing to teach. The recipe shows the question and opens the answer on a tap; cook mode shows both.
    - `swaps` says how to make it without gluten, onion or peanut: `"free"` if it already is, a
      sentence if there's a swap, or `null` if there isn't one.
    - `"added": "2027-01-31"` marks it as new.

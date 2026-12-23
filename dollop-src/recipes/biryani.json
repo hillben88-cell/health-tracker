@@ -41,6 +41,11 @@
     "Seal the lid with a strip of foil or a rope of flour-and-water dough. Cook on the lowest possible heat for 45 minutes, using a heat diffuser or an upturned tawa if you have one, or in a 160°C fan oven for 50 minutes.",
     "Rest sealed for 10 minutes, then break the crust and fold up from the bottom in one movement so the layers stay distinct. Serve with the {1} lime cut into wedges."
   ],
+  "why": {
+    "1": "yoghurt-marinade",
+    "2": "brown-onions",
+    "6": ["Why seal the lid?", "The rice finishes cooking in trapped steam, which carries the smell of the spices through every grain. Let the steam out and the rice dries up."]
+  },
   "tip": "Five minutes on the rice, no more. It finishes in the steam of the dum, and rice boiled through here turns to paste in the pot.",
   "swaps": {
     "gluten": "free",

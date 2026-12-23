@@ -38,6 +38,11 @@
     "Simmer the {150 g} ketchup, {2 tbsp} treacle, {2 tbsp} Worcestershire sauce and the tray juices for 10 minutes to make the sauce.",
     "Slice the flat against the grain, cube the fattier point, toss those cubes in sauce and grill 10 minutes for burnt ends. Serve in {8} buns with the {600 g} slaw."
   ],
+  "why": {
+    "2": "salt-ahead",
+    "3": "low-slow",
+    "6": "rest-meat"
+  },
   "tip": "Cook to feel and temperature, never to time. Probe tenderness at 96°C is the only reliable signal brisket gives you.",
   "swaps": {
     "gluten": "Use gluten-free buns and a gluten-free Worcestershire sauce.",

@@ -36,6 +36,10 @@
     "Add the {400 g} chickpeas and {200 g} peas with {100 ml} water and cook for 4 minutes.",
     "Fold the roast vegetables through, season well, and finish with the juice of the {1} lemon and the {25 g} coriander. Serve with the {150 g} yoghurt."
   ],
+  "why": {
+    "2": "roast-space",
+    "3": "whole-spices"
+  },
   "tip": "Panch phoron is fenugreek, nigella, cumin, black mustard and fennel. Buy it ready-mixed in the world food aisle, or mix equal parts yourself.",
   "swaps": {
     "gluten": "free",

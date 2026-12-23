@@ -34,6 +34,9 @@
     "Bake at 180°C fan for 40 to 45 minutes until the topping is deep golden and the fruit is bubbling up at the edges.",
     "Rest for 10 minutes and serve with the {300 g} custard."
   ],
+  "why": {
+    "3": ["Why use cold butter?", "Cold butter stays in little lumps coated in flour, and they bake into crunchy crumbs. Warm butter turns the lot into a paste."]
+  },
   "tip": "If the fruit is not bubbling at the edges it is not done, whatever the topping looks like.",
   "swaps": {
     "gluten": "Use a gluten-free flour blend and gluten-free oats.",

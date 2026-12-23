@@ -37,6 +37,9 @@
     "Pat the remaining yaji onto the hot skewers straight off the heat, so it sticks to the fat without burning.",
     "Serve with the {2} sliced red onions, {2} tomatoes, {1} cucumber and the {1} lime."
   ],
+  "why": {
+    "3": "across-grain"
+  },
   "tip": "Sieve the ground peanuts. The oily fine dust left behind makes the rub clump and burn instead of coating.",
   "swaps": {
     "gluten": "Use a gluten-free stock cube in the yaji.",

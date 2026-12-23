@@ -34,6 +34,11 @@
     "Drain on a rack and keep warm while you do the rest.",
     "Wipe the pan, melt the {60 g} butter until it foams and browns, add the {3 tbsp} capers and the juice of {1} lemon, and pour over. Serve with the potatoes, {300 g} cucumber salad dressed with the {2 tbsp} vinegar, the {30 g} parsley and the second lemon."
   ],
+  "why": {
+    "1": "thin-even",
+    "3": "crumb",
+    "5": "fry-temp"
+  },
   "tip": "Spoon the oil over as it fries. That constant basting is what makes the crumb balloon away from the pork instead of sitting flat on it.",
   "swaps": {
     "gluten": "Use gluten-free flour and gluten-free breadcrumbs.",

@@ -27,6 +27,9 @@
     "Tip the hot chickpeas straight into the spice mix and toss immediately, while the oil on them is still hot enough to make it stick.",
     "Cool in a single layer on the tray, not in a bowl, where trapped steam would soften them again."
   ],
+  "why": {
+    "2": ["Why no oil to start with?", "Nothing crisps until the water inside has gone, and dry heat gets rid of it. The oil goes on later, to brown them and hold the spices."]
+  },
   "tip": "Spices go on after roasting. Paprika and garlic granules burn to bitterness over forty minutes in a hot oven.",
   "swaps": {
     "gluten": "free",

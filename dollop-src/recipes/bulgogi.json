@@ -37,6 +37,11 @@
     "Add the {6} spring onions for the last 30 seconds of the final batch and return everything to the pan to toss.",
     "Serve with the rice, {200 g} kimchi, {2} baby gem leaves for wrapping and the {2 tbsp} sesame seeds."
   ],
+  "why": {
+    "3": "fruit-enzyme",
+    "4": "rest-rice",
+    "6": "hot-wok"
+  },
   "tip": "Three batches in a screaming pan. Everything about this dish depends on the sugar in the marinade hitting metal hot enough to catch.",
   "swaps": {
     "gluten": "Use tamari in place of the light soy sauce.",

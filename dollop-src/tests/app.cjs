@@ -92,6 +92,15 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('amounts scale down', (await amt()) === '650g', await amt());
       await page.click('#tab-m');
       check('the method scales too', (await page.textContent('.method')).includes('380ml wine'), (await page.textContent('.method li')).slice(0, 60));
+      const why = () => page.$eval('.why', (d) => [d.open, d.querySelector('p').checkVisibility()].join());
+      check('a why starts as just its question', (await why()) === 'false,false', await why());
+      await page.click('.why summary');
+      await page.click('#tab-i');
+      await page.click('[data-step="1"]');
+      await page.click('[data-step="-1"]');
+      await page.click('#tab-m');
+      check('it opens on a tap and stays open when portions change', (await why()) === 'true,true', await why());
+      check('no more than three to a recipe', (await page.$$('.why')).length === 3);
       await page.reload();
       await page.waitForSelector('.recipe');
       check('serving size is remembered', (await page.textContent('.stepper output')) === '3');
@@ -121,6 +130,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const steps = (await page.$$('.dots i')).length - 2;
       for (let i = 0; i < 5; i++) await page.click('footer .grow');
       check('on step 5', (await page.textContent('.num')).startsWith('5'), await page.textContent('.num'));
+      check('cook mode explains the step', (await page.textContent('.slide .heads-up')).includes('collagen'));
       await page.click('[data-time]');
       await page.waitForSelector('.timer');
       check('a 2 hour timer starts', /^(2:00:00|1:59:5\d)$/.test(await page.textContent('.timer .time')), await page.textContent('.timer .time'));

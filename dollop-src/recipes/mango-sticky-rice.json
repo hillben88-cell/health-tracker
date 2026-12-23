@@ -29,6 +29,9 @@
     "Slice the {2} mangoes into thick cheeks and then into slices.",
     "Mound the rice on plates, lay the mango alongside, spoon the salted coconut cream over and scatter the {2 tbsp} sesame seeds."
   ],
+  "why": {
+    "1": ["Why soak it first?", "Sticky rice steams above the water and never sits in it. Soaking gives each grain the water it needs to turn soft and stretchy."]
+  },
   "tip": "The salt in the topping is the whole balance of the dish. Under-salt it and the plate is just sweet.",
   "swaps": {
     "gluten": "free",

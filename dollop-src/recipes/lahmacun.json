@@ -38,6 +38,10 @@
     "Bake two at a time for 6 to 8 minutes until the edges are blistered and the lamb is cooked through.",
     "Toss the {1} red onion, remaining parsley and {100 g} rocket with the {2 tsp} sumac and the juice of {1} lemon. Pile onto each flatbread, squeeze the second lemon over and roll up to eat."
   ],
+  "why": {
+    "1": "knead",
+    "4": "hot-tray"
+  },
   "tip": "Squeeze the vegetable paste dry in a tea towel. It is the one step that decides whether these crisp or steam.",
   "swaps": {
     "gluten": null,

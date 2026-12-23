@@ -33,6 +33,10 @@
     "Chill for at least 4 hours. Cold dulls seasoning, so taste again once it is properly cold and expect to add more salt and vinegar.",
     "Serve in cold bowls with the {100 g} cherry tomatoes chopped over, the {30 g} chives and the {2 tbsp} olive oil."
   ],
+  "why": {
+    "3": "emulsify",
+    "6": ["Why does it need more salt cold?", "Cold dulls your sense of taste, so anything you eat chilled needs more salt and sharpness than it would hot."]
+  },
   "tip": "Season it twice: once warm, once cold. A gazpacho seasoned only at room temperature tastes flat straight from the fridge.",
   "swaps": {
     "gluten": "Use gluten-free bread, or leave it out and accept a thinner soup.",

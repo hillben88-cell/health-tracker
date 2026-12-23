@@ -34,6 +34,11 @@
     "Toss the warm steak and its juices with two thirds of the dressing, the {3} shallots, {1} cucumber, {200 g} tomatoes, {100 g} green beans, {40 g} mint and {30 g} coriander.",
     "Serve on the {1} baby gem leaves with the rest of the dressing and the toasted rice powder scattered over at the last moment."
   ],
+  "why": {
+    "1": "salt-ahead",
+    "2": "toasted-rice",
+    "5": "rest-meat"
+  },
   "tip": "Dress the beef while it is still warm. Warm meat takes the dressing in; cold meat just sits in it.",
   "swaps": {
     "gluten": "free",

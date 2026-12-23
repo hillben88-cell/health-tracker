@@ -31,12 +31,17 @@
     "Cook the {100 g} pancetta in the {2 tbsp} olive oil in a heavy casserole over medium-low heat for 8 minutes until its fat has rendered out.",
     "Add the {1} onion, {2} carrots and {2} celery sticks and sweat gently for 15 minutes until completely soft and sweet with no colour. Rushing the soffritto is the most common mistake in this dish.",
     "Raise the heat and add the {500 g} beef and {250 g} pork mince. Break it up and cook for 12 minutes until all the water has gone and the meat begins to fry and stick. Season with salt and the {0.25 tsp} nutmeg.",
-    "Pour in the {300 ml} milk and simmer, stirring, for 15 minutes until it has almost completely disappeared. Milk before wine tenderises the meat and stops the acid seizing it.",
+    "Pour in the {300 ml} milk and simmer, stirring, for 15 minutes until it has almost completely disappeared. The milk’s fat and sweetness soften the sharpness of the wine and tomatoes that follow.",
     "Add the {300 ml} white wine and reduce for 15 minutes until the sharp smell has gone.",
     "Stir in the {3 tbsp} tomato purée, {400 g} chopped tomatoes, {500 ml} stock and {1} bay leaf. Bring to a simmer, then drop the heat until only one bubble breaks the surface every second or two.",
     "Cook uncovered for 3 hours, topping up with water if it tightens too far. It is done when the fat has separated into an orange slick and the sauce is dark brown, not red.",
     "Cook the {500 g} tagliatelle, drain reserving a mugful of water, and toss with the ragu and a splash of the water off the heat. Serve with the {80 g} Parmesan."
   ],
+  "why": {
+    "2": "soft-onions",
+    "7": "low-slow",
+    "8": "pasta-water"
+  },
   "tip": "If your ragu is still red after three hours, the heat is too high and it has been boiling rather than melting. Dark brown is the target colour.",
   "swaps": {
     "gluten": "Use gluten-free tagliatelle.",

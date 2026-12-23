@@ -35,6 +35,10 @@
     "Brush the pastry with {1} beaten egg and scatter the {2 tbsp} demerara. Chill for 15 minutes so the butter is cold going into the oven.",
     "Bake at 200°C fan for 40 to 45 minutes until deeply golden underneath. Warm the {3 tbsp} apricot jam with a splash of water and brush over the fruit while hot."
   ],
+  "why": {
+    "1": "cold-butter",
+    "7": "chill-pastry"
+  },
   "tip": "Chill the shaped galette before it bakes. Cold butter hitting a hot oven is what makes the layers separate and rise.",
   "swaps": {
     "gluten": null,

@@ -32,6 +32,10 @@
     "Cut the {250 g} Reblochon in half through its equator and lay it rind-side up over the top. The rind is what browns and blisters.",
     "Bake at 190°C fan for 30 minutes until bubbling and browned. Rest 10 minutes and serve with a sharply dressed {300 g} salad."
   ],
+  "why": {
+    "1": "steam-dry",
+    "3": "reduce-wine"
+  },
   "tip": "Rind side up. Cheese laid cut-side up just melts away into the dish and you lose the blistered top.",
   "swaps": {
     "gluten": "free",

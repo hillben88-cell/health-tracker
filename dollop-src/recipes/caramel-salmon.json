@@ -32,6 +32,10 @@
     "Spoon the sauce over the fish and simmer gently, uncovered, for 8 minutes, basting every couple of minutes, until the sauce is syrupy and coats a spoon.",
     "Steam the {300 g} pak choi for 3 minutes. Scatter the salmon with the {4} spring onions and {2} chillies and serve with rice and greens."
   ],
+  "why": {
+    "2": "caramel",
+    "6": "low-fish"
+  },
   "tip": "Caramel taken only to gold makes this dish cloying. You want it dark enough to smell faintly of toast before the liquid goes in.",
   "swaps": {
     "gluten": "free",

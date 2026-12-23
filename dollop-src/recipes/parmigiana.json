@@ -31,6 +31,11 @@
     "Layer in a 20 by 28cm dish: sauce, aubergine, spoonfuls of ricotta, torn {250 g} mozzarella, Parmesan. Repeat three times, finishing with sauce and Parmesan.",
     "Bake at 180°C fan for 40 minutes until bubbling and browned. Rest for at least 20 minutes before cutting or it will not hold its shape. Serve with the {200 g} rocket."
   ],
+  "why": {
+    "1": "salt-draws",
+    "3": "reduce-tomato",
+    "7": "rest-bake"
+  },
   "tip": "The 20 minute rest is part of the recipe. Cut it straight from the oven and you get a puddle instead of a slice.",
   "swaps": {
     "gluten": "free",

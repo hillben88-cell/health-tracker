@@ -36,6 +36,11 @@
     "Sear the {4} tuna steaks in a smoking pan for 60 seconds a side so they stay pink, then rest and slice thickly.",
     "Compose on a platter rather than tossing: {2} baby gem, potatoes, beans, tomatoes, {1} red pepper, onion, eggs, {100 g} olives, {8} anchovies and the tuna. Spoon the remaining dressing over and tear the {30 g} basil on top."
   ],
+  "why": {
+    "1": "boiled-egg",
+    "3": "blanch",
+    "5": "warm-dress"
+  },
   "tip": "Compose, never toss. Tossed, the yolks break, the potatoes crumble and you get a beige bowl.",
   "swaps": {
     "gluten": "free",

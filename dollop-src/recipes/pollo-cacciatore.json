@@ -35,6 +35,11 @@
     "Simmer uncovered for 35 minutes, until the sauce has reduced by a third and the chicken is falling from the bone.",
     "Stir in the {120 g} olives and {2 tbsp} capers for the last 5 minutes, and finish with the {30 g} parsley. Serve with {400 g} polenta."
   ],
+  "why": {
+    "1": "chicken-skin",
+    "3": "umami",
+    "5": "skin-up"
+  },
   "tip": "Keep the skin above the sauce for the whole braise. Submerged, it turns to rubber and you have wasted the browning.",
   "swaps": {
     "gluten": "free",

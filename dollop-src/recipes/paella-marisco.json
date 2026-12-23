@@ -36,6 +36,11 @@
     "Push the {400 g} mussels in hinge-down and return the squid and prawns to the surface for the last 5 minutes.",
     "When the liquid is gone, raise the heat for 60 to 90 seconds until you hear crackling and smell toast: that is the socarrat. Cover with a cloth and rest 5 minutes, then serve with the {2} lemons and {30 g} parsley."
   ],
+  "why": {
+    "1": "shell-stock",
+    "4": "reduce-tomato",
+    "6": "dont-stir-rice"
+  },
   "tip": "Stirring makes risotto. Paella wants a thin, still layer and a crust on the bottom, so once the stock is in, hands off.",
   "swaps": {
     "gluten": "free",

@@ -35,6 +35,9 @@
     "When a crust has formed, break it and press it down into the beans with the back of a spoon. Cook 20 minutes more until a second crust forms.",
     "Rest for 15 minutes. Serve with the {400 g} green salad sharply dressed, which is the only thing that makes this eatable in quantity."
   ],
+  "why": {
+    "1": "brown-meat"
+  },
   "tip": "Breaking the crust into the beans twice is the technique. It thickens the whole pot and gives you a fresh crust on top.",
   "swaps": {
     "gluten": "Use gluten-free breadcrumbs for the crust.",

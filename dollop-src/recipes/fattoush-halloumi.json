@@ -36,6 +36,10 @@
     "Fold in the crisp bread at the very last moment.",
     "Top with the halloumi, the seeds of the {1} pomegranate and the rest of the dressing."
   ],
+  "why": {
+    "2": "salt-juice",
+    "4": "dry-sear"
+  },
   "tip": "Bread in at the end, always. Fattoush dressed early is a bowl of soggy pitta with salad in it.",
   "swaps": {
     "gluten": "Use gluten-free flatbread for the crisp pieces.",

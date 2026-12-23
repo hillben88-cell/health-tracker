@@ -33,6 +33,11 @@
     "Season the {700 g} pork heavily and sear in a very hot dry pan for 3 minutes a side, until well crusted but still faintly pink at the centre, then rest 8 minutes.",
     "Griddle the {400 g} tenderstem for 4 minutes. Slice the pork against the grain and serve over a thick smear of romesco with the {1} lemon."
   ],
+  "why": {
+    "1": "char-peppers",
+    "3": "emulsify",
+    "6": "rest-meat"
+  },
   "tip": "Pluma is a cut from the shoulder end of the loin. If your supermarket has not got it, loin steaks work, but take them off at 63°C or they dry.",
   "swaps": {
     "gluten": "Use gluten-free bread in the romesco.",

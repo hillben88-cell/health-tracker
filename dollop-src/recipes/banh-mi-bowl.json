@@ -38,6 +38,10 @@
     "Rest the pork 3 minutes, then slice against the grain if the pieces are thick.",
     "Build bowls with rice, pork, drained pickles, {1} cucumber in batons, plenty of the {40 g} coriander, the {2} sliced chillies and the Sriracha mayo."
   ],
+  "why": {
+    "2": "quick-pickle",
+    "5": "hot-wok"
+  },
   "tip": "Two batches, always. A crowded pan drops below caramelising temperature and the marinade sugar boils instead of browning.",
   "swaps": {
     "gluten": "Use tamari in place of both soy sauces.",

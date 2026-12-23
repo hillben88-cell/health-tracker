@@ -31,6 +31,10 @@
     "Add the drained pasta with a ladle of its water and toss hard for 2 minutes until everything comes together and clings.",
     "Finish with the {80 g} Parmesan, the zest and juice of the {1} lemon, and the breadcrumbs at the table."
   ],
+  "why": {
+    "4": "umami",
+    "6": "pasta-water"
+  },
   "tip": "Cook the broccoli until it is falling apart, not until it is bright green. It is meant to be the sauce, not a vegetable on the side.",
   "swaps": {
     "gluten": "Use gluten-free pasta and gluten-free breadcrumbs.",

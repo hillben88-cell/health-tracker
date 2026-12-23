@@ -32,6 +32,11 @@
     "Drain the pasta, keeping a mugful of water, and add it to the pan with a ladle of the water and the remaining {2 tbsp} oil. Toss hard over the heat for 90 seconds until the sauce clings to the strands.",
     "Off the heat, add the zest and juice of the {2} lemons, the {40 g} parsley and {30 g} basil, and the {80 g} Parmesan if you want it."
   ],
+  "why": {
+    "2": "garlic-gentle",
+    "5": "prawns",
+    "6": "finish-pasta"
+  },
   "tip": "Grate the courgettes rather than dicing them. Grated, they melt into a sauce in six minutes; diced, they stay as wet cubes.",
   "swaps": {
     "gluten": "Use gluten-free linguine.",

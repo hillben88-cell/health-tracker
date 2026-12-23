@@ -32,6 +32,10 @@
     "Spread half the cream over, add a second layer of dipped biscuits, then the rest of the cream.",
     "Chill for at least 6 hours, ideally overnight. Dust thickly with the {30 g} cocoa and the {50 g} grated chocolate just before serving."
   ],
+  "why": {
+    "1": ["Why whisk it over hot water?", "Steam warms the yolks gently, so they thicken and hold air. Straight on the hob they’d scramble."],
+    "3": "fold"
+  },
   "tip": "One second per side. It is the single most common way this dish is ruined.",
   "swaps": {
     "gluten": "Use gluten-free sponge fingers, and dip them for even less time.",

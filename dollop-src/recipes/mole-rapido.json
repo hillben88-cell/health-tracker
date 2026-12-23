@@ -40,6 +40,10 @@
     "Add the rest of the stock and the {30 g} chocolate, return the chicken skin-side up, and simmer gently for 35 minutes until the sauce coats a spoon. Season with salt and a pinch of sugar if it needs rounding.",
     "Serve with the {300 g} brown rice, {400 g} green beans and the reserved sesame seeds."
   ],
+  "why": {
+    "1": "dried-chilli",
+    "6": "fry-sauce"
+  },
   "tip": "Toasting the chillies is a 30 second job with a 10 second window. Past fragrant into smoking, and the whole pot turns acrid.",
   "swaps": {
     "gluten": "free",

@@ -34,6 +34,9 @@
     "Chill for 30 minutes to firm up. It thickens noticeably as it sits, so leave it looser than you want it.",
     "Serve with the drained cucumber, the {8} slices of toasted rye, the rest of the dill and the second {1} lemon."
   ],
+  "why": {
+    "1": "quick-pickle"
+  },
   "tip": "Blend half, fold in half. A completely smooth mackerel pâté tastes like a supermarket tub.",
   "swaps": {
     "gluten": "Serve on gluten-free bread or oatcakes.",

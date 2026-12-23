@@ -37,6 +37,10 @@
     "Shred the pork in its juices with two forks, discarding any large fat. Reduce the liquid in a pan for 10 minutes if it is loose, then fold it back in so the meat is wet but not swimming.",
     "Warm the {12} tortillas in a dry pan. Serve the pork with the pickled onions, {300 g} shredded cabbage, warmed {400 g} black beans, the {30 g} coriander and the {2} habaneros sliced for whoever wants them."
   ],
+  "why": {
+    "3": "seal-steam",
+    "5": "quick-pickle"
+  },
   "tip": "Achiote paste comes in a block in the world food aisle. If you cannot find it, 2 tbsp sweet paprika with 1 tsp turmeric gets you close on colour and near enough on flavour.",
   "swaps": {
     "gluten": "free",

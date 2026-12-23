@@ -41,6 +41,10 @@
     "Bring the broth to a bare simmer. Add the {600 g} fish in large pieces and poach 4 minutes, then the {300 g} prawns and {400 g} mussels for 3 minutes more until the mussels open.",
     "Serve the broth and fish over the potatoes, with toasted {1} baguette spread with rouille floated on top."
   ],
+  "why": {
+    "6": "emulsify",
+    "7": "shellfish"
+  },
   "tip": "Ask the fish counter for bones and heads – they are usually free. Without them this is just fish in tomato soup.",
   "swaps": {
     "gluten": "Serve the rouille on gluten-free bread.",

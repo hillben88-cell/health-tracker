@@ -30,6 +30,10 @@
     "Add the {60 g} almonds, spread over the two trays and bake for 20 minutes, stirring every 7 minutes.",
     "Scatter the {1 tsp} flaky salt and cool completely on the trays. It crisps as it cools."
   ],
+  "why": {
+    "4": ["Why does it foam?", "Bicarbonate of soda reacts with the acid in the sugar and gives off gas. Thousands of tiny bubbles make the caramel crunchy instead of tooth-breaking."],
+    "7": "crisp-cools"
+  },
   "tip": "The low oven is what dries the caramel onto the popcorn. Skip it and you get a chewy, tooth-welding mass.",
   "swaps": {
     "gluten": "Use a rice-based (shiro) miso.",

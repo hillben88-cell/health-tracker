@@ -21,7 +21,8 @@ export default function cook(params, id) {
   const one = (i) => {
     const s = r.method[i];
     const ts = timers(s);
-    return html`<div class="slide ${s.length > 300 ? 'tiny' : s.length > 190 ? 'small' : ''}"><p class="num">${i + 1}<span>of ${n}</span></p><p class="say">${stepHtml(s, f)}</p>${ts.length ? html`<div class="times">${ts.map((t, k) => html`<button class="btn time-btn" data-time="${k}">${icon('timer')} ${t.label}</button>`)}</div>` : ''}${i === n - 1 && r.tip ? html`<p class="heads-up">${r.tip}</p>` : ''}</div>`;
+    const why = r.why?.[i + 1];
+    return html`<div class="slide ${s.length > 300 ? 'tiny' : s.length > 190 ? 'small' : ''}"><p class="num">${i + 1}<span>of ${n}</span></p><p class="say">${stepHtml(s, f)}</p>${ts.length ? html`<div class="times">${ts.map((t, k) => html`<button class="btn time-btn" data-time="${k}">${icon('timer')} ${t.label}</button>`)}</div>` : ''}${why ? html`<p class="heads-up"><b>${why[0]}</b> ${why[1]}</p>` : ''}${i === n - 1 && r.tip ? html`<p class="heads-up">${r.tip}</p>` : ''}</div>`;
   };
   const end = () => html`<div class="slide end"><span class="pic"><img src="${thumb(id)}" alt="" width="400" height="500" /></span><h1>${DONE[r.course]}</h1><p>${r.title}, for ${serves}.</p><div class="end-row"><button class="btn big" data-cooked>${icon('check')} I made this</button>${heart(r)}</div><textarea rows="2" placeholder="Anything to change next time?" aria-label="Your notes">${state.notes[id] ?? ''}</textarea></div>`;
 

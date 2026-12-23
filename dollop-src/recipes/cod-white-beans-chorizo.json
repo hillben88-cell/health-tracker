@@ -32,6 +32,11 @@
     "Lift the fish out, stir the {200 g} spinach through the beans until wilted, and return the chorizo.",
     "Add the juice of the {1} lemon and most of the {40 g} parsley, sit the cod back on top and serve with steamed {300 g} tenderstem."
   ],
+  "why": {
+    "3": "paprika",
+    "4": "crush-beans",
+    "5": "low-fish"
+  },
   "tip": "Cod is done the moment the flakes separate under gentle pressure. Take the lid off at eight minutes and check rather than trusting the clock.",
   "swaps": {
     "gluten": "free",

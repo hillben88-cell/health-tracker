@@ -22,6 +22,9 @@ const notes = [];
 const files = fs.readdirSync(path.join(SRC, 'recipes')).filter((f) => f.endsWith('.json')).sort();
 const images = fs.existsSync(path.join(SRC, 'images.json')) ? read(path.join(SRC, 'images.json')) : {};
 
+const whys = read(path.join(SRC, 'whys.json'));
+const usedWhys = new Set();
+
 const parseAmount = (s) => {
   const m = /^(\d*\.?\d+)\s*(.*)$/.exec(s.trim());
   return m ? [Number(m[1]), m[2]] : s.trim() ? null : [0, ''];
@@ -62,6 +65,18 @@ const recipes = files.map((file) => {
   }
   if (/[{}]/.test(text.replace(/\{[^{}]*\}/g, ''))) bad('a { or } in the method has no partner');
 
+  // "Why it works" notes: a step number, then a name from whys.json or the recipe's own [question, answer].
+  const why = {};
+  for (const [step, w] of Object.entries(r.why ?? {})) {
+    const note = Array.isArray(w) ? w : whys[w];
+    if (!r.method[step - 1]) bad(`has a why note for step ${step}, which doesn't exist`);
+    if (!note?.[0] || !note[1]) bad(`why note "${w}" isn't in whys.json`);
+    else if (note[1].length > 220) bad(`the why note on step ${step} is too long (${note[1].length} characters, 220 at most)`);
+    why[step] = note;
+    if (!Array.isArray(w)) usedWhys.add(w);
+  }
+  if (Object.keys(why).length > 3) bad('has more than three why notes; keep the ones that teach the most');
+
   const n = r.nutrition;
   const worked = n.protein * 4 + n.carbs * 4 + n.fat * 9;
   if (Math.abs(worked - n.kcal) / n.kcal > 0.12) notes.push(`${id}: ${n.kcal} kcal, but the macros add up to ${worked}`);
@@ -83,6 +98,7 @@ const recipes = files.map((file) => {
     n: [n.kcal, n.protein, n.carbs, n.fat, n.fibre],
     ingredients,
     method: r.method,
+    why,
     tip: r.tip ?? '',
     swaps: [r.swaps?.gluten ?? '', r.swaps?.onion ?? '', r.swaps?.peanut ?? ''],
     added: r.added ?? '',
@@ -94,6 +110,8 @@ if (errors.length) {
   console.error(`${errors.length} problem${errors.length > 1 ? 's' : ''} to fix:\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
+const idle = Object.keys(whys).filter((k) => !usedWhys.has(k));
+if (idle.length) console.log(`  note: not used by any recipe in whys.json: ${idle.join(', ')}`);
 console.log(`${recipes.length} recipes checked`);
 for (const k of ["isn't mentioned", 'macros add up', 'no picture']) {
   const m = notes.filter((x) => x.includes(k));

@@ -35,6 +35,10 @@
     "Fold the roast aubergine and chickpeas through with the {200 g} cherry tomatoes, {40 g} parsley and {30 g} mint.",
     "Spoon the tahini over, then the {2 tsp} sumac and {60 g} pomegranate seeds."
   ],
+  "why": {
+    "2": "roast-space",
+    "4": "tahini"
+  },
   "tip": "Two trays are better than one crowded one. The gap between the pieces is the difference between roasted and stewed.",
   "swaps": {
     "gluten": "free",

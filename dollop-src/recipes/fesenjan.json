@@ -35,6 +35,10 @@
     "It is ready when the sauce is very dark brown, thick and glossy with oil sitting on the surface. Balance it with the {2 tbsp} sugar and salt until it is sour first and sweet second.",
     "Serve with the {300 g} rice, {80 g} pomegranate seeds and {25 g} parsley."
   ],
+  "why": {
+    "2": "chicken-skin",
+    "6": "low-slow"
+  },
   "tip": "Do not panic when the sauce splits and oil rises – that is what a finished fesenjan looks like, and it is the sign it has cooked long enough.",
   "swaps": {
     "gluten": "free",

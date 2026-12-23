@@ -37,6 +37,11 @@
     "Return the chicken, cover the surface with baking paper and put the lid on tightly. Cook on the lowest heat for 30 minutes without lifting the lid or stirring once.",
     "Turn the heat up for the last 2 minutes to catch the base, then rest 10 minutes. Fork through, add the blanched {300 g} green beans, sliced remaining pepper and {25 g} coriander."
   ],
+  "why": {
+    "2": "chicken-skin",
+    "4": "fry-sauce",
+    "7": "dont-stir-rice"
+  },
   "tip": "The slightly scorched layer at the bottom is wanted, not a mistake. Two minutes on high at the end is how you get it.",
   "swaps": {
     "gluten": "free",

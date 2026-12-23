@@ -35,6 +35,10 @@
     "Crush the {1 tsp} fenugreek leaves between your palms and stir them in with the {1 tsp} garam masala. Take the pan off the heat and whisk in the {100 g} yoghurt.",
     "Drain the paneer and fold it through. Warm gently without boiling. Steam the {200 g} tenderstem for 4 minutes and serve alongside."
   ],
+  "why": {
+    "2": "paneer",
+    "6": "yoghurt-gentle"
+  },
   "tip": "Warm salted water after searing is the trick restaurants use. Paneer straight from the pan to the sauce sets firm and stays that way.",
   "swaps": {
     "gluten": "free",

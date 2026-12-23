@@ -35,6 +35,10 @@
     "Stir in the {60 g} Parmesan and trickle in the {80 ml} extra virgin olive oil.",
     "Season the soup properly and serve with a heaped spoonful of pistou stirred into each bowl at the table, never cooked into the pot."
   ],
+  "why": {
+    "3": "crush-beans",
+    "7": "herbs-end"
+  },
   "tip": "Pistou is pesto without the cheese in Provence, though most cooks add it anyway. Either way it goes in raw, off the heat.",
   "swaps": {
     "gluten": "Use gluten-free pasta.",

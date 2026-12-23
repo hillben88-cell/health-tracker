@@ -32,6 +32,11 @@
     "Rest on a warm plate for a full 10 minutes. A steak this thick needs as long resting as cooking.",
     "Carve off the bone and slice thickly against the grain. Pile the {100 g} rocket over, add the {60 g} shaved Parmesan, squeeze the {1} lemon over and pour on the {3 tbsp} extra virgin olive oil and the resting juices."
   ],
+  "why": {
+    "1": "salt-ahead",
+    "5": "thermometer",
+    "6": "rest-meat"
+  },
   "tip": "Salt an hour ahead, not five minutes. Salt applied just before cooking draws moisture to the surface and stops it browning.",
   "swaps": {
     "gluten": "free",

@@ -35,6 +35,9 @@
     "Pour the cold syrup over the hot cake as soon as it leaves the oven, in stages, letting each addition soak in. Hot cake, cold syrup: the temperature difference is what makes it absorb rather than pool.",
     "Leave for at least 2 hours to drink it all up, then cut along the scored lines and scatter the remaining {80 g} pistachios."
   ],
+  "why": {
+    "3": "dont-overmix"
+  },
   "tip": "Cold syrup onto hot cake. Both hot, or both cold, and you get a soggy top with a dry middle.",
   "swaps": {
     "gluten": null,

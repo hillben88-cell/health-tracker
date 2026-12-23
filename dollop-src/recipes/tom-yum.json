@@ -34,6 +34,11 @@
     "Stir in the {2 tbsp} chilli jam until dissolved, then add the prawns and poach for 2 to 3 minutes until just opaque.",
     "Off the heat, season with the {3 tbsp} fish sauce, juice of the {3} limes and {2 tsp} palm sugar. It should make you wince slightly. Divide the noodles between bowls, ladle over and finish with the {25 g} coriander."
   ],
+  "why": {
+    "2": "shell-stock",
+    "6": "prawns",
+    "7": "acid-end"
+  },
   "tip": "Lime juice goes in off the heat. Boiled lime turns dull and bitter and you lose the sharp top note the soup is built around.",
   "swaps": {
     "gluten": "free",

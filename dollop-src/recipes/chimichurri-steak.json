@@ -34,6 +34,10 @@
     "Look for the direction of the muscle fibres, which run very obviously in these cuts, and slice thinly straight across them at a slight angle. Slicing with the grain makes it chewy however well you cooked it.",
     "Spoon the chimichurri over the sliced meat with the resting juices, and serve with the potatoes and {300 g} salad dressed with the {1} lemon."
   ],
+  "why": {
+    "3": "salt-ahead",
+    "5": "rest-meat"
+  },
   "tip": "Against the grain, thinly, at an angle. With these cuts the slicing matters as much as the cooking.",
   "swaps": {
     "gluten": "free",

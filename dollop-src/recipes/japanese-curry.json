@@ -38,6 +38,10 @@
     "Whisk a ladleful of the hot stock into the roux to loosen it, then stir that back into the pot. Simmer 10 minutes, stirring, until it thickens to a gravy that coats a spoon.",
     "Finish with the grated {1} apple, {1 tbsp} honey, {1 tbsp} soy and {1 tbsp} Worcestershire sauce, and season. Serve with the {300 g} rice and {100 g} pickles."
   ],
+  "why": {
+    "1": "roux",
+    "3": "brown-onions"
+  },
   "tip": "Do not rush the roux. Under-browned it tastes of raw flour; the peanut-butter colour is the target and it takes a quarter of an hour.",
   "swaps": {
     "gluten": "Make the roux with a gluten-free flour blend, and use tamari and a gluten-free Worcestershire sauce.",

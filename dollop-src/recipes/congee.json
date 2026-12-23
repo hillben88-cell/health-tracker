@@ -34,6 +34,9 @@
     "Season with the {2 tbsp} soy and {1 tsp} white pepper. Poach the {4} eggs and wilt the {200 g} pak choi in the congee.",
     "Serve topped with the julienned ginger, {6} spring onions, {25 g} coriander, {2 tbsp} chilli oil and the {1 tbsp} sesame oil."
   ],
+  "why": {
+    "3": ["Why does it go creamy?", "A long simmer bursts the grains, and the starch that spills out thickens the stock. Stirring helps them break up."]
+  },
   "tip": "Stir and scrape the base every ten minutes. Congee catches and scorches easily, and once it does the whole pot tastes burnt.",
   "swaps": {
     "gluten": "Use tamari in place of the light soy sauce.",

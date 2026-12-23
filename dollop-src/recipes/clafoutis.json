@@ -34,6 +34,10 @@
     "Bake for 35 to 40 minutes until puffed, set at the edges and just barely trembling in the middle. It sinks as it cools and it is supposed to.",
     "Dust with the {2 tbsp} icing sugar and serve warm with the {200 g} crème fraîche."
   ],
+  "why": {
+    "4": "rest-batter",
+    "7": "wobble"
+  },
   "tip": "Traditionally the stones stay in – they give an almond note as it bakes. Warn anyone eating it if you leave them.",
   "swaps": {
     "gluten": "Use a gluten-free flour blend.",

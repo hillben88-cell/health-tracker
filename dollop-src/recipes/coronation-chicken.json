@@ -38,6 +38,10 @@
     "Fold the chicken through and season with salt and more lemon until it tastes bright rather than heavy.",
     "Chill 30 minutes and serve on the {300 g} rice or leaves with the {60 g} almonds, {25 g} coriander and sliced {1} cucumber."
   ],
+  "why": {
+    "1": "poach-gentle",
+    "2": "bloom-spices"
+  },
   "tip": "Cool the curry base completely before it meets the mayonnaise, or the sauce splits and goes oily.",
   "swaps": {
     "gluten": "free",

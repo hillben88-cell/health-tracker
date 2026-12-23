@@ -35,6 +35,9 @@
     "Pull them out, make a well in the cheese with a spoon, crack a whole {4} egg into each and dot with the {60 g} butter.",
     "Return for 4 to 6 minutes until the white is just set and the yolk still liquid. At the table, stir the egg and butter through the hot cheese with a fork and tear off the edges to dip. Serve with the {300 g} salad."
   ],
+  "why": {
+    "1": "knead"
+  },
   "tip": "Pinch and twist the ends hard. A boat that opens up in the oven loses all its cheese onto the tray.",
   "swaps": {
     "gluten": null,

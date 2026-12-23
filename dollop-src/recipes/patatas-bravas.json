@@ -34,6 +34,10 @@
     "Raise the oil to 190°C and fry them again for 4 minutes until deep golden and crunchy.",
     "Drain, salt hard with the {1 tsp} flaky salt, and serve immediately under the warm sauce and {3 tbsp} aioli, with the {20 g} parsley."
   ],
+  "why": {
+    "1": "steam-dry",
+    "6": "double-fry"
+  },
   "tip": "The rest between the two fries is not optional. It lets the surface dry so the second fry makes a shell rather than more soft potato.",
   "swaps": {
     "gluten": "Thicken the brava sauce with cornflour instead of plain flour.",

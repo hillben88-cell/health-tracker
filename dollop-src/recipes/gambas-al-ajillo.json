@@ -30,6 +30,10 @@
     "Add the juice of half the {1} lemon and most of the {30 g} parsley and swirl.",
     "Serve sizzling with plenty of the {1} baguette for the oil, which is at least half of what you are eating."
   ],
+  "why": {
+    "2": "garlic-gentle",
+    "5": "prawns"
+  },
   "tip": "Ninety seconds total for the prawns. They keep cooking in that hot oil all the way to the table.",
   "swaps": {
     "gluten": "Serve with gluten-free bread – you need something for the oil.",

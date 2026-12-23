@@ -36,6 +36,10 @@
     "Wilt the {100 g} spinach through the beans, season and sharpen with the juice of half the {1} lemon.",
     "Griddle the {400 g} tenderstem and serve the cutlets on the beans."
   ],
+  "why": {
+    "5": "thermometer",
+    "6": "crush-beans"
+  },
   "tip": "Rest before the crust goes on and rest again after roasting. Both rests are what keep the meat pink and the crust intact.",
   "swaps": {
     "gluten": "Use gluten-free breadcrumbs for the herb crust.",

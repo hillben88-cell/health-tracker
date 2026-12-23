@@ -39,6 +39,10 @@
     "Stand the {6} bay leaves up in the custard.",
     "Bake at 170°C fan for 35 to 40 minutes until the custard is set and golden. Rest 10 minutes and serve with the {300 g} rice, {300 g} salad and the {1} lemon."
   ],
+  "why": {
+    "1": "panade",
+    "2": "bloom-spices"
+  },
   "tip": "Pour the custard over the back of a spoon onto cooled mince. Poured straight onto hot meat it sinks in and never sets as a layer.",
   "swaps": {
     "gluten": "Use gluten-free bread in the mince mixture.",

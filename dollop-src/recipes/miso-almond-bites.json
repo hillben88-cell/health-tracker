@@ -30,6 +30,9 @@
     "Pulse in the {2 tbsp} cocoa nibs for 5 seconds so they stay whole.",
     "Roll into 20 balls and coat in the {2 tbsp} sesame seeds, then finish with the {1 pinch} of flaky salt. Chill for an hour to firm. They keep two weeks in the fridge."
   ],
+  "why": {
+    "1": "toast-nuts"
+  },
   "tip": "White miso, not red. Red is far too assertive here; white gives you the salted-caramel note without tasting savoury.",
   "swaps": {
     "gluten": "Use gluten-free oats and a rice-based miso.",

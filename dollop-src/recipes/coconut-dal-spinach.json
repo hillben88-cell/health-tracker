@@ -36,6 +36,10 @@
     "Add the {1 tsp} cumin seeds, {15} curry leaves and {2} dried chillies for 15 seconds, then pour the whole thing over the dal and stir once, leaving streaks.",
     "Wilt the {200 g} spinach through, then finish with the juice of the {2} limes and the {25 g} coriander."
   ],
+  "why": {
+    "4": "coconut-gentle",
+    "5": "whole-spices"
+  },
   "tip": "Salt goes in after the lentils have collapsed. Added at the start it slows them down and you end up simmering for an hour.",
   "swaps": {
     "gluten": "free",

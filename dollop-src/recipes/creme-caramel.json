@@ -31,6 +31,11 @@
     "Bake at 140°C fan for 35 to 45 minutes until set with a slight wobble in the centre. If the water ever bubbles, add a splash of cold water: boiled custard curdles.",
     "Cool, then chill for at least 6 hours. To serve, run a knife round the edge and invert onto a plate so the caramel runs down."
   ],
+  "why": {
+    "1": "caramel",
+    "5": "temper-eggs",
+    "6": "water-bath"
+  },
   "tip": "Low and slow with a water bath. The gap between a silky custard and a scrambled one is about five degrees.",
   "swaps": {
     "gluten": "free",

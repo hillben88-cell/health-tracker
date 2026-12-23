@@ -34,6 +34,10 @@
     "Press the remaining dill onto the surface and slice on a shallow angle, as thinly as you can, leaving the skin behind.",
     "Whisk the {2 tbsp} Dijon, {1 tbsp} honey, {2 tbsp} cider vinegar and {4 tbsp} rapeseed oil into a thick mustard sauce. Serve the salmon on the {8} slices of rye with the sauce and shaved {1} cucumber."
   ],
+  "why": {
+    "4": ["What do the salt and sugar do?", "They pull water out of the salmon, which firms up the flesh, seasons it and slows down the bacteria that would spoil it."],
+    "7": "dressing"
+  },
   "tip": "Buy salmon that has been frozen, or freeze it for 24 hours first, since it is not being cooked. Most supermarket salmon has already been frozen at sea; ask at the counter.",
   "swaps": {
     "gluten": "Serve on gluten-free rye bread or oatcakes.",

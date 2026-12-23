@@ -32,6 +32,9 @@
     "Loosen the dressing with a spoonful of water until it pours.",
     "Scatter the rest of the dill over the tray and serve with the dressing and the {100 g} watercress."
   ],
+  "why": {
+    "4": "low-fish"
+  },
   "tip": "Salmon carries on cooking on a hot tray. Pull it at the point where the middle still looks slightly underdone.",
   "swaps": {
     "gluten": "free",

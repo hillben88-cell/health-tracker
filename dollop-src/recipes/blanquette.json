@@ -37,6 +37,11 @@
     "Season with the {0.25 tsp} nutmeg, salt and the juice of half the {1} lemon.",
     "Return the chicken, vegetables, shallots and mushrooms, warm through gently, and serve with the {300 g} rice and {30 g} parsley."
   ],
+  "why": {
+    "1": "gentle-stock",
+    "5": "roux",
+    "6": "temper-eggs"
+  },
   "tip": "No colour anywhere: not on the chicken, not in the roux, not in the sauce. That restraint is the entire dish.",
   "swaps": {
     "gluten": "Thicken with cornflour slaked in cold water instead of the flour roux.",

@@ -31,6 +31,10 @@
     "Let the liquor settle for a moment, then pour it off into a clean pan, leaving the last grainy spoonful behind. Add the {100 ml} cream and bubble for 2 minutes.",
     "Add the {40 g} parsley and a squeeze of the {1} lemon, taste for salt, and pour over the mussels. Serve with the {400 g} sourdough and the salad."
   ],
+  "why": {
+    "3": "reduce-wine",
+    "4": "shellfish"
+  },
   "tip": "Do not season before tasting. Mussel liquor is salty and most of the time it needs nothing at all.",
   "swaps": {
     "gluten": "Serve with gluten-free bread.",

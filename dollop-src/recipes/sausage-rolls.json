@@ -32,6 +32,9 @@
     "Chill the logs for 20 minutes, then cut each into six. Slash the tops twice, glaze with the rest of the egg and scatter the {2 tbsp} sesame seeds.",
     "Bake at 200°C fan for 30 to 35 minutes until deep golden and the base is crisp when you lift one. Cool 10 minutes and serve with the {2 tbsp} mustard."
   ],
+  "why": {
+    "6": "chill-pastry"
+  },
   "tip": "Chill the assembled logs before cutting and baking. Warm pastry slumps, the seam bursts and the filling boils out.",
   "swaps": {
     "gluten": "Use gluten-free puff pastry and gluten-free breadcrumbs.",

@@ -32,6 +32,10 @@
     "Fold in the tomatoes, {1} cucumber, {1} red pepper, the drained onion and {2 tbsp} capers.",
     "Leave another 20 minutes at room temperature, then tear the {40 g} basil through just before serving."
   ],
+  "why": {
+    "1": "salt-juice",
+    "2": "onion-soak"
+  },
   "tip": "Never make this with cold tomatoes or fresh bread. Ripe, room-temperature tomatoes and day-old bread are the whole dish.",
   "swaps": {
     "gluten": "Use gluten-free bread, toasted harder than the recipe says so it holds up to the dressing.",

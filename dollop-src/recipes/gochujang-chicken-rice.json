@@ -34,6 +34,10 @@
     "Rest the chicken for 5 minutes and spoon the tray juices back over it.",
     "Serve with the rice, broccoli, sliced {1} cucumber, {2 tbsp} sesame seeds and the {300 g} kimchi."
   ],
+  "why": {
+    "2": "marinade",
+    "4": "glaze-late"
+  },
   "tip": "Line the tray. The glaze welds itself to bare metal and you will spend longer washing up than cooking.",
   "swaps": {
     "gluten": "Use tamari and a gluten-free gochujang.",

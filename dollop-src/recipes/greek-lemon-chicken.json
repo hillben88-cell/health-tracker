@@ -32,6 +32,9 @@
     "If there is still a lot of liquid at 75 minutes, raise the heat to 210°C fan for the last 15 to drive it off and concentrate it.",
     "Blanch the {400 g} green beans. Rest the tin 10 minutes, then scatter the {200 g} feta and {30 g} parsley over and serve with the beans."
   ],
+  "why": {
+    "4": "skin-up"
+  },
   "tip": "The potatoes want to sit in liquid and the chicken wants to sit above it. Get that arrangement right and both come out correct.",
   "swaps": {
     "gluten": "free",

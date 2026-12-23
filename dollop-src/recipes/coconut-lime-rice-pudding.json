@@ -31,6 +31,9 @@
     "Add the juice of half a lime, taste, and add more sugar or salt as it needs.",
     "Serve warm in bowls with the {1} diced mango, {150 g} raspberries, {30 g} toasted coconut flakes and the {2 tbsp} honey."
   ],
+  "why": {
+    "3": ["Why keep stirring?", "Stirring rubs starch off the rice, and that thickens the milk into a cream. It also stops the bottom from burning."]
+  },
   "tip": "Scrape the base of the pan every time you stir. Rice pudding catches at the bottom long before you can smell it.",
   "swaps": {
     "gluten": "free",

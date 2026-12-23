@@ -37,6 +37,10 @@
     "Add the {600 g} potatoes and {2} carrots and cook 40 minutes more, until the lamb shreds under a fork and the potatoes have partly broken down to thicken the gravy.",
     "Lift out the whole chilli, season, and finish with the {6} spring onions, the juice of {1} lime and the {25 g} coriander. Serve with {400 g} rice and peas and the second lime."
   ],
+  "why": {
+    "2": "bloom-spices",
+    "5": "low-slow"
+  },
   "tip": "Fry the curry powder in bare oil first. Added later with the liquid it tastes raw and dusty however long you cook it.",
   "swaps": {
     "gluten": "free",

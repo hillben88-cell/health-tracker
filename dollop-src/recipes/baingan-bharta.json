@@ -35,6 +35,11 @@
     "Fold in the chopped aubergine and the {400 g} lentils, mashing about half of everything with the back of the spoon. Cook for 8 minutes so the smoke works through the masala.",
     "Stir in the {1 tsp} garam masala and the {25 g} coriander, season hard with salt, and serve with the {150 g} yoghurt and the {4} chapatis."
   ],
+  "why": {
+    "1": "char-aubergine",
+    "3": "whole-spices",
+    "5": "oil-separates"
+  },
   "tip": "If the aubergine flesh is at all firm when you peel it, it needed longer on the flame. It should be almost liquid.",
   "swaps": {
     "gluten": "Serve with rice or gluten-free flatbreads instead of chapatis.",

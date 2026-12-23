@@ -39,6 +39,11 @@
     "Turn the heat up for 2 minutes at the end to catch the base, then rest, covered, for 10 minutes.",
     "Fork through with the blanched {300 g} green beans, {6} spring onions and {2 tbsp} hot sauce."
   ],
+  "why": {
+    "1": "render-fat",
+    "3": "deglaze",
+    "6": "dont-stir-rice"
+  },
   "tip": "Do not stir once the stock is in. Stirring releases starch and turns jambalaya into risotto.",
   "swaps": {
     "gluten": "free",
