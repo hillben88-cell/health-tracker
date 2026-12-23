@@ -30,7 +30,7 @@ const server = http.createServer(async (q, s) => {
 });
 
 // What a recipe website looks like underneath.
-const PAGE = `<html><script type="application/ld+json">${JSON.stringify({ '@graph': [{ '@type': 'WebPage' }, { '@type': 'Recipe', name: 'Pea &amp; Ham Soup', recipeYield: '6 servings', prepTime: 'PT15M', cookTime: 'PT1H30M', recipeIngredient: ['500g/1lb 2oz split peas', '1 ham hock'], recipeInstructions: [{ '@type': 'HowToStep', text: 'Simmer it all.' }], nutrition: { calories: '410 calories', proteinContent: '32g' } }] })}</script></html>`;
+const PAGE = `<html><script type="application/ld+json">${JSON.stringify({ '@graph': [{ '@type': 'WebPage' }, { '@type': 'Recipe', name: 'Pea &amp; Ham Soup', recipeYield: '6 servings', prepTime: 'PT15M', cookTime: 'PT1H30M', recipeIngredient: ['500g/1lb 2oz split peas', '1 ham hock', '2 onions finely chopped'], recipeInstructions: [{ '@type': 'HowToStep', text: 'Simmer it all.' }], nutrition: { calories: '410 calories', proteinContent: '32g' } }] })}</script></html>`;
 const PASTE = `Nan's Chicken Stew
 A proper Sunday stew that gets better the next day.
 Serves 6
@@ -76,6 +76,13 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
   await Promise.all([
     group('browse', {}, async ({ page, open, shot }) => {
       await open();
+      check('the logo is on Home and read out as Dollop', (await page.$$eval('.wordmark svg path', (l) => l.length)) === 6 && (await page.getAttribute('.wordmark', 'aria-label')) === 'Dollop');
+      const icons = await page.evaluate(async () => {
+        const m = await (await fetch('manifest.webmanifest')).json();
+        const all = [...m.icons, ...[...document.querySelectorAll('link[rel*="icon"]')].map((l) => ({ src: l.getAttribute('href'), sizes: /\d+/.exec(l.getAttribute('href'))[0] }))];
+        return Promise.all(all.map(async (i) => { const g = new Image(); g.src = i.src; await g.decode().catch(() => {}); return g.naturalWidth === parseInt(i.sizes) ? '' : i.src; }));
+      });
+      check('every app icon is there at the right size', icons.length === 5 && !icons.some(Boolean), icons);
       const first = await page.textContent('.feature h2');
       await page.click('[data-shuffle]');
       check('shuffle shows a different dish', (await page.textContent('.feature h2')) !== first, first);
@@ -348,6 +355,10 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('.paste button');
       await page.waitForSelector('.write');
       check('a link fills the form', (await v('title')) === 'Pea & Ham Soup' && (await v('cook')) === '90' && (await v('n0')) === '410' && (await v('ingredients')).startsWith('500g'), await v('title'));
+      await page.click('.write .btn.butter');
+      await page.waitForSelector('.recipe.own');
+      const last = await page.$eval('.ings li:last-child .name', (x) => [x.querySelector('b').textContent, x.querySelector('small')?.textContent]);
+      check('the food is told apart from what’s done to it', last.join('|').toLowerCase() === 'onions|finely chopped', last);
     }),
 
     group('sync', {}, async ({ page: a, ctx, open }) => {

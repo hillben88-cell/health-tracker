@@ -26,8 +26,14 @@ const lower = (s) => (/^[A-Z][a-z]/.test(s) && !/^(?:Worcester|Parmesan|Dijon|Ta
 /** "For the sauce:" on a line of its own. */
 export const isHeading = (line) => /^(?:for|to) (?:the|serve|garnish|finish)\b[^,\d]{0,40}:?$/i.test(line) || (/:$/.test(line) && line.length < 48 && !/\d/.test(line));
 
+// Some sites leave out the comma: "onions finely chopped". Only when nothing but preparation follows, so "sliced bread" stays whole.
+const HOW = '(?:(?:very |finely |roughly |thinly |thickly |coarsely |freshly |lightly )*(?:chopped|sliced|diced|crushed|grated|peeled|trimmed|deseeded|drained|rinsed|halved|quartered|shredded|minced|melted|softened|beaten|zested|juiced|toasted|torn|cubed|defrosted|leaves picked|picked)|cut into .+|to serve|to taste|for (?:frying|dusting|garnish|greasing|serving)|at room temperature)';
+const PREP = new RegExp(`^([^,(]*?[a-zà-ÿ]{3,})\\s(${HOW}(?:(?:,| and| then|, then) ?(?:left whole|${HOW}))*)(\\s?\\(.*|,.*|\\s(?:and|plus|into|in|with|if|or)\\b.*)?$`, 'i');
+const NOT_FOOD = /^(?:fresh|large|medium|small|ripe|dried|hot|cold|warm|good|finely|roughly|thinly|very|freshly|coarsely|lightly)$/i;
+const split = (name) => { const m = PREP.exec(name); return m && !NOT_FOOD.test(m[1].trim()) ? `${m[1]}, ${m[2]}${m[3] ?? ''}` : name; };
 /** One line of an ingredients list → [amount, unit, name]. */
-export function parseIngredient(input) {
+export function parseIngredient(input) { const row = readLine(input); if (row) row[2] = split(row[2]); return row; }
+function readLine(input) {
   let s = clean(input).replace(/^\d+[.)]\s+(?=\d|[a-z])/i, '');
   if (!s) return null;
   s = s.replace(new RegExp(`(\\d+(?:[.,]\\d+)?\\s?(?:g|kg|ml|l|cm))\\s?\\/\\s?(?:${QTY})\\s?(?:lb\\s?(?:${QTY})\\s?oz|fl\\s?oz|oz|lbs?|pints?|cups?|in|inch(?:es)?)\\b`, 'i'), '$1'); // 400g/14oz

@@ -1,8 +1,9 @@
-import { html, state, save, iso } from '../core.js';
+import { html, raw, state, save, iso } from '../core.js';
 import { RECIPES, SKILLS, recipe, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
 import { skillTiles } from './skills.js';
 import { rail, icon, heart, thumb, full, duration, about } from '../ui.js';
+import { WORDMARK } from '../logo.js';
 
 const greeting = (h) => (h < 5 ? 'Late one? Plan tomorrow.' : h < 11 ? 'Morning. What’s for dinner?' : h < 16 ? 'What are we cooking tonight?' : h < 21 ? 'Right, dinner.' : 'Still hungry?');
 
@@ -26,7 +27,7 @@ function install() {
   if (standalone || state.hints.install) return '';
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (!ios && !window.dollopInstall) return '';
-  return html`<aside class="install"><img src="icons/icon-192.png" alt="" width="56" height="56" /><div><h2>Put Dollop on your Home Screen</h2>${ios ? html`<p>Tap ${icon('share', 'inline')} <b>Share</b>, then <b>Add to Home Screen</b>.</p>` : html`<p>Opens like an app and works offline.</p>`}</div>${ios ? '' : html`<button class="btn small" data-install>Add it</button>`}<button class="x" data-hide-install aria-label="Hide this">${icon('close')}</button></aside>`;
+  return html`<aside class="install"><img src="icons/d-192.png" alt="" width="56" height="56" /><div><h2>Put Dollop on your Home Screen</h2>${ios ? html`<p>Tap ${icon('share', 'inline')} <b>Share</b>, then <b>Add to Home Screen</b>.</p>` : html`<p>Opens like an app and works offline.</p>`}</div>${ios ? '' : html`<button class="btn small" data-install>Add it</button>`}<button class="x" data-hide-install aria-label="Hide this">${icon('close')}</button></aside>`;
 }
 
 const ways = () => html`<nav class="ways" aria-label="More to do">${[['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
@@ -52,7 +53,7 @@ export default function home() {
     tab: 'home',
     title: 'Dollop',
     body: html`<div class="home">
-      <header class="top"><h1 class="wordmark">dollop</h1>${left ? html`<a class="chip" href="#/shop">${icon('shop')} ${left} to buy</a>` : ''}</header>
+      <header class="top"><h1 class="wordmark" aria-label="Dollop">${raw(WORDMARK)}</h1>${left ? html`<a class="chip" href="#/shop">${icon('shop')} ${left} to buy</a>` : ''}</header>
       <p class="hello">${greeting(new Date().getHours())}</p>
       ${feature(pick, planned.length ? 'On tonight’s plan' : 'Tonight’s pick', !planned.length)}
       ${ways()}
