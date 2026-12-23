@@ -36,6 +36,7 @@ export default function cook(params, id) {
       <footer><button class="round back" data-go="-1" aria-label="Back a step">${icon('back')}</button><button class="btn big grow" data-go="1"></button></footer>
     </div>`,
     mount(el, go) {
+      if (params.has('step')) go.replace(`#/cook/${id}`); // so reloading returns to the step you're on now
       const stage = el.querySelector('[data-stage]');
       const next = el.querySelector('footer .grow');
       const draw = (dir = 0) => {

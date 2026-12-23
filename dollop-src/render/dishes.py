@@ -39,7 +39,7 @@ D['massaman'] = cur('mint', 'dark', '9a4a18', 'ribs*3 s1.05; newpotato*7; onion_
 D['pad-krapow'] = dish('butter', 'blueglaze', 'pasta', grains('rice', r=.62, at=(-.2, .16), h=.24), 'mince*330 @.26,-.2 r.48; greenbean*18 @.26,-.2 r.46; chilli*13 @.26,-.2 r.46; thaibasil*9 @.3,-.2 r.45; friedegg @-.3,.26 s1.15; lime @.62,.42')
 D['tom-yum'] = cur('sky', 'dark', 'd8591c', 'prawn*8 s1.35; button*7; tomato*5; limeleaf*3; birdseye*5; coriander*10', 'e97e34', 'c2320e', cov=.4)
 D['khao-soi'] = dish('forest', 'yellowglaze', 'bowl', sauce('dc8a22', 'edab4a', 'c25a14'), nest('noodle', 60, r=.62, h=.14, w=.022), 'drum_pale @-.3,-.2 s.9 dry; noodlecrisp*60 @.15,.2 r.42; onion_pink*7 @-.45,.3 r.25; pickle*7 @.52,-.3 r.2; coriander*8; lime @-.05,-.6; chilli*4')
-D['bun-cha'] = dish('pink', 'glaze', 'bowl', sauce('c98a3c', 'dda75c', gloss=1, bump=.008), 'patty*7 r.66 s1.1; carrotmatch*22 r.6; mooli*14 r.6; chilli*7; mint*8; coriander*6', props('lime @-.8,-1.28; chilli*3 @.85,1.4 r.12'))
+D['bun-cha'] = dish('pink', 'glaze', 'bowl', sauce('8a4a14', 'a8642a', gloss=1, bump=.005), 'patty*7 r.66 s1.1; carrotmatch*22 r.6; mooli*14 r.6; chilli*7; mint*8; coriander*6', props('lime @-.8,-1.28; chilli*3 @.85,1.4 r.12'))
 D['caramel-salmon'] = dish('sky', 'dark', 'pot', sauce('6a2608', '8f3c10', 'b05a18', bump=.012), 'salmon_glaze*4 s.95 r.8; springlong*22; chilli*11; ginger*20; pepper*50')
 D['som-tam'] = pl_('coral', 'greenglaze', 'mooli*130 r.62; carrotmatch*16 r.6; tomato*7 r.62; greenbean*12 r.6; prawn*7 s1.25 r.6; peanut*46; birdseye*4 r.5; coriander*7; lime @.7,-.36')
 D['thai-fishcakes'] = pl_('lilac', 'dark', 'rocket*16 @0,.1 r.66; gem*4 @0,.15 r.55; fishcake*7 r.58 s1.15; peanut*30; chilli*7; coriander*8', side('bowl', 'glaze', .33, (-.76, -1.2), 'e8c890', 'cucumber*7 s.55; chilli*3 s.6; shallot*3 s.7'))
@@ -54,7 +54,7 @@ D['prawn-laksa'].insert(3, nest('noodle_white', 36, r=.55, h=.1, w=.02))
 D['rendang'] = dish('pistachio', 'dark', 'pasta', half(x=-.3, y=.22, r=.42), 'burntend*12 @.24,-.16 r.44 s1.05; coconutflake*14 @.24,-.16 r.44; limeleaf*3 @.2,-.1 r.4; chilli*6 @.24,-.16 r.4; beanspear*7 @-.36,-.44 r.24')
 D['pho-bo'] = cur('tomato', 'glaze', '9c5e1e', 'steakslice*6 @-.26,.16 a30 >.8 s.95; sprout*20 @.42,.3 r.28; springlong*18; thaibasil*7; coriander*7; chilli*6; lime @.45,-.45; onion_pink*5', 'b87428', 'd89a3c', bump=.004, cov=.3)
 D['pho-bo'].insert(3, nest('noodle_white', 40, r=.6, h=.1, w=.02, flat=.5))
-D['summer-rolls'] = pl_('coral', 'glaze', 'summerroll*4 @0,.06 a90 >1.25; mint*5 r.8; chilli*4 r.8', side('bowl', 'dark', .3, (-.78, -1.24), 'c9782a', 'carrotmatch*4 s.6; chilli*4 s.8; peanut*8 s.7'))
+D['summer-rolls'] = pl_('coral', 'glaze', 'summerroll*5 @0,.04 a90 >1.3 s1.62; mint*8 r.8; coriander*8 r.8; chilli*5 r.85', side('bowl', 'dark', .3, (-.78, -1.24), 'c9782a', 'carrotmatch*4 s.6; chilli*4 s.8; peanut*8 s.7'))
 
 # ---- Chinese
 D['chilli-tofu-noodles'] = dish('mint', 'dark', 'bowl', nest('noodle_red', 170, h=.2, w=.026), 'tofu_fried*13; pakchoi*2 @.34,.36 r.3 s.8; spring*26; sesame*80; flake*46; coriander*4', pools('c2300c', 12, .05))

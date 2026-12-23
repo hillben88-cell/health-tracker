@@ -100,7 +100,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     const on = toggleSave(heart.dataset.save);
     if (on && !calm.matches) heart.querySelector('svg').animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.25)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
-    toast(on ? 'Saved' : 'Not saved any more');
+    toast(on ? 'Saved' : 'Taken out of your saved recipes');
     return;
   }
   if (e.target.closest('[data-back]')) return go.back('#/');
@@ -112,7 +112,8 @@ document.addEventListener('click', (e) => {
   if (href === location.hash || (href === '#/' && !location.hash)) return scrollTo({ top: 0, behavior: 'smooth' });
   remember();
   const from = dishIn(location.hash);
-  if ('swap' in a.dataset) { history.replaceState(history.state, '', href); return swap(() => render({ keep: true })); }
+  const pot = /^#\/cook\/[\w-]+/; // a timer's link to another step of the recipe on screen
+  if ('swap' in a.dataset || (pot.test(href) && pot.exec(href)[0] === pot.exec(location.hash)?.[0])) { history.replaceState(history.state, '', href); return swap(() => render({ keep: true })); }
   if (a.dataset.tab) depth = 0;
   depth += 1;
   history.pushState({ depth, key: `${Date.now()}` }, '', href);

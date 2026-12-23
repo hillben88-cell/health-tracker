@@ -11,7 +11,7 @@
   "nutrition": { "kcal": 562, "protein": 40, "carbs": 56, "fat": 18, "fibre": 8 },
   "ingredients": [
     ["500 g", "pork mince, 10 percent fat", "Meat & fish"],
-    ["4", "banana shallots, 2 minced 2 sliced", "Fruit & veg"],
+    ["4", "banana shallots, 2 minced and 2 sliced", "Fruit & veg"],
     ["6", "garlic cloves, minced", "Fruit & veg"],
     ["3 tbsp", "fish sauce", "World foods"],
     ["2 tbsp", "light brown sugar", "Cupboard"],
@@ -25,7 +25,7 @@
     ["150 g", "kohlrabi or mooli, julienned", "Fruit & veg"],
     ["300 g", "rice vermicelli", "World foods"],
     ["1", "baby gem lettuce", "Fruit & veg"],
-    ["50 g", "mint, coriander and Thai basil", "Fruit & veg"],
+    ["50 g", "mixed herbs (mint, coriander and Thai basil)", "Fruit & veg"],
     ["200 g", "beansprouts", "Fruit & veg"]
   ],
   "method": [

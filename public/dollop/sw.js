@@ -4,10 +4,10 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-162e30249b';
+const VERSION = 'dollop-41944132cc';
 const FILES = {
-  'css/app.css': 'e587dc9cd0',
-  'data/recipes.json': '31803a0ca8',
+  'css/app.css': '63e3bbaa4d',
+  'data/recipes.json': 'e037977581',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
   'icons/icon-180.png': '713d14222c',
@@ -546,17 +546,17 @@ const FILES = {
   'img/thumb/whipped-ricotta-tomatoes.webp': '05dbaa70c1',
   'img/thumb/yakitori.webp': 'a50c5d11d9',
   'img/thumb/zaatar-crackers.webp': '9021eaa33c',
-  'index.html': '2219d2d773',
-  'js/app.js': 'b8ae94e5f0',
+  'index.html': '0fdb11f7fb',
+  'js/app.js': '3ab0ca381f',
   'js/collections.js': 'b8395f63fe',
   'js/core.js': 'e71e446c07',
   'js/data.js': '6198a4dc9c',
   'js/timers.js': '16e515408e',
   'js/ui.js': 'ee8aa2f913',
-  'js/views/cook.js': '71a98ac627',
+  'js/views/cook.js': 'cdf6d82f65',
   'js/views/home.js': '2892504152',
   'js/views/plan.js': '5aa99a1c13',
-  'js/views/recipe.js': '276aabc23f',
+  'js/views/recipe.js': 'ad6ccf4ab3',
   'js/views/saved.js': '51ba83812b',
   'js/views/search.js': 'bb3b169ef1',
   'js/views/shop.js': 'ba24a49085',

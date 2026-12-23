@@ -10,7 +10,7 @@ export const ingredientRows = (r, serves, ticks) => {
   return html`${r.ingredients.map(([n, unit, name], i) => {
     const text = agree(name, n * f, unit);
     const cut = text.search(/,| \(/);
-    return html`<li><button class="ing" data-ing="${i}" aria-pressed="${ticks.has(i) ? 'true' : 'false'}"><span class="box">${icon('check')}</span><span class="name"><b>${cut < 0 ? text : text.slice(0, cut)}</b>${cut < 0 ? '' : html`<small>${text.slice(cut).replace(/^, /, '')}</small>`}</span><span class="amt">${amount(n, unit, f)}</span></button></li>`;
+    return html`<li><button class="ing" data-ing="${i}" aria-pressed="${ticks.has(i) ? 'true' : 'false'}"><span class="box">${icon('check')}</span><span class="name"><b>${cut < 0 ? text : text.slice(0, cut)}</b>${cut < 0 ? '' : html`<small>${text.slice(cut).replace(/^, /, '').replace(/^ \((.*)\)$/, '$1')}</small>`}</span><span class="amt">${amount(n, unit, f)}</span></button></li>`;
   })}`;
 };
 export const stepHtml = (step, f) => html`${stepPieces(step, f).map(([t, hot]) => (hot ? html`<b>${t}</b>` : t))}`;

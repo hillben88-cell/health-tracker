@@ -131,6 +131,9 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.waitForTimeout(1300);
       check('pauses', held === (await page.textContent('.timer .time')));
       await shot('timer');
+      await page.click('[data-go="-1"]');
+      await page.click('.timer a');
+      check('a timer takes you to its step', (await page.textContent('.num')).startsWith('5'), await page.textContent('.num'));
       await page.reload();
       await page.waitForSelector('.cook');
       check('timer and step survive a reload', (await page.textContent('.num')).startsWith('5') && (await page.$$('.timer')).length === 1);
