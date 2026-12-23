@@ -1,0 +1,44 @@
+{
+  "title": "Lamb Kleftiko",
+  "blurb": "Sealed in a parcel with lemon, oregano and garlic for four hours, so it steams in its own juices until it falls apart.",
+  "cuisine": "Greek",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 240,
+  "ahead": "1 hr marinating",
+  "nutrition": { "kcal": 598, "protein": 48, "carbs": 38, "fat": 30, "fibre": 8 },
+  "ingredients": [
+    ["1.6 kg", "lamb shoulder, bone in", "Meat & fish"],
+    ["8", "garlic cloves, halved", "Fruit & veg"],
+    ["3", "lemons", "Fruit & veg"],
+    ["3 tbsp", "dried oregano", "Herbs & spices"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["800 g", "waxy potatoes, thickly sliced", "Fruit & veg"],
+    ["3", "red onions, in wedges", "Fruit & veg"],
+    ["200 g", "cherry tomatoes", "Fruit & veg"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["200 g", "feta, in slabs", "Dairy & eggs"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["400 g", "green beans", "Fruit & veg"],
+    ["300 g", "Greek yoghurt", "Dairy & eggs"]
+  ],
+  "method": [
+    "Make deep incisions all over the {1.6 kg} lamb shoulder and push in the halved {8} garlic cloves.",
+    "Rub with the {2 tbsp} olive oil, the juice and zest of {2} lemons, the {3 tbsp} dried oregano, the {1 tsp} chilli flakes and plenty of salt and pepper. Leave for an hour, or overnight.",
+    "Line a deep roasting tin with two long sheets of baking paper crossed over, then foil under them. Spread the {800 g} potatoes, {3} red onions and {2} bay leaves in the base and sit the lamb on top.",
+    "Pour in the {150 ml} wine and add the {200 g} cherry tomatoes. Bring the paper up over the lamb and scrunch the foil into a tight, sealed parcel with no gaps. The seal is the whole method.",
+    "Cook at 160°C fan for 3 hours 30 minutes without opening it.",
+    "Open the parcel, tuck the {200 g} feta among the potatoes, and return uncovered at 200°C fan for 25 minutes to colour the lamb and crisp the potato edges.",
+    "Rest 20 minutes, then pull the meat apart with two forks. Serve with the potatoes, their juices, the last lemon in wedges, blanched {400 g} green beans and the {300 g} yoghurt."
+  ],
+  "tip": "No steam should escape for the first three and a half hours. If your foil tears, start the parcel again; a leaky one roasts the lamb dry.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the red onions out and add another 200g of potato.",
+    "peanut": "free"
+  }
+}

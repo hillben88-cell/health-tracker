@@ -1,0 +1,41 @@
+{
+  "title": "Rice and Peas",
+  "blurb": "Kidney beans cooked in coconut milk with thyme and a whole scotch bonnet, then the rice steamed in that liquid.",
+  "cuisine": "Caribbean",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 10,
+  "cook": 45,
+  "nutrition": { "kcal": 452, "protein": 14, "carbs": 72, "fat": 12, "fibre": 11 },
+  "ingredients": [
+    ["400 g", "long-grain rice", "Cupboard"],
+    ["400 g", "red kidney beans, drained (reserve the liquid)", "Cupboard"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["500 ml", "water", "Cupboard"],
+    ["4", "spring onions, bashed", "Fruit & veg"],
+    ["4", "thyme sprigs", "Fruit & veg"],
+    ["1", "scotch bonnet chilli, whole", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tsp", "ground allspice", "Herbs & spices"],
+    ["2 tsp", "flaky sea salt", "Cupboard"],
+    ["1 tsp", "black pepper", "Herbs & spices"],
+    ["20 g", "butter or coconut oil", "Cupboard"]
+  ],
+  "method": [
+    "Put the {400 g} kidney beans, {400 ml} coconut milk, {500 ml} water, {4} bashed spring onions, {4} thyme sprigs, {4} garlic cloves, {1 tsp} allspice and {2 tsp} flaky salt in a heavy pan.",
+    "Sit the whole {1} scotch bonnet on top. It must stay intact – it perfumes the pot without making it fiercely hot, and a burst one changes the dish entirely.",
+    "Simmer for 10 minutes to infuse.",
+    "Rinse the {400 g} rice until the water runs clear and stir it in with the {20 g} butter and {1 tsp} black pepper.",
+    "Bring back to a simmer, then cover tightly and cook on the lowest heat for 25 minutes without lifting the lid or stirring.",
+    "Take it off the heat and leave it covered for another 10 minutes to finish steaming.",
+    "Lift out the chilli, thyme stalks and spring onions, and fork the rice through gently."
+  ],
+  "tip": "Handle the scotch bonnet carefully and count it out at the end. Whoever gets it in their portion will find out.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the spring onions out; the coconut, thyme and allspice are the flavour.",
+    "peanut": "free"
+  }
+}

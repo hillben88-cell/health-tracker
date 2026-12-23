@@ -1,0 +1,39 @@
+{
+  "title": "Mango and Cardamom Kulfi",
+  "blurb": "Milk reduced by half on the hob, which is what gives kulfi its density – no churning and no cream needed.",
+  "cuisine": "Indian",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 45,
+  "ahead": "6 hrs freezing",
+  "nutrition": { "kcal": 286, "protein": 8, "carbs": 38, "fat": 12, "fibre": 2 },
+  "ingredients": [
+    ["1 l", "whole milk", "Dairy & eggs"],
+    ["100 g", "caster sugar", "Cupboard"],
+    ["1 tsp", "ground cardamom", "Herbs & spices"],
+    ["2", "ripe mangoes, puréed, or 300g tinned mango pulp", "Fruit & veg"],
+    ["60 g", "pistachios, chopped", "Cupboard"],
+    ["2 tbsp", "cornflour", "Cupboard"],
+    ["1 pinch", "saffron threads", "Herbs & spices"],
+    ["1 pinch", "salt", "Cupboard"],
+    ["40 g", "almonds, chopped", "Cupboard"]
+  ],
+  "method": [
+    "Bring the {1 l} milk to the boil in a wide, heavy pan, then lower to a steady simmer.",
+    "Reduce it for 35 to 40 minutes, stirring every few minutes and scraping the skin that forms back in, until it has halved in volume and turned faintly ivory. That reduction is what replaces cream.",
+    "Mix the {2 tbsp} cornflour with a little cold milk and stir it in with the {100 g} sugar, {1 tsp} ground cardamom, {1 pinch} saffron and {1 pinch} salt. Cook 4 minutes until it visibly thickens.",
+    "Cool completely, stirring occasionally to stop a skin forming.",
+    "Fold in the {2} mangoes puréed smooth and half the {60 g} pistachios.",
+    "Pour into moulds, lolly moulds or small cups and freeze for at least 6 hours. No churning is needed – the reduced milk and cornflour keep the texture dense rather than icy.",
+    "Dip the moulds in warm water for 5 seconds to turn out, and serve with the rest of the pistachios and the {40 g} almonds."
+  ],
+  "tip": "Do not rush the reduction. Forty minutes of simmering is what separates kulfi from mango ice cream.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

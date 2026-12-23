@@ -1,0 +1,46 @@
+{
+  "title": "Chicken, Leek and Tarragon Pie",
+  "blurb": "Poached chicken, a tarragon velouté and a rough puff lid. The stock comes from the bird you just poached.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 70,
+  "nutrition": { "kcal": 622, "protein": 48, "carbs": 48, "fat": 28, "fibre": 6 },
+  "ingredients": [
+    ["1.4 kg", "whole chicken or 8 thighs", "Meat & fish"],
+    ["1", "onion, quartered", "Fruit & veg"],
+    ["2", "carrots", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["4", "leeks, sliced", "Fruit & veg"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["50 g", "plain flour", "Cupboard"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["150 ml", "crème fraîche", "Dairy & eggs"],
+    ["2 tbsp", "tarragon, chopped", "Fruit & veg"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["200 g", "chestnut mushrooms, sliced", "Fruit & veg"],
+    ["320 g", "all-butter puff pastry", "Frozen"],
+    ["1", "egg, beaten", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["600 g", "greens and carrots", "Fruit & veg"]
+  ],
+  "method": [
+    "Poach the {1.4 kg} chicken with the {1} onion, {2} carrots and {2} bay leaves in water to cover for 50 minutes at a bare simmer. Lift out, cool, and strip the meat into large pieces.",
+    "Boil the stock hard for 20 minutes to reduce it to about {600 ml} and concentrate it. Strain.",
+    "Melt the {60 g} butter and cook the {4} leeks for 12 minutes until soft, then the {200 g} mushrooms over higher heat for 5 minutes.",
+    "Stir in the {50 g} flour, cook 2 minutes, then add the {150 ml} wine and let it bubble away.",
+    "Add the reduced stock a ladle at a time, whisking, and simmer for 8 minutes until it coats a spoon thickly. It should be thicker than a sauce you would pour.",
+    "Off the heat stir in the {150 ml} crème fraîche, {2 tbsp} tarragon, {2 tsp} Dijon and the juice of half the {1} lemon, then fold in the chicken. Season and cool completely.",
+    "Fill a pie dish, brush the rim with {1} beaten egg and lay the {320 g} puff pastry over. Press down at the edges, glaze, and score the top lightly without cutting through.",
+    "Bake at 200°C fan for 30 to 35 minutes until risen and deep gold. Serve with the {600 g} greens and carrots."
+  ],
+  "tip": "Score the pastry but never pierce it, except for one central vent. Cuts all the way through let the sauce boil up and stop it rising.",
+  "swaps": {
+    "gluten": null,
+    "onion": null,
+    "peanut": "free"
+  }
+}

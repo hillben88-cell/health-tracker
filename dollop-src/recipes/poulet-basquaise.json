@@ -1,0 +1,43 @@
+{
+  "title": "Poulet Basquaise",
+  "blurb": "Peppers cooked to sweetness with Espelette and Bayonne ham. Southwest France with a Spanish accent.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 60,
+  "nutrition": { "kcal": 532, "protein": 52, "carbs": 34, "fat": 20, "fibre": 9 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["3", "red peppers, sliced", "Fruit & veg"],
+    ["2", "green peppers, sliced", "Fruit & veg"],
+    ["2", "onions, sliced", "Fruit & veg"],
+    ["100 g", "Bayonne or Serrano ham, torn", "Meat & fish"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["2 tsp", "Espelette pepper or sweet paprika with a pinch of chilli", "Herbs & spices"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["2", "thyme sprigs", "Fruit & veg"],
+    ["1", "bay leaf", "Herbs & spices"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"]
+  ],
+  "method": [
+    "Season the {8} chicken thighs well. Brown them skin-side down in the {2 tbsp} olive oil in a wide casserole over medium heat for 8 minutes until the skin is properly crisp, then turn for 2 minutes and lift out.",
+    "Fry the {100 g} torn ham in the fat for 2 minutes until its edges curl, then lift out with the chicken.",
+    "Add the {2} onions and all {5} peppers to the pan with a pinch of salt and cook over medium-low heat for 20 minutes, stirring occasionally, until completely soft and beginning to caramelise.",
+    "Add the {6} garlic cloves and {2 tsp} Espelette pepper for 2 minutes, then the {150 ml} wine and reduce by half.",
+    "Add the {400 g} tomatoes, {2} thyme sprigs and {1} bay leaf and simmer 10 minutes.",
+    "Nestle the chicken back in skin-side up, so the skin stays above the sauce, and cook uncovered at 180°C fan for 30 minutes.",
+    "Scatter the ham back over for the last 5 minutes. Serve with the {300 g} brown rice and the {30 g} parsley."
+  ],
+  "tip": "Keep the skin proud of the sauce in the oven. Submerged, it goes flabby and you have wasted the browning.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out and use an extra red pepper.",
+    "peanut": "free"
+  }
+}

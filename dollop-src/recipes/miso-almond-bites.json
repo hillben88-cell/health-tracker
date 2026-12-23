@@ -1,0 +1,39 @@
+{
+  "title": "Miso, Almond and Date Bites",
+  "blurb": "Salted-caramel flavour from white miso and dates, with no added sugar at all.",
+  "cuisine": "Japanese",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 10,
+  "prep": 15,
+  "cook": 0,
+  "ahead": "1 hr chilling",
+  "nutrition": { "kcal": 168, "protein": 6, "carbs": 16, "fat": 10, "fibre": 3 },
+  "ingredients": [
+    ["200 g", "Medjool dates, pitted", "Fruit & veg"],
+    ["120 g", "almonds", "Cupboard"],
+    ["60 g", "rolled oats", "Cupboard"],
+    ["2 tbsp", "white miso paste", "World foods"],
+    ["3 tbsp", "almond butter", "Cupboard"],
+    ["2 tbsp", "cocoa nibs or chopped dark chocolate", "Cupboard"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["1 pinch", "flaky sea salt", "Cupboard"]
+  ],
+  "method": [
+    "Toast the {120 g} almonds at 180°C fan for 8 minutes and cool completely.",
+    "If the {200 g} dates are at all dry, soak them in just-boiled water for 10 minutes and drain thoroughly.",
+    "Blitz the almonds and {60 g} oats in a processor to a coarse meal, keeping some pieces the size of gravel for texture.",
+    "Add the dates, {2 tbsp} white miso, {3 tbsp} almond butter and {1 tsp} vanilla and blitz until the mixture clumps together and pulls away from the sides.",
+    "Test it by squeezing a little in your palm: if it does not hold, add a teaspoon of water and pulse again.",
+    "Pulse in the {2 tbsp} cocoa nibs for 5 seconds so they stay whole.",
+    "Roll into 20 balls and coat in the {2 tbsp} sesame seeds, then finish with the {1 pinch} of flaky salt. Chill for an hour to firm. They keep two weeks in the fridge."
+  ],
+  "tip": "White miso, not red. Red is far too assertive here; white gives you the salted-caramel note without tasting savoury.",
+  "swaps": {
+    "gluten": "Use gluten-free oats and a rice-based miso.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

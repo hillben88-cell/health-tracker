@@ -1,0 +1,47 @@
+{
+  "title": "Dakgalbi",
+  "blurb": "Gochujang-marinated chicken cooked hard in a wide pan with cabbage and sweet potato until the sauce caramelises.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 25,
+  "nutrition": { "kcal": 562, "protein": 46, "carbs": 52, "fat": 18, "fibre": 9 },
+  "ingredients": [
+    ["700 g", "chicken thigh fillets, in large pieces", "Meat & fish"],
+    ["4 tbsp", "gochujang", "World foods"],
+    ["2 tbsp", "gochugaru (Korean chilli flakes)", "World foods"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "mirin", "World foods"],
+    ["2 tbsp", "light brown sugar", "Cupboard"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["2 tbsp", "groundnut oil", "Cupboard"],
+    ["400 g", "white cabbage, in thick pieces", "Fruit & veg"],
+    ["300 g", "sweet potato, sliced 5mm", "Fruit & veg"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["200 g", "rice cakes (tteok), optional", "World foods"],
+    ["6", "spring onions", "Fruit & veg"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["20 g", "perilla or shiso leaves, or basil", "Fruit & veg"]
+  ],
+  "method": [
+    "Mix the {4 tbsp} gochujang, {2 tbsp} gochugaru, {3 tbsp} soy, {2 tbsp} mirin, {2 tbsp} brown sugar, {6} garlic cloves, {25 g} ginger and {1 tbsp} sesame oil into a marinade.",
+    "Toss the {700 g} chicken in two thirds of it and leave for at least 30 minutes.",
+    "Rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Soak the {200 g} rice cakes in warm water if using.",
+    "Heat the {2 tbsp} groundnut oil in the widest, heaviest pan you own. Add the {300 g} sweet potato slices in a single layer and cook 4 minutes a side until browned at the edges.",
+    "Add the chicken in one layer and cook 4 minutes without moving it, so the marinade catches and caramelises rather than steams.",
+    "Add the {400 g} cabbage, {1} onion and the rice cakes with the remaining marinade and {100 ml} water. Cook over high heat for 10 to 12 minutes, tossing every couple of minutes, until the cabbage has collapsed and the sauce is thick and sticky.",
+    "Scatter the {6} spring onions, {2 tbsp} sesame seeds and torn {20 g} perilla leaves. Serve straight from the pan with the rice."
+  ],
+  "tip": "You want the sugar in the marinade to catch on the pan base. Scrape those brown bits back into the sauce as you toss.",
+  "swaps": {
+    "gluten": "Use tamari and a gluten-free gochujang. The rice cakes are already gluten free.",
+    "onion": "Leave the sliced onion out and add another 100g of cabbage.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

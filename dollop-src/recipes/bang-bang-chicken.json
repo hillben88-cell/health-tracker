@@ -1,0 +1,46 @@
+{
+  "title": "Bang Bang Chicken",
+  "blurb": "Poached until barely done, torn rather than sliced, under a sesame and chilli oil dressing.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 25,
+  "nutrition": { "kcal": 512, "protein": 46, "carbs": 32, "fat": 24, "fibre": 6 },
+  "ingredients": [
+    ["6", "chicken breasts or 8 thighs, skinless", "Meat & fish"],
+    ["25 g", "fresh ginger, sliced", "Fruit & veg"],
+    ["2", "star anise", "Herbs & spices"],
+    ["1 tbsp", "Sichuan peppercorns", "Herbs & spices"],
+    ["3 tbsp", "Chinese sesame paste or tahini", "World foods"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "black vinegar", "World foods"],
+    ["3 tbsp", "chilli oil with sediment", "World foods"],
+    ["2 tsp", "caster sugar", "Cupboard"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tsp", "Sichuan peppercorns, ground", "Herbs & spices"],
+    ["1", "cucumber, in batons", "Fruit & veg"],
+    ["6", "spring onions, shredded", "Fruit & veg"],
+    ["200 g", "beansprouts", "Fruit & veg"],
+    ["40 g", "roasted peanuts, crushed", "Cupboard"],
+    ["300 g", "rice noodles", "World foods"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Put the {6} chicken breasts in a pan just big enough to hold them with the {25 g} sliced ginger, {2} star anise and {1 tbsp} whole Sichuan peppercorns. Cover with cold water by 2cm and add {2 tsp} salt.",
+    "Bring to a bare simmer, then immediately take the pan off the heat, cover it, and leave for 20 minutes. The residual heat cooks the chicken through without ever tightening it.",
+    "Lift the chicken out, cool for 10 minutes, then tear it along the grain into rough strips rather than slicing it. Torn edges hold far more dressing.",
+    "Whisk the {3 tbsp} sesame paste with {4 tbsp} of the warm poaching liquid until smooth, then add the {3 tbsp} soy sauce, {2 tbsp} black vinegar, {3 tbsp} chilli oil, {2 tsp} sugar, {4} crushed garlic and {1 tsp} ground Sichuan peppercorns.",
+    "Soak the {300 g} rice noodles and blanch the {200 g} beansprouts for 30 seconds.",
+    "Layer the noodles, beansprouts and {1} cucumber on a platter, pile the torn chicken over.",
+    "Pour the dressing over and finish with the {6} spring onions, {40 g} peanuts and {25 g} coriander. Toss at the table."
+  ],
+  "tip": "Off the heat the moment it simmers. Chicken breast boiled for twenty minutes is dry, and this method gives you the opposite.",
+  "swaps": {
+    "gluten": "Use tamari, and check the chilli oil and sesame paste are wheat free.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "Leave the crushed peanuts out and choose tahini or Chinese sesame paste. Check the chilli oil is peanut free."
+  }
+}

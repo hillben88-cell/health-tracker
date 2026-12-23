@@ -1,0 +1,49 @@
+{
+  "title": "Pho Bo",
+  "blurb": "Bones and aromatics charred before they go in, then four hours at a temperature that never quite bubbles.",
+  "cuisine": "Vietnamese",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 30,
+  "cook": 240,
+  "nutrition": { "kcal": 562, "protein": 44, "carbs": 62, "fat": 16, "fibre": 5 },
+  "ingredients": [
+    ["2 kg", "beef bones, marrow and knuckle", "Meat & fish"],
+    ["500 g", "beef brisket", "Meat & fish"],
+    ["300 g", "sirloin, very thinly sliced", "Meat & fish"],
+    ["3", "onions, halved", "Fruit & veg"],
+    ["80 g", "fresh ginger, halved lengthways", "Fruit & veg"],
+    ["5", "star anise", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["4", "cloves", "Herbs & spices"],
+    ["1 tbsp", "coriander seeds", "Herbs & spices"],
+    ["1 tbsp", "fennel seeds", "Herbs & spices"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["2 tbsp", "light brown sugar", "Cupboard"],
+    ["500 g", "flat rice noodles", "World foods"],
+    ["200 g", "beansprouts", "Fruit & veg"],
+    ["40 g", "Thai basil", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["2", "limes", "Fruit & veg"],
+    ["2", "red chillies", "Fruit & veg"],
+    ["4", "spring onions", "Fruit & veg"]
+  ],
+  "method": [
+    "Blanch the {2 kg} bones in boiling water for 10 minutes, then drain and rinse each one under the tap. Skipping this gives you a permanently cloudy broth.",
+    "Char the {3} onions and {80 g} ginger cut-side down in a dry pan, or under a grill, for 8 minutes until blackened. Do not peel or trim the char off.",
+    "Toast the {5} star anise, {1} cinnamon stick, {4} cloves, {1 tbsp} coriander seeds and {1 tbsp} fennel seeds in a dry pan for 2 minutes, then tie them in muslin or put them in a tea infuser.",
+    "Cover the bones with {5 l} of cold water, add the charred aromatics and the spice bag, and bring to a bare simmer. Add the {500 g} brisket.",
+    "Skim thoroughly for the first 20 minutes, then hold it at a temperature where a bubble breaks the surface every second or two. Never let it boil.",
+    "Lift the brisket out after 2 hours and slice it; continue simmering the bones for 2 more hours, topping up with water.",
+    "Strain the broth and season with the {3 tbsp} fish sauce and {2 tbsp} brown sugar. It should taste clean, sweet and deeply beefy.",
+    "Put cooked {500 g} noodles in each bowl with the brisket and raw {300 g} sirloin, and ladle the broth over boiling hot so it cooks the raw slices. Serve with the {200 g} beansprouts, {40 g} basil, {30 g} coriander, {2} limes, {2} chillies and {4} spring onions."
+  ],
+  "tip": "The broth must never boil after the first skim. A rolling boil emulsifies the fat into it and turns it grey and greasy.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the charred onion out and double the ginger. Skip the spring onion garnish.",
+    "peanut": "free"
+  }
+}

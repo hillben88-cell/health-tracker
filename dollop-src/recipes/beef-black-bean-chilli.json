@@ -1,0 +1,47 @@
+{
+  "title": "Beef and Black Bean Chilli",
+  "blurb": "Chipotle and a square of dark chocolate rather than a packet mix. Better on day two.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 75,
+  "nutrition": { "kcal": 512, "protein": 42, "carbs": 42, "fat": 18, "fibre": 14 },
+  "ingredients": [
+    ["700 g", "beef mince, 15 percent fat", "Meat & fish"],
+    ["800 g", "black beans, drained", "Cupboard"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["2", "red peppers, diced", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["3", "chipotles in adobo, chopped", "World foods"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["800 g", "tinned chopped tomatoes", "Cupboard"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["20 g", "dark chocolate, 70 percent", "Cupboard"],
+    ["400 ml", "beef stock", "Cupboard"],
+    ["2", "limes", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["150 g", "soured cream", "Dairy & eggs"]
+  ],
+  "method": [
+    "Brown the {700 g} beef mince in a dry casserole over high heat in two batches, pressing it flat and leaving it for 3 minutes before breaking it up, until properly crusted. Lift each batch out.",
+    "Cook the {2} onions and {2} red peppers in the fat for 12 minutes, then add the {6} garlic for 2 minutes.",
+    "Add the {2 tsp} cumin, {2 tsp} smoked paprika, {1 tsp} oregano and {1 tsp} cinnamon for 1 minute, then the {2 tbsp} tomato purée and {3} chipotles for 2 minutes more.",
+    "Return the beef with the {800 g} tomatoes and {400 ml} stock. Simmer, part-covered, for 45 minutes.",
+    "Add the {800 g} black beans and cook uncovered for 20 minutes until thick enough to hold a channel when you drag a spoon through.",
+    "Stir in the {20 g} dark chocolate until it melts, then season hard with salt and the juice of {1} lime. The chocolate is not for sweetness; it rounds off the acidity of the tomatoes.",
+    "Rest 10 minutes and serve with the {300 g} rice, {150 g} soured cream, {30 g} coriander and the second lime in wedges."
+  ],
+  "tip": "Brown the mince in batches in a dry pan. Mince tipped in all at once boils in its own liquid and never develops any depth.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out and use a third red pepper.",
+    "peanut": "free"
+  }
+}

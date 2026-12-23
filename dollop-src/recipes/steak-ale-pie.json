@@ -1,0 +1,46 @@
+{
+  "title": "Steak and Ale Pie",
+  "blurb": "Filling braised and completely cold before the pastry goes on, which is the only way to keep the base crisp.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 40,
+  "cook": 210,
+  "nutrition": { "kcal": 678, "protein": 48, "carbs": 58, "fat": 30, "fibre": 7 },
+  "ingredients": [
+    ["1.2 kg", "beef shin or chuck, in 4cm cubes", "Meat & fish"],
+    ["3 tbsp", "plain flour, for dusting", "Cupboard"],
+    ["3 tbsp", "beef dripping or oil", "Cupboard"],
+    ["2", "onions, chopped", "Fruit & veg"],
+    ["3", "carrots, in thick rounds", "Fruit & veg"],
+    ["250 g", "chestnut mushrooms, halved", "Fruit & veg"],
+    ["500 ml", "dark ale", "Cupboard"],
+    ["500 ml", "beef stock", "Cupboard"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["2 tsp", "English mustard", "Cupboard"],
+    ["2 tsp", "Worcestershire sauce", "Cupboard"],
+    ["3", "thyme sprigs", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["400 g", "plain flour, for pastry", "Cupboard"],
+    ["200 g", "cold butter, cubed", "Dairy & eggs"],
+    ["1", "egg, beaten", "Dairy & eggs"],
+    ["600 g", "savoy cabbage and peas", "Fruit & veg"]
+  ],
+  "method": [
+    "Dry the {1.2 kg} beef, season and dust with the {3 tbsp} flour. Brown hard in the {3 tbsp} dripping in three batches, 6 minutes each, and set aside.",
+    "Cook the {2} onions and {3} carrots for 12 minutes, add the {2 tbsp} tomato purée for 2 minutes, then pour in the {500 ml} ale and reduce by half. Reducing the ale removes the bitterness that otherwise dominates.",
+    "Return the beef with the {500 ml} stock, {2 tsp} mustard, {2 tsp} Worcestershire sauce, {3} thyme sprigs and {2} bay leaves. Cover and cook at 150°C fan for 2 hours 30 minutes.",
+    "Fry the {250 g} mushrooms separately until browned and stir them in. Reduce the filling uncovered for 20 minutes until thick, then cool completely and chill. Warm filling melts the pastry base before the oven can set it.",
+    "For the pastry, rub the {200 g} cold butter into the {400 g} flour with {1 tsp} salt to coarse crumbs, add {100 ml} ice-cold water and bring together without kneading. Chill 30 minutes.",
+    "Roll two thirds out and line a 24cm pie dish. Fill with the cold filling, brush the rim with {1} beaten egg, and lid it with the remaining pastry. Crimp firmly and cut a steam hole.",
+    "Glaze with the rest of the egg and bake at 200°C fan for 35 to 40 minutes until deep golden. Rest 10 minutes and serve with the {600 g} cabbage and peas."
+  ],
+  "tip": "Cold filling, cold pastry, hot oven. Get any one of those wrong and the base is soggy.",
+  "swaps": {
+    "gluten": null,
+    "onion": null,
+    "peanut": "free"
+  }
+}

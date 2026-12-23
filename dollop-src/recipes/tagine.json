@@ -1,0 +1,46 @@
+{
+  "title": "Chicken and Preserved Lemon Tagine",
+  "blurb": "Ras el hanout, olives and preserved lemon over a base of onions cooked to nothing. Rind only from the lemons.",
+  "cuisine": "North African",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 75,
+  "nutrition": { "kcal": 542, "protein": 48, "carbs": 44, "fat": 20, "fibre": 10 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["3", "onions, finely sliced", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["2 tbsp", "ras el hanout", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["1 pinch", "saffron threads", "Herbs & spices"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["500 ml", "chicken stock", "Cupboard"],
+    ["2", "preserved lemons", "World foods"],
+    ["120 g", "green olives, pitted", "Cupboard"],
+    ["400 g", "chickpeas, drained", "Cupboard"],
+    ["2", "carrots, in chunks", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["250 g", "wholewheat couscous", "Cupboard"],
+    ["40 g", "flaked almonds", "Cupboard"]
+  ],
+  "method": [
+    "Rub the {8} chicken thighs with the {2 tbsp} ras el hanout, {1 tsp} turmeric and salt, and leave for 30 minutes.",
+    "Brown them skin-side down in the {2 tbsp} oil in a casserole for 8 minutes, then lift out.",
+    "Cook the {3} sliced onions in the same pan over low heat for 20 minutes until completely collapsed and sweet, then add the {6} garlic and {25 g} ginger for 2 minutes.",
+    "Return the chicken skin-side up with the {500 ml} stock, the {1 pinch} saffron and the {2} carrots. Simmer, part covered, for 35 minutes.",
+    "Scrape the flesh out of the {2} preserved lemons and discard it; slice the rind finely. The flesh is aggressively salty and bitter, the rind is what you want.",
+    "Add the rind, {120 g} olives and {400 g} chickpeas and cook uncovered for 15 minutes until the sauce has reduced and thickened around the chicken.",
+    "Pour boiling water over the {250 g} couscous to cover it by 1cm, put a plate on top for 5 minutes, then fluff it with a fork. Toast the {40 g} flaked almonds. Finish the tagine with the {30 g} coriander and {30 g} parsley and taste for salt, which it may not need at all."
+  ],
+  "tip": "Only the rind. Preserved lemon flesh carries all the salt of the jar and will wreck the balance of the sauce.",
+  "swaps": {
+    "gluten": "Swap the couscous for rice or quinoa.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

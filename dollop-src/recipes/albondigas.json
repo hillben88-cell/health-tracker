@@ -1,0 +1,47 @@
+{
+  "title": "Albóndigas in Almond Sauce",
+  "blurb": "Meatballs poached in a sauce thickened with fried bread and almonds, the old Andalusian way with no flour or cream.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["pork", "beef"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 25,
+  "cook": 40,
+  "nutrition": { "kcal": 598, "protein": 42, "carbs": 32, "fat": 34, "fibre": 6 },
+  "ingredients": [
+    ["400 g", "pork mince", "Meat & fish"],
+    ["300 g", "beef mince", "Meat & fish"],
+    ["60 g", "fresh breadcrumbs", "Bakery & baking"],
+    ["100 ml", "whole milk", "Dairy & eggs"],
+    ["1", "egg", "Dairy & eggs"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["30 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["1", "onion, diced", "Fruit & veg"],
+    ["80 g", "blanched almonds", "Cupboard"],
+    ["40 g", "stale bread", "Bakery & baking"],
+    ["1 pinch", "saffron", "Herbs & spices"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["500 ml", "chicken stock", "Cupboard"],
+    ["200 g", "frozen peas", "Frozen"],
+    ["300 g", "bread or rice, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Soak the {60 g} breadcrumbs in the {100 ml} milk for 10 minutes, then mix with the {400 g} pork, {300 g} beef, {1} egg, half the {4} garlic, {1 tsp} of the smoked paprika, {1 tsp} cumin, half the {30 g} parsley and {1.5 tsp} salt.",
+    "Work it for a minute until tacky, then roll into 20 balls and chill for 20 minutes.",
+    "Fry the {80 g} almonds and {40 g} bread in {2 tbsp} of the oil until golden, then blitz with the remaining garlic, the {1 pinch} saffron and a splash of stock to a paste. This picada is the only thickener the sauce gets.",
+    "Brown the meatballs in the last {1 tbsp} oil in two batches, turning, for 5 minutes each. Lift out.",
+    "Cook the {1} onion in the pan for 10 minutes, add the remaining {1 tsp} smoked paprika off the heat, then the {150 ml} wine and reduce by half.",
+    "Add the {500 ml} stock and the almond picada and simmer 5 minutes until it thickens.",
+    "Return the meatballs and simmer gently for 20 minutes, adding the {200 g} peas for the last 5. Finish with the rest of the parsley and serve with {300 g} bread."
+  ],
+  "tip": "Picada – fried bread and nuts ground to a paste – is the Spanish answer to a roux. It thickens and seasons in one move.",
+  "swaps": {
+    "gluten": "Use gluten-free breadcrumbs in the meatballs and gluten-free bread in the picada.",
+    "onion": "Leave the onion out of the sauce; the almond picada does the thickening.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Bouillabaisse with Rouille",
+  "blurb": "A broth built from fish bones, fennel and saffron, pushed through a sieve, with the fish poached in it at the end.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["seafood", "fish"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 40,
+  "cook": 60,
+  "nutrition": { "kcal": 562, "protein": 52, "carbs": 32, "fat": 24, "fibre": 6 },
+  "ingredients": [
+    ["1 kg", "white fish bones and heads, rinsed", "Meat & fish"],
+    ["600 g", "firm white fish (gurnard, monkfish, bream)", "Meat & fish"],
+    ["400 g", "mussels", "Meat & fish"],
+    ["300 g", "raw prawns, shell on", "Meat & fish"],
+    ["2", "fennel bulbs, sliced", "Fruit & veg"],
+    ["2", "onions, sliced", "Fruit & veg"],
+    ["6", "garlic cloves", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["1", "orange, zest in strips", "Fruit & veg"],
+    ["1 large pinch", "saffron", "Herbs & spices"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["200 ml", "dry white wine", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["3", "thyme sprigs", "Fruit & veg"],
+    ["1", "red pepper, roasted", "Fruit & veg"],
+    ["1", "egg yolk", "Dairy & eggs"],
+    ["100 ml", "olive oil, for the rouille", "Cupboard"],
+    ["0.5 tsp", "cayenne", "Herbs & spices"],
+    ["1", "baguette", "Bakery & baking"],
+    ["400 g", "new potatoes", "Fruit & veg"]
+  ],
+  "method": [
+    "Cook the {2} onions and {2} fennel bulbs in the {4 tbsp} olive oil for 15 minutes until soft, then add {4} of the garlic cloves, the {1} orange zest, {2} bay leaves and {3} thyme sprigs.",
+    "Add the {1 kg} fish bones and heads and stir over high heat for 5 minutes until they turn opaque and smell sweet.",
+    "Add the {200 ml} wine, let it bubble away, then the {400 g} tomatoes, the {1 large pinch} saffron and {2 l} of water. Simmer for 40 minutes, skimming.",
+    "Push the whole lot through a coarse sieve, pressing the solids hard with a ladle to extract everything. This pressing is what makes the broth thick and orange rather than thin and grey.",
+    "Return the broth to the pan, season firmly and simmer 10 minutes to concentrate. Boil the {400 g} potatoes in it for 15 minutes, then lift them out.",
+    "For the rouille, pound the remaining {2} garlic cloves with the roasted {1} red pepper, {0.5 tsp} cayenne and a pinch of salt, work in the {1} egg yolk, then trickle in the {100 ml} olive oil as though making mayonnaise.",
+    "Bring the broth to a bare simmer. Add the {600 g} fish in large pieces and poach 4 minutes, then the {300 g} prawns and {400 g} mussels for 3 minutes more until the mussels open.",
+    "Serve the broth and fish over the potatoes, with toasted {1} baguette spread with rouille floated on top."
+  ],
+  "tip": "Ask the fish counter for bones and heads – they are usually free. Without them this is just fish in tomato soup.",
+  "swaps": {
+    "gluten": "Serve the rouille on gluten-free bread.",
+    "onion": "Leave the onions out and use a third fennel bulb.",
+    "peanut": "free"
+  }
+}

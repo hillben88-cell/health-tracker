@@ -1,0 +1,41 @@
+{
+  "title": "Bubble and Squeak with a Fried Egg",
+  "blurb": "Left alone in the pan long enough to build a crust, then broken and pressed back down twice.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 25,
+  "nutrition": { "kcal": 452, "protein": 18, "carbs": 44, "fat": 24, "fibre": 9 },
+  "ingredients": [
+    ["800 g", "cooked potatoes, roughly crushed", "Fruit & veg"],
+    ["400 g", "cooked cabbage or greens, chopped", "Fruit & veg"],
+    ["2", "onions, finely sliced", "Fruit & veg"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "English mustard", "Cupboard"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["100 g", "mature Cheddar, grated", "Dairy & eggs"],
+    ["2 tbsp", "white wine vinegar", "Cupboard"],
+    ["30 g", "chives, chopped", "Fruit & veg"],
+    ["1 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Cook the {2} sliced onions in {30 g} of the butter over medium-low heat for 15 minutes until soft and golden.",
+    "Mix them with the {800 g} crushed potatoes, {400 g} cabbage, {2 tsp} mustard, {0.5 tsp} nutmeg, {1 tsp} black pepper and plenty of salt. Leave real lumps of potato; a smooth mixture makes a heavy cake.",
+    "Heat the remaining {30 g} butter and {2 tbsp} oil in a large non-stick pan over medium heat and press the mixture in flat.",
+    "Cook for 8 minutes without touching it at all, until a deep crust has formed underneath.",
+    "Break the crust up with a spatula, fold it through, and press flat again. Cook 6 minutes more and repeat once. Those folded-in crusts are the whole point of the dish.",
+    "Scatter the {100 g} Cheddar over and grill for 3 minutes until melted and browned.",
+    "Poach or fry the {4} eggs and serve on top with the {30 g} chives and a splash of the {2 tbsp} vinegar."
+  ],
+  "tip": "Patience twice over. Two undisturbed stretches of eight and six minutes give you the crust; constant stirring gives you mash.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions and chives out – the cabbage and mustard are enough.",
+    "peanut": "free"
+  }
+}

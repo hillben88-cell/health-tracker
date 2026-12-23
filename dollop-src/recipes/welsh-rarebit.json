@@ -1,0 +1,41 @@
+{
+  "title": "Proper Welsh Rarebit",
+  "blurb": "A cooked paste, not grated cheese on toast. It should be savoury enough to make you blink.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 10,
+  "nutrition": { "kcal": 386, "protein": 18, "carbs": 26, "fat": 22, "fibre": 2 },
+  "ingredients": [
+    ["250 g", "mature Cheddar, grated", "Dairy & eggs"],
+    ["30 g", "butter", "Dairy & eggs"],
+    ["25 g", "plain flour", "Cupboard"],
+    ["100 ml", "dark ale or stout", "Cupboard"],
+    ["2 tsp", "English mustard", "Cupboard"],
+    ["2 tsp", "Worcestershire sauce, anchovy-free if you’re vegetarian", "Cupboard"],
+    ["1", "egg yolk", "Dairy & eggs"],
+    ["0.5 tsp", "cayenne", "Herbs & spices"],
+    ["1 tsp", "black pepper", "Herbs & spices"],
+    ["4", "thick slices sourdough", "Bakery & baking"],
+    ["200 g", "watercress or rocket", "Fruit & veg"],
+    ["1 tbsp", "cider vinegar", "Cupboard"]
+  ],
+  "method": [
+    "Melt the {30 g} butter in a small pan, stir in the {25 g} flour and cook for 2 minutes to a pale roux.",
+    "Add the {100 ml} ale gradually, whisking, and cook until it is a very thick, smooth paste that leaves the sides of the pan.",
+    "Take it off the heat and add the {250 g} Cheddar in three goes, stirring each until melted. Off the heat matters: boiled cheese splits into oil and strings.",
+    "Beat in the {2 tsp} mustard, {2 tsp} Worcestershire sauce, {0.5 tsp} cayenne, {1 tsp} black pepper and finally the {1} egg yolk.",
+    "Cool for 10 minutes; it thickens to a spreadable paste. It keeps a week in the fridge and is better made ahead.",
+    "Toast the {4} sourdough slices on both sides, then spread the paste right to the edges, thickly – 1cm is not too much.",
+    "Grill on high for 3 to 4 minutes until blistered and dark brown in patches. Serve with the {200 g} watercress dressed with the {1 tbsp} cider vinegar."
+  ],
+  "tip": "Take it to the edges of the toast. Any bare crust burns under the grill while the middle is still bubbling.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend, a gluten-free beer and gluten-free bread.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

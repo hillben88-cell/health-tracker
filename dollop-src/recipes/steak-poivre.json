@@ -1,0 +1,42 @@
+{
+  "title": "Steak au Poivre with Pommes Allumettes",
+  "blurb": "A crust of cracked pepper, a pan sauce built on brandy and stock, and chips cut fine and fried twice.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Expert",
+  "serves": 2,
+  "prep": 20,
+  "cook": 25,
+  "nutrition": { "kcal": 742, "protein": 52, "carbs": 48, "fat": 38, "fibre": 6 },
+  "ingredients": [
+    ["2", "sirloin or rump steaks, 250g each, 3cm thick", "Meat & fish"],
+    ["2 tbsp", "black peppercorns, coarsely cracked", "Herbs & spices"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["2", "shallots, finely diced", "Fruit & veg"],
+    ["50 ml", "brandy", "Cupboard"],
+    ["200 ml", "beef stock", "Cupboard"],
+    ["80 ml", "double cream", "Dairy & eggs"],
+    ["1 tsp", "Dijon mustard", "Cupboard"],
+    ["600 g", "Maris Piper potatoes", "Fruit & veg"],
+    ["800 ml", "groundnut oil, for frying", "Cupboard"],
+    ["200 g", "watercress", "Fruit & veg"]
+  ],
+  "method": [
+    "Take the {2} steaks out of the fridge an hour ahead and salt them. Cut the {600 g} potatoes into 5mm matchsticks, rinse in cold water until it runs clear, and dry completely.",
+    "Fry the chips in the {800 ml} oil at 140°C for 5 minutes until soft but pale. Lift out and rest. The first fry cooks, the second crisps.",
+    "Crack the {2 tbsp} peppercorns coarsely in a mortar and press them firmly onto both faces of the steaks.",
+    "Heat a heavy pan with the {1 tbsp} groundnut oil until smoking. Cook the steaks 3 minutes a side for medium-rare, adding {20 g} of the butter for the last minute and basting. Rest 8 minutes on a rack.",
+    "Pour off the fat. Cook the {2} shallots in the pan for 2 minutes, add the {50 ml} brandy and flame it or reduce it away.",
+    "Add the {200 ml} stock and reduce by two thirds, then the {80 ml} cream and {1 tsp} Dijon, and simmer to a coating consistency.",
+    "Bring the frying oil to 190°C and fry the chips again for 3 minutes until deep gold. Drain, salt hard.",
+    "Whisk the remaining {20 g} butter and any steak resting juices into the sauce. Slice the steaks, pour the sauce over and serve with the chips and {200 g} watercress."
+  ],
+  "tip": "Rest the steaks longer than feels right. Eight minutes on a rack loses no heat that matters and keeps the juices in the meat.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallot out of the sauce.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

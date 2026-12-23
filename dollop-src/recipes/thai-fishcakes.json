@@ -1,0 +1,44 @@
+{
+  "title": "Thai Fishcakes with Cucumber Relish",
+  "blurb": "Bouncy rather than dense, which comes from working the paste hard against the bowl. Lime leaf and long beans through the middle.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 15,
+  "nutrition": { "kcal": 402, "protein": 38, "carbs": 26, "fat": 16, "fibre": 5 },
+  "ingredients": [
+    ["600 g", "white fish fillet, skinless (pollock or coley)", "Meat & fish"],
+    ["3 tbsp", "red curry paste", "World foods"],
+    ["1", "egg white", "Dairy & eggs"],
+    ["2 tbsp", "fish sauce", "World foods"],
+    ["1 tsp", "palm or light brown sugar", "Cupboard"],
+    ["8", "makrut lime leaves, very finely shredded", "Frozen"],
+    ["100 g", "green beans, very finely sliced", "Fruit & veg"],
+    ["2 tbsp", "groundnut oil", "Cupboard"],
+    ["1", "cucumber, quartered and sliced", "Fruit & veg"],
+    ["3 tbsp", "rice vinegar", "World foods"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["2", "banana shallots, finely sliced", "Fruit & veg"],
+    ["1", "red chilli, sliced", "Fruit & veg"],
+    ["30 g", "roasted peanuts, crushed", "Cupboard"],
+    ["200 g", "mixed leaves", "Fruit & veg"]
+  ],
+  "method": [
+    "Make the relish first: warm the {3 tbsp} rice vinegar with the {2 tbsp} caster sugar and a pinch of salt until dissolved, cool, then add the {1} cucumber, {2} shallots and {1} chilli. Leave to sit.",
+    "Blitz the {600 g} fish in a food processor with the {3 tbsp} curry paste, {1} egg white, {2 tbsp} fish sauce and {1 tsp} palm sugar until it forms a smooth, sticky paste.",
+    "Scrape into a bowl and slap the mixture against the side of the bowl repeatedly for 3 to 4 minutes. It will visibly tighten and go glossy. This is what gives the cakes their spring.",
+    "Fold in the {8} shredded lime leaves and {100 g} finely sliced green beans, then chill for 20 minutes.",
+    "With wet hands, shape into 12 patties about 1cm thick. Thicker than that and the outside overcooks before the centre sets.",
+    "Fry in the {2 tbsp} oil over medium-high heat for 3 minutes a side until deep golden and springy to the touch.",
+    "Serve on the {200 g} leaves with the relish, spooning over some of its liquid, and the {30 g} crushed peanuts."
+  ],
+  "tip": "Slapping the paste is not optional. Skip it and you get a soft, crumbly fishcake instead of the bouncy texture you are after.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallots out of the cucumber relish.",
+    "peanut": "Use sunflower oil, and leave the crushed peanuts out or use toasted sesame seeds."
+  }
+}

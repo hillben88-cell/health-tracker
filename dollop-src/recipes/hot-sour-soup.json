@@ -1,0 +1,44 @@
+{
+  "title": "Hot and Sour Soup",
+  "blurb": "White pepper for the heat, black vinegar for the sour, both added off the heat so neither cooks away.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 20,
+  "nutrition": { "kcal": 286, "protein": 18, "carbs": 28, "fat": 10, "fibre": 5 },
+  "ingredients": [
+    ["1.2 l", "vegetable or chicken stock", "Cupboard"],
+    ["200 g", "firm tofu, in matchsticks", "Chilled"],
+    ["150 g", "shiitake mushrooms, sliced", "Fruit & veg"],
+    ["10 g", "dried wood ear or porcini, soaked", "World foods"],
+    ["100 g", "bamboo shoots, in matchsticks", "World foods"],
+    ["25 g", "fresh ginger, julienned", "Fruit & veg"],
+    ["3 tbsp", "black vinegar", "World foods"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["2 tsp", "white pepper, freshly ground", "Herbs & spices"],
+    ["3 tbsp", "cornflour", "Cupboard"],
+    ["2", "eggs, beaten", "Dairy & eggs"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["4", "spring onions, sliced", "Fruit & veg"],
+    ["1 tsp", "chilli oil", "World foods"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Bring the {1.2 l} stock to a simmer with the {25 g} ginger, {150 g} shiitake, the soaked {10 g} wood ear and {100 g} bamboo shoots. Cook 8 minutes.",
+    "Add the {200 g} tofu matchsticks and the {2 tbsp} soy sauce and simmer 3 minutes.",
+    "Mix the {3 tbsp} cornflour with {6 tbsp} cold water and add it in three stages, letting the soup return to a simmer between each, until it is thick enough to coat a spoon.",
+    "Turn the heat down so the soup is barely moving. Pour the {2} beaten eggs in a thin stream from a height while stirring slowly in one direction – a rolling boil shreds them into scrambled egg rather than ribbons.",
+    "Take the pan off the heat completely.",
+    "Now add the {3 tbsp} black vinegar and {2 tsp} white pepper. Both lose their edge if boiled, which is why they go in last.",
+    "Taste and push it further in both directions until it is properly hot and properly sour. Finish with the {1 tbsp} sesame oil, {4} spring onions, {1 tsp} chilli oil and {25 g} coriander."
+  ],
+  "tip": "White pepper is the heat here, not chilli, and it needs more than feels sensible – two full teaspoons, freshly ground.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "free"
+  }
+}

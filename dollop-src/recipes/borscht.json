@@ -1,0 +1,47 @@
+{
+  "title": "Beetroot Borscht",
+  "blurb": "Half the beetroot roasted and half grated in raw at the end, which keeps the colour bright red rather than brown.",
+  "cuisine": "Polish",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 25,
+  "cook": 60,
+  "nutrition": { "kcal": 312, "protein": 10, "carbs": 48, "fat": 10, "fibre": 12 },
+  "ingredients": [
+    ["1 kg", "raw beetroot", "Fruit & veg"],
+    ["2", "onions, diced", "Fruit & veg"],
+    ["3", "carrots, diced", "Fruit & veg"],
+    ["3", "celery sticks, diced", "Fruit & veg"],
+    ["3 tbsp", "rapeseed oil", "Cupboard"],
+    ["400 g", "white cabbage, shredded", "Fruit & veg"],
+    ["400 g", "potatoes, diced", "Fruit & veg"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["1.5 l", "vegetable stock", "Cupboard"],
+    ["3 tbsp", "red wine vinegar", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1 tsp", "caraway seeds", "Herbs & spices"],
+    ["1 tbsp", "caster sugar", "Cupboard"],
+    ["40 g", "dill, chopped", "Fruit & veg"],
+    ["200 g", "soured cream", "Dairy & eggs"],
+    ["400 g", "rye bread", "Bakery & baking"],
+    ["400 g", "butter beans, drained", "Cupboard"]
+  ],
+  "method": [
+    "Wrap {700 g} of the {1 kg} beetroot in foil and roast at 200°C fan for 1 hour until tender, then peel and dice. Keep the remaining {300 g} raw.",
+    "Sweat the {2} onions, {3} carrots and {3} celery sticks in the {3 tbsp} oil for 15 minutes.",
+    "Add the {2 tbsp} tomato purée and {1 tsp} caraway seeds and cook 3 minutes.",
+    "Add the roasted beetroot, {400 g} potatoes, {1.5 l} stock and {2} bay leaves and simmer 20 minutes.",
+    "Add the {400 g} cabbage and {400 g} butter beans and cook 10 minutes more.",
+    "Now grate the reserved raw beetroot straight into the pot with the {3 tbsp} red wine vinegar and cook for 5 minutes only. Raw beetroot and acid added at the end are what keep borscht scarlet instead of muddy brown.",
+    "Season with the {1 tbsp} sugar, salt and more vinegar until it is clearly sour and just sweet.",
+    "Serve with the {200 g} soured cream, plenty of the {40 g} dill and the {400 g} rye bread."
+  ],
+  "tip": "The vinegar is doing chemistry, not just seasoning. Acid fixes the pigment, and without it the soup turns the colour of gravy.",
+  "swaps": {
+    "gluten": "Serve with potatoes or gluten-free bread.",
+    "onion": "Leave the onions out and add an extra carrot and celery stick.",
+    "peanut": "free"
+  }
+}

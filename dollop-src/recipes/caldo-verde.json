@@ -1,0 +1,40 @@
+{
+  "title": "Caldo Verde",
+  "blurb": "Potatoes blended to a silky base, kale shredded to threads, and the chorizo oil poured over at the end.",
+  "cuisine": "Portuguese",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 35,
+  "nutrition": { "kcal": 452, "protein": 20, "carbs": 48, "fat": 20, "fibre": 8 },
+  "ingredients": [
+    ["800 g", "floury potatoes, chunked", "Fruit & veg"],
+    ["200 g", "cooking chorizo, sliced", "Meat & fish"],
+    ["300 g", "kale or cavolo nero", "Fruit & veg"],
+    ["1", "onion, diced", "Fruit & veg"],
+    ["5", "garlic cloves, sliced", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["1.2 l", "chicken stock", "Cupboard"],
+    ["1", "bay leaf", "Herbs & spices"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["1 tsp", "black pepper", "Herbs & spices"],
+    ["300 g", "crusty bread, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Fry the {200 g} chorizo in {1 tbsp} of the oil over medium heat for 6 minutes until crisp and its orange oil has run. Lift the chorizo out and keep both.",
+    "Cook the {1} onion in the same pan with {1 tbsp} more oil for 10 minutes, then add the {5} sliced garlic for 2 minutes.",
+    "Add the {800 g} potatoes, {1.2 l} stock and {1} bay leaf and simmer for 20 minutes until the potatoes are completely soft.",
+    "Remove the bay leaf and blend until absolutely smooth, then return to the pan. It should be the texture of single cream; loosen with water if it is thicker.",
+    "Meanwhile stack the {300 g} kale leaves, roll them into a tight cigar and shred as finely as you possibly can – almost threads. That fineness is what makes this dish rather than a kale soup.",
+    "Stir the kale into the simmering soup and cook for 4 minutes only, so it stays green.",
+    "Season with the {1 tsp} flaky salt and {1 tsp} black pepper, return the chorizo, and pour the reserved chorizo oil and the last {2 tbsp} olive oil over each bowl. Serve with the {300 g} bread."
+  ],
+  "tip": "Shred the kale far finer than feels reasonable. In Portugal it is cut on a machine to the thickness of grass.",
+  "swaps": {
+    "gluten": "Serve with gluten-free bread.",
+    "onion": "Leave the onion out; the chorizo oil and garlic carry it.",
+    "peanut": "free"
+  }
+}

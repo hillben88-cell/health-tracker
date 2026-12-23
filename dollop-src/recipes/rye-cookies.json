@@ -1,0 +1,42 @@
+{
+  "title": "Rye and Sea Salt Chocolate Chip Cookies",
+  "blurb": "Dough rested 24 hours so the rye hydrates, browned butter, and chopped chocolate rather than chips.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 16,
+  "prep": 20,
+  "cook": 12,
+  "ahead": "24 hrs chilling",
+  "nutrition": { "kcal": 268, "protein": 4, "carbs": 30, "fat": 15, "fibre": 2 },
+  "ingredients": [
+    ["150 g", "unsalted butter", "Dairy & eggs"],
+    ["120 g", "light brown sugar", "Cupboard"],
+    ["80 g", "caster sugar", "Cupboard"],
+    ["1", "egg", "Dairy & eggs"],
+    ["1", "egg yolk", "Dairy & eggs"],
+    ["2 tsp", "vanilla extract", "Bakery & baking"],
+    ["150 g", "dark rye flour", "Bakery & baking"],
+    ["100 g", "plain flour", "Cupboard"],
+    ["0.75 tsp", "bicarbonate of soda", "Bakery & baking"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["220 g", "dark chocolate, 70 percent, chopped", "Cupboard"],
+    ["1 tsp", "flaky sea salt", "Cupboard"]
+  ],
+  "method": [
+    "Melt the {150 g} butter in a pan and keep cooking it, swirling, for 4 to 5 minutes until the solids turn brown and it smells of hazelnuts. Pour into a bowl, including every brown speck, and cool for 20 minutes.",
+    "Beat in the {120 g} brown sugar and {80 g} caster sugar, then the {1} egg, {1} egg yolk and {2 tsp} vanilla, and whisk for 2 minutes until smooth and glossy.",
+    "Fold in the {150 g} rye flour, {100 g} plain flour, {0.75 tsp} bicarbonate of soda and {1 tsp} fine salt until just combined.",
+    "Fold in the {220 g} chopped chocolate, including the dust, which streaks through the dough.",
+    "Cover and refrigerate for 24 hours. Rye is thirsty and this rest is what turns the flavour from sweet to malty and toffee-like.",
+    "Roll into 16 balls and bake, well spaced, at 180°C fan for 10 to 12 minutes. Pull them when the edges are set but the middles still look underbaked and puffed.",
+    "Bang the tray on the worktop once as they come out to make them collapse into ripples, then scatter the {1 tsp} flaky salt. Cool on the tray for 10 minutes."
+  ],
+  "tip": "Twenty-four hours is not fussiness with rye flour. Baked straight away the dough tastes raw and floury.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

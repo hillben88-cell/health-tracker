@@ -1,0 +1,46 @@
+{
+  "title": "Bun Cha",
+  "blurb": "Charred pork patties dropped into a warm sweet-sour dipping broth, with cold noodles and a mound of herbs.",
+  "cuisine": "Vietnamese",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 20,
+  "nutrition": { "kcal": 562, "protein": 40, "carbs": 56, "fat": 18, "fibre": 8 },
+  "ingredients": [
+    ["500 g", "pork mince, 10 percent fat", "Meat & fish"],
+    ["4", "banana shallots, 2 minced 2 sliced", "Fruit & veg"],
+    ["6", "garlic cloves, minced", "Fruit & veg"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["2 tbsp", "light brown sugar", "Cupboard"],
+    ["1 tsp", "black pepper, coarsely ground", "Herbs & spices"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["80 ml", "rice vinegar", "World foods"],
+    ["3 tbsp", "caster sugar", "Cupboard"],
+    ["2", "limes", "Fruit & veg"],
+    ["2", "red chillies, sliced", "Fruit & veg"],
+    ["1", "carrot, julienned", "Fruit & veg"],
+    ["150 g", "kohlrabi or mooli, julienned", "Fruit & veg"],
+    ["300 g", "rice vermicelli", "World foods"],
+    ["1", "baby gem lettuce", "Fruit & veg"],
+    ["50 g", "mint, coriander and Thai basil", "Fruit & veg"],
+    ["200 g", "beansprouts", "Fruit & veg"]
+  ],
+  "method": [
+    "Mix the {500 g} pork mince with the {6} minced garlic, 2 minced shallots, {2 tbsp} brown sugar, {1 tbsp} of the fish sauce and the {1 tsp} black pepper. Work it with your hand for a full minute until sticky, then chill for 20 minutes.",
+    "For the dipping broth, warm {300 ml} water with the {3 tbsp} caster sugar and {80 ml} rice vinegar until dissolved. Off the heat add the remaining {2 tbsp} fish sauce and the juice of the {2} limes. It should taste like a mild, drinkable dressing.",
+    "Add the {1} julienned carrot, {150 g} kohlrabi and {2} sliced chillies to the broth and leave to pickle for 20 minutes.",
+    "Shape the pork into 12 patties about 1.5cm thick. Brush with the {1 tbsp} oil and grill on the highest heat, or on a griddle pan, for 4 minutes a side until properly charred at the edges. The char is a flavour, not a mistake.",
+    "Cook the {300 g} vermicelli to the packet time, rinse under cold water and drain thoroughly.",
+    "Divide the warm broth between four bowls and drop three patties into each so they soak.",
+    "Serve with the noodles, the {1} baby gem torn, {50 g} herbs, {200 g} beansprouts and the 2 sliced shallots. Eat by dipping noodles and herbs into the bowl."
+  ],
+  "tip": "The broth should taste slightly weak on its own. It gets seasoned by the pork sitting in it and by everything you dip.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallots out of the patties and off the garnish; add more garlic and pepper.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

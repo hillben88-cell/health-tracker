@@ -1,0 +1,42 @@
+{
+  "title": "Muhammara",
+  "blurb": "Walnuts, roast peppers and pomegranate molasses, kept coarse. Better after a night in the fridge.",
+  "cuisine": "Middle Eastern",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 25,
+  "ahead": "2 hrs chilling",
+  "nutrition": { "kcal": 242, "protein": 6, "carbs": 14, "fat": 18, "fibre": 4 },
+  "ingredients": [
+    ["4", "red peppers", "Fruit & veg"],
+    ["150 g", "walnuts", "Cupboard"],
+    ["60 g", "coarse breadcrumbs", "Bakery & baking"],
+    ["2 tbsp", "pomegranate molasses", "World foods"],
+    ["2", "garlic cloves", "Fruit & veg"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "Aleppo pepper", "Herbs & spices"],
+    ["1 tbsp", "lemon juice", "Fruit & veg"],
+    ["80 ml", "extra virgin olive oil", "Cupboard"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["1 tsp", "sea salt", "Cupboard"],
+    ["4", "wholemeal flatbreads", "Bakery & baking"]
+  ],
+  "method": [
+    "Roast the {4} peppers whole at 220°C fan for 25 minutes until blackened and collapsing. Cover for 10 minutes, then peel, deseed and drain them well. Wet peppers make a watery dip.",
+    "Toast the {150 g} walnuts for 8 minutes at 180°C fan and cool. Keep {20 g} back for the top.",
+    "Toast the {60 g} breadcrumbs in a dry pan until golden.",
+    "Pulse the peppers, walnuts, breadcrumbs, {2} garlic cloves, {2 tbsp} pomegranate molasses, {1 tsp} cumin, {2 tsp} Aleppo pepper and {1 tbsp} lemon juice in a processor. Use short pulses; this should have texture, not be a purée.",
+    "With the motor running in bursts, add the {80 ml} olive oil until it is thick and spreadable.",
+    "Season with the {1 tsp} salt and more molasses or lemon until it tastes sweet, sour and smoky in equal measure.",
+    "Chill for at least 2 hours. Serve with the reserved walnuts, {30 g} parsley, a slick of oil and the {4} flatbreads."
+  ],
+  "tip": "Make it the day before. The walnut oil and molasses need a few hours to stop tasting like separate ingredients.",
+  "swaps": {
+    "gluten": "Use gluten-free breadcrumbs, and serve with gluten-free flatbread.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

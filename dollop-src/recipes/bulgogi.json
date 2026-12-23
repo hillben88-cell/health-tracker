@@ -1,0 +1,46 @@
+{
+  "title": "Beef Bulgogi",
+  "blurb": "Grated pear tenderises the beef, and the pan has to be hot enough that the marinade caramelises instead of stewing.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 10,
+  "ahead": "30 min marinating",
+  "nutrition": { "kcal": 542, "protein": 44, "carbs": 32, "fat": 26, "fibre": 5 },
+  "ingredients": [
+    ["700 g", "sirloin or rump steak, very thinly sliced", "Meat & fish"],
+    ["1", "Asian or Conference pear, grated", "Fruit & veg"],
+    ["1", "onion, grated", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["5 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "light brown sugar", "Cupboard"],
+    ["2 tbsp", "toasted sesame oil", "World foods"],
+    ["1 tsp", "black pepper", "Herbs & spices"],
+    ["2 tbsp", "groundnut oil", "Cupboard"],
+    ["6", "spring onions, in lengths", "Fruit & veg"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["300 g", "short-grain rice", "Cupboard"],
+    ["200 g", "kimchi", "Chilled"],
+    ["2", "baby gem lettuce", "Fruit & veg"]
+  ],
+  "method": [
+    "Freeze the {700 g} steak for 30 minutes, then slice it as thinly as you possibly can across the grain. Partly frozen meat is the only way to get it thin enough at home.",
+    "Mix the grated {1} pear and {1} onion with the {6} garlic, {25 g} ginger, {5 tbsp} soy, {2 tbsp} brown sugar, {2 tbsp} sesame oil and {1 tsp} black pepper.",
+    "Turn the beef through it and marinate for at least 30 minutes, or up to 4 hours. Much longer and the pear enzymes turn the texture mushy.",
+    "Rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more.",
+    "Get a heavy pan or wok as hot as it will go with {1 tbsp} of the groundnut oil.",
+    "Cook the beef in three batches, spread in a single layer, for 90 seconds a side without moving it. Crowded, it releases liquid and boils grey instead of caramelising.",
+    "Add the {6} spring onions for the last 30 seconds of the final batch and return everything to the pan to toss.",
+    "Serve with the rice, {200 g} kimchi, {2} baby gem leaves for wrapping and the {2 tbsp} sesame seeds."
+  ],
+  "tip": "Three batches in a screaming pan. Everything about this dish depends on the sugar in the marinade hitting metal hot enough to catch.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Leave the grated onion out of the marinade; the pear still tenderises it.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

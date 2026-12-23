@@ -1,0 +1,48 @@
+{
+  "title": "Masala Dosa with Sambar",
+  "blurb": "A fermented batter left two days, spread paper-thin on a screaming pan, with a spiced potato filling.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 30,
+  "cook": 40,
+  "ahead": "2 days fermenting",
+  "nutrition": { "kcal": 562, "protein": 18, "carbs": 88, "fat": 16, "fibre": 14 },
+  "ingredients": [
+    ["200 g", "idli or basmati rice", "Cupboard"],
+    ["70 g", "urad dal", "World foods"],
+    ["0.5 tsp", "fenugreek seeds", "Herbs & spices"],
+    ["700 g", "potatoes, boiled and roughly crushed", "Fruit & veg"],
+    ["3 tbsp", "rapeseed oil", "Cupboard"],
+    ["1 tsp", "black mustard seeds", "Herbs & spices"],
+    ["20", "curry leaves", "Fruit & veg"],
+    ["2", "onions, sliced", "Fruit & veg"],
+    ["2", "green chillies, chopped", "Fruit & veg"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["200 g", "toor dal, for the sambar", "World foods"],
+    ["2 tbsp", "sambar powder", "Herbs & spices"],
+    ["2 tbsp", "tamarind paste", "World foods"],
+    ["2", "carrots and 1 aubergine, chunked", "Fruit & veg"],
+    ["2", "tomatoes, chopped", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["100 g", "coconut, for chutney", "Cupboard"]
+  ],
+  "method": [
+    "Two days ahead, soak the {200 g} rice separately from the {70 g} urad dal and {0.5 tsp} fenugreek for 6 hours. Grind each to a smooth paste with a little water, combine with {1 tsp} salt, and leave covered somewhere warm for 12 to 24 hours until risen, bubbling and faintly sour.",
+    "For the sambar, simmer the {200 g} toor dal with {1 l} of water and a little turmeric for 40 minutes until collapsed. Add the {2} carrots and aubergine, {2} tomatoes, {2 tbsp} sambar powder and {2 tbsp} tamarind and cook 15 minutes more.",
+    "For the filling, heat {2 tbsp} of the oil, pop the {1 tsp} mustard seeds, add {10} of the curry leaves, the {2} onions and {2} green chillies, and cook 10 minutes. Add the {1 tsp} turmeric, then fold through the {700 g} crushed potatoes and season hard.",
+    "Thin the batter with water until it is the consistency of single cream. Too thick and it will not spread; too thin and it tears.",
+    "Heat a flat non-stick or cast-iron pan until a drop of water skitters across it. Wipe with a little oil, then wipe most of it off with kitchen paper.",
+    "Pour a ladle of batter into the centre and spread it outwards in a continuous spiral with the base of the ladle, working fast, to make a thin disc about 25cm across.",
+    "Drizzle a teaspoon of oil around the edge and cook for 2 to 3 minutes until the underside is golden and lacy and the edges lift on their own. Do not flip it.",
+    "Spoon filling along the middle, fold over and serve with the sambar and a chutney made from the {100 g} coconut, remaining curry leaves and coriander."
+  ],
+  "tip": "The pan temperature is everything. Too cool and the batter sticks, too hot and it sets before you have finished spreading it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out of the potato filling; the mustard seed and curry leaf tarka carry it.",
+    "peanut": "free"
+  }
+}

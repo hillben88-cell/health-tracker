@@ -1,0 +1,44 @@
+{
+  "title": "Adjaruli Khachapuri",
+  "blurb": "A bread boat filled with two cheeses, baked, then an egg and butter stirred in at the table.",
+  "cuisine": "Georgian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 30,
+  "cook": 25,
+  "ahead": "1 hr proving",
+  "nutrition": { "kcal": 712, "protein": 32, "carbs": 68, "fat": 36, "fibre": 4 },
+  "ingredients": [
+    ["400 g", "strong white bread flour", "Bakery & baking"],
+    ["7 g", "fast-action yeast", "Bakery & baking"],
+    ["240 ml", "warm milk", "Dairy & eggs"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["300 g", "feta, crumbled", "Dairy & eggs"],
+    ["300 g", "mozzarella, grated and drained", "Dairy & eggs"],
+    ["150 g", "ricotta", "Dairy & eggs"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["1", "egg, beaten, for glazing", "Dairy & eggs"],
+    ["300 g", "tomato and cucumber salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Mix the {400 g} flour, {7 g} yeast, {1 tsp} sugar and {1 tsp} fine salt, then add the {240 ml} warm milk and {2 tbsp} oil. Knead 10 minutes to a smooth, soft dough and prove 1 hour until doubled.",
+    "Mix the {300 g} feta, {300 g} mozzarella and {150 g} ricotta. Drain the mozzarella well; wet cheese floods the boat.",
+    "Divide the dough into four and roll each into an oval about 25cm long.",
+    "Pile a quarter of the cheese down the centre of each. Roll the two long edges inwards over the filling to make thick ropes, then pinch the two ends together firmly and twist, so you have a boat with a sealed point at each end.",
+    "Push the middle open with your fingers to widen the well, and glaze the ropes with the {1} beaten egg.",
+    "Bake at 220°C fan for 15 minutes, until the bread is set and golden and the cheese is bubbling.",
+    "Pull them out, make a well in the cheese with a spoon, crack a whole {4} egg into each and dot with the {60 g} butter.",
+    "Return for 4 to 6 minutes until the white is just set and the yolk still liquid. At the table, stir the egg and butter through the hot cheese with a fork and tear off the edges to dip. Serve with the {300 g} salad."
+  ],
+  "tip": "Pinch and twist the ends hard. A boat that opens up in the oven loses all its cheese onto the tray.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

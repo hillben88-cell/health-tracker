@@ -1,0 +1,50 @@
+{
+  "title": "Green Curry with Chicken, Paste from Scratch",
+  "blurb": "A pounded green paste that tastes nothing like the jar. Cracking the coconut cream is the technique that makes it.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 35,
+  "cook": 30,
+  "nutrition": { "kcal": 498, "protein": 42, "carbs": 24, "fat": 26, "fibre": 7 },
+  "ingredients": [
+    ["700 g", "chicken thigh fillets, sliced", "Meat & fish"],
+    ["6", "long green chillies, deseeded", "Fruit & veg"],
+    ["4", "green birds-eye chillies", "Fruit & veg"],
+    ["3", "lemongrass stalks, tender core only", "Fruit & veg"],
+    ["25 g", "galangal or ginger", "Fruit & veg"],
+    ["6", "garlic cloves", "Fruit & veg"],
+    ["4", "banana shallots", "Fruit & veg"],
+    ["2 tsp", "coriander seeds, toasted", "Herbs & spices"],
+    ["1 tsp", "cumin seeds, toasted", "Herbs & spices"],
+    ["1 tsp", "white peppercorns", "Herbs & spices"],
+    ["2 tsp", "shrimp paste or 1 tbsp light miso", "World foods"],
+    ["25 g", "coriander stalks and roots", "Fruit & veg"],
+    ["2", "limes, zest and juice", "Fruit & veg"],
+    ["400 ml", "coconut milk, not shaken", "World foods"],
+    ["200 ml", "chicken stock", "Cupboard"],
+    ["2 tbsp", "fish sauce", "World foods"],
+    ["2 tsp", "palm or light brown sugar", "Cupboard"],
+    ["6", "makrut lime leaves", "Frozen"],
+    ["200 g", "Thai aubergines or 1 regular aubergine, chunked", "Fruit & veg"],
+    ["150 g", "green beans, halved", "Fruit & veg"],
+    ["20 g", "Thai basil", "Fruit & veg"]
+  ],
+  "method": [
+    "Pound the {2 tsp} toasted coriander seeds, {1 tsp} cumin seeds and {1 tsp} white peppercorns to a powder in a mortar. Add a large pinch of salt as an abrasive, then work in the {6} long chillies and {4} birds-eye chillies until broken down.",
+    "Add, one at a time and pounding each to a paste before the next, the {3} lemongrass, {25 g} galangal, {6} garlic, {4} shallots, {25 g} coriander stalks, the zest of the {2} limes and the {2 tsp} shrimp paste. Expect 15 minutes of work. A blender gets you 80 percent of the way with a splash of water.",
+    "Open the {400 ml} coconut milk without shaking it and spoon the thick cream off the top into a wide pan. Fry it over medium-high heat for 5 to 6 minutes until it splits and you can see clear oil pooling. This is cracking the cream and it is the difference between a good curry and a flat one.",
+    "Add {4 tbsp} of the paste to the cracked cream and fry for 4 minutes until it darkens and smells sweet. Save the rest of the paste in the freezer.",
+    "Add the {700 g} sliced chicken and turn it in the paste for 3 minutes, then pour in the remaining coconut milk and {200 ml} stock. Add the {6} lime leaves, torn.",
+    "Simmer for 8 minutes, add the {200 g} aubergine and cook 6 minutes, then the {150 g} green beans for a final 4 minutes.",
+    "Season off the heat with the {2 tbsp} fish sauce, {2 tsp} palm sugar and the juice of the limes. Taste and push it until salty, sweet and sour all register. Finish with the {20 g} Thai basil."
+  ],
+  "tip": "Balance at the end, off the heat, and taste three times. Thai seasoning is a triangle of fish sauce, sugar and lime, and only your palate can place it.",
+  "swaps": {
+    "gluten": "Use shrimp paste rather than the miso alternative.",
+    "onion": "Leave the shallots out of the paste and add an extra stalk of lemongrass.",
+    "peanut": "free"
+  }
+}

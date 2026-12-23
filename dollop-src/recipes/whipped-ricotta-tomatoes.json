@@ -1,0 +1,42 @@
+{
+  "title": "Whipped Ricotta with Roasted Tomatoes",
+  "blurb": "Ricotta beaten until it looks like a mousse, under tomatoes roasted low and slow with garlic.",
+  "cuisine": "Italian",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 10,
+  "cook": 30,
+  "nutrition": { "kcal": 228, "protein": 11, "carbs": 12, "fat": 16, "fibre": 3 },
+  "ingredients": [
+    ["500 g", "ricotta", "Dairy & eggs"],
+    ["3 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["40 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["600 g", "cherry tomatoes", "Fruit & veg"],
+    ["6", "garlic cloves, skin on", "Fruit & veg"],
+    ["3", "thyme sprigs", "Fruit & veg"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["1 tsp", "honey", "Cupboard"],
+    ["30 g", "basil", "Fruit & veg"],
+    ["2 tbsp", "pine nuts", "Cupboard"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["4", "sourdough slices, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the oven to 160°C fan. Toss the {600 g} cherry tomatoes with {1 tbsp} of the oil, the {6} garlic cloves, {3} thyme sprigs, {1 tsp} honey and salt, and roast for 30 minutes until they have burst and shrunk.",
+    "Drain the {500 g} ricotta of any standing liquid.",
+    "Beat it in a food processor with the {40 g} Parmesan, the zest of the {1} lemon and {1 tbsp} of the oil for a full 2 minutes, scraping down twice. It turns from grainy to smooth at about a minute, and only becomes airy if you keep going.",
+    "Season it well and add lemon juice until it tastes bright.",
+    "Toast the {2 tbsp} pine nuts in a dry pan for 2 minutes.",
+    "Spread the ricotta across a plate in a thick swoosh, leaving ridges to catch the oil.",
+    "Squeeze the roast garlic out of its skins over the top, pile the tomatoes and their juices on, then the last {1 tbsp} oil, the {1 tsp} chilli flakes, {30 g} basil, pine nuts and {1 tsp} flaky salt. Serve with the {4} sourdough slices, toasted."
+  ],
+  "tip": "Two full minutes in the processor. Most people stop at smooth, and smooth is not the same as aerated.",
+  "swaps": {
+    "gluten": "Serve on gluten-free toast.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

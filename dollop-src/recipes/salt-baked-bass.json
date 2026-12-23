@@ -1,0 +1,45 @@
+{
+  "title": "Salt-Baked Sea Bass with Salsa Verde",
+  "blurb": "A whole fish sealed in a salt crust, which seasons it perfectly and steams it in its own moisture.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 30,
+  "nutrition": { "kcal": 452, "protein": 46, "carbs": 12, "fat": 24, "fibre": 3 },
+  "ingredients": [
+    ["2", "whole sea bass, about 700g each, gutted", "Meat & fish"],
+    ["2 kg", "coarse sea salt", "Cupboard"],
+    ["3", "egg whites", "Dairy & eggs"],
+    ["2", "lemons", "Fruit & veg"],
+    ["6", "thyme sprigs", "Fruit & veg"],
+    ["40 g", "flat-leaf parsley", "Fruit & veg"],
+    ["20 g", "basil", "Fruit & veg"],
+    ["20 g", "mint", "Fruit & veg"],
+    ["4", "anchovy fillets", "Cupboard"],
+    ["2 tbsp", "capers", "Cupboard"],
+    ["2", "garlic cloves", "Fruit & veg"],
+    ["1 tbsp", "Dijon mustard", "Cupboard"],
+    ["120 ml", "extra virgin olive oil", "Cupboard"],
+    ["2 tbsp", "red wine vinegar", "Cupboard"],
+    ["800 g", "new potatoes", "Fruit & veg"],
+    ["300 g", "fine green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Mix the {2 kg} coarse salt with the {3} egg whites and about {150 ml} water until it holds together like damp sand.",
+    "Spread a 1cm layer of it on a large tray in the shape of the fish.",
+    "Stuff the {2} sea bass with slices of {1} lemon and the {6} thyme sprigs, sit them on the salt bed and pack the rest of the salt over them, sealing completely. Leave the tail fins poking out so you can find them later.",
+    "Bake for 25 to 30 minutes. For a 700g fish, 25 minutes is right; the crust does not brown, so you cannot judge by colour.",
+    "Meanwhile chop the {40 g} parsley, {20 g} basil, {20 g} mint, {4} anchovies, {2 tbsp} capers and {2} garlic cloves together on a board until fine, then mix with the {1 tbsp} Dijon, {120 ml} olive oil and {2 tbsp} red wine vinegar. Do not blend it; salsa verde should be chopped.",
+    "Boil the {800 g} potatoes and blanch the {300 g} green beans.",
+    "Rest the crust for 5 minutes, then crack it open with the back of a heavy knife and lift the fish out, brushing off any loose salt. Peel the skin away and lift the fillets off the bone. Serve with the salsa verde and the second lemon."
+  ],
+  "tip": "Do not season the fish at all before it goes in. The crust seasons it through the skin, and salting first makes it inedible.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

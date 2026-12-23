@@ -1,0 +1,42 @@
+{
+  "title": "Pisto with Baked Eggs",
+  "blurb": "Manchego ratatouille cooked down to a jam, with eggs baked into wells. A high-fibre plate that costs almost nothing.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 50,
+  "nutrition": { "kcal": 386, "protein": 20, "carbs": 28, "fat": 22, "fibre": 10 },
+  "ingredients": [
+    ["2", "courgettes, diced", "Fruit & veg"],
+    ["1", "aubergine, diced", "Fruit & veg"],
+    ["2", "red peppers, diced", "Fruit & veg"],
+    ["2", "onions, diced", "Fruit & veg"],
+    ["5", "garlic cloves, sliced", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["800 g", "tinned chopped tomatoes", "Cupboard"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["8", "eggs", "Dairy & eggs"],
+    ["60 g", "Manchego, grated", "Dairy & eggs"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["400 g", "sourdough, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Fry the {1} diced aubergine in {2 tbsp} of the oil over medium-high heat for 8 minutes until browned, then set aside.",
+    "In the same pan, cook the {2} onions and {2} red peppers in {2 tbsp} more oil for 15 minutes until soft and beginning to colour.",
+    "Add the {5} garlic cloves and, off the heat, the {2 tsp} smoked paprika.",
+    "Add the {800 g} tomatoes and {1 tsp} sugar and simmer for 20 minutes until thick enough that a spoon dragged through leaves a clear trail.",
+    "Return the aubergine, add the {2} diced courgettes and the last {1 tbsp} oil, and cook for 8 minutes more. Season hard.",
+    "Make eight wells with the back of a spoon and crack in the {8} eggs. Scatter the {60 g} Manchego between them.",
+    "Bake at 190°C fan for 9 to 11 minutes, until the whites are just set and the yolks still move when you shake the pan. Rest 2 minutes, finish with the {30 g} parsley and serve with the {400 g} sourdough."
+  ],
+  "tip": "Pull the pan when the whites look barely set. Carryover heat in a hot tomato base finishes the eggs on the way to the table.",
+  "swaps": {
+    "gluten": "Serve with gluten-free bread.",
+    "onion": "Leave the onions out and use a third red pepper.",
+    "peanut": "free"
+  }
+}

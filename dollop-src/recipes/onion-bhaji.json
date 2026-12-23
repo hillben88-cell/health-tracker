@@ -1,0 +1,44 @@
+{
+  "title": "Onion Bhajis",
+  "blurb": "Onions salted to draw out their own moisture, which is all the liquid the batter gets.",
+  "cuisine": "Indian",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 12,
+  "prep": 20,
+  "cook": 20,
+  "nutrition": { "kcal": 186, "protein": 5, "carbs": 22, "fat": 9, "fibre": 3 },
+  "ingredients": [
+    ["4", "large onions, very finely sliced", "Fruit & veg"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["150 g", "gram (chickpea) flour", "World foods"],
+    ["2 tbsp", "rice flour or cornflour", "Cupboard"],
+    ["1 tsp", "baking powder", "Bakery & baking"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["1 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["2", "green chillies, finely chopped", "Fruit & veg"],
+    ["25 g", "coriander, chopped", "Fruit & veg"],
+    ["1 tsp", "ajwain seeds", "Herbs & spices"],
+    ["1 l", "groundnut oil, for frying", "Cupboard"],
+    ["150 g", "natural yoghurt, to serve", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"]
+  ],
+  "method": [
+    "Slice the {4} onions as finely as you can, toss with the {1 tsp} fine salt and leave in a colander for 30 minutes. They will release several tablespoons of liquid.",
+    "Squeeze them gently but keep the liquid in the bowl beneath – that is the only water the batter gets.",
+    "Mix the {150 g} gram flour, {2 tbsp} rice flour, {1 tsp} baking powder, {2 tsp} cumin, {2 tsp} ground coriander, {1 tsp} turmeric, {1 tsp} Kashmiri chilli and {1 tsp} ajwain.",
+    "Add the onions with their liquid, the {2} green chillies and {25 g} coriander, and mix with your hands. It should just cling; add water a teaspoon at a time only if it will not hold together.",
+    "Rest for 15 minutes, then check again – it loosens as it sits.",
+    "Heat the {1 l} oil to 170°C. Drop in craggy spoonfuls, four or five at a time, and fry for 4 to 5 minutes, turning, until deep golden and crisp.",
+    "Drain on a rack and salt immediately. Serve with the {150 g} yoghurt and the {1} lemon."
+  ],
+  "tip": "Keep the batter as dry as it will tolerate. A wet mixture gives you a round dumpling instead of a craggy, lacy bhaji.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Fattoush with Griddled Halloumi",
+  "blurb": "Pomegranate molasses and sumac, crisp flatbread that stays crisp, and halloumi with a proper crust.",
+  "cuisine": "Middle Eastern",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 10,
+  "nutrition": { "kcal": 452, "protein": 26, "carbs": 32, "fat": 26, "fibre": 8 },
+  "ingredients": [
+    ["2", "wholemeal flatbreads", "Bakery & baking"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["450 g", "halloumi, in 1cm slices", "Dairy & eggs"],
+    ["1", "cucumber, in chunks", "Fruit & veg"],
+    ["300 g", "tomatoes, in wedges", "Fruit & veg"],
+    ["6", "radishes, sliced", "Fruit & veg"],
+    ["1", "red onion, finely sliced", "Fruit & veg"],
+    ["2", "baby gem lettuce, torn", "Fruit & veg"],
+    ["40 g", "flat-leaf parsley", "Fruit & veg"],
+    ["30 g", "mint", "Fruit & veg"],
+    ["2 tbsp", "pomegranate molasses", "World foods"],
+    ["1", "lemon", "Fruit & veg"],
+    ["2 tsp", "sumac", "Herbs & spices"],
+    ["1", "pomegranate, seeds only", "Fruit & veg"],
+    ["400 g", "cooked chickpeas", "Cupboard"],
+    ["1 tsp", "dried mint", "Herbs & spices"]
+  ],
+  "method": [
+    "Tear the {2} flatbreads into rough pieces, toss with {1 tbsp} of the oil and salt, and bake at 190°C fan for 8 minutes until crisp and golden. Cool on a rack so they stay crisp.",
+    "Salt the {300 g} tomato wedges lightly in a bowl and leave for 10 minutes; use the juice they release in the dressing.",
+    "Whisk the {2 tbsp} pomegranate molasses, juice of the {1} lemon, {2 tsp} sumac, {1 tsp} dried mint and the remaining {3 tbsp} olive oil with the tomato juices.",
+    "Pat the {450 g} halloumi slices dry. Griddle on a very hot dry pan for 2 minutes a side until deeply marked. Do not move them in between or you get no crust.",
+    "Toss the {1} cucumber, tomatoes, {6} radishes, {1} red onion, {2} baby gem, {400 g} chickpeas, {40 g} parsley and {30 g} mint with three quarters of the dressing.",
+    "Fold in the crisp bread at the very last moment.",
+    "Top with the halloumi, the seeds of the {1} pomegranate and the rest of the dressing."
+  ],
+  "tip": "Bread in at the end, always. Fattoush dressed early is a bowl of soggy pitta with salad in it.",
+  "swaps": {
+    "gluten": "Use gluten-free flatbread for the crisp pieces.",
+    "onion": "Leave the red onion out.",
+    "peanut": "free"
+  }
+}

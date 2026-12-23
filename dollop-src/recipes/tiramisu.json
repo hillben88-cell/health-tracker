@@ -1,0 +1,41 @@
+{
+  "title": "Tiramisu",
+  "blurb": "Yolks cooked over water to a sabayon so it is safe and stable, and the biscuits dipped for one second only.",
+  "cuisine": "Italian",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 8,
+  "prep": 30,
+  "cook": 0,
+  "ahead": "6 hrs chilling",
+  "nutrition": { "kcal": 452, "protein": 9, "carbs": 38, "fat": 28, "fibre": 1 },
+  "ingredients": [
+    ["4", "egg yolks", "Dairy & eggs"],
+    ["100 g", "caster sugar", "Cupboard"],
+    ["500 g", "mascarpone, room temperature", "Dairy & eggs"],
+    ["200 ml", "double cream", "Dairy & eggs"],
+    ["300 ml", "strong espresso, cold", "Cupboard"],
+    ["3 tbsp", "marsala or dark rum", "Cupboard"],
+    ["200 g", "savoiardi (sponge fingers)", "Bakery & baking"],
+    ["30 g", "cocoa powder", "Cupboard"],
+    ["50 g", "dark chocolate, grated", "Cupboard"],
+    ["1 pinch", "salt", "Cupboard"]
+  ],
+  "method": [
+    "Whisk the {4} egg yolks with the {100 g} sugar and {1 pinch} salt in a bowl set over a pan of barely simmering water, for 6 to 8 minutes, until pale, thick and hot to the touch. This cooks the yolks and gives the cream its structure.",
+    "Take the bowl off and keep whisking for 3 minutes until it is cool.",
+    "Beat the {500 g} mascarpone briefly with a spoon until smooth – over-beaten mascarpone splits and goes grainy – then fold it into the yolks in three additions.",
+    "Whip the {200 ml} cream to soft peaks and fold that in too.",
+    "Mix the {300 ml} cold espresso with the {3 tbsp} marsala in a shallow dish.",
+    "Dip each of the {200 g} sponge fingers for one second a side, no more, and line a dish with them. They keep soaking after you lay them down, and a two-second dip gives you sludge.",
+    "Spread half the cream over, add a second layer of dipped biscuits, then the rest of the cream.",
+    "Chill for at least 6 hours, ideally overnight. Dust thickly with the {30 g} cocoa and the {50 g} grated chocolate just before serving."
+  ],
+  "tip": "One second per side. It is the single most common way this dish is ruined.",
+  "swaps": {
+    "gluten": "Use gluten-free sponge fingers, and dip them for even less time.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Vietnamese Caramel Salmon Claypot",
+  "blurb": "A dark, almost bitter caramel cut with fish sauce and pepper. Salmon in place of the traditional catfish.",
+  "cuisine": "Vietnamese",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 25,
+  "nutrition": { "kcal": 512, "protein": 40, "carbs": 22, "fat": 30, "fibre": 3 },
+  "ingredients": [
+    ["4", "salmon fillets, about 150g each", "Meat & fish"],
+    ["100 g", "caster sugar", "Cupboard"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["4", "garlic cloves, sliced", "Fruit & veg"],
+    ["25 g", "fresh ginger, julienned", "Fruit & veg"],
+    ["4", "spring onions, cut into lengths", "Fruit & veg"],
+    ["1 tsp", "coarsely ground black pepper", "Herbs & spices"],
+    ["2", "red chillies, sliced", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["200 ml", "coconut water or water", "Cupboard"],
+    ["300 g", "pak choi, halved", "Fruit & veg"],
+    ["250 g", "brown jasmine rice", "Cupboard"]
+  ],
+  "method": [
+    "Start the {250 g} rice. Pat the {4} salmon fillets dry and season with salt.",
+    "Put the {100 g} sugar in a heavy pan with {3 tbsp} water and cook over medium heat without stirring until it turns a deep amber, verging on mahogany, about 7 minutes. Take it a shade further than feels safe: this bitterness is the backbone.",
+    "Off the heat, and standing back, pour in the {200 ml} coconut water. It will seize and spit violently. Return to low heat and stir until the caramel dissolves again.",
+    "Add the {3 tbsp} fish sauce, {4} sliced garlic, {25 g} ginger and {1 tsp} black pepper and simmer for 3 minutes.",
+    "Heat the {1 tbsp} oil in a wide pan and sear the salmon skin-side down for 2 minutes to crisp the skin, then transfer skin-side up to the caramel.",
+    "Spoon the sauce over the fish and simmer gently, uncovered, for 8 minutes, basting every couple of minutes, until the sauce is syrupy and coats a spoon.",
+    "Steam the {300 g} pak choi for 3 minutes. Scatter the salmon with the {4} spring onions and {2} chillies and serve with rice and greens."
+  ],
+  "tip": "Caramel taken only to gold makes this dish cloying. You want it dark enough to smell faintly of toast before the liquid goes in.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the spring onions out; the ginger and chilli are enough.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Quiche Lorraine",
+  "blurb": "A deep case blind-baked hard, a custard that is mostly cream, and no cheese in the original.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 60,
+  "nutrition": { "kcal": 562, "protein": 22, "carbs": 32, "fat": 40, "fibre": 2 },
+  "ingredients": [
+    ["200 g", "plain flour", "Cupboard"],
+    ["100 g", "cold butter, cubed", "Dairy & eggs"],
+    ["1", "egg yolk", "Dairy & eggs"],
+    ["2 tbsp", "ice-cold water", "Cupboard"],
+    ["200 g", "smoked bacon lardons", "Meat & fish"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["2", "egg yolks, for the custard", "Dairy & eggs"],
+    ["300 ml", "double cream", "Dairy & eggs"],
+    ["100 ml", "whole milk", "Dairy & eggs"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["1 tsp", "black pepper", "Herbs & spices"],
+    ["1", "egg white, for sealing", "Dairy & eggs"],
+    ["80 g", "Gruyère, grated (optional)", "Dairy & eggs"],
+    ["300 g", "green salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Rub the {100 g} butter into the {200 g} flour with a pinch of salt to fine crumbs, bind with the {1} egg yolk and {2 tbsp} water, and chill 30 minutes.",
+    "Roll out thinly and line a deep 23cm tin, leaving the pastry overhanging the rim. Chill 30 minutes more.",
+    "Blind bake at 180°C fan with paper and beans for 20 minutes, remove the beans and bake 12 minutes more until the base is completely dry and sandy.",
+    "Brush the hot case with the {1} egg white and return it to the oven for 2 minutes. That seal is what stops the custard soaking in and making the base soggy.",
+    "Fry the {200 g} lardons in a dry pan for 8 minutes until crisp, then drain on paper.",
+    "Whisk the {3} eggs, {2} egg yolks, {300 ml} cream, {100 ml} milk, {0.5 tsp} nutmeg, {1 tsp} black pepper and a little salt. Do not beat air into it.",
+    "Scatter the lardons in the case, with the {80 g} Gruyère if you’re using it, sit it on a tray in the oven, then pour the custard in – filling it in place avoids spills.",
+    "Bake at 150°C fan for 35 to 40 minutes until set with a slight wobble at the centre. Trim the pastry overhang, cool 20 minutes and serve warm with the {300 g} salad."
+  ],
+  "tip": "Low and slow, and out while it still wobbles. A quiche baked until firm and puffed has scrambled and will sink and weep.",
+  "swaps": {
+    "gluten": "Use a gluten-free shortcrust, and blind bake it a few minutes longer.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

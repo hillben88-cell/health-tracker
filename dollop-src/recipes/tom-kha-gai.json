@@ -1,0 +1,43 @@
+{
+  "title": "Tom Kha Gai",
+  "blurb": "Coconut and galangal, held below a simmer throughout, with the lime juice added off the heat.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 20,
+  "nutrition": { "kcal": 452, "protein": 38, "carbs": 18, "fat": 26, "fibre": 4 },
+  "ingredients": [
+    ["600 g", "chicken thigh fillets, sliced", "Meat & fish"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["500 ml", "chicken stock", "Cupboard"],
+    ["40 g", "galangal, sliced", "Fruit & veg"],
+    ["3", "lemongrass stalks, bruised and cut into lengths", "Fruit & veg"],
+    ["8", "makrut lime leaves, torn", "Frozen"],
+    ["250 g", "chestnut mushrooms, halved", "Fruit & veg"],
+    ["4", "red birds-eye chillies, bruised", "Fruit & veg"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["2 tsp", "palm or light brown sugar", "Cupboard"],
+    ["3", "limes", "Fruit & veg"],
+    ["2 tbsp", "Thai chilli jam (nam prik pao)", "World foods"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["200 g", "brown jasmine rice", "Cupboard"]
+  ],
+  "method": [
+    "Bring the {500 ml} stock to a simmer with the {40 g} galangal, {3} bruised lemongrass, {8} lime leaves and {4} bruised chillies. Simmer 10 minutes to infuse, then leave the aromatics in – they are not meant to be eaten, just avoided.",
+    "Add the {400 ml} coconut milk and bring it to a bare tremble. It must not boil at any point or the fat separates out and the soup goes grainy.",
+    "Stir in the {2 tbsp} chilli jam until it dissolves.",
+    "Add the {250 g} mushrooms and cook 4 minutes.",
+    "Add the {600 g} sliced chicken and poach gently for 6 to 8 minutes, until just cooked through.",
+    "Take the pan off the heat entirely, then season with the {3 tbsp} fish sauce, {2 tsp} palm sugar and the juice of the {3} limes.",
+    "Taste and adjust: it should be sour first, then salty, then faintly sweet. Serve with the {25 g} coriander and the {200 g} rice."
+  ],
+  "tip": "Lime juice never goes near the heat. Boiled, it turns dull and slightly bitter and the soup loses its point.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

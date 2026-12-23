@@ -1,0 +1,47 @@
+{
+  "title": "Coronation Chicken, Made Properly",
+  "blurb": "The 1953 original: a cooked curry base with apricot and wine, not curry powder stirred into mayonnaise.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 25,
+  "ahead": "30 min chilling",
+  "nutrition": { "kcal": 512, "protein": 44, "carbs": 26, "fat": 26, "fibre": 5 },
+  "ingredients": [
+    ["6", "chicken breasts or 8 thighs, skinless", "Meat & fish"],
+    ["1", "onion, finely diced", "Fruit & veg"],
+    ["1 tbsp", "olive oil", "Cupboard"],
+    ["1 tbsp", "medium curry powder", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["100 ml", "red wine", "Cupboard"],
+    ["1", "bay leaf", "Herbs & spices"],
+    ["80 g", "dried apricots, chopped", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["150 g", "light mayonnaise", "Cupboard"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["2 tbsp", "mango chutney", "World foods"],
+    ["60 g", "flaked almonds, toasted", "Cupboard"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["300 g", "brown rice or leaves", "Cupboard"],
+    ["1", "cucumber", "Fruit & veg"]
+  ],
+  "method": [
+    "Poach the {6} chicken breasts in barely simmering salted water for 15 minutes, then take the pan off the heat and leave them in the liquid for 10 minutes more. Lift out, cool and tear into large pieces.",
+    "Cook the {1} onion in the {1 tbsp} oil for 10 minutes until soft, then add the {1 tbsp} curry powder and {1 tsp} turmeric for 1 minute.",
+    "Stir in the {2 tbsp} tomato purée, cook 2 minutes, then add the {100 ml} red wine, {1} bay leaf, {80 g} apricots and {100 ml} water.",
+    "Simmer for 10 minutes until thick and jammy, then blend smooth with the juice of half the {1} lemon and cool completely. Cooking the spices out is what separates this from a curry-powder sandwich filling.",
+    "Fold the cooled base into the {150 g} mayonnaise and {150 g} yoghurt with the {2 tbsp} mango chutney.",
+    "Fold the chicken through and season with salt and more lemon until it tastes bright rather than heavy.",
+    "Chill 30 minutes and serve on the {300 g} rice or leaves with the {60 g} almonds, {25 g} coriander and sliced {1} cucumber."
+  ],
+  "tip": "Cool the curry base completely before it meets the mayonnaise, or the sauce splits and goes oily.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out of the curry base; the apricot and chutney carry it.",
+    "peanut": "free"
+  }
+}

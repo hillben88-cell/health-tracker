@@ -1,0 +1,43 @@
+{
+  "title": "Som Tam with Grilled Prawns",
+  "blurb": "Green papaya bruised rather than tossed, so it drinks the dressing. Kohlrabi is a good UK stand-in.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 10,
+  "nutrition": { "kcal": 318, "protein": 32, "carbs": 26, "fat": 10, "fibre": 7 },
+  "ingredients": [
+    ["500 g", "raw king prawns, shelled", "Meat & fish"],
+    ["1", "green papaya or 500g kohlrabi, julienned", "Fruit & veg"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["4", "red birds-eye chillies", "Fruit & veg"],
+    ["2 tbsp", "dried shrimp (optional)", "World foods"],
+    ["40 g", "roasted peanuts", "Cupboard"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["3", "limes", "Fruit & veg"],
+    ["2 tbsp", "palm or light brown sugar", "Cupboard"],
+    ["150 g", "cherry tomatoes, halved", "Fruit & veg"],
+    ["100 g", "green beans, cut into 3cm lengths", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["1 tsp", "ground white pepper", "Herbs & spices"],
+    ["100 g", "sticky or brown rice", "Cupboard"]
+  ],
+  "method": [
+    "Rinse the {100 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Toss the {500 g} prawns with the {1 tbsp} oil, {1 tsp} white pepper and a pinch of salt.",
+    "Pound the {4} garlic cloves and {4} birds-eye chillies in a large mortar to a coarse paste. Add the {2 tbsp} dried shrimp and half the {40 g} peanuts and pound to break them up.",
+    "Add the {2 tbsp} palm sugar, {3 tbsp} fish sauce and juice of the {3} limes and stir until the sugar dissolves. Taste: it should be aggressively sour and salty.",
+    "Add the {100 g} green beans and {150 g} tomatoes and bruise them with the pestle, turning with a spoon, until they split and release juice, about 8 pounds each.",
+    "Add the julienned papaya a handful at a time, bruising lightly and turning after each addition. You are pressing dressing into the strands, not pounding them to pulp.",
+    "Grill the prawns on a very hot griddle for 90 seconds a side until just opaque and lightly charred.",
+    "Pile the salad onto plates, top with the prawns and the remaining peanuts roughly crushed, and serve with the rice."
+  ],
+  "tip": "Taste the dressing in the mortar before any vegetables go in. Once the papaya is in you can only add, never adjust down.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "Use sunflower oil, and swap the peanuts for roasted cashews or toasted sesame seeds."
+  }
+}

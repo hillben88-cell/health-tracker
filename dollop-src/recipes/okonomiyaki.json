@@ -1,0 +1,44 @@
+{
+  "title": "Okonomiyaki",
+  "blurb": "Cabbage held together by the barest amount of batter, with grated potato standing in for nagaimo.",
+  "cuisine": "Japanese",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 20,
+  "nutrition": { "kcal": 512, "protein": 28, "carbs": 48, "fat": 24, "fibre": 8 },
+  "ingredients": [
+    ["500 g", "white cabbage, very finely shredded", "Fruit & veg"],
+    ["150 g", "plain flour", "Cupboard"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["150 ml", "dashi or chicken stock, cold", "Cupboard"],
+    ["200 g", "potato, peeled and grated", "Fruit & veg"],
+    ["12", "rashers streaky bacon or thin pork belly", "Meat & fish"],
+    ["6", "spring onions, sliced", "Fruit & veg"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["3 tbsp", "light mayonnaise", "Cupboard"],
+    ["3 tbsp", "brown sauce or tonkatsu sauce", "Cupboard"],
+    ["1 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["1 sheet", "nori, shredded", "World foods"],
+    ["200 g", "beansprouts", "Fruit & veg"],
+    ["1 tsp", "pickled ginger", "World foods"]
+  ],
+  "method": [
+    "Whisk the {150 g} flour with the {150 ml} cold dashi and {4} eggs until smooth, then fold in the grated {200 g} potato. Rest the batter for 20 minutes; the potato starch gives the lift that nagaimo normally would.",
+    "Shred the {500 g} cabbage as finely as you can and fold it in with the {200 g} beansprouts and half the {6} spring onions. You want barely enough batter to coat everything, not a pancake with cabbage in it.",
+    "Heat {1 tbsp} of the oil in a 20cm non-stick pan over medium heat. Add a quarter of the mixture and press it into a disc about 2cm thick.",
+    "Lay {3} rashers of bacon over the top and cook for 5 minutes until the underside is deep golden and set.",
+    "Slide it onto a plate, invert the pan over it and flip. Cook the bacon side for 5 minutes, pressing gently once, then flip back for a final minute. Repeat for the other three.",
+    "Mix the {3 tbsp} brown sauce with the {1 tbsp} soy and brush over the top of each.",
+    "Zigzag the {3 tbsp} mayonnaise over, then scatter the {2 tbsp} sesame seeds, shredded {1 sheet} nori, the rest of the spring onions and the {1 tsp} pickled ginger."
+  ],
+  "tip": "Press the pancake once when you flip it and then leave it alone. Repeated pressing squeezes out the steam that cooks the cabbage through.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Leave the spring onions out of the batter and off the top.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

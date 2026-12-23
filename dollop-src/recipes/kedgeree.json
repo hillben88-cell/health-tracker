@@ -1,0 +1,47 @@
+{
+  "title": "Kedgeree",
+  "blurb": "The Anglo-Indian breakfast that works better as dinner. Smoked haddock, curried rice and soft-boiled eggs.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 35,
+  "nutrition": { "kcal": 542, "protein": 42, "carbs": 52, "fat": 18, "fibre": 6 },
+  "ingredients": [
+    ["500 g", "undyed smoked haddock", "Meat & fish"],
+    ["400 ml", "whole milk", "Dairy & eggs"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["300 g", "basmati or brown basmati rice", "Cupboard"],
+    ["50 g", "butter", "Dairy & eggs"],
+    ["2", "onions, finely sliced", "Fruit & veg"],
+    ["2 tsp", "curry powder", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["4", "cardamom pods", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["200 g", "frozen peas", "Frozen"],
+    ["40 g", "flat-leaf parsley", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["2", "green chillies, sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Poach the {500 g} haddock in the {400 ml} milk with the {2} bay leaves for 5 minutes at a bare tremble. Lift out, flake into large pieces and strain the milk into a jug.",
+    "Boil the {4} eggs for exactly 6 minutes 30 seconds, then plunge into iced water. Peel and halve when cool.",
+    "Melt the {50 g} butter and cook the {2} onions gently for 15 minutes until soft and golden.",
+    "Add the {2 tsp} curry powder, {1 tsp} turmeric, {4} cardamom pods and {1} cinnamon stick and fry for 90 seconds.",
+    "Stir in the {300 g} rice to coat, then add the strained poaching milk topped up with water to {600 ml}. Season, bring to a simmer, cover and cook 12 minutes for white rice or 30 for brown.",
+    "Scatter the {200 g} peas over the top for the last 4 minutes without stirring, then rest off the heat, covered, for 10 minutes.",
+    "Fork through gently and fold in the haddock, {40 g} parsley and {25 g} coriander, trying not to break the fish up.",
+    "Top with the halved eggs, the {2} green chillies, a squeeze of the {1} lemon and the {150 g} yoghurt."
+  ],
+  "tip": "Six and a half minutes gives you a set white and a jammy yolk. Straight into iced water or the carryover heat takes it past that.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out; add another teaspoon of curry powder and 20g more butter.",
+    "peanut": "free"
+  }
+}

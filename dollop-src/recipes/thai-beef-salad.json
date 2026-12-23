@@ -1,0 +1,43 @@
+{
+  "title": "Thai Beef Salad",
+  "blurb": "Steak rested properly, sliced thin, and dressed in fish sauce, lime and toasted rice while still warm.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 10,
+  "nutrition": { "kcal": 402, "protein": 42, "carbs": 20, "fat": 16, "fibre": 6 },
+  "ingredients": [
+    ["600 g", "sirloin or rump steak, 3cm thick", "Meat & fish"],
+    ["2 tbsp", "glutinous or jasmine rice", "Cupboard"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["3", "limes", "Fruit & veg"],
+    ["1 tbsp", "palm or light brown sugar", "Cupboard"],
+    ["2 tsp", "chilli flakes, Thai style", "Herbs & spices"],
+    ["3", "banana shallots, finely sliced", "Fruit & veg"],
+    ["1", "cucumber, in half-moons", "Fruit & veg"],
+    ["200 g", "cherry tomatoes, halved", "Fruit & veg"],
+    ["40 g", "mint", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["1", "baby gem lettuce", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["100 g", "green beans, blanched", "Fruit & veg"]
+  ],
+  "method": [
+    "Take the {600 g} steak out of the fridge 45 minutes ahead and salt it well.",
+    "Toast the {2 tbsp} raw rice in a dry pan over medium heat for 8 minutes, shaking often, until deep golden and smelling of popcorn, then grind to a coarse powder.",
+    "Mix the {3 tbsp} fish sauce, juice of the {3} limes, {1 tbsp} palm sugar and {2 tsp} chilli flakes into a dressing. It should be sharply sour and clearly salty on its own.",
+    "Rub the steak with the {1 tbsp} oil and cook in a smoking-hot pan for 3 minutes a side for medium-rare.",
+    "Rest it on a board for 10 minutes, then slice as thinly as you can against the grain, keeping the juices.",
+    "Toss the warm steak and its juices with two thirds of the dressing, the {3} shallots, {1} cucumber, {200 g} tomatoes, {100 g} green beans, {40 g} mint and {30 g} coriander.",
+    "Serve on the {1} baby gem leaves with the rest of the dressing and the toasted rice powder scattered over at the last moment."
+  ],
+  "tip": "Dress the beef while it is still warm. Warm meat takes the dressing in; cold meat just sits in it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallots out; add more cucumber and herbs.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

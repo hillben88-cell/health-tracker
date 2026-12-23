@@ -1,0 +1,36 @@
+{
+  "title": "Spaghetti alla Carbonara",
+  "blurb": "Guanciale, egg yolks and pecorino, emulsified off the heat in the rendered fat. No cream, ever.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 10,
+  "cook": 15,
+  "nutrition": { "kcal": 712, "protein": 34, "carbs": 72, "fat": 32, "fibre": 4 },
+  "ingredients": [
+    ["400 g", "spaghetti", "Cupboard"],
+    ["200 g", "guanciale or pancetta, in 5mm strips", "Meat & fish"],
+    ["4", "egg yolks", "Dairy & eggs"],
+    ["2", "whole eggs", "Dairy & eggs"],
+    ["100 g", "Pecorino Romano, finely grated", "Dairy & eggs"],
+    ["40 g", "Parmesan, finely grated", "Dairy & eggs"],
+    ["2 tsp", "black peppercorns, coarsely crushed", "Herbs & spices"]
+  ],
+  "method": [
+    "Put a pan of water on for the {400 g} spaghetti and salt it lightly – the guanciale and pecorino are both salty.",
+    "Cook the {200 g} guanciale in a cold, dry pan over medium-low heat for 8 to 10 minutes, until the fat has rendered out and the meat is crisp. Starting cold renders it properly instead of scorching the outside.",
+    "Toast the {2 tsp} crushed peppercorns in a corner of the pan for the last minute.",
+    "Beat the {4} egg yolks and {2} whole eggs with the {100 g} pecorino and {40 g} Parmesan into a thick paste, then loosen with {3 tbsp} of the hot pasta water.",
+    "Cook the pasta until just al dente and drain, keeping a mugful of water.",
+    "Take the pan off the heat entirely and let it stand 60 seconds. Add the pasta and toss in the fat.",
+    "Now add the egg mixture and toss hard and continuously, adding splashes of pasta water, until it turns into a glossy sauce that coats every strand. If the pan is too hot you get scrambled egg with no way back."
+  ],
+  "tip": "Off the heat, and wait a full minute before the eggs go in. Carbonara is a custard, and custards curdle above about 70°C.",
+  "swaps": {
+    "gluten": "Use gluten-free spaghetti, and save extra pasta water – it releases less starch.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

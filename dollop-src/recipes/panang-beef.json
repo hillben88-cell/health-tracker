@@ -1,0 +1,43 @@
+{
+  "title": "Panang Beef Curry",
+  "blurb": "Thicker and sweeter than a red curry, with peanuts ground into the paste and only a little liquid.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 120,
+  "nutrition": { "kcal": 642, "protein": 46, "carbs": 26, "fat": 42, "fibre": 6 },
+  "ingredients": [
+    ["900 g", "beef shin or brisket, in 4cm cubes", "Meat & fish"],
+    ["5 tbsp", "panang or red curry paste", "World foods"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["200 ml", "beef stock", "Cupboard"],
+    ["2 tbsp", "fish sauce", "World foods"],
+    ["2 tbsp", "palm or light brown sugar", "Cupboard"],
+    ["6", "makrut lime leaves, finely shredded", "Frozen"],
+    ["40 g", "roasted peanuts, ground", "Cupboard"],
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["2", "red chillies, sliced", "Fruit & veg"],
+    ["30 g", "Thai basil", "Fruit & veg"],
+    ["300 g", "green beans", "Fruit & veg"],
+    ["300 g", "brown jasmine rice", "Cupboard"],
+    ["1", "lime", "Fruit & veg"]
+  ],
+  "method": [
+    "Open the {400 ml} coconut milk without shaking it and spoon the thick cream from the top into a heavy pan with the {2 tbsp} coconut oil.",
+    "Fry that cream over medium-high heat for 5 to 6 minutes until it splits and clear oil pools at the edges.",
+    "Add the {5 tbsp} curry paste and the {40 g} ground peanuts and fry for 5 minutes until dark and fragrant.",
+    "Add the {900 g} beef and turn it in the paste for 5 minutes, then pour in the remaining coconut milk and {200 ml} stock.",
+    "Simmer, part-covered, for 1 hour 45 minutes, stirring occasionally, until the beef is tender and the sauce has reduced to a thick coating. Panang should cling to the meat, not pool around it.",
+    "Season off the heat with the {2 tbsp} fish sauce, {2 tbsp} palm sugar and the juice of the {1} lime.",
+    "Blanch the {300 g} green beans and stir them through. Finish with the {6} shredded lime leaves, {2} sliced chillies and {30 g} Thai basil, and serve with the {300 g} rice."
+  ],
+  "tip": "Reduce it further than you think. If the sauce runs off the back of a spoon it is a red curry, not a panang.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "Leave the ground peanuts out and use 2 tbsp toasted desiccated coconut instead. Check the curry paste."
+  }
+}

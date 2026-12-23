@@ -1,0 +1,42 @@
+{
+  "title": "Chorizo, Butter Bean and Spinach Pot",
+  "blurb": "One pan, thirty-five minutes. The paprika oil from the chorizo does all the seasoning.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 25,
+  "nutrition": { "kcal": 512, "protein": 32, "carbs": 42, "fat": 24, "fibre": 14 },
+  "ingredients": [
+    ["250 g", "cooking chorizo, sliced", "Meat & fish"],
+    ["1.2 kg", "butter beans, drained (3 tins)", "Cupboard"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["300 ml", "chicken stock", "Cupboard"],
+    ["1", "red pepper, diced", "Fruit & veg"],
+    ["250 g", "spinach", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["2 tbsp", "sherry vinegar", "Cupboard"],
+    ["150 g", "Greek yoghurt, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Fry the {250 g} chorizo in the {2 tbsp} olive oil over medium heat for 6 minutes, until the edges crisp and the oil runs bright orange. Lift the chorizo out and leave the oil behind.",
+    "Cook the {1} diced red pepper in that oil for 5 minutes, then add the {6} sliced garlic for 1 minute.",
+    "Take the pan off the heat and stir in the {2 tsp} smoked paprika. Off the heat it blooms; on the heat it scorches and turns bitter.",
+    "Add the {400 g} tomatoes and {300 ml} stock, return the chorizo, and simmer for 12 minutes.",
+    "Add the {1.2 kg} butter beans and cook for 5 minutes, crushing about a quarter of them against the side of the pan to thicken the sauce.",
+    "Stir the {250 g} spinach through in handfuls until wilted, then add the {2 tbsp} sherry vinegar and the juice of the {1} lemon.",
+    "Taste for salt – the chorizo usually brings enough – and serve with the {30 g} parsley and the {150 g} yoghurt."
+  ],
+  "tip": "The vinegar at the end is what stops this tasting heavy. Add it, taste, and add a little more if it still feels flat.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

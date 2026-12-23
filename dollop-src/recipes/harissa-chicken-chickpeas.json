@@ -1,0 +1,42 @@
+{
+  "title": "Harissa Chicken Thighs with Chickpeas and Lemon",
+  "blurb": "One tray: the chickpeas crisp in the chicken fat while the lemon slices caramelise.",
+  "cuisine": "North African",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 45,
+  "nutrition": { "kcal": 558, "protein": 50, "carbs": 38, "fat": 24, "fibre": 11 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["3 tbsp", "rose harissa", "World foods"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["800 g", "chickpeas, drained (2 tins)", "Cupboard"],
+    ["2", "lemons, one sliced one juiced", "Fruit & veg"],
+    ["6", "garlic cloves, skin on", "Fruit & veg"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["300 g", "cherry tomatoes", "Fruit & veg"],
+    ["200 g", "spinach", "Fruit & veg"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["1 tsp", "sumac", "Herbs & spices"]
+  ],
+  "method": [
+    "Rub the {8} chicken thighs with {2 tbsp} of the harissa, {1 tbsp} of the oil, the {2 tsp} cumin, {1 tsp} ground coriander and a good pinch of salt. Leave for 15 minutes while the oven heats to 200°C fan.",
+    "Dry the {800 g} chickpeas thoroughly on a cloth and toss them in a large roasting tray with the remaining {1 tbsp} oil, {1 tbsp} harissa and the {6} garlic cloves.",
+    "Sit the chicken on top, skin-side up, and tuck the slices of one {2} lemon between the pieces. Keeping the skin clear of the chickpeas is what lets it crisp.",
+    "Roast for 30 minutes, then scatter the {300 g} cherry tomatoes around and roast for 15 minutes more, until the skin is deep gold and the chickpeas have gone crisp at the edges.",
+    "Lift the chicken onto a board to rest. Squeeze the roasted garlic out of its skins into the tray and crush it through the chickpeas.",
+    "Stir the {200 g} spinach through the hot tray until it wilts, then add the juice of the second lemon and check the salt.",
+    "Serve the chicken on the chickpeas with the {150 g} yoghurt, the {30 g} coriander and the {1 tsp} sumac over the top."
+  ],
+  "tip": "Dry the chickpeas properly before they go in. Straight from the tin they steam, and you get soft chickpeas instead of crisp ones.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

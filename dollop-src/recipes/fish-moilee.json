@@ -1,0 +1,43 @@
+{
+  "title": "Kerala Fish Moilee",
+  "blurb": "Coconut, turmeric and green chilli, barely thickened. A gentle, elegant curry that lives or dies on not boiling the coconut milk.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 25,
+  "nutrition": { "kcal": 452, "protein": 40, "carbs": 20, "fat": 25, "fibre": 5 },
+  "ingredients": [
+    ["700 g", "cod or pollock loin, cut into large chunks", "Meat & fish"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["1 tsp", "black mustard seeds", "Herbs & spices"],
+    ["20", "curry leaves", "Fruit & veg"],
+    ["2", "onions, finely sliced", "Fruit & veg"],
+    ["25 g", "fresh ginger, julienned", "Fruit & veg"],
+    ["4", "garlic cloves, sliced", "Fruit & veg"],
+    ["4", "green chillies, slit lengthways", "Fruit & veg"],
+    ["400 ml", "full-fat coconut milk", "World foods"],
+    ["200 ml", "fish or vegetable stock", "Cupboard"],
+    ["2", "tomatoes, cut into wedges", "Fruit & veg"],
+    ["1", "lime", "Fruit & veg"],
+    ["250 g", "brown rice", "Cupboard"]
+  ],
+  "method": [
+    "Season the {700 g} fish with salt and half the {1 tsp} turmeric and leave for 15 minutes. Start the {250 g} brown rice.",
+    "Heat the {2 tbsp} coconut oil in a wide, shallow pan. Add the {1 tsp} mustard seeds, cover, and wait for them to finish popping, then add {15} of the curry leaves.",
+    "Add the {2} sliced onions and cook over low heat for 12 minutes. You want them completely soft and sweet but with no browning at all, which would muddy the colour.",
+    "Stir in the {25 g} ginger, {4} sliced garlic and {4} slit green chillies for 2 minutes, then the remaining turmeric for 30 seconds.",
+    "Pour in the {200 ml} stock and simmer for 5 minutes. Add the {400 ml} coconut milk and bring it to a bare tremble only, never a boil, or it will split into oil and grain.",
+    "Slide the fish in in one layer with the {2} tomato wedges. Cover and cook at that same bare tremble for 6 to 8 minutes, spooning sauce over rather than stirring, until the fish flakes.",
+    "Squeeze in the juice of the {1} lime, check the salt, and finish with the last {5} curry leaves fried crisp in a little oil."
+  ],
+  "tip": "Bare tremble, never a boil. Once coconut milk boils in a thin sauce like this the fat separates and no amount of stirring brings it back.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Swap the two onions for two thinly sliced fennel bulbs, cooked exactly the same way.",
+    "peanut": "free"
+  }
+}

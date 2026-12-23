@@ -1,0 +1,42 @@
+{
+  "title": "Gazpacho",
+  "blurb": "Bread and oil blended in until it emulsifies pale orange, then chilled hard and seasoned again cold.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 0,
+  "ahead": "4 hrs chilling",
+  "nutrition": { "kcal": 312, "protein": 7, "carbs": 28, "fat": 20, "fibre": 6 },
+  "ingredients": [
+    ["1 kg", "very ripe tomatoes", "Fruit & veg"],
+    ["1", "cucumber, peeled", "Fruit & veg"],
+    ["1", "red pepper", "Fruit & veg"],
+    ["2", "garlic cloves", "Fruit & veg"],
+    ["80 g", "stale bread, crusts off", "Bakery & baking"],
+    ["120 ml", "extra virgin olive oil", "Cupboard"],
+    ["3 tbsp", "sherry vinegar", "Cupboard"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["100 g", "cherry tomatoes, to serve", "Fruit & veg"],
+    ["30 g", "chives or basil", "Fruit & veg"],
+    ["2 tbsp", "olive oil, to finish", "Cupboard"]
+  ],
+  "method": [
+    "Soak the {80 g} bread in cold water for 10 minutes, then squeeze it out.",
+    "Roughly chop the {1 kg} tomatoes, {1} cucumber and {1} red pepper and blend them with the {2} garlic cloves and the bread for a full 2 minutes, until completely smooth.",
+    "With the blender running, pour the {120 ml} olive oil in a slow, steady stream. It will turn from red to a pale orange as it emulsifies – that colour change is the point at which it becomes gazpacho.",
+    "Add the {3 tbsp} sherry vinegar, {1 tsp} salt and {1 tsp} sugar and blend again.",
+    "Pass it through a sieve, pressing hard, for a proper texture.",
+    "Chill for at least 4 hours. Cold dulls seasoning, so taste again once it is properly cold and expect to add more salt and vinegar.",
+    "Serve in cold bowls with the {100 g} cherry tomatoes chopped over, the {30 g} chives and the {2 tbsp} olive oil."
+  ],
+  "tip": "Season it twice: once warm, once cold. A gazpacho seasoned only at room temperature tastes flat straight from the fridge.",
+  "swaps": {
+    "gluten": "Use gluten-free bread, or leave it out and accept a thinner soup.",
+    "onion": "There is no onion in this recipe; leave the chives off the top too.",
+    "peanut": "free"
+  }
+}

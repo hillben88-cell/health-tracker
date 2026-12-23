@@ -1,0 +1,46 @@
+{
+  "title": "Suya Beef Skewers",
+  "blurb": "A dry rub of ground peanuts and spices, patted on twice – once before grilling and once after.",
+  "cuisine": "West African",
+  "course": "snack",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 10,
+  "ahead": "30 min freezing",
+  "nutrition": { "kcal": 286, "protein": 26, "carbs": 10, "fat": 16, "fibre": 3 },
+  "ingredients": [
+    ["700 g", "sirloin or rump steak, very thinly sliced", "Meat & fish"],
+    ["100 g", "roasted peanuts", "Cupboard"],
+    ["1 tbsp", "sweet paprika", "Herbs & spices"],
+    ["1 tbsp", "ground ginger", "Herbs & spices"],
+    ["2 tsp", "cayenne", "Herbs & spices"],
+    ["1 tsp", "garlic granules", "Herbs & spices"],
+    ["1 tsp", "onion granules", "Herbs & spices"],
+    ["1 tsp", "ground cloves (a pinch only)", "Herbs & spices"],
+    ["2 tsp", "fine salt", "Cupboard"],
+    ["1", "stock cube, crumbled", "Cupboard"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["2", "red onions, sliced", "Fruit & veg"],
+    ["2", "tomatoes, sliced", "Fruit & veg"],
+    ["1", "lime", "Fruit & veg"],
+    ["1", "cucumber, sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Blitz the {100 g} peanuts in a processor to a coarse powder, then keep pulsing and tip the powder into a sieve, shaking out the fine dust. Do not go so far that the nuts turn to butter.",
+    "Mix that peanut powder with the {1 tbsp} paprika, {1 tbsp} ground ginger, {2 tsp} cayenne, {1 tsp} garlic granules, {1 tsp} onion granules, {1 tsp} cloves, {2 tsp} fine salt and the crumbled {1} stock cube. This is your yaji.",
+    "Freeze the {700 g} steak for 30 minutes, then slice it as thinly as you can against the grain.",
+    "Toss the slices with the {3 tbsp} oil and half the yaji, and thread them onto skewers in loose folds rather than packing them flat.",
+    "Leave for 20 minutes at room temperature.",
+    "Grill on the highest heat, or on a griddle, for 2 minutes a side only. The meat is thin and goes from juicy to leather quickly.",
+    "Pat the remaining yaji onto the hot skewers straight off the heat, so it sticks to the fat without burning.",
+    "Serve with the {2} sliced red onions, {2} tomatoes, {1} cucumber and the {1} lime."
+  ],
+  "tip": "Sieve the ground peanuts. The oily fine dust left behind makes the rub clump and burn instead of coating.",
+  "swaps": {
+    "gluten": "Use a gluten-free stock cube in the yaji.",
+    "onion": "Serve with tomato and cucumber instead of the sliced onions.",
+    "peanut": "Replace the ground peanuts with ground toasted sunflower seeds. Not traditional, but the texture is right."
+  }
+}

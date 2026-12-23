@@ -1,0 +1,40 @@
+{
+  "title": "Turkish Eggs with Chilli Butter",
+  "blurb": "Garlic yoghurt at room temperature, poached eggs, and butter cooked with Aleppo pepper poured over.",
+  "cuisine": "Turkish",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 10,
+  "cook": 15,
+  "nutrition": { "kcal": 452, "protein": 26, "carbs": 24, "fat": 28, "fibre": 4 },
+  "ingredients": [
+    ["4", "eggs", "Dairy & eggs"],
+    ["300 g", "thick Greek yoghurt", "Dairy & eggs"],
+    ["2", "garlic cloves, crushed to a paste", "Fruit & veg"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["2 tsp", "Aleppo pepper (pul biber)", "Herbs & spices"],
+    ["1 tsp", "sweet paprika", "Herbs & spices"],
+    ["1 tbsp", "white wine vinegar", "Cupboard"],
+    ["20 g", "dill", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["2", "sourdough slices", "Bakery & baking"],
+    ["1 tbsp", "olive oil", "Cupboard"]
+  ],
+  "method": [
+    "Take the {300 g} yoghurt out of the fridge 30 minutes ahead. Cold yoghurt under hot eggs is the most common flaw in this dish.",
+    "Beat it with the {2} garlic cloves crushed to a paste with salt, and a squeeze of the {1} lemon. Spread it across two plates in a wide pool.",
+    "Bring a wide pan of water to a bare simmer and add the {1 tbsp} vinegar. Crack each of the {4} eggs into a cup, lower it to the surface and tip it in.",
+    "Poach for 3 minutes for a set white and a liquid yolk, then lift out onto kitchen paper.",
+    "Melt the {60 g} butter in a small pan over medium heat until it foams and just begins to brown, about 2 minutes, then take it off the heat and stir in the {2 tsp} Aleppo pepper and {1 tsp} paprika. Off the heat, or the paprika turns bitter in seconds.",
+    "Toast the {2} sourdough slices and brush with the {1 tbsp} olive oil.",
+    "Sit the eggs on the yoghurt, pour the chilli butter over so it pools red against the white, and scatter the {20 g} dill."
+  ],
+  "tip": "Room-temperature yoghurt, hot butter, hot eggs. Get the temperatures right and this ten-minute dish looks like restaurant food.",
+  "swaps": {
+    "gluten": "Serve on gluten-free toast.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

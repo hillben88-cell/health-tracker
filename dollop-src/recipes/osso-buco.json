@@ -1,0 +1,47 @@
+{
+  "title": "Osso Buco with Gremolata",
+  "blurb": "Beef shin on the bone braised until the marrow melts, cut through at the last second with raw lemon, garlic and parsley.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 180,
+  "nutrition": { "kcal": 586, "protein": 52, "carbs": 34, "fat": 26, "fibre": 6 },
+  "ingredients": [
+    ["4", "beef shin slices on the bone, 4cm thick", "Meat & fish"],
+    ["3 tbsp", "plain flour", "Cupboard"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["30 g", "butter", "Dairy & eggs"],
+    ["1", "onion, finely diced", "Fruit & veg"],
+    ["2", "carrots, finely diced", "Fruit & veg"],
+    ["2", "celery sticks, finely diced", "Fruit & veg"],
+    ["300 ml", "dry white wine", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["500 ml", "beef stock", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["2", "rosemary sprigs", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["300 g", "polenta", "Cupboard"],
+    ["400 g", "cavolo nero", "Fruit & veg"]
+  ],
+  "method": [
+    "Tie each of the {4} shin slices around the equator with kitchen string so they hold together through the braise. Season and dust with the {3 tbsp} flour, shaking off the excess.",
+    "Heat the {3 tbsp} olive oil in a casserole and brown the shin hard on both faces, 5 minutes a side, until deeply coloured. Lift out.",
+    "Add the {30 g} butter and sweat the {1} onion, {2} carrots and {2} celery sticks for 12 minutes until soft.",
+    "Pour in the {300 ml} wine and reduce by half, scraping the base clean, then add the {400 g} tomatoes, {500 ml} stock, {2} bay leaves and {2} rosemary sprigs.",
+    "Return the shin, standing the pieces upright so the marrow stays in the bone. The liquid should come two thirds up. Cover and cook at 150°C fan for 2 hours 30 minutes, basting twice.",
+    "Uncover for the last 30 minutes to reduce the sauce to a coating consistency.",
+    "Make the gremolata: chop the zest of the {2} lemons with {4} garlic cloves and the {30 g} parsley until fine. Do this at the last minute, not in advance.",
+    "Whisk the {300 g} polenta into {1.2 l} simmering salted water and stir over a low heat until thick and soft, following the packet for the time. Wilt the {400 g} cavolo nero in boiling water for 3 minutes and drain. Serve the shin on the polenta, sauce spooned over, gremolata scattered thickly on top."
+  ],
+  "tip": "Stand the pieces upright and do not stir once they are in. Marrow that slides out into the sauce is marrow you do not get to eat.",
+  "swaps": {
+    "gluten": "Dust the shin in cornflour instead of plain flour.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

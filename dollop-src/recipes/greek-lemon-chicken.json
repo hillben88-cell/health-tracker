@@ -1,0 +1,41 @@
+{
+  "title": "Slow Greek Lemon Chicken with Potatoes",
+  "blurb": "Ninety minutes at a low temperature until the potatoes have drunk the lemon and stock.",
+  "cuisine": "Greek",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 90,
+  "nutrition": { "kcal": 598, "protein": 48, "carbs": 52, "fat": 24, "fibre": 7 },
+  "ingredients": [
+    ["1.5 kg", "chicken thighs and drumsticks, skin on", "Meat & fish"],
+    ["1.2 kg", "Maris Piper potatoes, in thick wedges", "Fruit & veg"],
+    ["3", "lemons", "Fruit & veg"],
+    ["10", "garlic cloves, crushed", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["2 tbsp", "dried oregano", "Herbs & spices"],
+    ["500 ml", "chicken stock", "Cupboard"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["400 g", "green beans", "Fruit & veg"],
+    ["200 g", "feta, crumbled", "Dairy & eggs"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["1 tsp", "black pepper, coarsely ground", "Herbs & spices"]
+  ],
+  "method": [
+    "Heat the oven to 180°C fan. Put the {1.2 kg} potato wedges in a large deep roasting tin.",
+    "Whisk the {5 tbsp} olive oil, juice of {3} lemons, {10} crushed garlic, {2 tbsp} oregano, {2 tsp} Dijon, {1 tsp} black pepper and {2 tsp} salt together.",
+    "Pour two thirds over the potatoes and toss, then add the {500 ml} stock to the tin. The potatoes should be about half submerged.",
+    "Rub the rest over the {1.5 kg} chicken and sit the pieces on top, skin-side up and proud of the liquid.",
+    "Roast uncovered for 1 hour 30 minutes, basting the chicken twice, until the potatoes are soft and collapsing at the edges and the skin is deep gold.",
+    "If there is still a lot of liquid at 75 minutes, raise the heat to 210°C fan for the last 15 to drive it off and concentrate it.",
+    "Blanch the {400 g} green beans. Rest the tin 10 minutes, then scatter the {200 g} feta and {30 g} parsley over and serve with the beans."
+  ],
+  "tip": "The potatoes want to sit in liquid and the chicken wants to sit above it. Get that arrangement right and both come out correct.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

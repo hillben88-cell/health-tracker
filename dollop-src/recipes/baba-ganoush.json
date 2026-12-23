@@ -1,0 +1,40 @@
+{
+  "title": "Baba Ganoush",
+  "blurb": "Aubergines burnt to collapse over a flame, then drained hard so the dip is smoky rather than watery.",
+  "cuisine": "Middle Eastern",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 25,
+  "nutrition": { "kcal": 186, "protein": 5, "carbs": 12, "fat": 14, "fibre": 6 },
+  "ingredients": [
+    ["3", "large aubergines", "Fruit & veg"],
+    ["80 g", "tahini", "World foods"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["3 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "sumac", "Herbs & spices"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["2 tbsp", "pomegranate seeds", "Fruit & veg"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["4", "flatbreads, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Char the {3} aubergines directly over a gas flame, turning with tongs, for 12 to 15 minutes until the skin is black all over and they have completely collapsed. Under a grill on maximum, allow 25 minutes and turn them four times.",
+    "Put them in a bowl covered with a plate for 10 minutes, then split them open and scoop the flesh out, leaving the blackened skin behind. Do not rinse it or you wash the smoke away.",
+    "Tip the flesh into a sieve and leave it to drain for 20 minutes, pressing gently. A surprising amount of bitter liquid comes out, and this is the step that separates a good baba ganoush from a soupy one.",
+    "Chop the drained flesh on a board rather than blending it, so it keeps some texture.",
+    "Beat in the {80 g} tahini, {2} crushed garlic cloves, the juice of {2} lemons and {1 tsp} cumin.",
+    "Season with the {1 tsp} flaky salt and more lemon until it tastes sharp; tahini flattens acidity as it sits.",
+    "Spread on a plate, pour the {3 tbsp} olive oil over, and finish with the {2 tsp} sumac, {30 g} parsley and {2 tbsp} pomegranate seeds. Serve with the {4} flatbreads."
+  ],
+  "tip": "Drain it, then chop it. Blended and undrained you get a pale, wet purée with none of the smoke you worked for.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbread or raw vegetables.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

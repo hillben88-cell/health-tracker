@@ -1,0 +1,39 @@
+{
+  "title": "Gambas al Ajillo",
+  "blurb": "Garlic infused into the oil slowly, then a fierce ninety seconds for the prawns. The oil is the point.",
+  "cuisine": "Spanish",
+  "course": "snack",
+  "diet": ["seafood"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 10,
+  "nutrition": { "kcal": 318, "protein": 28, "carbs": 6, "fat": 20, "fibre": 1 },
+  "ingredients": [
+    ["500 g", "raw king prawns, shelled", "Meat & fish"],
+    ["8", "garlic cloves, thinly sliced", "Fruit & veg"],
+    ["120 ml", "olive oil", "Cupboard"],
+    ["2", "dried chillies, crumbled", "Herbs & spices"],
+    ["1 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["3 tbsp", "dry sherry", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["1", "baguette or sourdough", "Bakery & baking"]
+  ],
+  "method": [
+    "Pat the {500 g} prawns completely dry and season with the {1 tsp} flaky salt.",
+    "Put the {120 ml} olive oil and {8} sliced garlic in a cold pan and set it over low heat. Let the garlic infuse slowly for 5 to 6 minutes until it is pale gold and the oil smells strongly of it. Starting cold is what stops the garlic burning.",
+    "Add the {2} crumbled chillies and cook 30 seconds.",
+    "Raise the heat to high and add the prawns in one layer. Cook 60 seconds without moving them.",
+    "Turn them, add the {1 tsp} smoked paprika and {3 tbsp} sherry, and cook 60 seconds more until just opaque. Take the pan off the heat while they still look barely done.",
+    "Add the juice of half the {1} lemon and most of the {30 g} parsley and swirl.",
+    "Serve sizzling with plenty of the {1} baguette for the oil, which is at least half of what you are eating."
+  ],
+  "tip": "Ninety seconds total for the prawns. They keep cooking in that hot oil all the way to the table.",
+  "swaps": {
+    "gluten": "Serve with gluten-free bread – you need something for the oil.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

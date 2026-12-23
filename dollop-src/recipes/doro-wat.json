@@ -1,0 +1,45 @@
+{
+  "title": "Doro Wat",
+  "blurb": "Four onions cooked dry with no fat at all for the first half hour, which is the foundation of the whole dish.",
+  "cuisine": "Ethiopian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 30,
+  "cook": 150,
+  "nutrition": { "kcal": 598, "protein": 48, "carbs": 32, "fat": 32, "fibre": 8 },
+  "ingredients": [
+    ["8", "chicken thighs and drumsticks, skinless", "Meat & fish"],
+    ["1.2 kg", "red onions, very finely chopped", "Fruit & veg"],
+    ["100 g", "butter or ghee", "Dairy & eggs"],
+    ["4 tbsp", "berbere spice mix", "Herbs & spices"],
+    ["40 g", "fresh ginger, grated", "Fruit & veg"],
+    ["8", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["200 ml", "dry red wine", "Cupboard"],
+    ["600 ml", "chicken stock", "Cupboard"],
+    ["6", "eggs, hard-boiled", "Dairy & eggs"],
+    ["2", "lemons", "Fruit & veg"],
+    ["1 tsp", "ground cardamom", "Herbs & spices"],
+    ["0.5 tsp", "ground fenugreek", "Herbs & spices"],
+    ["4", "injera or flatbreads", "Bakery & baking"],
+    ["300 g", "green beans and carrots", "Fruit & veg"]
+  ],
+  "method": [
+    "Put the {1.2 kg} chopped onions in a wide, heavy pan with no oil, no butter and no water. Cook over medium-low heat for 30 minutes, stirring often.",
+    "They will release their water, then dry out, then start to stick and turn jammy and deep brown. This dry stage is non-negotiable and it is why doro wat tastes the way it does.",
+    "Now add the {100 g} butter and cook 10 minutes more, then the {40 g} ginger and {8} garlic for 3 minutes.",
+    "Stir in the {4 tbsp} berbere and {2 tbsp} tomato purée and fry for 5 minutes, adding splashes of water whenever it catches.",
+    "Add the {200 ml} red wine and reduce by half, then the {600 ml} stock.",
+    "Rub the {8} chicken pieces with the juice of {1} lemon and salt, then add them to the pot. Simmer, part-covered, for 1 hour, turning occasionally.",
+    "Uncover and reduce for 20 to 30 minutes until the sauce is thick, dark red and glossy, and the oil has separated at the edges.",
+    "Score the {6} hard-boiled eggs lightly and add them for the last 10 minutes. Finish with the {1 tsp} cardamom, {0.5 tsp} fenugreek and the second lemon, and serve with {4} injera and {300 g} vegetables."
+  ],
+  "tip": "Half an hour of onions in a dry pan sounds wrong and is right. Add fat at the start and you get a fried onion curry instead.",
+  "swaps": {
+    "gluten": "Use 100 percent teff injera – many are blended with wheat – or serve with rice.",
+    "onion": "There is no version of this without onion – it is four fifths of the sauce.",
+    "peanut": "free"
+  }
+}

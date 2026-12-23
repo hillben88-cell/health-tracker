@@ -1,0 +1,40 @@
+{
+  "title": "Coconut and Lime Rice Pudding",
+  "blurb": "Made on the hob with coconut milk and finished with lime zest, so it tastes fresh rather than heavy.",
+  "cuisine": "Thai",
+  "course": "sweet",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 5,
+  "cook": 40,
+  "nutrition": { "kcal": 382, "protein": 6, "carbs": 58, "fat": 15, "fibre": 4 },
+  "ingredients": [
+    ["150 g", "pudding or short-grain rice", "Cupboard"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["400 ml", "oat or almond milk", "Chilled"],
+    ["60 g", "caster sugar", "Cupboard"],
+    ["2", "limes", "Fruit & veg"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["1", "mango, diced", "Fruit & veg"],
+    ["150 g", "raspberries", "Fruit & veg"],
+    ["30 g", "toasted coconut flakes", "Cupboard"],
+    ["2 tbsp", "runny honey or maple syrup", "Cupboard"]
+  ],
+  "method": [
+    "Rinse the {150 g} rice briefly, then put it in a heavy pan with the {400 ml} coconut milk, {400 ml} oat milk, {60 g} sugar and {0.5 tsp} salt.",
+    "Bring to a bare simmer, stirring, and keep it there. A boil makes the coconut milk split and the rice catch on the base.",
+    "Cook for 35 to 40 minutes, stirring every few minutes and scraping the bottom of the pan, until the rice is completely soft and suspended in a loose cream.",
+    "Take it off the heat while it still looks slightly too wet; it thickens noticeably as it sits.",
+    "Stir in the {1 tsp} vanilla and the zest of {2} limes. Zest off the heat keeps the oils fresh and sharp.",
+    "Add the juice of half a lime, taste, and add more sugar or salt as it needs.",
+    "Serve warm in bowls with the {1} diced mango, {150 g} raspberries, {30 g} toasted coconut flakes and the {2 tbsp} honey."
+  ],
+  "tip": "Scrape the base of the pan every time you stir. Rice pudding catches at the bottom long before you can smell it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Vegetable Samosas",
+  "blurb": "A firm oil-based pastry that stays crisp for hours, and a filling cooled completely before it goes in.",
+  "cuisine": "Indian",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Expert",
+  "serves": 12,
+  "prep": 40,
+  "cook": 25,
+  "nutrition": { "kcal": 248, "protein": 6, "carbs": 32, "fat": 11, "fibre": 4 },
+  "ingredients": [
+    ["300 g", "plain flour", "Cupboard"],
+    ["4 tbsp", "rapeseed oil, for the dough", "Cupboard"],
+    ["0.5 tsp", "ajwain or cumin seeds", "Herbs & spices"],
+    ["130 ml", "cold water", "Cupboard"],
+    ["500 g", "potatoes, boiled and diced", "Fruit & veg"],
+    ["150 g", "frozen peas", "Frozen"],
+    ["1", "onion, finely chopped", "Fruit & veg"],
+    ["2 tbsp", "rapeseed oil, for the filling", "Cupboard"],
+    ["1 tsp", "cumin seeds", "Herbs & spices"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["2", "green chillies, chopped", "Fruit & veg"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["1 tsp", "amchur (dried mango powder)", "World foods"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["1 l", "groundnut oil, for frying", "Cupboard"]
+  ],
+  "method": [
+    "Rub the {4 tbsp} oil and {0.5 tsp} ajwain into the {300 g} flour with {1 tsp} salt until it resembles breadcrumbs and holds together when squeezed. Add the {130 ml} cold water and knead 5 minutes to a firm, stiff dough. Rest 30 minutes.",
+    "Fry the {1} onion in the {2 tbsp} filling oil with the {1 tsp} cumin seeds for 8 minutes, then add the {25 g} ginger and {2} green chillies for 2 minutes.",
+    "Add the {2 tsp} ground coriander, then the {500 g} diced potatoes and {150 g} peas, crushing about a third of the potato. Season hard with salt, the {1 tsp} garam masala and {1 tsp} amchur, and fold through the {25 g} coriander.",
+    "Spread the filling on a tray and cool completely. Warm filling steams inside the pastry and bursts it in the fryer.",
+    "Divide the dough into six, roll each into a thin oval about 18cm long, and cut in half across the middle.",
+    "Take one half-circle, brush the straight edge with water, and form a cone by overlapping the two corners. Press the seam very firmly.",
+    "Fill the cone two-thirds full, brush the open edge with water and press it closed, making sure there is no gap anywhere.",
+    "Heat the {1 l} oil to 160°C and fry in batches for 8 to 10 minutes, turning, until pale gold and blistered. Low and slow is what makes the pastry crisp all the way through rather than bubbled and soft."
+  ],
+  "tip": "160°C, not 180°C. Samosas fried hot go dark and blistered outside while the pastry inside stays raw and doughy.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Leave the onion out and add another 100g of peas.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

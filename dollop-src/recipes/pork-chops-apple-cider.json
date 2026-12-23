@@ -1,0 +1,43 @@
+{
+  "title": "Pork Chops with Apple, Cider and Mustard",
+  "blurb": "Chops brined briefly, seared, and finished in a cider sauce sharpened with two mustards.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 25,
+  "nutrition": { "kcal": 598, "protein": 48, "carbs": 32, "fat": 32, "fibre": 6 },
+  "ingredients": [
+    ["4", "pork chops, 3cm thick, bone in", "Meat & fish"],
+    ["2 tbsp", "fine salt, for the brine", "Cupboard"],
+    ["2", "apples, in thick wedges", "Fruit & veg"],
+    ["300 ml", "dry cider", "Cupboard"],
+    ["200 ml", "chicken stock", "Cupboard"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["1 tsp", "wholegrain mustard", "Cupboard"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["2", "shallots, sliced", "Fruit & veg"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["1 tbsp", "olive oil", "Cupboard"],
+    ["4", "sage leaves", "Fruit & veg"],
+    ["800 g", "new potatoes", "Fruit & veg"],
+    ["400 g", "savoy cabbage, shredded", "Fruit & veg"]
+  ],
+  "method": [
+    "Dissolve the {2 tbsp} salt in {1 l} of cold water and sit the {4} pork chops in it for 30 minutes. This short brine is the single best thing you can do to a lean chop.",
+    "Boil the {800 g} potatoes and steam the {400 g} cabbage.",
+    "Lift the chops out, rinse and dry them thoroughly. Heat the {1 tbsp} oil in a heavy pan and sear them for 4 minutes a side, holding them fat-edge down with tongs for a minute to render it.",
+    "Add {20 g} of the butter and the {4} sage leaves for the last minute, basting. Rest the chops on a warm plate.",
+    "Cook the {2} shallots and {2} apples in the same pan for 4 minutes until the apple edges colour.",
+    "Pour in the {300 ml} cider and reduce by two thirds, then add the {200 ml} stock and reduce by half.",
+    "Stir in the {100 ml} cream, {2 tsp} Dijon and {1 tsp} wholegrain mustard and simmer 2 minutes. Whisk in the last {20 g} butter off the heat with any resting juices, and pour over the chops."
+  ],
+  "tip": "Thirty minutes in salt water changes pork chops completely. Rinse and dry them properly afterwards or the sauce ends up too salty.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallots out; the apple gives the sauce its sweetness.",
+    "peanut": "free"
+  }
+}

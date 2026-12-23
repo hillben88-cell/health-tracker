@@ -1,0 +1,43 @@
+{
+  "title": "Apple and Blackberry Crumble",
+  "blurb": "Two kinds of apple, a crumble with oats and demerara for crunch, and the fruit cooked down first so it never floods.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 20,
+  "cook": 45,
+  "nutrition": { "kcal": 422, "protein": 6, "carbs": 62, "fat": 18, "fibre": 7 },
+  "ingredients": [
+    ["600 g", "Bramley apples, in thick slices", "Fruit & veg"],
+    ["400 g", "Braeburn or Cox apples, in thick slices", "Fruit & veg"],
+    ["200 g", "blackberries", "Fruit & veg"],
+    ["80 g", "light brown sugar", "Cupboard"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["20 g", "butter, for the fruit", "Dairy & eggs"],
+    ["150 g", "plain flour", "Cupboard"],
+    ["120 g", "cold butter, cubed", "Dairy & eggs"],
+    ["80 g", "demerara sugar", "Cupboard"],
+    ["80 g", "rolled oats", "Cupboard"],
+    ["60 g", "flaked almonds", "Cupboard"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["300 g", "custard or cream, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Cook the {600 g} Bramleys with the {20 g} butter, {80 g} brown sugar, {1 tsp} cinnamon and the juice of the {1} lemon over medium heat for 8 minutes, until they collapse to a rough purée.",
+    "Fold in the {400 g} Braeburns raw and the {200 g} blackberries, and tip into a baking dish. Two kinds of apple gives you sauce and shape in the same spoonful.",
+    "Rub the {120 g} cold butter into the {150 g} flour and {0.5 tsp} salt until it looks like coarse breadcrumbs, leaving some pieces the size of peas.",
+    "Stir in the {80 g} demerara, {80 g} oats and {60 g} flaked almonds.",
+    "Squeeze handfuls of the mixture together and crumble them over the fruit in uneven lumps. Do not press it down or level it; the clumps are what go crunchy.",
+    "Bake at 180°C fan for 40 to 45 minutes until the topping is deep golden and the fruit is bubbling up at the edges.",
+    "Rest for 10 minutes and serve with the {300 g} custard."
+  ],
+  "tip": "If the fruit is not bubbling at the edges it is not done, whatever the topping looks like.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend and gluten-free oats.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Charred Broccoli with Almond and Chilli",
+  "blurb": "Blanched, dried, then charred hard in a dry pan so it blackens without going soft.",
+  "cuisine": "Italian",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 15,
+  "nutrition": { "kcal": 218, "protein": 9, "carbs": 14, "fat": 15, "fibre": 7 },
+  "ingredients": [
+    ["500 g", "tenderstem or long-stem broccoli", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["60 g", "flaked almonds", "Cupboard"],
+    ["4", "garlic cloves, thinly sliced", "Fruit & veg"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["4", "anchovy fillets (optional)", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["2 tbsp", "capers", "Cupboard"],
+    ["1 tsp", "flaky sea salt", "Cupboard"]
+  ],
+  "method": [
+    "Blanch the {500 g} broccoli in well-salted boiling water for 2 minutes, then drain and spread it on a cloth to dry completely. Wet broccoli steams in the pan instead of charring.",
+    "Toast the {60 g} flaked almonds in a dry pan for 3 minutes until patchy gold, then tip them out.",
+    "Get a heavy pan very hot and dry. Add the broccoli in one layer and leave it completely alone for 3 minutes, until it blackens underneath.",
+    "Turn it once and give it 2 minutes more, then tip it into a bowl.",
+    "Lower the heat, add the {3 tbsp} olive oil, {4} sliced garlic, {1 tsp} chilli flakes and the {4} anchovies, and cook for 2 minutes until the garlic is pale gold and the anchovies have dissolved.",
+    "Pour the whole lot over the broccoli with the {2 tbsp} capers and toss.",
+    "Finish with the almonds, the juice of the {1} lemon and the {1 tsp} flaky salt."
+  ],
+  "tip": "Dry pan first, oil afterwards. Oil in a screaming pan smokes and goes acrid before the broccoli has any colour.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

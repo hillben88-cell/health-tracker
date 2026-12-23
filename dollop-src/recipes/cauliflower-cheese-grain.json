@@ -1,0 +1,45 @@
+{
+  "title": "Roast Cauliflower Cheese Grain Bowl",
+  "blurb": "Cauliflower roasted hard instead of boiled, over spelt, under a mustard cheese sauce that is thinner than you expect.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 45,
+  "nutrition": { "kcal": 542, "protein": 26, "carbs": 58, "fat": 24, "fibre": 13 },
+  "ingredients": [
+    ["1", "large cauliflower, in wedges, leaves kept", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["250 g", "pearled spelt or barley", "Cupboard"],
+    ["700 ml", "vegetable stock", "Cupboard"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["40 g", "plain flour", "Cupboard"],
+    ["500 ml", "whole milk", "Dairy & eggs"],
+    ["120 g", "mature Cheddar, grated", "Dairy & eggs"],
+    ["40 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["2 tsp", "English mustard", "Cupboard"],
+    ["0.25 tsp", "grated nutmeg", "Herbs & spices"],
+    ["2", "leeks, sliced", "Fruit & veg"],
+    ["200 g", "kale, shredded", "Fruit & veg"],
+    ["60 g", "hazelnuts, toasted and chopped", "Cupboard"],
+    ["30 g", "chives", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"]
+  ],
+  "method": [
+    "Toss the {1} cauliflower wedges and its leaves with {2 tbsp} of the oil and salt and roast at 220°C fan for 30 minutes until browned and charred at the tips. Roasting, not boiling, is what stops this being watery.",
+    "Simmer the {250 g} spelt in the {700 ml} stock for 25 minutes until tender with a chew, then drain any excess.",
+    "Cook the {2} leeks in the remaining {1 tbsp} oil for 10 minutes, add the {200 g} kale for 4 minutes, and fold through the spelt with the juice of half the {1} lemon.",
+    "Melt the {40 g} butter, whisk in the {40 g} flour and cook for 2 minutes, then add the {500 ml} milk gradually, whisking each addition smooth.",
+    "Simmer for 5 minutes, then take it off the heat before adding the {120 g} Cheddar, {40 g} Parmesan, {2 tsp} mustard and {0.25 tsp} nutmeg. Cheese added to a boiling sauce goes stringy and oily.",
+    "Season the sauce firmly and loosen with a splash of milk; it should pour easily, since it will thicken on the plate.",
+    "Spoon the grains into bowls, top with the cauliflower, pour the sauce over and finish with the {60 g} hazelnuts and {30 g} chives."
+  ],
+  "tip": "Off the heat for the cheese, every time. Sixty degrees is all it takes for cheddar to split out of a béchamel.",
+  "swaps": {
+    "gluten": "Use quinoa in place of the spelt, and a gluten-free flour blend for the sauce.",
+    "onion": "Leave the leeks out and add another 200g of kale.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Lemon and Herb Chicken Traybake",
+  "blurb": "A Sunday sort of tray for any night of the week, built on garlic, lemon and a lot of thyme.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 50,
+  "nutrition": { "kcal": 562, "protein": 52, "carbs": 42, "fat": 22, "fibre": 8 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["800 g", "new potatoes, halved", "Fruit & veg"],
+    ["3", "carrots, in batons", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["8", "garlic cloves, skin on", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["6", "thyme sprigs", "Fruit & veg"],
+    ["2", "rosemary sprigs", "Fruit & veg"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["200 ml", "chicken stock", "Cupboard"],
+    ["300 g", "tenderstem broccoli", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["1 tbsp", "capers", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Toss the {800 g} potatoes and {3} carrots with {2 tbsp} of the oil, the {8} garlic cloves, {6} thyme sprigs and {2} rosemary sprigs in a large tray and roast for 15 minutes.",
+    "Meanwhile rub the {8} chicken thighs with the remaining {2 tbsp} oil, the {2 tsp} Dijon, the zest of {1} lemon and plenty of salt and pepper.",
+    "Sit the chicken on top of the vegetables, skin-side up, and add the {200 ml} stock to the tray around them, not over them.",
+    "Roast for 35 minutes, until the skin is crisp and the juices from the thickest thigh run clear.",
+    "Add the {300 g} tenderstem to the tray for the last 8 minutes, turning it in the pan juices.",
+    "Rest the tray for 5 minutes, then squeeze the juice of both {2} lemons over the whole thing and scrape up anything stuck to the base.",
+    "Scatter the {1 tbsp} capers and {30 g} parsley over and serve straight from the tray."
+  ],
+  "tip": "Stock into the tray, never over the chicken. Wet skin will not crisp, and the crisp skin is why you are roasting thighs.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

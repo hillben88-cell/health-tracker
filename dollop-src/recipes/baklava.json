@@ -1,0 +1,43 @@
+{
+  "title": "Pistachio Baklava",
+  "blurb": "Cold syrup onto hot pastry, cut all the way through before baking, and clarified butter between every layer.",
+  "cuisine": "Turkish",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 20,
+  "prep": 40,
+  "cook": 50,
+  "ahead": "6 hrs standing",
+  "nutrition": { "kcal": 286, "protein": 5, "carbs": 28, "fat": 18, "fibre": 2 },
+  "ingredients": [
+    ["400 g", "filo pastry", "Frozen"],
+    ["300 g", "unsalted butter, clarified", "Dairy & eggs"],
+    ["400 g", "pistachios, coarsely ground", "Cupboard"],
+    ["100 g", "walnuts, coarsely ground", "Cupboard"],
+    ["2 tbsp", "caster sugar, for the nuts", "Cupboard"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["400 g", "caster sugar, for the syrup", "Cupboard"],
+    ["250 ml", "water", "Cupboard"],
+    ["2 tbsp", "honey", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tbsp", "orange blossom water", "World foods"],
+    ["1", "cinnamon stick", "Herbs & spices"]
+  ],
+  "method": [
+    "Make the syrup first so it has time to cool: simmer the {400 g} syrup sugar with the {250 ml} water, {2 tbsp} honey, a strip of {1} lemon zest and the {1} cinnamon stick for 12 minutes, then add the lemon juice and {1 tbsp} orange blossom water. Cool completely, then chill.",
+    "Clarify the {300 g} butter: melt it gently, let it settle, and pour off the clear golden fat, leaving the milky solids behind. Those solids would burn between the layers.",
+    "Mix the {400 g} pistachios and {100 g} walnuts with the {2 tbsp} sugar and {1 tsp} cinnamon.",
+    "Brush a 20 by 30cm tin with butter and lay in 10 sheets of the {400 g} filo, brushing every single one with butter. Keep the unused filo under a damp cloth.",
+    "Spread half the nuts over, add 6 buttered sheets, the rest of the nuts, then 10 more buttered sheets, pressing down.",
+    "Cut all the way through to the base in diamonds with a very sharp knife. Doing this before baking is essential – cut afterwards, the layers shatter.",
+    "Pour any remaining butter over and bake at 160°C fan for 45 to 50 minutes until deep golden all the way through.",
+    "Pour the cold syrup over the hot baklava the moment it leaves the oven. It will hiss. Leave uncovered for at least 6 hours, or overnight, before lifting the pieces out."
+  ],
+  "tip": "Hot pastry, cold syrup. Both hot and it goes soggy; both cold and the syrup sits on top and never soaks in.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

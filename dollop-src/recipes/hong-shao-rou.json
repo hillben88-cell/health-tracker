@@ -1,0 +1,44 @@
+{
+  "title": "Hong Shao Rou",
+  "blurb": "Red-braised pork belly: sugar caramelised in the wok, then belly braised in soy and Shaoxing until lacquered.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 90,
+  "nutrition": { "kcal": 642, "protein": 36, "carbs": 24, "fat": 46, "fibre": 3 },
+  "ingredients": [
+    ["900 g", "pork belly, skin on, in 3cm cubes", "Meat & fish"],
+    ["2 tbsp", "groundnut oil", "Cupboard"],
+    ["40 g", "rock or caster sugar", "Cupboard"],
+    ["3 tbsp", "Shaoxing wine", "World foods"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["1 tbsp", "dark soy sauce", "World foods"],
+    ["25 g", "fresh ginger, sliced", "Fruit & veg"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["3", "star anise", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["2", "dried chillies", "Herbs & spices"],
+    ["600 ml", "water", "Cupboard"],
+    ["4", "spring onions, in lengths", "Fruit & veg"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["400 g", "pak choi", "Fruit & veg"]
+  ],
+  "method": [
+    "Blanch the {900 g} pork belly cubes in boiling water for 5 minutes, skimming the scum, then drain and rinse. This gives you a clean-tasting braise rather than a muddy one.",
+    "Dry the pork thoroughly. Heat the {2 tbsp} oil in a wok and fry the pork over medium-high heat for 8 minutes until browned on all sides and some fat has rendered. Pour off most of the fat.",
+    "Push the pork aside, add the {40 g} sugar to the wok and let it melt and turn amber, about 3 minutes, then toss the pork through it until every piece is coated and glossy.",
+    "Add the {3 tbsp} Shaoxing wine and let it bubble away, then the {3 tbsp} light soy, {1 tbsp} dark soy, {25 g} ginger, {4} garlic, {3} star anise, {1} cinnamon stick and {2} dried chillies.",
+    "Pour in the {600 ml} water, bring to a simmer, cover and cook very gently for 1 hour.",
+    "Uncover and raise the heat. Reduce for 20 to 25 minutes, turning the pork often, until the liquid becomes a thick, dark syrup that clings to each piece.",
+    "While the pork finishes, rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Steam the {400 g} pak choi for 3 minutes. Scatter the {4} spring onions over the pork and serve."
+  ],
+  "tip": "Watch the last ten minutes closely. The sauce goes from syrup to burnt sugar quickly once most of the water is gone.",
+  "swaps": {
+    "gluten": "Use tamari, and dry sherry in place of the Shaoxing wine.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

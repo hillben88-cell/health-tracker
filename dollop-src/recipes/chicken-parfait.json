@@ -1,0 +1,45 @@
+{
+  "title": "Chicken Liver Parfait",
+  "blurb": "Livers soaked in milk, cooked barely pink, blended hot and passed through a sieve. Sealed under butter it keeps a week.",
+  "cuisine": "French",
+  "course": "snack",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 8,
+  "prep": 25,
+  "cook": 25,
+  "ahead": "overnight chilling",
+  "nutrition": { "kcal": 286, "protein": 14, "carbs": 8, "fat": 22, "fibre": 1 },
+  "ingredients": [
+    ["400 g", "chicken livers, trimmed", "Meat & fish"],
+    ["200 ml", "whole milk, for soaking", "Dairy & eggs"],
+    ["200 g", "unsalted butter, softened", "Dairy & eggs"],
+    ["100 g", "clarified butter, for sealing", "Dairy & eggs"],
+    ["2", "shallots, finely diced", "Fruit & veg"],
+    ["2", "garlic cloves", "Fruit & veg"],
+    ["80 ml", "brandy", "Cupboard"],
+    ["80 ml", "Madeira or port", "Cupboard"],
+    ["2", "thyme sprigs", "Fruit & veg"],
+    ["0.25 tsp", "ground allspice", "Herbs & spices"],
+    ["1 tsp", "sea salt", "Cupboard"],
+    ["8", "slices sourdough", "Bakery & baking"],
+    ["100 g", "cornichons", "Cupboard"],
+    ["3 tbsp", "red onion chutney", "Cupboard"]
+  ],
+  "method": [
+    "Soak the {400 g} chicken livers in the {200 ml} milk for 2 hours in the fridge, then drain, rinse and dry thoroughly. This draws out the bitterness.",
+    "Reduce the {80 ml} brandy and {80 ml} Madeira with the {2} shallots, {2} garlic cloves and {2} thyme sprigs in a small pan until only about {2 tbsp} of syrupy liquid remains. Discard the thyme.",
+    "Season the livers with the {1 tsp} salt and {0.25 tsp} allspice. Fry them in {20 g} of the {200 g} butter over high heat for 90 seconds a side, so they are browned outside and still rosy at the centre. Overcooked livers turn the parfait grey and grainy.",
+    "Tip the livers and the reduction into a blender and blitz for 2 minutes while still hot.",
+    "With the motor running, add the remaining softened butter in pieces until the mixture is glossy and completely smooth.",
+    "Push it through a fine sieve with a ladle. This takes five minutes of pressing and is what makes it a parfait rather than a pâté.",
+    "Pour into ramekins, tap to settle, and chill for 2 hours. Pour the melted {100 g} clarified butter over to seal and chill overnight.",
+    "Serve with toasted {8} slices of sourdough, {100 g} cornichons and the {3 tbsp} chutney."
+  ],
+  "tip": "The sieve is non-negotiable and there is no shortcut. Blending alone leaves sinew you will feel on the tongue.",
+  "swaps": {
+    "gluten": "Serve with gluten-free toast.",
+    "onion": "Leave the shallot out of the reduction.",
+    "peanut": "free"
+  }
+}

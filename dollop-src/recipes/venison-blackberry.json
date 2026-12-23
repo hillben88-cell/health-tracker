@@ -1,0 +1,45 @@
+{
+  "title": "Venison Loin with Blackberry and Juniper",
+  "blurb": "Very lean, so it needs a hard sear, a short rest and a sauce with enough acid to carry it.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["game"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 20,
+  "cook": 25,
+  "nutrition": { "kcal": 482, "protein": 48, "carbs": 26, "fat": 20, "fibre": 7 },
+  "ingredients": [
+    ["600 g", "venison loin, in two pieces", "Meat & fish"],
+    ["2 tsp", "juniper berries, crushed", "Herbs & spices"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["2", "shallots, finely diced", "Fruit & veg"],
+    ["150 ml", "red wine", "Cupboard"],
+    ["300 ml", "beef or game stock", "Cupboard"],
+    ["150 g", "blackberries", "Fruit & veg"],
+    ["1 tbsp", "red wine vinegar", "Cupboard"],
+    ["1 tsp", "redcurrant jelly", "Cupboard"],
+    ["2", "thyme sprigs", "Fruit & veg"],
+    ["600 g", "celeriac, in chunks", "Fruit & veg"],
+    ["400 g", "cavolo nero", "Fruit & veg"],
+    ["300 g", "new potatoes", "Fruit & veg"],
+    ["2", "garlic cloves", "Fruit & veg"]
+  ],
+  "method": [
+    "Take the {600 g} venison out of the fridge an hour ahead. Season it heavily and press the {2 tsp} crushed juniper into the surface.",
+    "Roast the {600 g} celeriac with the {2} garlic cloves and a little oil at 200°C fan for 35 minutes, then crush roughly. Boil the {300 g} potatoes.",
+    "Heat the {1 tbsp} oil in a heavy pan until smoking and sear the venison for 90 seconds on each of its four sides. Add {20 g} of the butter and the {2} thyme sprigs for the last minute and baste.",
+    "Take it out at 52°C internal for rare to medium-rare and rest it on a warm plate for 8 minutes. Venison has almost no fat and goes from perfect to grey within a couple of degrees.",
+    "Cook the {2} shallots in the pan for 2 minutes, add the {150 ml} red wine and reduce to a syrup.",
+    "Add the {300 ml} stock and reduce by half, then two thirds of the {150 g} blackberries, the {1 tbsp} vinegar and {1 tsp} redcurrant jelly. Simmer 4 minutes, crushing the berries, then strain.",
+    "Whisk in the remaining {20 g} cold butter off the heat and add the rest of the blackberries whole.",
+    "Slice the venison thickly against the grain and serve with the celeriac, potatoes and wilted {400 g} cavolo nero."
+  ],
+  "tip": "Use a probe thermometer. Two minutes too long is the difference between this dish working and being liver-dry.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallot out of the sauce.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

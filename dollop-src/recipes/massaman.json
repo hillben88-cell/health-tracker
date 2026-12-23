@@ -1,0 +1,45 @@
+{
+  "title": "Massaman Beef Short Rib",
+  "blurb": "Persian-influenced, gently spiced with cardamom and cinnamon, sweet-sour with tamarind. Slow, forgiving and spectacular.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 210,
+  "nutrition": { "kcal": 642, "protein": 48, "carbs": 42, "fat": 32, "fibre": 8 },
+  "ingredients": [
+    ["1.2 kg", "beef short rib, bone in", "Meat & fish"],
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["5 tbsp", "massaman curry paste", "World foods"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["400 ml", "beef stock", "Cupboard"],
+    ["3", "cardamom pods", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["3", "star anise", "Herbs & spices"],
+    ["3 tbsp", "tamarind paste", "World foods"],
+    ["2 tbsp", "fish sauce", "World foods"],
+    ["2 tbsp", "palm or light brown sugar", "Cupboard"],
+    ["500 g", "new potatoes, halved", "Fruit & veg"],
+    ["2", "onions, cut into wedges", "Fruit & veg"],
+    ["60 g", "roasted peanuts", "Cupboard"],
+    ["2", "limes", "Fruit & veg"],
+    ["200 g", "tenderstem broccoli", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 150°C fan. Season the {1.2 kg} short rib well and brown it hard in the {2 tbsp} coconut oil in a casserole, 10 minutes, turning until every face is dark. Lift out.",
+    "Fry the {5 tbsp} massaman paste in the remaining fat for 4 minutes until it darkens and the oil separates.",
+    "Add the {400 ml} coconut milk and bring to a simmer, scraping the base, then the {400 ml} stock, {3} cardamom pods, {1} cinnamon stick and {3} star anise.",
+    "Return the ribs, cover, and braise in the oven for 2 hours 30 minutes.",
+    "Add the {500 g} potatoes and {2} onion wedges, and cook uncovered for a further 45 minutes until the potatoes are tender and the sauce has reduced by a third.",
+    "Lift out the ribs, pull the meat off the bones in large pieces and return it. Skim the fat from the surface, then season with the {3 tbsp} tamarind, {2 tbsp} fish sauce and {2 tbsp} palm sugar. Adjust until sweet, sour and salty are in balance.",
+    "Steam the {200 g} tenderstem for 4 minutes. Serve scattered with the {60 g} peanuts, roughly crushed, and the {2} limes in wedges."
+  ],
+  "tip": "Skim the fat before you season. Short rib renders a lot, and seasoning a fatty sauce leads you to over-salt it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion wedges out and add another 200g of potato.",
+    "peanut": "Swap the roasted peanuts for roasted cashews. Check the curry paste – some brands contain peanut."
+  }
+}

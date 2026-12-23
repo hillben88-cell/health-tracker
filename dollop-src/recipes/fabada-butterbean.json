@@ -1,0 +1,43 @@
+{
+  "title": "Butter Bean, Chorizo and Morcilla Fabada",
+  "blurb": "The Asturian stew rebuilt around tinned butter beans so it works on a Tuesday. Smoke, paprika and saffron.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 60,
+  "nutrition": { "kcal": 598, "protein": 38, "carbs": 52, "fat": 26, "fibre": 15 },
+  "ingredients": [
+    ["200 g", "cooking chorizo, thickly sliced", "Meat & fish"],
+    ["150 g", "morcilla or black pudding, sliced", "Meat & fish"],
+    ["150 g", "smoked bacon lardons", "Meat & fish"],
+    ["1.2 kg", "butter beans, drained (3 tins)", "Cupboard"],
+    ["2", "onions, chopped", "Fruit & veg"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 pinch", "saffron threads", "Herbs & spices"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["700 ml", "chicken stock", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1 tbsp", "olive oil", "Cupboard"],
+    ["300 g", "spring greens, shredded", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"]
+  ],
+  "method": [
+    "Fry the {200 g} chorizo and {150 g} lardons in the {1 tbsp} oil over medium heat for 8 minutes until the fat runs orange and the edges crisp. Lift out with a slotted spoon.",
+    "Fry the {150 g} morcilla for 2 minutes a side, then set aside separately; it breaks down if cooked from the start.",
+    "Cook the {2} onions in the coloured fat for 12 minutes, then the {6} garlic for 2 minutes.",
+    "Add the {2 tsp} smoked paprika off the heat so it does not scorch, then the {400 g} tomatoes and cook 8 minutes until thick.",
+    "Add the {1.2 kg} butter beans, {700 ml} stock, {2} bay leaves and the {1 pinch} saffron. Return the chorizo and lardons and simmer gently for 30 minutes.",
+    "Crush a ladleful of beans against the pan to thicken, then stir in the {300 g} spring greens for 5 minutes.",
+    "Lay the morcilla on top for the last 3 minutes so it warms without collapsing. Rest 10 minutes, finish with the {30 g} parsley, and check the salt: the meats bring a lot."
+  ],
+  "tip": "Paprika burns easily and turns bitter. Take the pan off the heat before it goes in and stir it into the fat.",
+  "swaps": {
+    "gluten": "Choose a gluten-free morcilla or black pudding – many contain barley or oats.",
+    "onion": "Leave the onions out. The chorizo and paprika are doing the work.",
+    "peanut": "free"
+  }
+}

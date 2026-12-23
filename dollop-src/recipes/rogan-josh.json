@@ -1,0 +1,44 @@
+{
+  "title": "Kashmiri Lamb Rogan Josh",
+  "blurb": "The real thing: no onions, no tomato. Colour and body come from Kashmiri chilli, fennel and dried ginger, with yoghurt whisked in off the heat.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 150,
+  "nutrition": { "kcal": 548, "protein": 44, "carbs": 26, "fat": 30, "fibre": 6 },
+  "ingredients": [
+    ["900 g", "lamb shoulder, cut into 4cm pieces", "Meat & fish"],
+    ["3 tbsp", "ghee", "Dairy & eggs"],
+    ["4", "green cardamom pods, bruised", "Herbs & spices"],
+    ["2", "black cardamom pods", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["4", "cloves", "Herbs & spices"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["3 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["2 tsp", "ground fennel", "Herbs & spices"],
+    ["1 tsp", "ground ginger", "Herbs & spices"],
+    ["0.5 tsp", "asafoetida", "World foods"],
+    ["300 g", "full-fat natural yoghurt", "Dairy & eggs"],
+    ["400 ml", "water", "Cupboard"],
+    ["0.5 tsp", "garam masala", "Herbs & spices"],
+    ["200 g", "spinach, wilted, to serve", "Fruit & veg"]
+  ],
+  "method": [
+    "Pat the {900 g} lamb bone dry and season with salt. Melt the {3 tbsp} ghee in a heavy casserole over medium-high heat and brown the lamb hard in three batches, 5 minutes a batch. Crowding it will steam the meat and cost you the colour the dish is named for.",
+    "Return all the lamb to the pot. Lower the heat and add the {4} green cardamom, {2} black cardamom, {1} cinnamon stick, {4} cloves and {2} bay leaves. Fry for 90 seconds until fragrant.",
+    "Pull the pot off the heat. Stir in the {3 tsp} Kashmiri chilli, {2 tsp} ground fennel, {1 tsp} ground ginger and {0.5 tsp} asafoetida. Off the heat the spices bloom in the fat without scorching, which matters at this quantity of chilli.",
+    "Whisk the {300 g} yoghurt smooth in a bowl. Return the pot to low heat and add the yoghurt a large spoonful at a time, stirring each one in fully before the next. Rushing this splits it.",
+    "Add the {400 ml} water, bring to a bare simmer, cover and cook very gently for 2 hours, stirring every 30 minutes, until the lamb yields to a spoon.",
+    "Uncover and reduce for 15 minutes until the sauce is glossy and rust-red and the ghee separates out at the sides. Skim off what you do not want.",
+    "Stir in the {0.5 tsp} garam masala, rest for 10 minutes off the heat, then serve with the {200 g} wilted spinach."
+  ],
+  "tip": "Split yoghurt is the classic failure here. Take the pan off the boil, whisk the yoghurt smooth first, and add it in stages.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

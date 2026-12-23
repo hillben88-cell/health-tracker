@@ -1,0 +1,48 @@
+{
+  "title": "Chicken Chettinad",
+  "blurb": "Tamil pepper-heavy masala built on a dry-roasted, stone-ground spice blend and coconut. Deeply savoury rather than chilli-hot.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 30,
+  "cook": 45,
+  "nutrition": { "kcal": 512, "protein": 46, "carbs": 32, "fat": 22, "fibre": 8 },
+  "ingredients": [
+    ["800 g", "chicken thighs, skinless boneless, halved", "Meat & fish"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["3 tbsp", "cold-pressed rapeseed oil", "Cupboard"],
+    ["2", "onions, finely sliced", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "tomatoes, chopped", "Fruit & veg"],
+    ["40 g", "desiccated coconut", "Cupboard"],
+    ["2 tsp", "black peppercorns", "Herbs & spices"],
+    ["2 tsp", "coriander seeds", "Herbs & spices"],
+    ["1 tsp", "fennel seeds", "Herbs & spices"],
+    ["1 tsp", "cumin seeds", "Herbs & spices"],
+    ["4", "dried Kashmiri chillies", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["20", "fresh curry leaves", "Fruit & veg"],
+    ["250 ml", "chicken stock", "Cupboard"],
+    ["20 g", "coriander, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Toss the {800 g} chicken with the {150 g} yoghurt, {1 tsp} turmeric and a heavy pinch of salt. Cover and leave at room temperature for 30 minutes while you build the masala.",
+    "Dry-roast the {40 g} desiccated coconut in a wide pan over medium heat until it is the colour of sand, about 4 minutes, then tip it out. In the same dry pan roast the {2 tsp} peppercorns, {2 tsp} coriander seeds, {1 tsp} fennel seeds, {1 tsp} cumin seeds, {4} dried chillies and the {1} cinnamon stick until they crackle and smell toasted, 2 to 3 minutes.",
+    "Grind the roasted spices to a fine powder in a spice mill, then add the coconut and a splash of water and grind again to a coarse paste. This is your masala.",
+    "Heat the {3 tbsp} oil in a heavy casserole over medium-high. Fry {10} of the curry leaves for 10 seconds, then add the {2} sliced onions with a pinch of salt and cook, stirring, for 12 minutes until genuinely brown at the edges, not just soft.",
+    "Add the {25 g} ginger and {6} garlic cloves and fry for 2 minutes, then the {2} chopped tomatoes. Cook hard for 5 minutes until the mixture pulls away from the pan and darkens.",
+    "Stir in the ground masala and fry for 3 minutes, splashing in a little of the {250 ml} stock whenever it catches. Add the marinated chicken and turn it in the paste over high heat for 4 minutes.",
+    "Pour in the remaining stock, bring to a simmer, cover and cook for 20 minutes. Uncover and reduce for 8 minutes more until the sauce clings to the chicken and oil beads at the edge.",
+    "Fry the last {10} curry leaves in a teaspoon of oil until crisp and scatter over with the {20 g} coriander. Season with salt and serve with brown basmati."
+  ],
+  "tip": "The dry-roast is the whole dish. Take the coconut to a proper toasted sand colour and the pepper right to the edge of smoking, or the masala tastes raw and thin.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out; add two more tomatoes and cook them down harder.",
+    "peanut": "free"
+  }
+}

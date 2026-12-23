@@ -1,0 +1,47 @@
+{
+  "title": "Kung Pao Chicken",
+  "blurb": "Velveted chicken, a premixed sweet-sour-savoury sauce and thirty seconds of actual stir-frying.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 10,
+  "nutrition": { "kcal": 512, "protein": 44, "carbs": 42, "fat": 20, "fibre": 5 },
+  "ingredients": [
+    ["600 g", "chicken thigh fillets, in 2cm dice", "Meat & fish"],
+    ["1", "egg white", "Dairy & eggs"],
+    ["1 tbsp", "cornflour, for velveting", "Cupboard"],
+    ["1 tbsp", "Shaoxing wine", "World foods"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["10", "dried red chillies, halved", "Herbs & spices"],
+    ["2 tsp", "Sichuan peppercorns", "Herbs & spices"],
+    ["5", "garlic cloves, sliced", "Fruit & veg"],
+    ["25 g", "fresh ginger, sliced", "Fruit & veg"],
+    ["80 g", "roasted peanuts", "Cupboard"],
+    ["6", "spring onions, in 2cm lengths", "Fruit & veg"],
+    ["2 tbsp", "black vinegar", "World foods"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["1 tbsp", "dark soy sauce", "World foods"],
+    ["2 tsp", "caster sugar", "Cupboard"],
+    ["2 tsp", "cornflour, for the sauce", "Cupboard"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["300 g", "tenderstem broccoli", "Fruit & veg"]
+  ],
+  "method": [
+    "Toss the {600 g} diced chicken with the {1} egg white, {1 tbsp} cornflour, {1 tbsp} Shaoxing wine and a pinch of salt. Leave 20 minutes. This velveting is what keeps the chicken silky under high heat.",
+    "Rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Blanch the {300 g} tenderstem in boiling water for 2 minutes, then drain well.",
+    "Mix the sauce: {2 tbsp} black vinegar, {2 tbsp} light soy, {1 tbsp} dark soy, {2 tsp} sugar, {2 tsp} cornflour and {4 tbsp} water. Have it beside the hob.",
+    "Heat a wok until smoking with {2 tbsp} of the oil. Add the chicken in one layer and leave it 60 seconds before tossing, then stir-fry 3 minutes until just cooked. Tip out.",
+    "Wipe the wok, add the last {1 tbsp} oil over medium heat and fry the {10} dried chillies and {2 tsp} Sichuan peppercorns for 20 to 30 seconds until the chillies darken a shade. Any longer and the whole dish tastes burnt.",
+    "Raise the heat, add the {5} garlic and {25 g} ginger for 15 seconds, then return the chicken.",
+    "Stir the sauce and pour it in. It will thicken in about 30 seconds. Toss in the {80 g} peanuts and {6} spring onions and serve at once with the rice and broccoli."
+  ],
+  "tip": "Everything chopped and the sauce mixed before the wok goes on. The cook is 90 seconds from chilli to plate.",
+  "swaps": {
+    "gluten": "Use tamari, and dry sherry in place of the Shaoxing wine.",
+    "onion": "Leave the spring onions out; the peanuts and chilli carry it.",
+    "peanut": "Use sunflower oil, and swap the peanuts for roasted cashews."
+  }
+}

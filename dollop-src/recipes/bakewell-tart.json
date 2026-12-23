@@ -1,0 +1,45 @@
+{
+  "title": "Bakewell Tart",
+  "blurb": "A real frangipane over raspberry jam, on pastry blind-baked until it is genuinely sandy.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 10,
+  "prep": 40,
+  "cook": 45,
+  "nutrition": { "kcal": 462, "protein": 8, "carbs": 48, "fat": 26, "fibre": 3 },
+  "ingredients": [
+    ["200 g", "plain flour", "Cupboard"],
+    ["100 g", "cold butter, cubed", "Dairy & eggs"],
+    ["30 g", "icing sugar", "Cupboard"],
+    ["1", "egg yolk", "Dairy & eggs"],
+    ["2 tbsp", "ice-cold water", "Cupboard"],
+    ["150 g", "raspberry jam", "Cupboard"],
+    ["150 g", "unsalted butter, softened", "Dairy & eggs"],
+    ["150 g", "caster sugar", "Cupboard"],
+    ["150 g", "ground almonds", "Cupboard"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["30 g", "plain flour, for the frangipane", "Cupboard"],
+    ["1 tsp", "almond extract", "Bakery & baking"],
+    ["40 g", "flaked almonds", "Cupboard"],
+    ["150 g", "raspberries", "Fruit & veg"],
+    ["200 g", "crème fraîche, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Rub the {100 g} cold butter into the {200 g} flour and {30 g} icing sugar to fine crumbs, bind with the {1} egg yolk and {2 tbsp} water, and chill 30 minutes.",
+    "Line a 23cm tart tin, chill again for 30 minutes, then blind bake at 180°C fan for 20 minutes with beans and 10 without, until the base is dry and sandy.",
+    "Beat the {150 g} softened butter and {150 g} caster sugar for 4 minutes until pale and light. This aeration is what makes frangipane soft rather than dense.",
+    "Add the {3} eggs one at a time, beating well and adding a spoonful of the {30 g} flour with each to stop it splitting.",
+    "Fold in the {150 g} ground almonds, the rest of the flour and the {1 tsp} almond extract.",
+    "Spread the {150 g} jam over the cooled base, then spoon the frangipane over and level it carefully without dragging the jam up into it.",
+    "Press the {150 g} raspberries in lightly and scatter the {40 g} flaked almonds.",
+    "Bake at 160°C fan for 40 to 45 minutes until golden and just firm in the centre. Cool completely in the tin and serve with the {200 g} crème fraîche."
+  ],
+  "tip": "Spread the frangipane from the edges inwards. Starting in the middle drags jam through it and you get a muddy pink tart.",
+  "swaps": {
+    "gluten": "Use gluten-free pastry – the frangipane itself contains no wheat.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

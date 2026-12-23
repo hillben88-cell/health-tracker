@@ -1,0 +1,44 @@
+{
+  "title": "Treacle Tart",
+  "blurb": "Golden syrup set with breadcrumbs, sharpened hard with lemon so it is not merely sweet, in a properly blind-baked case.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 8,
+  "prep": 40,
+  "cook": 50,
+  "ahead": "1 hr cooling",
+  "nutrition": { "kcal": 482, "protein": 6, "carbs": 74, "fat": 18, "fibre": 2 },
+  "ingredients": [
+    ["200 g", "plain flour", "Cupboard"],
+    ["100 g", "cold butter, cubed", "Dairy & eggs"],
+    ["30 g", "icing sugar", "Cupboard"],
+    ["1", "egg yolk", "Dairy & eggs"],
+    ["2 tbsp", "ice-cold water", "Cupboard"],
+    ["450 g", "golden syrup", "Cupboard"],
+    ["150 g", "fresh white breadcrumbs", "Bakery & baking"],
+    ["2", "lemons", "Fruit & veg"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["1", "egg", "Dairy & eggs"],
+    ["0.5 tsp", "ground ginger", "Herbs & spices"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["200 g", "crème fraîche, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Rub the {100 g} cold butter into the {200 g} flour and {30 g} icing sugar to fine crumbs, then bind with the {1} egg yolk and {2 tbsp} ice-cold water. Bring together without kneading, flatten to a disc and chill 30 minutes.",
+    "Roll out and line a 23cm tart tin, leaving the pastry overhanging. Chill for another 30 minutes; chilling twice is what stops it shrinking down the sides.",
+    "Line with paper and baking beans and bake at 180°C fan for 20 minutes, then remove the beans and bake 10 minutes more until the base is sandy and dry. Trim the overhang while still warm.",
+    "Warm the {450 g} golden syrup in a pan until runny, then take it off the heat.",
+    "Stir in the {150 g} breadcrumbs, the zest and juice of both {2} lemons, the {100 ml} cream, {1} egg, {0.5 tsp} ground ginger and {0.5 tsp} salt.",
+    "Taste it: it should be sharp enough to make you wince slightly, because it dulls as it bakes. Add more lemon if not.",
+    "Pour into the case and bake at 160°C fan for 35 to 40 minutes until set with the faintest wobble at the centre.",
+    "Cool for at least an hour before cutting, and serve just warm with the {200 g} crème fraîche."
+  ],
+  "tip": "Two lemons is not a misprint. Without that much acid the tart is unbearably sweet by the third mouthful.",
+  "swaps": {
+    "gluten": "Use gluten-free pastry and gluten-free breadcrumbs.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

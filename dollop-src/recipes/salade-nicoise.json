@@ -1,0 +1,45 @@
+{
+  "title": "Salade Niçoise",
+  "blurb": "Every element cooked and dressed separately, then composed rather than tossed.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 25,
+  "cook": 15,
+  "nutrition": { "kcal": 512, "protein": 42, "carbs": 28, "fat": 26, "fibre": 8 },
+  "ingredients": [
+    ["4", "tuna steaks, or 2 tins good tuna in oil", "Meat & fish"],
+    ["400 g", "new potatoes", "Fruit & veg"],
+    ["250 g", "fine green beans", "Fruit & veg"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["300 g", "ripe tomatoes, in wedges", "Fruit & veg"],
+    ["1", "red pepper, thinly sliced", "Fruit & veg"],
+    ["100 g", "black olives", "Cupboard"],
+    ["8", "anchovy fillets", "Cupboard"],
+    ["1", "red onion, very finely sliced", "Fruit & veg"],
+    ["2", "baby gem lettuce", "Fruit & veg"],
+    ["6 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["2 tbsp", "red wine vinegar", "Cupboard"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["1", "garlic clove, crushed", "Fruit & veg"],
+    ["30 g", "basil", "Fruit & veg"]
+  ],
+  "method": [
+    "Boil the {4} eggs for 7 minutes exactly, then plunge into iced water. Peel and quarter.",
+    "Boil the {400 g} potatoes until tender, then halve them while hot.",
+    "Blanch the {250 g} green beans for 4 minutes and refresh in cold water so they stay bright.",
+    "Whisk the {6 tbsp} olive oil, {2 tbsp} red wine vinegar, {2 tsp} Dijon and {1} crushed garlic into a dressing and season it hard.",
+    "Dress the potatoes while they are still warm, on their own – they absorb dressing only while hot, and this is what stops the salad tasting bland.",
+    "Soak the {1} red onion in cold water for 10 minutes, then drain. Salt the {300 g} tomatoes lightly and leave 10 minutes.",
+    "Sear the {4} tuna steaks in a smoking pan for 60 seconds a side so they stay pink, then rest and slice thickly.",
+    "Compose on a platter rather than tossing: {2} baby gem, potatoes, beans, tomatoes, {1} red pepper, onion, eggs, {100 g} olives, {8} anchovies and the tuna. Spoon the remaining dressing over and tear the {30 g} basil on top."
+  ],
+  "tip": "Compose, never toss. Tossed, the yolks break, the potatoes crumble and you get a beige bowl.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the red onion out.",
+    "peanut": "free"
+  }
+}

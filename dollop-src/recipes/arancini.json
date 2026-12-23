@@ -1,0 +1,44 @@
+{
+  "title": "Arancini with Mozzarella",
+  "blurb": "Made from risotto chilled overnight, which is the only way they hold together in the fryer.",
+  "cuisine": "Italian",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 12,
+  "prep": 40,
+  "cook": 30,
+  "ahead": "overnight chilling",
+  "nutrition": { "kcal": 268, "protein": 10, "carbs": 28, "fat": 12, "fibre": 2 },
+  "ingredients": [
+    ["300 g", "risotto rice", "Cupboard"],
+    ["1", "onion, very finely diced", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["1 l", "vegetable stock, hot", "Cupboard"],
+    ["1 pinch", "saffron", "Herbs & spices"],
+    ["80 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["125 g", "mozzarella, in 1cm cubes", "Dairy & eggs"],
+    ["100 g", "plain flour", "Cupboard"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["200 g", "fine breadcrumbs", "Bakery & baking"],
+    ["1 l", "groundnut oil, for frying", "Cupboard"],
+    ["200 g", "tomato sauce, to serve", "Cupboard"]
+  ],
+  "method": [
+    "Make a risotto: sweat the {1} onion in the {2 tbsp} oil for 10 minutes, toast the {300 g} rice for 3 minutes, add the {150 ml} wine and let it evaporate, then add the {1 l} hot stock with the {1 pinch} saffron a ladle at a time for 18 minutes.",
+    "Beat in the {40 g} butter and {80 g} Parmesan, season well, then spread it on a tray and chill uncovered overnight. Warm or same-day risotto will burst in the oil.",
+    "Take a heaped tablespoon of cold risotto, flatten it in your palm, press a cube of the {125 g} mozzarella into the middle and close the rice around it into a tight ball or cone.",
+    "Set up the {100 g} flour, the {3} beaten eggs and the {200 g} breadcrumbs in three bowls. Roll each ball through flour, egg, then crumbs, pressing the crumbs on firmly.",
+    "Chill the coated arancini for 30 minutes.",
+    "Heat the {1 l} oil to 175°C and fry four at a time for 3 to 4 minutes, turning, until deep golden.",
+    "Drain on paper and rest 2 minutes – the cheese inside is molten. Serve with the {200 g} tomato sauce."
+  ],
+  "tip": "Overnight in the fridge, uncovered. The rice needs to dry out and set solid or you will be fishing risotto out of your fryer.",
+  "swaps": {
+    "gluten": "Use gluten-free flour and breadcrumbs; the risotto inside is already gluten free.",
+    "onion": "Leave the onion out of the risotto and use an extra knob of butter at the end.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

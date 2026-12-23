@@ -1,0 +1,44 @@
+{
+  "title": "Caponata",
+  "blurb": "Sweet and sour, with the aubergine fried separately and the vinegar cooked off hard at the end.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 45,
+  "ahead": "1 hr standing",
+  "nutrition": { "kcal": 382, "protein": 8, "carbs": 38, "fat": 22, "fibre": 11 },
+  "ingredients": [
+    ["3", "aubergines, in 2cm dice", "Fruit & veg"],
+    ["6 tbsp", "olive oil", "Cupboard"],
+    ["3", "celery sticks, sliced", "Fruit & veg"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["3 tbsp", "red wine vinegar", "Cupboard"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["80 g", "green olives, torn", "Cupboard"],
+    ["3 tbsp", "capers, rinsed", "Cupboard"],
+    ["40 g", "raisins", "Cupboard"],
+    ["40 g", "pine nuts, toasted", "Cupboard"],
+    ["30 g", "basil", "Fruit & veg"],
+    ["400 g", "cooked chickpeas or white beans", "Cupboard"],
+    ["1 tbsp", "cocoa powder (optional)", "Cupboard"]
+  ],
+  "method": [
+    "Salt the {3} diced aubergines in a colander for 30 minutes, then press them dry with a cloth.",
+    "Fry them in {4 tbsp} of the oil over medium-high heat in two batches, 8 minutes each, until browned and collapsing. Set aside.",
+    "In the same pan cook the {1} onion and {3} celery sticks in the last {2 tbsp} oil for 12 minutes until soft. The celery should keep a slight bite.",
+    "Add the {400 g} tomatoes and cook hard for 10 minutes until thick and jammy.",
+    "Stir in the {3 tbsp} vinegar and {2 tbsp} sugar and cook for 5 minutes over high heat, until the sharp vinegar smell has gone and what is left is sweet and sour together.",
+    "Return the aubergine with the {80 g} olives, {3 tbsp} capers, {40 g} raisins, {400 g} chickpeas and the {1 tbsp} cocoa if using, and cook 5 minutes.",
+    "Take off the heat and leave for at least an hour. Serve at room temperature with the {40 g} pine nuts and {30 g} basil."
+  ],
+  "tip": "Caponata is a room-temperature dish and it is much better the next day. Made hot and eaten hot, it just tastes of vinegar.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out and use an extra celery stick.",
+    "peanut": "free"
+  }
+}

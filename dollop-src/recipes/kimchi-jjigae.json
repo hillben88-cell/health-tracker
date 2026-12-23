@@ -1,0 +1,43 @@
+{
+  "title": "Kimchi Jjigae",
+  "blurb": "Old, sour kimchi fried hard in pork fat before any liquid goes in. Fresh kimchi will not do it.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 35,
+  "nutrition": { "kcal": 512, "protein": 32, "carbs": 28, "fat": 32, "fibre": 6 },
+  "ingredients": [
+    ["400 g", "pork belly, sliced", "Meat & fish"],
+    ["400 g", "sour kimchi, roughly chopped", "Chilled"],
+    ["100 ml", "kimchi juice from the jar", "Chilled"],
+    ["1 tbsp", "gochujang", "World foods"],
+    ["1 tbsp", "gochugaru", "World foods"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["700 ml", "chicken stock or water", "Cupboard"],
+    ["1 tbsp", "light soy sauce", "World foods"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["400 g", "firm tofu, in thick slices", "Chilled"],
+    ["6", "spring onions, in lengths", "Fruit & veg"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["300 g", "short-grain rice", "Cupboard"]
+  ],
+  "method": [
+    "Rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Fry the {400 g} pork belly in a dry heavy pan over medium-high heat for 8 minutes until the fat has rendered and the edges are browned.",
+    "Add the {1} onion and {5} garlic and cook 3 minutes.",
+    "Add the {400 g} chopped kimchi and fry hard for 6 to 8 minutes, stirring. This is the step that matters: frying the kimchi in the pork fat sweetens it and takes off the raw edge.",
+    "Stir in the {1 tbsp} gochujang and {1 tbsp} gochugaru and cook 2 minutes.",
+    "Add the {700 ml} stock, the {100 ml} kimchi juice, {1 tbsp} soy and {1 tsp} sugar, and simmer for 15 minutes.",
+    "Lay the {400 g} tofu slices on top and simmer 5 minutes more without stirring, so they stay whole.",
+    "Finish with the {6} spring onions and {1 tbsp} sesame oil, and serve bubbling with the rice."
+  ],
+  "tip": "Use kimchi that is properly sour – the older and fizzier the better. Fresh kimchi makes a thin, sweet stew with none of the depth.",
+  "swaps": {
+    "gluten": "Use tamari and a gluten-free gochujang.",
+    "onion": "Leave the onion and spring onions out – most kimchi already contains onion, so check yours.",
+    "peanut": "free"
+  }
+}

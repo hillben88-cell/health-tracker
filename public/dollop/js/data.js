@@ -1,0 +1,239 @@
+// The recipes, and everything worked out from them: scaling, timers, search, the shopping list.
+import { state } from './core.js';
+
+export let RECIPES = [];
+const byId = new Map();
+export const recipe = (id) => byId.get(id);
+
+export async function loadRecipes() {
+  const res = await fetch('data/recipes.json');
+  if (!res.ok) throw new Error(`recipes: ${res.status}`);
+  RECIPES = (await res.json()).recipes;
+  for (const r of RECIPES) {
+    r.time = r.prep + r.cook;
+    [r.kcal, r.protein, r.carbs, r.fat, r.fibre] = r.n;
+    r.long = /overnight|days?|hrs?|1 hr/.test(r.ahead); // needs starting well before you cook
+    r.dark = luminance(r.colour[1]) < 0.36;
+    r.hay = { title: fold(r.title), about: fold([r.cuisine, r.course === 'sweet' ? 'pudding dessert' : '', ...r.diet, r.blurb].join(' ')), items: fold(r.ingredients.map((i) => i[2]).join(' ')) };
+    byId.set(r.id, r);
+  }
+  return RECIPES;
+}
+
+const luminance = (hex) => {
+  const [r, g, b] = hex.slice(1).match(/../g).map((x) => { const v = parseInt(x, 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+export const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').toLowerCase();
+
+export const SKILL = ['Everyday', 'A step up', 'Showpiece'];
+export const COURSE = { main: 'Mains', snack: 'Bites and sides', sweet: 'Something sweet' };
+
+// ------------------------------------------------------------------ amounts
+const FRACTIONS = [[0, ''], [0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾'], [1, '']];
+const fraction = (v) => {
+  const whole = Math.floor(v + 1e-9);
+  const [near, sign] = FRACTIONS.reduce((a, b) => (Math.abs(b[0] - (v - whole)) < Math.abs(a[0] - (v - whole)) ? b : a));
+  const n = near === 1 ? whole + 1 : whole;
+  return `${n || (sign ? '' : 0)}${sign}`;
+};
+const trim = (v, dp) => String(Number(v.toFixed(dp)));
+/** 1.3, 'kg', 0.5 → '650g'. f scales; at f = 1 the amount is exactly as the recipe gives it. */
+export function amount(n, unit = '', f = 1) {
+  if (!n) return unit;
+  let v = n * f;
+  if (unit === 'kg' || unit === 'l' || unit === 'g' || unit === 'ml') {
+    const big = unit === 'kg' || unit === 'l' ? unit : unit === 'g' ? 'kg' : 'l';
+    const small = big === 'kg' ? 'g' : 'ml';
+    if (unit === big) v *= 1000;
+    if (f !== 1) v = v >= 1000 ? Math.round(v / 50) * 50 : v >= 100 ? Math.round(v / 10) * 10 : v >= 20 ? Math.round(v / 5) * 5 : Math.max(1, Math.round(v));
+    return v >= 1000 ? `${trim(v / 1000, 2)}${big === 'l' ? ' ' + (v === 1000 ? 'litre' : 'litres') : big}` : `${trim(v, 1)}${small}`;
+  }
+  if (/pinch|sheet/.test(unit)) { const k = Math.max(1, Math.round(v)); return `${k} ${k > 1 ? (unit.endsWith('pinch') ? unit + 'es' : unit + 's') : unit}`; }
+  if (unit === 'tbsp' && v < 0.5) { v *= 3; unit = 'tsp'; }
+  if (unit === 'tsp' && v >= 6 && f !== 1) { v /= 3; unit = 'tbsp'; }
+  if (unit === 'tsp' && v < 0.2) return 'a pinch of';
+  const text = v >= 10 && f !== 1 ? String(Math.round(v)) : fraction(v < 0.25 ? 0.25 : v);
+  return unit ? `${text} ${unit}` : text;
+}
+
+const PAIRS = 'onion/onions shallot/shallots carrot/carrots egg/eggs lemon/lemons lime/limes orange/oranges clove/cloves chilli/chillies tomato/tomatoes potato/potatoes pepper/peppers aubergine/aubergines courgette/courgettes leek/leeks leaf/leaves sprig/sprigs stick/sticks bulb/bulbs yolk/yolks white/whites fillet/fillets breast/breasts thigh/thighs stalk/stalks pod/pods head/heads steak/steaks apple/apples pear/pears flatbread/flatbreads cucumber/cucumbers avocado/avocados banana/bananas mango/mangoes slice/slices leg/legs chop/chops sausage/sausages radish/radishes'.split(' ').map((p) => p.split('/'));
+const ONE = new Map(PAIRS.map(([a, b]) => [b, a]));
+const MANY = new Map(PAIRS);
+/** Make a counted thing agree with its number: 1 'onions, chopped' → 'onion, chopped'. */
+export function agree(name, n, unit = '') {
+  if (unit || !n) return name;
+  const map = n <= 1 ? ONE : MANY;
+  const [head] = name.split(/,| or |\(/);
+  const words = head.split(' ');
+  const i = words.findLastIndex((w) => ONE.has(w) || MANY.has(w));
+  if (i < 0 || !map.has(words[i])) return name;
+  words[i] = map.get(words[i]);
+  return words.join(' ') + name.slice(head.length);
+}
+
+const TOKEN = /\{(\d*\.?\d+)\s*([^}]*)\}((?: [a-z-]+){0,3})/g;
+/** A method step as [text, isAmount] pieces, scaled. */
+export function stepPieces(step, f) {
+  const out = [];
+  let at = 0;
+  for (const m of step.matchAll(TOKEN)) {
+    const n = Number(m[1]);
+    const unit = m[2].trim();
+    out.push([step.slice(at, m.index), false], [amount(n, unit, f), true], [f === 1 ? m[3] : agree(m[3], n * f, unit), false]);
+    at = m.index + m[0].length;
+  }
+  out.push([step.slice(at), false]);
+  return out.filter(([t]) => t);
+}
+export const plainStep = (step, f = 1) => stepPieces(step, f).map(([t]) => t).join('');
+
+// ------------------------------------------------------------------ timers hiding in a step
+const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5 };
+const TIME = /\b(?:(half an hour)|(\d+|an?|one|two|three|four|five) hours?(?: and| to \d+ hours?)?(?: (\d+) minutes?| (and a half))?|(\d+)(?: to (\d+)| or (\d+))? (minutes?|seconds?)(?: (\d+) seconds)?)\b/gi;
+export function timers(step) {
+  const out = [];
+  for (const m of step.matchAll(TIME)) {
+    const before = step.slice(Math.max(0, m.index - 22), m.index).toLowerCase();
+    const after = step.slice(m.index + m[0].length, m.index + m[0].length + 14).toLowerCase();
+    if (/(every|per|within|up to|lasts?|keeps?|last|another day|ahead|before|only) $/.test(before) || /^ (ahead|before|per|of the|earlier|or overnight|later)/.test(after)) continue;
+    let s;
+    let label;
+    if (m[1]) { s = 1800; label = '30 min'; }
+    else if (m[2]) {
+      const h = Number(m[2]) || NUM[m[2].toLowerCase()];
+      const min = m[3] ? Number(m[3]) : m[4] ? 30 : 0;
+      s = h * 3600 + min * 60; label = `${h} hr${h > 1 ? 's' : ''}${min ? ` ${min} min` : ''}`;
+    } else {
+      const a = Number(m[5]);
+      const b = Number(m[6] || m[7]) || 0;
+      const sec = /^sec/i.test(m[8]);
+      s = a * (sec ? 1 : 60) + (m[9] ? Number(m[9]) : 0);
+      label = `${a}${b ? `–${b}` : ''} ${sec ? 'sec' : 'min'}${m[9] ? ` ${m[9]} sec` : ''}`;
+    }
+    if (s < 20 || s > 6 * 3600 || out.some((t) => t.s === s)) continue;
+    out.push({ s, label, range: Boolean(m[6]) });
+  }
+  return out.slice(0, 3);
+}
+export const clock = (s) => { const h = Math.floor(s / 3600); const m = Math.floor((s % 3600) / 60); const x = String(Math.floor(s % 60)).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+
+// ------------------------------------------------------------------ search and filters
+const SAME = { eggplant: 'aubergine', cilantro: 'coriander', zucchini: 'courgette', shrimp: 'prawn', arugula: 'rocket', scallion: 'spring onion', garbanzo: 'chickpea', dessert: 'pudding', veggie: 'vegetarian', veg: 'vegetarian', vegan: 'plant-based', bbq: 'brisket', pasta: 'spaghetti|linguine|tagliatelle|pasta|macaroni|orecchiette|lasagne|trofie|bucatini', noodle: 'noodle|ramen|udon', noodles: 'noodle|ramen|udon', curry: 'curry|masala|korma|madras|dal|josh|makhani|rendang|saag|dhansak|chettinad|moilee', soup: 'soup|ramen|broth|skink|chowder|tom yum|tom kha|gazpacho|borscht|harira|pho|congee|caldo', cake: 'cake|torte|brownie|madeleine|clafoutis', pizza: 'flatbread|focaccia|khachapuri', stew: 'stew|bourguignon|cassoulet|tagine|chilli|goulash|bigos|vin' };
+export function score(r, q) {
+  let total = 0;
+  for (const word of fold(q).split(/\s+/).filter(Boolean)) {
+    const key = word.length > 4 ? word.replace(/s$/, '') : word;
+    const options = (SAME[word] ?? SAME[key] ?? key).split('|');
+    let best = 0;
+    for (const o of options) {
+      const own = o === key ? 1 : 0.7;
+      const at = r.hay.title.indexOf(o);
+      if (at === 0 || (at > 0 && /\W/.test(r.hay.title[at - 1]))) best = Math.max(best, 10 * own);
+      else if (at > 0 && o.length > 3) best = Math.max(best, 6 * own);
+      if (new RegExp(`\\b${o.replace(/[^\w -]/g, '')}`).test(r.hay.about)) best = Math.max(best, 5 * own);
+      if (new RegExp(`\\b${o.replace(/[^\w -]/g, '')}`).test(r.hay.items)) best = Math.max(best, 3 * own);
+    }
+    if (!best) return 0;
+    total += best;
+  }
+  return total;
+}
+
+const has = (...ds) => (r) => ds.some((d) => r.diet.includes(d));
+/** Filter groups. any: a recipe needs one of the picks; all: every pick; one: only one can be picked. */
+export const FILTERS = [
+  { key: 'time', name: 'Ready in', pick: 'one', options: [['20', '20 min', (r) => r.time <= 20 && !r.long], ['30', '30 min', (r) => r.time <= 30 && !r.long], ['45', '45 min', (r) => r.time <= 45 && !r.long], ['60', '1 hour', (r) => r.time <= 60 && !r.long]] },
+  { key: 'course', name: 'Course', pick: 'one', options: Object.entries(COURSE).map(([k, v]) => [k, v, (r) => r.course === k]) },
+  { key: 'diet', name: 'What’s in it', pick: 'any', options: [['vegetarian', 'Vegetarian', has('vegetarian')], ['plant', 'Plant-based', has('plant-based')], ['fish', 'Fish and seafood', has('fish', 'seafood')], ['chicken', 'Chicken', has('chicken')], ['beef', 'Beef', has('beef')], ['lamb', 'Lamb', has('lamb')], ['pork', 'Pork', has('pork')], ['duck', 'Duck and game', has('duck', 'game')]] },
+  { key: 'macros', name: 'Per serving', pick: 'all', options: [['p30', '30g+ protein', (r) => r.protein >= 30], ['p40', '40g+ protein', (r) => r.protein >= 40], ['c60', '60g+ carbs', (r) => r.carbs >= 60], ['f10', '10g+ fibre', (r) => r.fibre >= 10], ['k500', 'Under 500 kcal', (r) => r.kcal < 500]] },
+  { key: 'needs', name: 'Can be made', pick: 'all', note: 'Includes recipes that need a swap. The recipe tells you what to change.', options: [['gluten', 'Gluten free', (r) => r.swaps[0]], ['onion', 'Without onion', (r) => r.swaps[1]], ['peanut', 'Peanut free', (r) => r.swaps[2]]] },
+  { key: 'skill', name: 'Effort', pick: 'any', options: SKILL.map((s, i) => [String(i), s, (r) => r.skill === i]) },
+  { key: 'cuisine', name: 'From', pick: 'any', options: [] },
+];
+export function setCuisines() {
+  const n = new Map();
+  for (const r of RECIPES) n.set(r.cuisine, (n.get(r.cuisine) ?? 0) + 1);
+  FILTERS.find((f) => f.key === 'cuisine').options = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c]) => [c, c, (r) => r.cuisine === c]);
+}
+export const SORTS = { best: ['Our order', null], quick: ['Quickest', (a, b) => a.time - b.time], protein: ['Most protein', (a, b) => b.protein - a.protein], carbs: ['Most carbs', (a, b) => b.carbs - a.carbs], fibre: ['Most fibre', (a, b) => b.fibre - a.fibre], light: ['Fewest calories', (a, b) => a.kcal - b.kcal], az: ['A to Z', (a, b) => a.title.localeCompare(b.title)] };
+
+/** picks: { time: ['30'], diet: ['fish', 'chicken'] … } */
+export function find({ q = '', picks = {}, sort = 'best', only } = {}) {
+  let list = only ? RECIPES.filter(only) : RECIPES;
+  for (const g of FILTERS) {
+    const tests = g.options.filter(([k]) => picks[g.key]?.includes(k)).map(([, , t]) => t);
+    if (tests.length) list = list.filter((r) => (g.pick === 'any' ? tests.some((t) => t(r)) : tests.every((t) => t(r))));
+  }
+  if (q.trim()) {
+    const s = new Map(list.map((r) => [r, score(r, q)]));
+    list = list.filter((r) => s.get(r)).sort((a, b) => s.get(b) - s.get(a));
+  }
+  return SORTS[sort]?.[1] ? [...list].sort(SORTS[sort][1]) : list;
+}
+
+// ------------------------------------------------------------------ the shopping list
+const AISLES = ['Fruit & veg', 'Meat & fish', 'Chilled', 'Dairy & eggs', 'Bakery & baking', 'Cupboard', 'World foods', 'Herbs & spices', 'Frozen'];
+export const LIKELY = 'You may have these already';
+const itemKey = (name) => {
+  let k = fold(name.replace(/\(.*?\)/g, ' ').split(',')[0]).replace(/\b(fresh|large|medium|small|ripe|very|good|cold|ripe)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  k = k.split(' ').map((w) => ONE.get(w) ?? w).join(' ');
+  return k;
+};
+const EGG = /^(?:whole )?(?:egg )?(egg|yolk|white)$/;
+const kind = (unit) => (unit === 'g' || unit === 'kg' ? 'g' : unit === 'ml' || unit === 'l' ? 'ml' : unit === 'tsp' || unit === 'tbsp' ? 'tsp' : unit);
+const inBase = (n, unit) => (unit === 'kg' || unit === 'l' ? n * 1000 : unit === 'tbsp' ? n * 3 : n);
+/** Everything to buy for the recipes on the list, added together and grouped by aisle. */
+export function shopping(shop = state.shop) {
+  const items = new Map();
+  for (const { id, serves } of shop.recipes) {
+    const r = recipe(id);
+    if (!r) continue;
+    const eggs = { egg: 0, yolk: 0, white: 0 }; // a recipe using yolks and whites needs the same eggs for both
+    for (const [n, unit, name, aisle] of r.ingredients) {
+      const key = itemKey(name);
+      const egg = EGG.exec(key);
+      if (egg && !unit) { eggs[egg[1]] += n; continue; }
+      if (/(^| )water$/.test(key)) continue;
+      const it = items.get(key) ?? items.set(key, { key, name: name.replace(/\s*\(.*?\)/g, '').split(',')[0].replace(/ or a vegetarian hard cheese/, ''), aisle, total: {}, from: new Set(), spoon: true }).get(key);
+      it.total[kind(unit)] = (it.total[kind(unit)] ?? 0) + inBase(n, unit) * (serves / r.serves);
+      it.from.add(r.title);
+      if (!/^(tsp|tbsp|pinch|large pinch)$/.test(unit) || !['Cupboard', 'Herbs & spices', 'World foods'].includes(aisle)) it.spoon = false;
+    }
+    const n = (eggs.egg + Math.max(eggs.yolk, eggs.white)) * (serves / r.serves);
+    if (n) {
+      const it = items.get('egg') ?? items.set('egg', { key: 'egg', name: 'eggs', aisle: 'Dairy & eggs', total: { '': 0 }, from: new Set(), spoon: false }).get('egg');
+      it.total[''] += n;
+      it.from.add(r.title);
+    }
+  }
+  const groups = new Map([...AISLES, LIKELY].map((a) => [a, []]));
+  for (const it of items.values()) {
+    it.amount = Object.entries(it.total).map(([k, n]) => (k === 'tsp' ? amount(n >= 3 ? n / 3 : n, n >= 3 ? 'tbsp' : 'tsp', 1.0001) : k === '' ? (n ? String(Math.ceil(n - 0.01)) : '') : amount(n, k, 1.0001))).filter(Boolean).join(' + ');
+    const count = it.total[''] && Object.keys(it.total).length === 1 ? Math.ceil(it.total[''] - 0.01) : 0;
+    if (count) it.name = agree(it.name, count);
+    groups.get(it.spoon ? LIKELY : it.aisle).push(it);
+  }
+  for (const [a, list] of groups) list.length ? list.sort((x, y) => x.name.localeCompare(y.name)) : groups.delete(a);
+  return groups;
+}
+/** Put a recipe on the list. Anything it needs that was already ticked off goes back to being needed. */
+export function addToShop(id, serves) {
+  const { recipes, done } = state.shop;
+  const old = recipes.find((x) => x.id === id);
+  if (old) old.serves += serves;
+  else recipes.push({ id, serves });
+  for (const [, , name] of recipe(id).ingredients) { const k = itemKey(name); delete done[EGG.test(k) ? 'egg' : k]; }
+}
+/** How many things are still to buy. */
+export const toBuy = () => [...shopping().values()].flat().filter((i) => !state.shop.done[i.key]).length + state.shop.extra.filter((x) => !x.done).length;
+export const shopText = () => {
+  const lines = [];
+  for (const [aisle, items] of shopping()) {
+    const left = items.filter((i) => !state.shop.done[i.key]);
+    if (left.length) lines.push(aisle.toUpperCase(), ...left.map((i) => `- ${i.name}${i.amount ? `, ${i.amount}` : ''}`), '');
+  }
+  const extra = state.shop.extra.filter((x) => !x.done);
+  if (extra.length) lines.push('ALSO', ...extra.map((x) => `- ${x.name}`), '');
+  return lines.join('\n').trim();
+};

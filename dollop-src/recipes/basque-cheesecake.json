@@ -1,0 +1,39 @@
+{
+  "title": "Basque Burnt Cheesecake",
+  "blurb": "Baked hot and fast until the top is genuinely black in places and the middle is still liquid. Almost no flour.",
+  "cuisine": "Spanish",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 10,
+  "prep": 15,
+  "cook": 50,
+  "ahead": "4 hrs cooling",
+  "nutrition": { "kcal": 382, "protein": 9, "carbs": 26, "fat": 26, "fibre": 1 },
+  "ingredients": [
+    ["900 g", "full-fat cream cheese, room temperature", "Dairy & eggs"],
+    ["250 g", "caster sugar", "Cupboard"],
+    ["5", "eggs", "Dairy & eggs"],
+    ["350 ml", "double cream", "Dairy & eggs"],
+    ["30 g", "plain flour", "Cupboard"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["200 g", "cherries or raspberries, to serve", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 210°C fan with a shelf in the middle. This is far hotter than a normal cheesecake and it is deliberate.",
+    "Line a 23cm springform tin with two overlapping sheets of baking paper, pressing them into the base and letting them stand 5cm proud of the rim. The creases are part of the look.",
+    "Beat the {900 g} cream cheese with the {250 g} sugar and {0.5 tsp} salt for 2 minutes until completely smooth. It must be at room temperature or you will never get the lumps out.",
+    "Add the {5} eggs one at a time, beating just until each disappears. Do not whip air in; bubbles cause cracks and a domed top.",
+    "Mix in the {350 ml} double cream and {1 tsp} vanilla, then sift the {30 g} flour over and fold it through.",
+    "Pass the batter through a sieve into the tin to catch any lumps.",
+    "Bake for 45 to 50 minutes until the top is deeply browned, almost burnt, and the centre still wobbles like a set custard when you nudge the tin.",
+    "Cool completely in the tin for at least 4 hours. It sinks and sets as it cools. Serve at room temperature with the {200 g} cherries."
+  ],
+  "tip": "Trust the wobble. A Basque cheesecake baked until firm is just a cheesecake, and the whole point is the molten centre.",
+  "swaps": {
+    "gluten": "Use cornflour in place of the 30g of plain flour.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

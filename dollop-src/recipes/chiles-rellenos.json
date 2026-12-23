@@ -1,0 +1,45 @@
+{
+  "title": "Roasted Peppers Stuffed with Black Bean and Cheese",
+  "blurb": "Poblano-style stuffed peppers baked rather than battered and fried, over a charred tomato salsa.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 45,
+  "nutrition": { "kcal": 452, "protein": 24, "carbs": 42, "fat": 20, "fibre": 14 },
+  "ingredients": [
+    ["8", "romano or bell peppers", "Fruit & veg"],
+    ["400 g", "black beans, drained", "Cupboard"],
+    ["200 g", "sweetcorn", "Cupboard"],
+    ["1", "onion, diced", "Fruit & veg"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["150 g", "mature Cheddar or Monterey Jack, grated", "Dairy & eggs"],
+    ["100 g", "feta, crumbled", "Dairy & eggs"],
+    ["6", "tomatoes", "Fruit & veg"],
+    ["2", "chipotles in adobo", "World foods"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["1", "lime", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["150 g", "soured cream or Greek yoghurt", "Dairy & eggs"],
+    ["200 g", "brown rice", "Cupboard"]
+  ],
+  "method": [
+    "Blister the {8} peppers under a hot grill or over a flame for 10 minutes, turning, until blackened in patches but still holding their shape. Cover for 10 minutes, then peel away the loose skin and cut a slit down one side, keeping the stem on.",
+    "Scoop out the seeds through the slit without tearing the pepper.",
+    "Char the {6} tomatoes in a dry pan for 8 minutes, then blend with the {2} chipotles and a pinch of salt to a loose salsa.",
+    "Fry the {1} onion in the {2 tbsp} oil for 8 minutes, add the {4} garlic, {2 tsp} cumin and {1 tsp} oregano for 2 minutes, then the {400 g} black beans and {200 g} sweetcorn. Crush a third of the beans and cook 5 minutes. Season hard.",
+    "Off the heat, fold in the {150 g} Cheddar and {100 g} feta with the {30 g} coriander and juice of the {1} lime.",
+    "Fill the peppers generously and close them over. Sit them slit-side up in a dish over the salsa.",
+    "Bake at 190°C fan for 25 minutes until bubbling. Serve with the {200 g} brown rice and the {150 g} soured cream."
+  ],
+  "tip": "Peel the peppers but keep them whole. Work gently after blistering, when the flesh is soft and tears easily.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out of the filling; add another 100g of sweetcorn.",
+    "peanut": "free"
+  }
+}

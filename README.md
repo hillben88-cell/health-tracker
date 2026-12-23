@@ -13,6 +13,12 @@ that in Safari and use *Share → Add to Home Screen*. See
 [`elevenses-src/README.md`](elevenses-src/README.md) for how the puzzles are generated and
 for the anonymous usage counts (`public/api/`, stats page at `/stats/`).
 
+## Dollop (recipes)
+
+And **Dollop**, a cooking app for the Home Screen: 269 recipes, search and filters, a weekly plan, a
+shopping list and a step-by-step cook mode with timers. It's static files in `public/dollop/`, served at
+`/dollop/`, and it works offline. See [`dollop-src/README.md`](dollop-src/README.md) for how to add a recipe.
+
 ## Running locally
 
 ```bash

@@ -1,0 +1,46 @@
+{
+  "title": "Saag Paneer",
+  "blurb": "Spinach blanched and refreshed so it stays green, chopped rather than puréed, with the paneer seared first.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 30,
+  "nutrition": { "kcal": 482, "protein": 28, "carbs": 22, "fat": 32, "fibre": 7 },
+  "ingredients": [
+    ["450 g", "paneer, in 2cm cubes", "Dairy & eggs"],
+    ["800 g", "spinach", "Fruit & veg"],
+    ["200 g", "mustard greens or kale (optional)", "Fruit & veg"],
+    ["3 tbsp", "ghee", "Dairy & eggs"],
+    ["1 tsp", "cumin seeds", "Herbs & spices"],
+    ["1", "onion, finely chopped", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "green chillies, chopped", "Fruit & veg"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["0.5 tsp", "ground turmeric", "Herbs & spices"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["100 ml", "double cream or yoghurt", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["4", "wholemeal chapatis", "Bakery & baking"],
+    ["1 tsp", "dried fenugreek leaves", "World foods"]
+  ],
+  "method": [
+    "Blanch the {800 g} spinach and {200 g} mustard greens in boiling water for 60 seconds, then plunge straight into iced water. This locks the colour; spinach stewed from raw turns khaki.",
+    "Squeeze it out hard and chop it roughly on a board. Do not blend it – saag should have texture.",
+    "Sear the {450 g} paneer in a dry hot pan for 4 minutes until blistered in patches, then drop it into a bowl of warm salted water to keep it soft.",
+    "Heat the {3 tbsp} ghee, add the {1 tsp} cumin seeds and, when they sizzle, the {1} onion. Cook 12 minutes until golden.",
+    "Add the {30 g} ginger, {5} garlic and {2} green chillies for 2 minutes, then the {1 tsp} ground coriander and {0.5 tsp} turmeric.",
+    "Add the chopped greens and cook for 8 minutes, stirring, until any water has driven off and the mixture is thick.",
+    "Stir in the {100 ml} cream, the {1 tsp} garam masala and the {1 tsp} fenugreek crushed between your palms.",
+    "Drain the paneer and fold it through. Finish with the juice of the {1} lemon and serve with the {4} chapatis."
+  ],
+  "tip": "Blanch and refresh, then chop by hand. Those two steps are the entire difference between bright saag and grey sludge.",
+  "swaps": {
+    "gluten": "Serve with rice or gluten-free flatbreads instead of chapatis.",
+    "onion": "Leave the onion out and add another green chilli and more ginger.",
+    "peanut": "free"
+  }
+}

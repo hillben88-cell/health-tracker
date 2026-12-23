@@ -1,0 +1,43 @@
+{
+  "title": "Nasu Dengaku with Sesame Greens",
+  "blurb": "Aubergine scored, roasted until custardy, then glazed with miso and grilled until it blisters.",
+  "cuisine": "Japanese",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 30,
+  "nutrition": { "kcal": 382, "protein": 16, "carbs": 38, "fat": 18, "fibre": 11 },
+  "ingredients": [
+    ["4", "aubergines, halved lengthways", "Fruit & veg"],
+    ["4 tbsp", "white or red miso paste", "World foods"],
+    ["3 tbsp", "mirin", "World foods"],
+    ["2 tbsp", "sake or dry sherry", "Cupboard"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["300 g", "tenderstem broccoli", "Fruit & veg"],
+    ["2 tbsp", "tahini or Japanese sesame paste", "World foods"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["1 tbsp", "rice vinegar", "World foods"],
+    ["3 tbsp", "sesame seeds", "Cupboard"],
+    ["400 g", "edamame beans", "Frozen"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["4", "spring onions", "Fruit & veg"]
+  ],
+  "method": [
+    "Score the cut faces of the {4} aubergine halves in a deep diamond pattern, cutting almost to the skin but not through it. The scoring lets the glaze get inside.",
+    "Brush generously with the {3 tbsp} oil, season, and roast cut-side down at 220°C fan for 20 minutes until the flesh has collapsed and gone completely soft.",
+    "Meanwhile simmer the {4 tbsp} miso, {3 tbsp} mirin, {2 tbsp} sake and {2 tbsp} sugar in a small pan for 3 minutes, whisking, until it is a thick, spreadable glaze.",
+    "Turn the aubergines cut-side up and spread the glaze thickly over the scored faces.",
+    "Grill on high for 4 to 6 minutes until the glaze bubbles and blackens in spots. Watch it constantly: miso and sugar go from caramelised to burnt in under a minute.",
+    "Toast the {3 tbsp} sesame seeds, then grind two thirds of them and whisk with the {2 tbsp} tahini, {2 tbsp} soy and {1 tbsp} rice vinegar to a dressing.",
+    "Blanch the {300 g} tenderstem and {400 g} edamame, toss in the sesame dressing, and serve with the aubergines, the {300 g} rice, the rest of the sesame seeds and the {4} spring onions."
+  ],
+  "tip": "Roast until the aubergine is genuinely collapsing before the glaze goes on. Firm aubergine under a sweet miso crust is the usual mistake.",
+  "swaps": {
+    "gluten": "Use tamari and a rice-based (shiro) miso.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

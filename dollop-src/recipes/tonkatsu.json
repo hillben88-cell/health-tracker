@@ -1,0 +1,44 @@
+{
+  "title": "Tonkatsu with Shredded Cabbage",
+  "blurb": "Panko pressed on loosely so it stands up, fried at 170°C, and rested on a rack so the base stays crisp.",
+  "cuisine": "Japanese",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 15,
+  "nutrition": { "kcal": 642, "protein": 44, "carbs": 52, "fat": 28, "fibre": 6 },
+  "ingredients": [
+    ["4", "pork loin steaks, 2cm thick", "Meat & fish"],
+    ["80 g", "plain flour", "Cupboard"],
+    ["2", "eggs, beaten", "Dairy & eggs"],
+    ["150 g", "panko breadcrumbs", "Bakery & baking"],
+    ["1 l", "groundnut oil, for frying", "Cupboard"],
+    ["400 g", "white cabbage, very finely shredded", "Fruit & veg"],
+    ["4 tbsp", "tonkatsu or brown sauce", "Cupboard"],
+    ["1 tbsp", "ketchup", "Cupboard"],
+    ["1 tsp", "Worcestershire sauce", "Cupboard"],
+    ["1 tsp", "English mustard", "Cupboard"],
+    ["300 g", "short-grain rice", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["2 tbsp", "sesame seeds, toasted and crushed", "Cupboard"],
+    ["1 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Snip through the fat and sinew around the edge of each {4} pork steak in three or four places, or they curl into a bowl in the pan.",
+    "Bash them lightly between sheets of paper to an even 1.5cm and season with salt and the {1 tsp} black pepper.",
+    "Shred the {400 g} cabbage as finely as you can and drop it into iced water for 15 minutes, then spin dry. This is what makes it crisp rather than limp.",
+    "Set up the {80 g} flour, {2} beaten eggs and {150 g} panko. Coat each steak, pressing the panko on gently rather than firmly – packed down, it goes dense instead of shaggy.",
+    "Heat the {1 l} oil to 170°C. Fry two at a time for 3 minutes a side until deep golden.",
+    "Rest on a wire rack, never on paper on a plate, so steam escapes from underneath.",
+    "Mix the {4 tbsp} tonkatsu sauce, {1 tbsp} ketchup, {1 tsp} Worcestershire sauce and {1 tsp} mustard.",
+    "Slice the pork into thick fingers, and serve with the cabbage, {300 g} rice, the sauce, the {1} lemon and the {2 tbsp} crushed sesame seeds."
+  ],
+  "tip": "A rack, not kitchen paper. Anything fried and laid flat steams its own bottom crust soft within two minutes.",
+  "swaps": {
+    "gluten": "Use gluten-free flour, gluten-free panko and a gluten-free tonkatsu sauce.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

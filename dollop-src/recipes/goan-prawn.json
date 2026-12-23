@@ -1,0 +1,44 @@
+{
+  "title": "Goan Prawn Curry",
+  "blurb": "Coconut, tamarind and Kashmiri chilli ground to a wet masala. Bright, sour and quick once the paste is made.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 25,
+  "nutrition": { "kcal": 438, "protein": 36, "carbs": 24, "fat": 22, "fibre": 7 },
+  "ingredients": [
+    ["500 g", "raw king prawns, shelled and deveined", "Meat & fish"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["100 g", "creamed coconut or 200g fresh grated coconut", "World foods"],
+    ["6", "dried Kashmiri chillies, soaked", "Herbs & spices"],
+    ["2 tsp", "coriander seeds", "Herbs & spices"],
+    ["1 tsp", "cumin seeds", "Herbs & spices"],
+    ["8", "garlic cloves", "Fruit & veg"],
+    ["20 g", "fresh ginger", "Fruit & veg"],
+    ["2 tbsp", "tamarind paste", "World foods"],
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["1", "onion, finely chopped", "Fruit & veg"],
+    ["2", "green chillies, slit", "Fruit & veg"],
+    ["300 ml", "coconut milk", "World foods"],
+    ["10", "curry leaves", "Fruit & veg"],
+    ["250 g", "brown basmati rice", "Cupboard"]
+  ],
+  "method": [
+    "Toss the {500 g} prawns with {0.5 tsp} of the turmeric and a good pinch of salt. Chill while you work.",
+    "Drain the {6} soaked chillies and blend with the {100 g} creamed coconut, {2 tsp} coriander seeds, {1 tsp} cumin seeds, {8} garlic cloves, {20 g} ginger, remaining {0.5 tsp} turmeric, the {2 tbsp} tamarind paste and {150 ml} water to a completely smooth, loose paste. Blend for longer than feels necessary, at least 3 minutes.",
+    "Start the {250 g} brown basmati now: it needs 25 minutes.",
+    "Heat the {2 tbsp} coconut oil in a wide pan, add the {10} curry leaves and, when they crackle, the {1} chopped onion. Fry for 8 minutes until soft and pale gold.",
+    "Add the masala paste and fry for 6 minutes, stirring, until it darkens by a shade and the oil rises. This cooks the raw garlic out.",
+    "Pour in the {300 ml} coconut milk and {100 ml} water, add the {2} slit green chillies and simmer, uncovered, for 8 minutes. Season with salt now, before the prawns go in.",
+    "Slide in the prawns and cook for 3 to 4 minutes only, until just opaque through. Take the pan off the heat, taste for salt and sourness, and serve over the rice."
+  ],
+  "tip": "Prawns go from perfect to rubber in about 60 seconds. Get the sauce fully seasoned and simmered first, then treat the prawns as the last 3 minutes.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out and start the masala straight in the oil – the coconut paste carries it.",
+    "peanut": "free"
+  }
+}

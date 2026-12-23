@@ -1,0 +1,45 @@
+{
+  "title": "Baked Macaroni Cheese",
+  "blurb": "Three cheeses, a mustard-heavy béchamel and a breadcrumb top. Evaporated milk keeps the sauce from splitting.",
+  "cuisine": "American",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 20,
+  "cook": 35,
+  "nutrition": { "kcal": 712, "protein": 32, "carbs": 62, "fat": 38, "fibre": 4 },
+  "ingredients": [
+    ["400 g", "macaroni", "Cupboard"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["60 g", "plain flour", "Cupboard"],
+    ["600 ml", "whole milk", "Dairy & eggs"],
+    ["200 ml", "evaporated milk", "Cupboard"],
+    ["250 g", "mature Cheddar, grated", "Dairy & eggs"],
+    ["150 g", "Gruyère, grated", "Dairy & eggs"],
+    ["60 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["2 tbsp", "English mustard", "Cupboard"],
+    ["1 tsp", "smoked paprika", "Herbs & spices"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["1 tsp", "cayenne", "Herbs & spices"],
+    ["80 g", "panko breadcrumbs", "Bakery & baking"],
+    ["30 g", "butter, melted, for the top", "Dairy & eggs"],
+    ["400 g", "green salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Cook the {400 g} macaroni 3 minutes short of the packet time – it carries on cooking in the oven. Drain and rinse briefly.",
+    "Melt the {60 g} butter, whisk in the {60 g} flour and cook 2 minutes without colouring.",
+    "Add the {600 ml} milk a ladle at a time, whisking each smooth before the next, then the {200 ml} evaporated milk. Simmer 8 minutes. The evaporated milk is the insurance policy: its stabilised proteins stop the sauce splitting in the oven.",
+    "Take the pan off the heat before adding the {250 g} Cheddar and {150 g} Gruyère, a handful at a time. Above about 60°C cheese sheds its fat and goes stringy.",
+    "Stir in the {2 tbsp} mustard, {0.5 tsp} nutmeg and {1 tsp} cayenne and season hard. It should taste slightly too strong; the pasta mutes it.",
+    "Fold the macaroni through and tip into a baking dish.",
+    "Mix the {80 g} panko with the {30 g} melted butter, {60 g} Parmesan and {1 tsp} smoked paprika and scatter over.",
+    "Bake at 190°C fan for 25 minutes until bubbling at the edges and deep golden. Rest 10 minutes and serve with the {400 g} salad."
+  ],
+  "tip": "Cheese off the heat, always. A split mac and cheese has grainy sauce and a slick of orange oil, and there is no way back.",
+  "swaps": {
+    "gluten": "Use gluten-free macaroni, a gluten-free flour blend and gluten-free panko.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

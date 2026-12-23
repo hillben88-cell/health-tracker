@@ -1,0 +1,44 @@
+{
+  "title": "Lomo Saltado",
+  "blurb": "A Peruvian-Chinese stir-fry of beef, onion and tomato finished with soy and vinegar, served over chips.",
+  "cuisine": "Peruvian",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 15,
+  "nutrition": { "kcal": 678, "protein": 44, "carbs": 58, "fat": 32, "fibre": 7 },
+  "ingredients": [
+    ["600 g", "sirloin or rump steak, in thick strips", "Meat & fish"],
+    ["600 g", "Maris Piper potatoes, in chips", "Fruit & veg"],
+    ["800 ml", "groundnut oil, for frying", "Cupboard"],
+    ["2", "red onions, in thick wedges", "Fruit & veg"],
+    ["3", "tomatoes, in wedges", "Fruit & veg"],
+    ["2", "aji amarillo or yellow chillies, sliced", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["3 tbsp", "red wine vinegar", "Cupboard"],
+    ["2 tbsp", "groundnut oil, for the wok", "Cupboard"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["300 g", "white rice", "Cupboard"],
+    ["1 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Cut the {600 g} potatoes into thick chips, rinse and dry them completely.",
+    "Fry them in the {800 ml} oil at 140°C for 6 minutes until soft but pale, then rest. Raise the oil to 190°C and fry again for 4 minutes until golden. Drain and salt.",
+    "Season the {600 g} steak strips with salt and the {1 tsp} black pepper and pat them dry.",
+    "Get a wok or heavy pan as hot as it will possibly go with {1 tbsp} of the wok oil. Sear the beef in two batches for 90 seconds each, so it browns rather than steams. Lift out while still rare in the middle.",
+    "Add the last {1 tbsp} oil, then the {2} red onion wedges and cook 2 minutes – they should soften at the edges but keep their shape and bite.",
+    "Add the {4} garlic, {2} chillies and {1 tsp} cumin for 30 seconds, then the {3} tomato wedges for 1 minute.",
+    "Return the beef, pour in the {3 tbsp} soy and {3 tbsp} red wine vinegar and toss hard for 45 seconds so it steams up and glazes everything.",
+    "Fold the chips through at the very last second, scatter the {25 g} coriander and serve with the rice."
+  ],
+  "tip": "The chips go in as you take the pan off the heat. Any earlier and they soften into the sauce.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Leave the red onion out and add another tomato.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

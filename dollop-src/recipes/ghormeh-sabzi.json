@@ -1,0 +1,44 @@
+{
+  "title": "Ghormeh Sabzi",
+  "blurb": "Herbs fried until they turn near-black, dried limes pierced and left in, and three hours at a whisper.",
+  "cuisine": "Persian",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 30,
+  "cook": 180,
+  "nutrition": { "kcal": 562, "protein": 44, "carbs": 32, "fat": 30, "fibre": 10 },
+  "ingredients": [
+    ["900 g", "lamb shoulder, in 4cm cubes", "Meat & fish"],
+    ["300 g", "flat-leaf parsley", "Fruit & veg"],
+    ["150 g", "coriander", "Fruit & veg"],
+    ["100 g", "chives or spring onion tops", "Fruit & veg"],
+    ["100 g", "fenugreek leaves, or 2 tbsp dried", "Fruit & veg"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["5 tbsp", "rapeseed oil", "Cupboard"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["400 g", "red kidney beans, drained", "Cupboard"],
+    ["4", "dried limes (limoo omani), pierced", "World foods"],
+    ["1 l", "lamb or beef stock", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["300 g", "basmati rice", "Cupboard"],
+    ["1 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Chop the {300 g} parsley, {150 g} coriander, {100 g} chives and {100 g} fenugreek very finely – this takes a while and a food processor turns them to sludge, so use a knife.",
+    "Fry the herbs in {3 tbsp} of the oil over medium heat for 20 to 25 minutes, stirring constantly. They will go from bright green to dark, almost black, and smell deeply savoury rather than fresh. That transformation is the dish.",
+    "In a separate casserole, cook the {2} onions in the remaining {2 tbsp} oil for 12 minutes, then add the {1 tsp} turmeric and {1 tsp} black pepper.",
+    "Add the {900 g} lamb and brown it for 8 minutes.",
+    "Add the fried herbs, the {1 l} stock and the {4} pierced dried limes. Pierce each lime two or three times so the flavour gets out; left whole they do almost nothing.",
+    "Simmer very gently, part-covered, for 2 hours 30 minutes.",
+    "Add the {400 g} kidney beans and cook uncovered for 30 minutes more, until the stew is dark and thick and the oil has risen.",
+    "Taste and sharpen with the juice of the {1} lemon if the dried limes have not brought enough sourness. Serve with the {300 g} rice."
+  ],
+  "tip": "Frying the herbs down for twenty-five minutes is what people skip, and it is the entire difference between this and a green lamb stew.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out and use only parsley, coriander and fenugreek, not the chives.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Chicken Momos",
+  "blurb": "A juicy filling from grated onion and stock, steamed in a lined basket, with a roasted tomato achar.",
+  "cuisine": "Nepalese",
+  "course": "snack",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 45,
+  "cook": 20,
+  "nutrition": { "kcal": 318, "protein": 22, "carbs": 34, "fat": 10, "fibre": 3 },
+  "ingredients": [
+    ["300 g", "plain flour", "Cupboard"],
+    ["170 ml", "warm water", "Cupboard"],
+    ["500 g", "chicken thigh mince", "Meat & fish"],
+    ["2", "onions, very finely chopped", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["25 g", "coriander, chopped", "Fruit & veg"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["2 tbsp", "rapeseed oil", "Cupboard"],
+    ["80 ml", "chicken stock, cold", "Cupboard"],
+    ["4", "tomatoes, for the achar", "Fruit & veg"],
+    ["3", "dried red chillies", "Herbs & spices"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["1", "lime", "Fruit & veg"],
+    ["3", "garlic cloves, for the achar", "Fruit & veg"]
+  ],
+  "method": [
+    "Mix the {300 g} flour with {1 tsp} salt and the {170 ml} warm water, knead 8 minutes to a smooth firm dough, and rest covered for 30 minutes.",
+    "Mix the {500 g} chicken mince with the {2} onions, {30 g} ginger, {5} garlic, {25 g} coriander, {1 tsp} cumin, {1 tsp} ground coriander, {1 tsp} garam masala, {2 tbsp} oil and {1.5 tsp} salt.",
+    "Beat in the {80 ml} cold stock a splash at a time until absorbed. This is what makes momos release a mouthful of broth when you bite them.",
+    "For the achar, char the {4} tomatoes, {3} garlic cloves and {3} dried chillies in a dry pan for 8 minutes until blackened in patches, then blend with the toasted {2 tbsp} sesame seeds, the juice of the {1} lime and salt.",
+    "Roll the dough into two ropes, cut into 30 pieces and roll each into a 8cm circle, keeping the edges thinner than the middle.",
+    "Put a heaped teaspoon of filling in each and pleat the edge all the way round, gathering it into a purse and pinching the top closed.",
+    "Line a steamer with baking paper punched with holes, or oiled cabbage leaves, and sit the momos in it without touching.",
+    "Steam over rapidly boiling water for 12 to 14 minutes until the wrappers look translucent and firm. Serve immediately with the achar."
+  ],
+  "tip": "Space them in the steamer. Momos that touch weld together and tear apart when you lift them out.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Leave the onion out and add 100g finely chopped cabbage, squeezed dry.",
+    "peanut": "free"
+  }
+}

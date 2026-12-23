@@ -1,0 +1,40 @@
+{
+  "title": "Roasted Rhubarb and Ginger Fool",
+  "blurb": "Rhubarb roasted rather than stewed so it holds its shape and colour, folded through yoghurt and cream.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 25,
+  "ahead": "30 min chilling",
+  "nutrition": { "kcal": 268, "protein": 6, "carbs": 26, "fat": 16, "fibre": 3 },
+  "ingredients": [
+    ["600 g", "rhubarb, in 4cm lengths", "Fruit & veg"],
+    ["100 g", "caster sugar", "Cupboard"],
+    ["1", "orange, zest and juice", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["2", "stem ginger balls, chopped, plus 2 tbsp syrup", "Cupboard"],
+    ["300 ml", "double cream", "Dairy & eggs"],
+    ["250 g", "Greek yoghurt", "Dairy & eggs"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["60 g", "amaretti biscuits, crushed", "Cupboard"],
+    ["30 g", "pistachios, chopped", "Cupboard"]
+  ],
+  "method": [
+    "Toss the {600 g} rhubarb with the {100 g} sugar, the zest and juice of the {1} orange and the {25 g} grated ginger. Leave for 15 minutes to draw out juice.",
+    "Spread it in a single layer in a roasting dish, cover with foil and roast at 190°C fan for 15 minutes.",
+    "Uncover and roast for 5 to 10 minutes more, until tender but still in recognisable pieces. Roasting keeps the shape and the pink; stewing turns it to khaki mush.",
+    "Drain the juices into a pan and reduce them to about {4 tbsp} of syrup. Cool everything completely.",
+    "Whip the {300 ml} cream to soft peaks only, then fold in the {250 g} yoghurt, {1 tsp} vanilla and {2 tbsp} stem ginger syrup.",
+    "Fold two thirds of the rhubarb and most of the reduced syrup through in three or four strokes, so it stays streaked rather than uniformly pink.",
+    "Layer into glasses with the {60 g} crushed amaretti, the remaining rhubarb, the {2} chopped stem ginger balls and the {30 g} pistachios. Chill 30 minutes."
+  ],
+  "tip": "Fold, do not stir. A fool should look marbled, with pockets of pure cream and pure fruit.",
+  "swaps": {
+    "gluten": "Use gluten-free amaretti, or toasted flaked almonds instead.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

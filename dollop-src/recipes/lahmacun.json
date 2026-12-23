@@ -1,0 +1,47 @@
+{
+  "title": "Lamb Flatbreads with Sumac Salad",
+  "blurb": "Rolled thin, topped with a raw spiced lamb paste and blasted hot so the base crisps before the meat dries.",
+  "cuisine": "Turkish",
+  "course": "snack",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 15,
+  "ahead": "1 hr proving",
+  "nutrition": { "kcal": 342, "protein": 20, "carbs": 34, "fat": 14, "fibre": 4 },
+  "ingredients": [
+    ["300 g", "strong white bread flour", "Bakery & baking"],
+    ["5 g", "fast-action yeast", "Bakery & baking"],
+    ["180 ml", "warm water", "Cupboard"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["300 g", "lamb mince", "Meat & fish"],
+    ["1", "onion, quartered", "Fruit & veg"],
+    ["1", "red pepper, chopped", "Fruit & veg"],
+    ["3", "garlic cloves", "Fruit & veg"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["2 tsp", "Aleppo pepper", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["1", "red onion, finely sliced", "Fruit & veg"],
+    ["2 tsp", "sumac", "Herbs & spices"],
+    ["100 g", "rocket", "Fruit & veg"]
+  ],
+  "method": [
+    "Mix the {300 g} flour, {5 g} yeast and {1 tsp} salt with the {180 ml} warm water and {1 tbsp} of the oil, knead 8 minutes, and prove for 1 hour until doubled.",
+    "Blitz the {1} onion, {1} red pepper and {3} garlic cloves in a processor, then squeeze the mixture hard in a cloth to remove the liquid. Wet topping steams the base and it never crisps.",
+    "Mix that with the {300 g} lamb mince, {2 tbsp} tomato purée, {2 tsp} Aleppo pepper, {1 tsp} cumin, half the {30 g} parsley and {1.5 tsp} salt into a spreadable paste.",
+    "Put a baking sheet or pizza stone in the oven and heat to its maximum, at least 240°C fan.",
+    "Divide the dough into six and roll each piece as thin as you can, to about 20cm across.",
+    "Spread a thin, even layer of the lamb right to the edges. Thicker than 3mm and the meat will still be raw when the base burns.",
+    "Bake two at a time for 6 to 8 minutes until the edges are blistered and the lamb is cooked through.",
+    "Toss the {1} red onion, remaining parsley and {100 g} rocket with the {2 tsp} sumac and the juice of {1} lemon. Pile onto each flatbread, squeeze the second lemon over and roll up to eat."
+  ],
+  "tip": "Squeeze the vegetable paste dry in a tea towel. It is the one step that decides whether these crisp or steam.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Leave the onion out of the topping paste and use an extra red pepper.",
+    "peanut": "free"
+  }
+}

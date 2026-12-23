@@ -1,0 +1,40 @@
+{
+  "title": "Risotto alla Milanese",
+  "blurb": "Saffron, bone marrow richness replaced with a proper mantecatura. Wave-like at the plate, never stiff.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 10,
+  "cook": 35,
+  "nutrition": { "kcal": 512, "protein": 18, "carbs": 68, "fat": 17, "fibre": 4 },
+  "ingredients": [
+    ["320 g", "carnaroli rice", "Cupboard"],
+    ["1", "onion, very finely diced", "Fruit & veg"],
+    ["60 g", "unsalted butter, cold, cubed", "Dairy & eggs"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["1.2 l", "vegetable stock, hot", "Cupboard"],
+    ["1 large pinch", "saffron threads", "Herbs & spices"],
+    ["80 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["200 g", "asparagus or fine green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "Steep the {1 large pinch} saffron in a small ladle of the hot {1.2 l} stock. Keep the rest of the stock at a bare simmer alongside your risotto pan.",
+    "Sweat the {1} onion in the {2 tbsp} olive oil and {20 g} of the butter over low heat for 10 minutes until translucent with no colour at all.",
+    "Add the {320 g} carnaroli and toast it, stirring, for 3 minutes until the grains are hot to the touch and the edges have gone translucent while the centres stay chalky white.",
+    "Pour in the {150 ml} wine and stir until it has completely evaporated.",
+    "Add hot stock a ladle at a time, stirring steadily and only adding more when the previous ladle has been absorbed. Keep it at a lively simmer, not a boil. After 12 minutes stir in the saffron stock.",
+    "At around 16 to 18 minutes taste a grain: it should be tender with the faintest resistance at the core. Pull it off the heat one ladle of stock before you think it is ready.",
+    "Beat in the remaining {40 g} cold butter and the {80 g} Parmesan vigorously for a full minute. This is the mantecatura and it must be violent. Loosen with stock until the risotto spreads slowly when the plate is tapped.",
+    "Blanch the {200 g} asparagus for 3 minutes and lay it over. Finish with lemon zest."
+  ],
+  "tip": "All’onda means like a wave. If it holds a peak on the plate it is too thick, and another ladle of stock beaten in will fix it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Swap the onion for one finely diced fennel bulb, sweated the same way.",
+    "peanut": "free"
+  }
+}

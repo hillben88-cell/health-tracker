@@ -1,0 +1,42 @@
+{
+  "title": "Passionfruit Pavlova",
+  "blurb": "Sugar added slowly, vinegar and cornflour for the marshmallow middle, and cooled in the switched-off oven.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 8,
+  "prep": 25,
+  "cook": 90,
+  "nutrition": { "kcal": 312, "protein": 5, "carbs": 44, "fat": 14, "fibre": 2 },
+  "ingredients": [
+    ["6", "egg whites, at room temperature", "Dairy & eggs"],
+    ["350 g", "caster sugar", "Cupboard"],
+    ["2 tsp", "cornflour", "Cupboard"],
+    ["1 tsp", "white wine vinegar", "Cupboard"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["1 pinch", "salt", "Cupboard"],
+    ["400 ml", "double cream", "Dairy & eggs"],
+    ["200 g", "Greek yoghurt", "Dairy & eggs"],
+    ["6", "passionfruit", "Fruit & veg"],
+    ["250 g", "raspberries", "Fruit & veg"],
+    ["2 tbsp", "icing sugar", "Cupboard"],
+    ["1", "lime", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 130°C fan. Draw a 22cm circle on baking paper and turn it pencil-side down on a tray.",
+    "Whisk the {6} egg whites with the {1 pinch} salt to soft peaks in a scrupulously clean bowl. Any trace of grease or yolk and they will not whip.",
+    "Add the {350 g} caster sugar a tablespoon at a time, whisking for 20 seconds between each. This takes about 8 minutes and is the whole recipe: rush it and the meringue weeps syrup in the oven.",
+    "Whisk until the meringue is stiff, glossy and completely smooth when you rub a little between your fingers.",
+    "Fold in the {2 tsp} cornflour, {1 tsp} vinegar and {1 tsp} vanilla with a metal spoon.",
+    "Pile onto the circle, spread to the edges and hollow the middle slightly with the back of a spoon. Bake for 1 hour 30 minutes, then turn the oven off and leave it inside, door shut, until completely cold. Cooling slowly is what stops it cracking.",
+    "Whip the {400 ml} cream to soft peaks and fold in the {200 g} yoghurt and {2 tbsp} icing sugar.",
+    "Pile onto the meringue no more than an hour before serving, then spoon the {6} passionfruit over, add the {250 g} raspberries and finish with the zest of the {1} lime."
+  ],
+  "tip": "Rub a little meringue between finger and thumb. If you can feel any grit, the sugar has not dissolved and it will leak in the oven.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

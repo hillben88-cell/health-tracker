@@ -1,0 +1,42 @@
+{
+  "title": "Raita and Kachumber",
+  "blurb": "The two things that make a curry into a meal. Cucumber salted, cumin toasted whole and crushed.",
+  "cuisine": "Indian",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 5,
+  "nutrition": { "kcal": 112, "protein": 6, "carbs": 10, "fat": 5, "fibre": 2 },
+  "ingredients": [
+    ["400 g", "Greek yoghurt", "Dairy & eggs"],
+    ["1", "cucumber, coarsely grated", "Fruit & veg"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["2 tsp", "cumin seeds", "Herbs & spices"],
+    ["25 g", "mint, chopped", "Fruit & veg"],
+    ["25 g", "coriander, chopped", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["300 g", "tomatoes, finely diced", "Fruit & veg"],
+    ["1", "red onion, finely diced", "Fruit & veg"],
+    ["1", "green chilli, finely chopped", "Fruit & veg"],
+    ["1 tsp", "chaat masala", "World foods"],
+    ["1 tbsp", "rapeseed oil", "Cupboard"],
+    ["0.5 tsp", "Kashmiri chilli powder", "Herbs & spices"]
+  ],
+  "method": [
+    "Grate the {1} cucumber coarsely, toss with the {1 tsp} fine salt and leave in a sieve for 20 minutes, then squeeze it out hard. Unsqueezed cucumber turns raita to water within the hour.",
+    "Toast the {2 tsp} cumin seeds in a dry pan for 90 seconds until they darken a shade and smell nutty, then crush them coarsely in a mortar.",
+    "Whisk the {400 g} yoghurt smooth with a splash of water, then fold in the squeezed cucumber, half the crushed cumin, the {25 g} mint and a squeeze of the {1} lemon. Season and chill.",
+    "For the kachumber, mix the {300 g} diced tomatoes, {1} red onion and {1} green chilli.",
+    "Dress it only in the last 10 minutes before serving with the rest of the lemon juice, the {1 tbsp} oil, the {1 tsp} chaat masala and salt. Dressed early it goes watery and limp.",
+    "Fold the {25 g} coriander through the kachumber.",
+    "Finish the raita with the rest of the cumin and the {0.5 tsp} Kashmiri chilli."
+  ],
+  "tip": "Toast and crush the cumin yourself. Ground cumin from a jar tastes flat and slightly dusty by comparison.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the red onion out of the kachumber and add extra cucumber.",
+    "peanut": "free"
+  }
+}

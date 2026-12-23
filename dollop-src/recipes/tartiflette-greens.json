@@ -1,0 +1,41 @@
+{
+  "title": "Reblochon and Leek Tartiflette with Greens",
+  "blurb": "The alpine classic rebalanced: half the potato swapped for leek and cabbage, so it eats rich without being heavy.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 55,
+  "nutrition": { "kcal": 562, "protein": 26, "carbs": 44, "fat": 30, "fibre": 9 },
+  "ingredients": [
+    ["700 g", "waxy potatoes, sliced 5mm", "Fruit & veg"],
+    ["3", "leeks, sliced", "Fruit & veg"],
+    ["300 g", "savoy cabbage, shredded", "Fruit & veg"],
+    ["2", "onions, sliced", "Fruit & veg"],
+    ["30 g", "butter", "Dairy & eggs"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["150 ml", "crème fraîche", "Dairy & eggs"],
+    ["250 g", "Reblochon or Camembert", "Dairy & eggs"],
+    ["3", "garlic cloves", "Fruit & veg"],
+    ["2", "thyme sprigs", "Fruit & veg"],
+    ["0.25 tsp", "grated nutmeg", "Herbs & spices"],
+    ["300 g", "green salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Boil the {700 g} sliced potatoes in salted water for 8 minutes until just tender at the edge of a knife but not falling. Drain and steam-dry.",
+    "Melt the {30 g} butter and cook the {2} onions and {3} leeks over medium-low heat for 15 minutes until soft and sweet, with the {2} thyme sprigs.",
+    "Add the {300 g} cabbage and cook 5 minutes until wilted, then pour in the {150 ml} wine and reduce until almost dry.",
+    "Stir in the {150 ml} crème fraîche and {0.25 tsp} nutmeg, and season generously. It should taste slightly over-seasoned at this stage because the potatoes will absorb it.",
+    "Rub a gratin dish with a cut {1} garlic clove and layer the potatoes and the leek mixture, finishing with potatoes.",
+    "Cut the {250 g} Reblochon in half through its equator and lay it rind-side up over the top. The rind is what browns and blisters.",
+    "Bake at 190°C fan for 30 minutes until bubbling and browned. Rest 10 minutes and serve with a sharply dressed {300 g} salad."
+  ],
+  "tip": "Rind side up. Cheese laid cut-side up just melts away into the dish and you lose the blistered top.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  }
+}

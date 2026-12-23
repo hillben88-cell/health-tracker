@@ -1,0 +1,45 @@
+{
+  "title": "Tarka Dal with Burnt Butter Onions",
+  "blurb": "Chana and masoor cooked to collapse, finished with a two-stage tempering. Enormous fibre, genuinely satisfying protein.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 50,
+  "nutrition": { "kcal": 402, "protein": 20, "carbs": 52, "fat": 13, "fibre": 17 },
+  "ingredients": [
+    ["150 g", "chana dal", "World foods"],
+    ["100 g", "red lentils", "Cupboard"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["1.2 l", "water", "Cupboard"],
+    ["3 tbsp", "cold-pressed rapeseed oil", "Cupboard"],
+    ["1 tsp", "cumin seeds", "Herbs & spices"],
+    ["1 tsp", "black mustard seeds", "Herbs & spices"],
+    ["2", "dried red chillies", "Herbs & spices"],
+    ["15", "curry leaves", "Fruit & veg"],
+    ["2", "onions, finely sliced", "Fruit & veg"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["20 g", "fresh ginger, julienned", "Fruit & veg"],
+    ["2", "tomatoes, chopped", "Fruit & veg"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["20 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Rinse the {150 g} chana dal until the water runs clear and soak it in warm water for 30 minutes if you have time. Rinse the {100 g} red lentils separately.",
+    "Put the chana dal in a pan with the {1.2 l} water and {1 tsp} turmeric. Bring to the boil, skim the grey foam off thoroughly, then simmer for 25 minutes.",
+    "Add the red lentils and simmer for 20 minutes more, stirring now and then, until the chana is soft and the red lentils have collapsed into a loose porridge. Season with salt only now, at the end, or the pulses stay firm.",
+    "For the first tempering, heat {2 tbsp} of the oil in a frying pan. Add the {1 tsp} cumin seeds and {1 tsp} mustard seeds and wait for the mustard to pop, then add the {2} dried chillies and {15} curry leaves for 10 seconds. Pour half of this straight into the dal.",
+    "To the same pan add the last {1 tbsp} oil and the {2} sliced onions. Cook over medium heat for 15 minutes, past golden and into properly dark brown at the edges, then add the {6} sliced garlic and {20 g} ginger for 2 minutes.",
+    "Add the {2} chopped tomatoes and cook hard for 5 minutes until jammy, then stir in the {1 tsp} garam masala.",
+    "Fold two thirds of the onion mixture through the dal, loosen with hot water to a pourable consistency, and check the salt. Top with the rest, the juice of the {1} lemon and the {20 g} coriander."
+  ],
+  "tip": "Salt at the end. Added early it toughens the skins of the chana dal and you will simmer for an hour without getting there.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  }
+}

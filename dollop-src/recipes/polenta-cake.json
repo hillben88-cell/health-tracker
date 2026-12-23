@@ -1,0 +1,42 @@
+{
+  "title": "Lemon, Polenta and Olive Oil Cake",
+  "blurb": "Flourless, made with ground almonds and polenta, soaked in lemon syrup while still hot.",
+  "cuisine": "Italian",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 10,
+  "prep": 20,
+  "cook": 45,
+  "nutrition": { "kcal": 342, "protein": 7, "carbs": 32, "fat": 21, "fibre": 3 },
+  "ingredients": [
+    ["200 g", "ground almonds", "Cupboard"],
+    ["100 g", "fine polenta", "Cupboard"],
+    ["180 g", "caster sugar", "Cupboard"],
+    ["150 ml", "extra virgin olive oil", "Cupboard"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["3", "lemons", "Fruit & veg"],
+    ["1.5 tsp", "baking powder", "Bakery & baking"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["80 g", "caster sugar, for the syrup", "Cupboard"],
+    ["100 g", "crème fraîche, to serve", "Dairy & eggs"],
+    ["30 g", "pistachios", "Cupboard"]
+  ],
+  "method": [
+    "Line and grease a 22cm springform tin and heat the oven to 160°C fan.",
+    "Whisk the {3} eggs with the {180 g} sugar and the zest of {2} of the lemons for 4 minutes until pale and thick.",
+    "Pour in the {150 ml} olive oil in a slow stream, whisking constantly as though making mayonnaise, then whisk in the {150 g} yoghurt.",
+    "Fold in the {200 g} ground almonds, {100 g} polenta, {1.5 tsp} baking powder and {0.5 tsp} salt until just combined.",
+    "Bake for 40 to 45 minutes until golden and a skewer comes out with a few moist crumbs. It should not be completely dry.",
+    "While it bakes, heat the juice of all {3} lemons with the {80 g} syrup sugar until dissolved, then simmer for 3 minutes.",
+    "Prick the hot cake all over with a skewer and pour the hot syrup over it slowly. Hot cake and hot syrup is the combination that lets it soak in rather than sit on top.",
+    "Cool completely in the tin. Serve with the {100 g} crème fraîche and the {30 g} pistachios."
+  ],
+  "tip": "Polenta cakes go dry if you bake them to a clean skewer. A few moist crumbs is exactly right.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

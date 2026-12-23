@@ -1,0 +1,41 @@
+{
+  "title": "Panzanella",
+  "blurb": "Bread toasted in oil and dressed in tomato juice rather than water, so it softens without turning to paste.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 10,
+  "nutrition": { "kcal": 412, "protein": 10, "carbs": 44, "fat": 22, "fibre": 7 },
+  "ingredients": [
+    ["400 g", "stale sourdough, torn into chunks", "Bakery & baking"],
+    ["800 g", "ripe tomatoes, in rough chunks", "Fruit & veg"],
+    ["1", "cucumber, deseeded and chunked", "Fruit & veg"],
+    ["1", "red onion, very finely sliced", "Fruit & veg"],
+    ["6 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["3 tbsp", "red wine vinegar", "Cupboard"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["6", "anchovy fillets (optional)", "Cupboard"],
+    ["2 tbsp", "capers", "Cupboard"],
+    ["40 g", "basil", "Fruit & veg"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["1", "red pepper, thinly sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Put the {800 g} tomato chunks in a colander over a bowl, salt them with the {1 tsp} flaky salt and leave for 30 minutes. Keep every drop of the juice that runs out.",
+    "Soak the {1} sliced red onion in cold water for 15 minutes, then drain.",
+    "Toss the {400 g} torn bread with {2 tbsp} of the oil and toast at 190°C fan for 10 minutes until crisp at the edges but still chewy in the middle.",
+    "Whisk the collected tomato juice with the remaining {4 tbsp} oil, {3 tbsp} red wine vinegar, {2} crushed garlic and the mashed {6} anchovies.",
+    "Toss the warm bread in that dressing and leave it for 20 minutes to drink it up. Dressing warm bread in tomato juice is the entire technique.",
+    "Fold in the tomatoes, {1} cucumber, {1} red pepper, the drained onion and {2 tbsp} capers.",
+    "Leave another 20 minutes at room temperature, then tear the {40 g} basil through just before serving."
+  ],
+  "tip": "Never make this with cold tomatoes or fresh bread. Ripe, room-temperature tomatoes and day-old bread are the whole dish.",
+  "swaps": {
+    "gluten": "Use gluten-free bread, toasted harder than the recipe says so it holds up to the dressing.",
+    "onion": "Leave the red onion out – the capers and vinegar give you the sharpness.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Orecchiette with Sausage and Broccoli",
+  "blurb": "Broccoli cooked past the point of politeness so it collapses into a sauce around the pasta.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 25,
+  "nutrition": { "kcal": 642, "protein": 34, "carbs": 68, "fat": 26, "fibre": 9 },
+  "ingredients": [
+    ["400 g", "orecchiette", "Cupboard"],
+    ["500 g", "good pork sausages, skins removed", "Meat & fish"],
+    ["500 g", "broccoli or cime di rapa, in florets", "Fruit & veg"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["6", "anchovy fillets", "Cupboard"],
+    ["2 tsp", "fennel seeds, crushed", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["80 g", "Parmesan or Pecorino, grated", "Dairy & eggs"],
+    ["60 g", "coarse breadcrumbs", "Bakery & baking"]
+  ],
+  "method": [
+    "Toast the {60 g} breadcrumbs in {1 tbsp} of the oil with a pinch of salt until deep gold, then tip out.",
+    "Boil a large pan of salted water. Cook the {500 g} broccoli for 6 minutes until very soft, lift it out with a slotted spoon, then cook the {400 g} orecchiette in the same water.",
+    "Meanwhile fry the {500 g} sausagemeat in {2 tbsp} of the oil over high heat, pressing it flat and leaving it 4 minutes before breaking it into rough lumps. Cook 8 minutes total until browned and crisp at the edges.",
+    "Push it aside, add the last {2 tbsp} oil with the {6} sliced garlic, {6} anchovies, {2 tsp} fennel seeds and {1 tsp} chilli flakes, and cook 3 minutes until the anchovies dissolve.",
+    "Add the drained broccoli and crush it into the pan with a wooden spoon until it breaks down into a rough green sauce.",
+    "Add the drained pasta with a ladle of its water and toss hard for 2 minutes until everything comes together and clings.",
+    "Finish with the {80 g} Parmesan, the zest and juice of the {1} lemon, and the breadcrumbs at the table."
+  ],
+  "tip": "Cook the broccoli until it is falling apart, not until it is bright green. It is meant to be the sauce, not a vegetable on the side.",
+  "swaps": {
+    "gluten": "Use gluten-free pasta and gluten-free breadcrumbs.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

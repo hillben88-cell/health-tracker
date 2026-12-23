@@ -1,0 +1,47 @@
+{
+  "title": "Bibimbap",
+  "blurb": "Each vegetable seasoned separately, a crisp rice base and a gochujang sauce mixed in violently at the table.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 35,
+  "cook": 25,
+  "nutrition": { "kcal": 542, "protein": 24, "carbs": 68, "fat": 20, "fibre": 11 },
+  "ingredients": [
+    ["300 g", "short-grain brown rice", "Cupboard"],
+    ["200 g", "spinach", "Fruit & veg"],
+    ["2", "carrots, julienned", "Fruit & veg"],
+    ["200 g", "beansprouts", "Fruit & veg"],
+    ["250 g", "shiitake mushrooms, sliced", "Fruit & veg"],
+    ["1", "courgette, julienned", "Fruit & veg"],
+    ["450 g", "firm tofu, in slabs", "Chilled"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["3 tbsp", "toasted sesame oil", "World foods"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["3 tbsp", "gochujang", "World foods"],
+    ["1 tbsp", "rice vinegar", "World foods"],
+    ["1 tbsp", "light brown sugar", "Cupboard"],
+    ["3 tbsp", "sesame seeds", "Cupboard"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["150 g", "kimchi", "Chilled"]
+  ],
+  "method": [
+    "Boil the {300 g} brown rice in plenty of salted water for 25 minutes, until tender but not soft. Drain, put it back in the pan and keep it covered. Mix the sauce: {3 tbsp} gochujang, {1 tbsp} rice vinegar, {1 tbsp} brown sugar, {1 tbsp} of the sesame oil and {2 tbsp} water.",
+    "Blanch the {200 g} spinach for 40 seconds, squeeze it bone dry and dress with {1 tsp} sesame oil, {1 tsp} soy, a crushed garlic clove and sesame seeds.",
+    "Blanch the {200 g} beansprouts for 2 minutes and dress the same way. Seasoning each vegetable separately is the entire idea of bibimbap.",
+    "Stir-fry the {2} carrots for 2 minutes with salt; the {1} courgette for 2 minutes; the {250 g} shiitake for 5 minutes with {1 tbsp} soy. Keep each in its own pile.",
+    "Press and dry the {450 g} tofu, then fry in {1 tbsp} of the groundnut oil until golden on both sides, about 8 minutes, and season with soy.",
+    "Fry the {4} eggs in the remaining oil so the whites are crisp at the edges and the yolks runny.",
+    "For the crisp base, press the hot rice into an oiled heavy pan over medium heat and leave it for 4 minutes without touching it until a crust forms.",
+    "Divide the rice between bowls, arrange the vegetables and tofu in sections around the top, add the egg, {150 g} kimchi and a spoonful of sauce, and mix everything hard before eating."
+  ],
+  "tip": "Do not stir the rice while the crust forms. That layer of scorched rice is the best part of the bowl.",
+  "swaps": {
+    "gluten": "Use tamari and a gluten-free gochujang.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

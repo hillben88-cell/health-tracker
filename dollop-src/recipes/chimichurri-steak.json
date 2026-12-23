@@ -1,0 +1,43 @@
+{
+  "title": "Bavette with Chimichurri",
+  "blurb": "A raw herb sauce made an hour ahead, and a cut that must be cooked fast and sliced hard against the grain.",
+  "cuisine": "Argentinian",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 15,
+  "ahead": "1 hr salting",
+  "nutrition": { "kcal": 598, "protein": 48, "carbs": 12, "fat": 40, "fibre": 3 },
+  "ingredients": [
+    ["800 g", "bavette, onglet or flank steak", "Meat & fish"],
+    ["40 g", "flat-leaf parsley, finely chopped", "Fruit & veg"],
+    ["20 g", "oregano, finely chopped, or 2 tsp dried", "Fruit & veg"],
+    ["5", "garlic cloves, very finely chopped", "Fruit & veg"],
+    ["1", "red chilli, finely chopped", "Fruit & veg"],
+    ["150 ml", "extra virgin olive oil", "Cupboard"],
+    ["4 tbsp", "red wine vinegar", "Cupboard"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["1 tsp", "black pepper", "Herbs & spices"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["600 g", "new potatoes", "Fruit & veg"],
+    ["300 g", "green salad", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"]
+  ],
+  "method": [
+    "Make the chimichurri at least an hour ahead: mix the {40 g} parsley, {20 g} oregano, {5} garlic, {1} chilli, {1 tsp} flaky salt and {1 tsp} black pepper with the {4 tbsp} red wine vinegar and leave 10 minutes.",
+    "Stir in the {150 ml} olive oil. Do not blend it – chimichurri should be a loose chopped sauce, not a green purée.",
+    "Take the {800 g} steak out of the fridge an hour ahead and salt it heavily. Boil the {600 g} potatoes.",
+    "Pat the steak dry, rub with the {1 tbsp} groundnut oil, and cook in a smoking-hot pan or griddle for 3 to 4 minutes a side for medium-rare. Bavette and onglet are lean and coarse-grained: past medium-rare they turn tough.",
+    "Rest on a board for 10 minutes.",
+    "Look for the direction of the muscle fibres, which run very obviously in these cuts, and slice thinly straight across them at a slight angle. Slicing with the grain makes it chewy however well you cooked it.",
+    "Spoon the chimichurri over the sliced meat with the resting juices, and serve with the potatoes and {300 g} salad dressed with the {1} lemon."
+  ],
+  "tip": "Against the grain, thinly, at an angle. With these cuts the slicing matters as much as the cooking.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

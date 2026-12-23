@@ -1,0 +1,43 @@
+{
+  "title": "Smoked Mackerel Pâté with Pickled Cucumber",
+  "blurb": "Half the fish blended, half folded in whole, so it has texture. Fifteen minutes of work.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["fish"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 0,
+  "ahead": "30 min chilling",
+  "nutrition": { "kcal": 246, "protein": 16, "carbs": 6, "fat": 18, "fibre": 1 },
+  "ingredients": [
+    ["4", "smoked mackerel fillets, skin removed", "Meat & fish"],
+    ["150 g", "cream cheese", "Dairy & eggs"],
+    ["100 g", "crème fraîche", "Dairy & eggs"],
+    ["2 tbsp", "horseradish sauce", "Cupboard"],
+    ["2", "lemons", "Fruit & veg"],
+    ["2 tbsp", "capers", "Cupboard"],
+    ["30 g", "dill", "Fruit & veg"],
+    ["6", "spring onions, finely sliced", "Fruit & veg"],
+    ["1", "cucumber, thinly sliced", "Fruit & veg"],
+    ["3 tbsp", "cider vinegar", "Cupboard"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["8", "slices dark rye or sourdough", "Bakery & baking"],
+    ["0.5 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Toss the {1} sliced cucumber with the {3 tbsp} cider vinegar, {1 tsp} sugar and a good pinch of salt and leave for 20 minutes.",
+    "Check the {4} mackerel fillets for pin bones and pull out any you find.",
+    "Blend half the mackerel with the {150 g} cream cheese, {100 g} crème fraîche, {2 tbsp} horseradish and the zest and juice of {1} lemon until smooth.",
+    "Flake the remaining mackerel into large pieces and fold it in by hand along with the {2 tbsp} capers, most of the {30 g} dill and the {6} spring onions.",
+    "Season with the {0.5 tsp} black pepper and taste before adding any salt: smoked mackerel usually needs none.",
+    "Chill for 30 minutes to firm up. It thickens noticeably as it sits, so leave it looser than you want it.",
+    "Serve with the drained cucumber, the {8} slices of toasted rye, the rest of the dill and the second {1} lemon."
+  ],
+  "tip": "Blend half, fold in half. A completely smooth mackerel pâté tastes like a supermarket tub.",
+  "swaps": {
+    "gluten": "Serve on gluten-free bread or oatcakes.",
+    "onion": "Leave the spring onions out; add more dill and capers.",
+    "peanut": "free"
+  }
+}

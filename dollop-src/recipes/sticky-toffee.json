@@ -1,0 +1,44 @@
+{
+  "title": "Sticky Toffee Pudding",
+  "blurb": "Dates dissolved with bicarbonate of soda so the sponge is almost black, and half the sauce poured on while it is hot.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 8,
+  "prep": 20,
+  "cook": 40,
+  "nutrition": { "kcal": 542, "protein": 6, "carbs": 72, "fat": 26, "fibre": 3 },
+  "ingredients": [
+    ["250 g", "Medjool dates, pitted and chopped", "Fruit & veg"],
+    ["1 tsp", "bicarbonate of soda", "Bakery & baking"],
+    ["300 ml", "boiling water", "Cupboard"],
+    ["80 g", "unsalted butter, softened", "Dairy & eggs"],
+    ["150 g", "dark muscovado sugar", "Cupboard"],
+    ["2", "eggs", "Dairy & eggs"],
+    ["200 g", "self-raising flour", "Cupboard"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["200 g", "light brown sugar, for the sauce", "Cupboard"],
+    ["150 g", "unsalted butter, for the sauce", "Dairy & eggs"],
+    ["250 ml", "double cream", "Dairy & eggs"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["200 g", "crème fraîche, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Put the {250 g} dates in a bowl with the {1 tsp} bicarbonate of soda and pour the {300 ml} boiling water over. Leave for 20 minutes; the bicarb breaks the dates down to a dark, almost liquid pulp.",
+    "Heat the oven to 160°C fan and line a 20 by 25cm tin.",
+    "Beat the {80 g} butter with the {150 g} muscovado for 3 minutes until light, then add the {2} eggs one at a time.",
+    "Fold in the {200 g} self-raising flour and {0.5 tsp} salt, then the date mixture and {1 tsp} vanilla. The batter will look alarmingly wet. It is meant to.",
+    "Bake for 35 to 40 minutes until risen and just firm at the centre.",
+    "For the sauce, melt the {150 g} butter with the {200 g} light brown sugar and cook for 3 minutes until it stops being grainy, then add the {250 ml} cream and simmer 4 minutes to a pourable toffee. Add the {1 tsp} flaky salt.",
+    "Prick the hot sponge all over with a skewer and pour a third of the sauce over it. Leave 15 minutes to soak in.",
+    "Serve warm with the rest of the sauce and the {200 g} crème fraîche."
+  ],
+  "tip": "Do not skip the bicarbonate of soda. It is what turns the dates to pulp and gives the pudding its colour and its texture.",
+  "swaps": {
+    "gluten": "Use a gluten-free self-raising flour blend.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

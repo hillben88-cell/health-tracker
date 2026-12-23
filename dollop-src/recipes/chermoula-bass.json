@@ -1,0 +1,45 @@
+{
+  "title": "Sea Bass with Chermoula and Freekeh",
+  "blurb": "A herb-heavy chermoula used twice, as a marinade and raw as a sauce, over nutty freekeh.",
+  "cuisine": "North African",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 30,
+  "nutrition": { "kcal": 518, "protein": 44, "carbs": 42, "fat": 20, "fibre": 11 },
+  "ingredients": [
+    ["4", "sea bass fillets, skin on", "Meat & fish"],
+    ["50 g", "coriander", "Fruit & veg"],
+    ["50 g", "flat-leaf parsley", "Fruit & veg"],
+    ["5", "garlic cloves", "Fruit & veg"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "sweet paprika", "Herbs & spices"],
+    ["0.5 tsp", "cayenne", "Herbs & spices"],
+    ["2", "lemons", "Fruit & veg"],
+    ["100 ml", "extra virgin olive oil", "Cupboard"],
+    ["250 g", "freekeh", "World foods"],
+    ["700 ml", "vegetable stock", "Cupboard"],
+    ["1", "red onion, diced", "Fruit & veg"],
+    ["200 g", "cherry tomatoes, halved", "Fruit & veg"],
+    ["80 g", "green olives", "Cupboard"],
+    ["1 tbsp", "olive oil, for frying", "Cupboard"],
+    ["200 g", "tenderstem broccoli", "Fruit & veg"]
+  ],
+  "method": [
+    "Blitz the {50 g} coriander, {50 g} parsley, {5} garlic cloves, {2 tsp} cumin, {1 tsp} paprika, {0.5 tsp} cayenne, the zest and juice of {1} lemon and the {100 ml} olive oil to a loose green sauce. Season it well.",
+    "Rub a third of the chermoula over the flesh side of the {4} sea bass fillets and leave for 20 minutes. Keep the rest raw for serving; cooked chermoula loses its point.",
+    "Rinse the {250 g} freekeh and simmer in the {700 ml} stock for 20 to 25 minutes until tender with a chew. Drain any excess.",
+    "Fold the {1} red onion, {200 g} cherry tomatoes and {80 g} olives through the warm freekeh with a spoonful of the chermoula and the juice of the second lemon.",
+    "Pat the skin of the fish completely dry and season it. Heat the {1 tbsp} oil in a non-stick pan until hot.",
+    "Lay the fillets in skin-side down and press each one flat with a fish slice for 20 seconds. Cook for 4 minutes without moving them, until the skin releases on its own and is crisp.",
+    "Turn for 45 seconds only, then serve on the freekeh with the raw chermoula spooned over and the {200 g} tenderstem alongside."
+  ],
+  "tip": "If the skin sticks when you try to lift it, it is not ready. It releases itself the moment it is properly crisp.",
+  "swaps": {
+    "gluten": "Swap the freekeh for quinoa.",
+    "onion": "Leave the red onion out of the freekeh.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Scones with Clotted Cream",
+  "blurb": "Cold butter, a barely mixed dough, and a cutter pushed straight down so they rise even.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 10,
+  "prep": 20,
+  "cook": 15,
+  "nutrition": { "kcal": 342, "protein": 7, "carbs": 48, "fat": 14, "fibre": 2 },
+  "ingredients": [
+    ["450 g", "self-raising flour", "Cupboard"],
+    ["100 g", "cold butter, cubed", "Dairy & eggs"],
+    ["60 g", "caster sugar", "Cupboard"],
+    ["2 tsp", "baking powder", "Bakery & baking"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["250 ml", "whole milk", "Dairy & eggs"],
+    ["1 tsp", "lemon juice", "Fruit & veg"],
+    ["1", "egg, beaten", "Dairy & eggs"],
+    ["80 g", "sultanas (optional)", "Cupboard"],
+    ["200 g", "clotted cream", "Dairy & eggs"],
+    ["200 g", "strawberry jam", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan and line a tray. Stir the {1 tsp} lemon juice into the {250 ml} milk and leave 5 minutes to sour and thicken slightly.",
+    "Rub the {100 g} cold butter into the {450 g} flour, {2 tsp} baking powder and {0.5 tsp} salt until it looks like fine crumbs, working quickly so the butter stays cold.",
+    "Stir in the {60 g} sugar and the {80 g} sultanas.",
+    "Add the soured milk all at once and bring it together with a knife, then your hands, for no more than 20 seconds. It should look rough and slightly wet. Kneading develops gluten and gives you a bread roll.",
+    "Pat it out on a floured surface to a slab 3.5cm thick. Thinner than that and they will not rise properly.",
+    "Cut with a floured 6cm cutter, pushing straight down without twisting – twisting seals the edge and makes them rise lopsided. Press the offcuts together gently and cut again.",
+    "Brush the tops only with the {1} beaten egg, keeping it off the sides, and bake for 12 to 15 minutes until risen and golden.",
+    "Cool 10 minutes and serve warm with the {200 g} clotted cream and {200 g} jam."
+  ],
+  "tip": "Push the cutter straight down and lift it straight up. That single habit is the difference between tall scones and leaning ones.",
+  "swaps": {
+    "gluten": "Use a gluten-free self-raising blend; expect a slightly shorter, more crumbly scone.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

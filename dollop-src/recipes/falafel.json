@@ -1,0 +1,46 @@
+{
+  "title": "Falafel from Soaked Chickpeas",
+  "blurb": "Dried chickpeas soaked, never cooked, then blitzed with herbs. Tinned chickpeas make a mush that falls apart in the oil.",
+  "cuisine": "Middle Eastern",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 30,
+  "cook": 20,
+  "ahead": "18 hrs soaking",
+  "nutrition": { "kcal": 512, "protein": 22, "carbs": 52, "fat": 24, "fibre": 16 },
+  "ingredients": [
+    ["250 g", "dried chickpeas", "Cupboard"],
+    ["1", "onion, quartered", "Fruit & veg"],
+    ["6", "garlic cloves", "Fruit & veg"],
+    ["50 g", "flat-leaf parsley", "Fruit & veg"],
+    ["50 g", "coriander", "Fruit & veg"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["0.5 tsp", "bicarbonate of soda", "Bakery & baking"],
+    ["1 tsp", "baking powder", "Bakery & baking"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["800 ml", "groundnut oil, for frying", "Cupboard"],
+    ["100 g", "tahini", "World foods"],
+    ["2", "lemons", "Fruit & veg"],
+    ["4", "wholemeal pittas", "Bakery & baking"],
+    ["200 g", "tomatoes and cucumber, chopped", "Fruit & veg"],
+    ["100 g", "pickled chillies or gherkins", "Cupboard"]
+  ],
+  "method": [
+    "Soak the {250 g} dried chickpeas in plenty of cold water with the {0.5 tsp} bicarbonate of soda for 18 to 24 hours. Do not cook them at any point.",
+    "Drain and dry them thoroughly, then blitz in a food processor with the {1} onion, {6} garlic, {50 g} parsley, {50 g} coriander, {2 tsp} cumin, {1 tsp} ground coriander and {2 tsp} salt until it looks like coarse, damp couscous. Stop before it becomes a paste.",
+    "Chill the mixture for at least an hour, uncovered. This dries the surface and helps it hold.",
+    "Just before frying, mix in the {1 tsp} baking powder and the {2 tbsp} sesame seeds. Added early, the raising agent is spent before it reaches the oil.",
+    "Shape into 20 walnut-sized balls, squeezing firmly. If one crumbles, pulse the mix a few more times.",
+    "Heat the {800 ml} oil to 175°C and fry in batches of five for 3 to 4 minutes until deep brown and crisp. Below 170°C they drink oil; above 185°C they burn before the middle cooks.",
+    "Whisk the {100 g} tahini with the juice of {1} lemon, a crushed garlic clove and cold water added slowly to a pourable sauce. Serve the falafel in warm {4} pittas with the sauce, {200 g} salad and {100 g} pickles."
+  ],
+  "tip": "Dried and soaked only. Every failed falafel recipe on the internet starts with a tin of chickpeas.",
+  "swaps": {
+    "gluten": "Serve in gluten-free wraps, or over salad.",
+    "onion": "Leave the onion out; add two more garlic cloves and another 20g of herbs.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

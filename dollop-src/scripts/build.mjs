@@ -1,0 +1,122 @@
+// Build Dollop's data: checks every recipe in dollop-src/recipes, then writes public/dollop/data/recipes.json.
+//   node dollop-src/scripts/build.mjs          (check, write, then stamp the service worker)
+//   node dollop-src/scripts/build.mjs --check  (check only)
+// A mistake that would show in the app stops the build. Things worth a second look are printed as notes.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { stamp } from './stamp-sw.mjs';
+
+const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const APP = path.resolve(SRC, '..', 'public', 'dollop');
+const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+
+const AISLES = ['Fruit & veg', 'Meat & fish', 'Chilled', 'Dairy & eggs', 'Bakery & baking', 'Cupboard', 'World foods', 'Herbs & spices', 'Frozen'];
+const UNITS = ['', 'g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'pinch', 'large pinch', 'sheet'];
+const COURSES = ['main', 'snack', 'sweet'];
+const SKILLS = ['Practised', 'Advanced', 'Expert'];
+const DIETS = ['chicken', 'beef', 'lamb', 'pork', 'duck', 'game', 'fish', 'seafood', 'vegetarian', 'plant-based'];
+
+const errors = [];
+const notes = [];
+const files = fs.readdirSync(path.join(SRC, 'recipes')).filter((f) => f.endsWith('.json')).sort();
+const images = fs.existsSync(path.join(SRC, 'images.json')) ? read(path.join(SRC, 'images.json')) : {};
+
+const parseAmount = (s) => {
+  const m = /^(\d*\.?\d+)\s*(.*)$/.exec(s.trim());
+  return m ? [Number(m[1]), m[2]] : s.trim() ? null : [0, ''];
+};
+const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').toLowerCase();
+const stem = (w) => w.replace(/(ies)$/, 'y').replace(/(oes)$/, 'o').replace(/(ves)$/, 'f').replace(/([^s])s$/, '$1');
+const words = (s) => fold(s).split(/[^a-z]+/).filter((w) => w.length > 2).map(stem);
+
+const recipes = files.map((file) => {
+  const id = file.slice(0, -5);
+  const bad = (m) => errors.push(`${id}: ${m}`);
+  let r;
+  try {
+    r = read(path.join(SRC, 'recipes', file));
+  } catch (e) {
+    bad(`not valid JSON (${e.message})`);
+    return null;
+  }
+  for (const k of ['title', 'blurb', 'cuisine', 'course', 'skill', 'serves', 'prep', 'cook', 'nutrition', 'ingredients', 'method']) if (r[k] == null || r[k] === '') bad(`"${k}" is missing`);
+  if (errors.some((e) => e.startsWith(id + ':'))) return null;
+  if (!COURSES.includes(r.course)) bad(`course "${r.course}" should be one of ${COURSES.join(', ')}`);
+  if (!SKILLS.includes(r.skill)) bad(`skill "${r.skill}" should be one of ${SKILLS.join(', ')}`);
+  for (const d of r.diet) if (!DIETS.includes(d)) bad(`diet "${d}" should be one of ${DIETS.join(', ')}`);
+
+  const text = r.method.join(' ');
+  const textWords = new Set(words(text));
+  const ingredients = r.ingredients.map(([amt, name, aisle]) => {
+    const a = parseAmount(amt);
+    if (!a) bad(`can't read the amount "${amt}" for ${name}`);
+    else if (!UNITS.includes(a[1])) bad(`unit "${a[1]}" for ${name} should be one of ${UNITS.join(', ')}`);
+    if (!AISLES.includes(aisle)) bad(`aisle "${aisle}" for ${name} should be one of ${AISLES.join(', ')}`);
+    if (!words(name.split(',')[0]).some((w) => textWords.has(w))) notes.push(`${id}: "${name}" isn't mentioned in the method`);
+    return [...(a ?? [0, '']), name, aisle];
+  });
+  for (const [, token] of text.matchAll(/\{([^}]*)\}/g)) {
+    const a = parseAmount(token);
+    if (!a || !UNITS.includes(a[1])) bad(`can't read the amount {${token}} in the method`);
+  }
+  if (/[{}]/.test(text.replace(/\{[^{}]*\}/g, ''))) bad('a { or } in the method has no partner');
+
+  const n = r.nutrition;
+  const worked = n.protein * 4 + n.carbs * 4 + n.fat * 9;
+  if (Math.abs(worked - n.kcal) / n.kcal > 0.12) notes.push(`${id}: ${n.kcal} kcal, but the macros add up to ${worked}`);
+  if (!images[id]) notes.push(`${id}: no picture yet`);
+  if (r.diet.includes('plant-based') && !r.diet.includes('vegetarian')) r.diet.unshift('vegetarian');
+
+  return {
+    id,
+    title: r.title,
+    blurb: r.blurb,
+    cuisine: r.cuisine,
+    course: r.course,
+    diet: r.diet,
+    skill: SKILLS.indexOf(r.skill),
+    serves: r.serves,
+    prep: r.prep,
+    cook: r.cook,
+    ahead: r.ahead ?? '',
+    n: [n.kcal, n.protein, n.carbs, n.fat, n.fibre],
+    ingredients,
+    method: r.method,
+    tip: r.tip ?? '',
+    swaps: [r.swaps?.gluten ?? '', r.swaps?.onion ?? '', r.swaps?.peanut ?? ''],
+    added: r.added ?? '',
+    colour: images[id] ?? ['#f4f4f5', '#f4f4f5'],
+  };
+}).filter(Boolean);
+
+if (errors.length) {
+  console.error(`${errors.length} problem${errors.length > 1 ? 's' : ''} to fix:\n  ${errors.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`${recipes.length} recipes checked`);
+for (const k of ["isn't mentioned", 'macros add up', 'no picture']) {
+  const m = notes.filter((x) => x.includes(k));
+  if (m.length) console.log(`  note: ${m.length} × ${k}\n    ${m.slice(0, 8).join('\n    ')}${m.length > 8 ? '\n    …' : ''}`);
+}
+if (process.argv.includes('--check')) process.exit(0);
+
+// The order recipes appear in when nothing is searched: mostly dinners, never two of the same colour or cuisine
+// side by side. It only depends on the recipes, so it stays put between builds.
+const seed = (s) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const pool = [...recipes].sort((a, b) => seed(a.id) - seed(b.id));
+const hue = (r) => r.colour[1].slice(1).match(/../g).map((x) => parseInt(x, 16));
+const apart = (a, b) => hue(a).reduce((s, v, i) => s + Math.abs(v - hue(b)[i]), 0);
+const order = [];
+while (pool.length) {
+  const last = order.slice(-3);
+  const cost = (r, i) =>
+    i * 0.02 + (last.some((l) => l.cuisine === r.cuisine) ? 2 : 0) + last.filter((l) => apart(l, r) < 110).length * 3 + (r.course !== 'main' && last.some((l) => l.course !== 'main') ? 4 : 0) + (r.course === 'main' ? 0 : 0.4);
+  let best = 0;
+  pool.forEach((r, i) => { if (cost(r, i) < cost(pool[best], best)) best = i; });
+  order.push(pool.splice(best, 1)[0]);
+}
+fs.mkdirSync(path.join(APP, 'data'), { recursive: true });
+fs.writeFileSync(path.join(APP, 'data', 'recipes.json'), '{"recipes":[\n' + order.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
+console.log(`  wrote data/recipes.json (${Math.round(fs.statSync(path.join(APP, 'data', 'recipes.json')).size / 1024)} KB)`);
+if (fs.existsSync(path.join(APP, 'sw.js'))) stamp();

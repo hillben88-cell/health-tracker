@@ -1,0 +1,46 @@
+{
+  "title": "Beef Rendang",
+  "blurb": "Cooked long past the point where the sauce disappears, until the beef fries in the coconut oil it has released.",
+  "cuisine": "Indonesian",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 30,
+  "cook": 210,
+  "nutrition": { "kcal": 642, "protein": 52, "carbs": 26, "fat": 38, "fibre": 7 },
+  "ingredients": [
+    ["1.3 kg", "beef shin or brisket, in 4cm cubes", "Meat & fish"],
+    ["6", "dried red chillies, soaked", "Herbs & spices"],
+    ["6", "banana shallots", "Fruit & veg"],
+    ["8", "garlic cloves", "Fruit & veg"],
+    ["40 g", "galangal or ginger", "Fruit & veg"],
+    ["3", "lemongrass stalks, tender core only", "Fruit & veg"],
+    ["25 g", "fresh turmeric or 2 tsp ground", "Herbs & spices"],
+    ["800 ml", "coconut milk", "World foods"],
+    ["6", "makrut lime leaves", "Frozen"],
+    ["2", "cinnamon sticks", "Herbs & spices"],
+    ["4", "star anise", "Herbs & spices"],
+    ["80 g", "desiccated coconut", "Cupboard"],
+    ["2 tbsp", "tamarind paste", "World foods"],
+    ["2 tbsp", "palm or light brown sugar", "Cupboard"],
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["400 g", "green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "Toast the {80 g} desiccated coconut in a dry pan for 5 minutes until deep golden, then grind it to a coarse, oily paste in a spice mill. This kerisik is what thickens the finished rendang.",
+    "Blend the drained {6} chillies, {6} shallots, {8} garlic, {40 g} galangal, {3} lemongrass and {25 g} turmeric with a splash of water to a smooth paste.",
+    "Fry the paste in the {2 tbsp} coconut oil in a wide heavy pan for 8 to 10 minutes, until it darkens and the oil separates out at the edges.",
+    "Add the {1.3 kg} beef and turn it in the paste for 5 minutes, then the {800 ml} coconut milk, {6} lime leaves, {2} cinnamon sticks and {4} star anise.",
+    "Simmer uncovered, stirring every 15 minutes, for 2 hours. The liquid will reduce by more than half.",
+    "Add the kerisik, {2 tbsp} tamarind and {2 tbsp} palm sugar and continue for another hour, stirring more often as it thickens.",
+    "It is ready when the sauce has gone from soup to a dark paste clinging to the meat, and the beef is frying in the released oil rather than simmering. Serve with the {300 g} rice and blanched {400 g} green beans."
+  ],
+  "tip": "The last forty minutes need near-constant attention. That is when it goes from curry to rendang, and also when it catches and burns.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallots out of the paste and add three more garlic cloves.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Baingan Bharta",
+  "blurb": "Aubergines burnt whole over a flame until they collapse, then folded into a sharp tomato masala. Smoke is the flavour.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 45,
+  "nutrition": { "kcal": 312, "protein": 11, "carbs": 34, "fat": 15, "fibre": 14 },
+  "ingredients": [
+    ["3", "large aubergines", "Fruit & veg"],
+    ["3 tbsp", "cold-pressed rapeseed oil", "Cupboard"],
+    ["1 tsp", "cumin seeds", "Herbs & spices"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["3", "green chillies, chopped", "Fruit & veg"],
+    ["4", "tomatoes, chopped", "Fruit & veg"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["0.5 tsp", "ground turmeric", "Herbs & spices"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["400 g", "cooked green lentils", "Cupboard"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["150 g", "natural yoghurt", "Dairy & eggs"],
+    ["4", "wholemeal chapatis, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Char the {3} aubergines directly over a gas flame, turning with tongs, for 12 to 15 minutes until the skin is black all over and the flesh has fully collapsed. On an electric hob, do it under a grill on maximum, as close to the element as it will go.",
+    "Put them in a bowl covered with a plate for 10 minutes, then peel off the skin and chop the flesh roughly. Do not rinse it: you would wash the smoke away.",
+    "Heat the {3 tbsp} oil, add the {1 tsp} cumin seeds and, when they sizzle, the {2} chopped onions. Cook for 12 minutes to a deep gold.",
+    "Add the {25 g} ginger, {5} garlic and {3} green chillies for 2 minutes, then the {1 tsp} ground coriander and {0.5 tsp} turmeric.",
+    "Add the {4} chopped tomatoes and cook hard for 10 minutes until they break down completely and the oil separates at the edges.",
+    "Fold in the chopped aubergine and the {400 g} lentils, mashing about half of everything with the back of the spoon. Cook for 8 minutes so the smoke works through the masala.",
+    "Stir in the {1 tsp} garam masala and the {25 g} coriander, season hard with salt, and serve with the {150 g} yoghurt and the {4} chapatis."
+  ],
+  "tip": "If the aubergine flesh is at all firm when you peel it, it needed longer on the flame. It should be almost liquid.",
+  "swaps": {
+    "gluten": "Serve with rice or gluten-free flatbreads instead of chapatis.",
+    "onion": "Leave the onions out and add an extra tomato. The smoke does the work.",
+    "peanut": "free"
+  }
+}

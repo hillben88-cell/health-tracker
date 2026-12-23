@@ -1,0 +1,43 @@
+{
+  "title": "Laab Tofu with Toasted Rice",
+  "blurb": "Toasted rice powder gives the nutty crunch that carries this. Tofu crumbled and fried hard so it takes the dressing.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 15,
+  "nutrition": { "kcal": 398, "protein": 26, "carbs": 34, "fat": 18, "fibre": 9 },
+  "ingredients": [
+    ["450 g", "extra-firm tofu, pressed and crumbled", "Chilled"],
+    ["3 tbsp", "glutinous or jasmine rice", "Cupboard"],
+    ["2 tbsp", "groundnut oil", "Cupboard"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["2", "limes", "Fruit & veg"],
+    ["1 tbsp", "light brown sugar", "Cupboard"],
+    ["2 tsp", "chilli flakes, Thai style", "Herbs & spices"],
+    ["4", "banana shallots, finely sliced", "Fruit & veg"],
+    ["4", "spring onions, sliced", "Fruit & veg"],
+    ["30 g", "mint leaves", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["200 g", "green beans, blanched", "Fruit & veg"],
+    ["1", "baby gem lettuce", "Fruit & veg"],
+    ["200 g", "brown rice, to serve", "Cupboard"]
+  ],
+  "method": [
+    "Toast the {3 tbsp} raw rice in a dry pan over medium heat for 8 minutes, shaking often, until it is a deep golden brown and smells like popcorn. Grind to a coarse, sandy powder in a mortar or spice mill.",
+    "Press the {450 g} tofu between two boards under a weight for 15 minutes, then crumble it into rough, uneven pieces.",
+    "Heat the {2 tbsp} oil in a wide pan until very hot and fry the tofu, undisturbed for the first 3 minutes, then tossing occasionally, for 10 minutes total until browned and chewy at the edges.",
+    "Mix the {3 tbsp} soy sauce, juice of the {2} limes, {1 tbsp} brown sugar and {2 tsp} chilli flakes into a dressing.",
+    "Take the pan off the heat and pour the dressing over the hot tofu. It will hiss and reduce onto it in about 30 seconds.",
+    "Fold through the {4} shallots, {4} spring onions, {200 g} blanched green beans, {30 g} mint, {25 g} coriander and two thirds of the toasted rice powder.",
+    "Serve in {1} baby gem leaves with the rest of the rice powder over the top and the {200 g} brown rice alongside."
+  ],
+  "tip": "Add the toasted rice powder at the last moment. It softens within minutes of hitting the dressing and the crunch is the point.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Leave the shallots and spring onions out; add more mint and green beans.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

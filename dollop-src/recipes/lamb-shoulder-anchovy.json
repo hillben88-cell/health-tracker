@@ -1,0 +1,44 @@
+{
+  "title": "Slow-Roast Lamb Shoulder with Anchovy and Rosemary",
+  "blurb": "Anchovies pushed into the meat melt away entirely and leave savoury depth nobody can identify.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 20,
+  "cook": 270,
+  "nutrition": { "kcal": 598, "protein": 52, "carbs": 32, "fat": 30, "fibre": 8 },
+  "ingredients": [
+    ["2 kg", "lamb shoulder, bone in", "Meat & fish"],
+    ["10", "anchovy fillets", "Cupboard"],
+    ["6", "garlic cloves, slivered", "Fruit & veg"],
+    ["4", "rosemary sprigs", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["300 ml", "dry white wine", "Cupboard"],
+    ["400 ml", "chicken stock", "Cupboard"],
+    ["1 kg", "new potatoes, halved", "Fruit & veg"],
+    ["3", "onions, in wedges", "Fruit & veg"],
+    ["2 tbsp", "plain flour", "Cupboard"],
+    ["1 tbsp", "redcurrant jelly", "Cupboard"],
+    ["500 g", "spring greens or cabbage", "Fruit & veg"],
+    ["400 g", "carrots", "Fruit & veg"],
+    ["1 tbsp", "red wine vinegar", "Cupboard"]
+  ],
+  "method": [
+    "Make 20 deep incisions all over the {2 kg} lamb shoulder with a small knife. Push half an {10} anchovy fillet, a sliver of {6} garlic and a few rosemary needles into each.",
+    "Rub with the {2 tbsp} olive oil and season with pepper and only a little salt, since the anchovies bring plenty.",
+    "Sit the lamb on the {3} onion wedges in a deep roasting tin and roast at 220°C fan for 25 minutes to colour.",
+    "Drop to 150°C fan, pour in the {300 ml} wine and {400 ml} stock, cover tightly with foil and cook for 3 hours 30 minutes.",
+    "Add the {1 kg} potatoes and {400 g} carrots to the juices, re-cover and cook for 45 minutes more, until the lamb pulls apart with a spoon.",
+    "Lift the lamb and vegetables out and rest under foil. Skim the fat from the tin, keeping {2 tbsp}, and set the tin over a low flame.",
+    "Whisk the {2 tbsp} flour into the reserved fat, cook 2 minutes, then whisk in the juices and enough water to make a gravy. Add the {1 tbsp} redcurrant jelly and {1 tbsp} red wine vinegar and simmer 5 minutes.",
+    "Wilt the {500 g} spring greens. Pull the lamb apart in large pieces and serve with everything."
+  ],
+  "tip": "Nobody will taste anchovy. What they will taste is lamb that seems more like itself, which is exactly the point.",
+  "swaps": {
+    "gluten": "Thicken the gravy with cornflour instead of plain flour.",
+    "onion": "Roast the lamb on a bed of celery and carrot instead of onions.",
+    "peanut": "free"
+  }
+}

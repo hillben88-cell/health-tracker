@@ -1,0 +1,39 @@
+{
+  "title": "Spaghetti alle Vongole",
+  "blurb": "The sauce is clam liquor and starch, emulsified in the pan. No cream, no cheese, no compromise.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 20,
+  "cook": 15,
+  "ahead": "30 min soaking",
+  "nutrition": { "kcal": 512, "protein": 32, "carbs": 68, "fat": 14, "fibre": 4 },
+  "ingredients": [
+    ["1 kg", "live clams", "Meat & fish"],
+    ["400 g", "spaghetti", "Cupboard"],
+    ["6 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["5", "garlic cloves, thinly sliced", "Fruit & veg"],
+    ["1", "red chilli, finely chopped", "Fruit & veg"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["30 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["200 g", "cherry tomatoes, halved (optional)", "Fruit & veg"]
+  ],
+  "method": [
+    "Soak the {1 kg} clams in cold salted water for 30 minutes, then lift them out of the water rather than pouring them out, leaving the grit behind. Discard any that stay open when tapped.",
+    "Put a large pan of salted water on for the {400 g} spaghetti and start cooking it 2 minutes short of the packet time.",
+    "Heat {4 tbsp} of the olive oil in a wide, deep pan and cook the {5} sliced garlic and {1} chilli over medium-low heat for 2 minutes until pale gold and fragrant. Browned garlic is bitter and you cannot take it back out.",
+    "Raise the heat, add the clams and the {150 ml} wine, cover, and cook for 3 to 4 minutes, shaking, until they have all opened. Tip them into a colander over a bowl to catch every drop of liquor.",
+    "Pick two thirds of the clams out of their shells; leave the rest in for the plate. Pour the liquor back into the pan, leaving the last spoonful with the grit behind.",
+    "Add the drained pasta and a ladle of its water and cook over high heat for 2 minutes, tossing constantly, until the liquid thickens into a sauce that clings.",
+    "Off the heat, return all the clams, add the remaining {2 tbsp} olive oil, the {30 g} parsley and a squeeze of the {1} lemon, and toss hard. Add the {200 g} tomatoes now if using."
+  ],
+  "tip": "Never salt this dish before the end. Clam liquor is seawater and the sauce is usually seasoned enough on its own.",
+  "swaps": {
+    "gluten": "Use gluten-free spaghetti.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

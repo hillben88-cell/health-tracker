@@ -1,0 +1,44 @@
+{
+  "title": "Smoky Aubergine and Chickpea Bowl",
+  "blurb": "Aubergine roasted hard until sweet, chickpeas crisped alongside, tahini over the top.",
+  "cuisine": "Middle Eastern",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 35,
+  "nutrition": { "kcal": 482, "protein": 20, "carbs": 52, "fat": 22, "fibre": 17 },
+  "ingredients": [
+    ["3", "aubergines, in 3cm chunks", "Fruit & veg"],
+    ["800 g", "chickpeas, drained", "Cupboard"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["100 g", "tahini", "World foods"],
+    ["2", "lemons", "Fruit & veg"],
+    ["3", "garlic cloves, crushed", "Fruit & veg"],
+    ["250 g", "cooked quinoa or brown rice", "Cupboard"],
+    ["200 g", "cherry tomatoes, halved", "Fruit & veg"],
+    ["40 g", "flat-leaf parsley", "Fruit & veg"],
+    ["30 g", "mint", "Fruit & veg"],
+    ["2 tsp", "sumac", "Herbs & spices"],
+    ["60 g", "pomegranate seeds", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 220°C fan. Toss the {3} aubergine chunks with {3 tbsp} of the oil, the {2 tsp} cumin, {2 tsp} smoked paprika, {1 tsp} cinnamon and plenty of salt.",
+    "Spread them out on a large tray with space between the pieces and roast for 25 minutes. Crowded aubergine steams grey; spread out it goes sweet and dark.",
+    "Dry the {800 g} chickpeas on a cloth, toss with the remaining {2 tbsp} oil and salt, and add them to the tray for the last 15 minutes.",
+    "Whisk the {100 g} tahini with the {3} crushed garlic cloves, the juice of {1} lemon and {100 ml} cold water, added a splash at a time. It seizes solid before it loosens; keep going and it comes back glossy.",
+    "Warm the {250 g} quinoa and dress it with the juice of the second lemon and a little olive oil.",
+    "Fold the roast aubergine and chickpeas through with the {200 g} cherry tomatoes, {40 g} parsley and {30 g} mint.",
+    "Spoon the tahini over, then the {2 tsp} sumac and {60 g} pomegranate seeds."
+  ],
+  "tip": "Two trays are better than one crowded one. The gap between the pieces is the difference between roasted and stewed.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

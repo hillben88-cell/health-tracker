@@ -1,0 +1,39 @@
+{
+  "title": "Dark Chocolate and Olive Oil Mousse",
+  "blurb": "No cream and only a little sugar. Olive oil and a splash of water carry the chocolate, and the meringue does the lifting.",
+  "cuisine": "French",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 20,
+  "cook": 0,
+  "ahead": "4 hrs chilling",
+  "nutrition": { "kcal": 288, "protein": 6, "carbs": 22, "fat": 20, "fibre": 4 },
+  "ingredients": [
+    ["200 g", "dark chocolate, 70 percent", "Cupboard"],
+    ["80 ml", "extra virgin olive oil, fruity", "Cupboard"],
+    ["60 ml", "hot water", "Cupboard"],
+    ["4", "eggs, separated", "Dairy & eggs"],
+    ["50 g", "caster sugar", "Cupboard"],
+    ["1 pinch", "flaky sea salt", "Cupboard"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["150 g", "raspberries", "Fruit & veg"],
+    ["20 g", "pistachios, chopped", "Cupboard"]
+  ],
+  "method": [
+    "Melt the {200 g} chocolate in a bowl over barely simmering water, then take it off and stir in the {80 ml} olive oil and {60 ml} hot water. It may look grainy for a moment, then come together glossy.",
+    "Beat in the {4} egg yolks one at a time with the {1 tsp} vanilla. The mixture must be warm, not hot, or the yolks will scramble.",
+    "Whisk the {4} egg whites with a pinch of salt to soft peaks, then add the {50 g} sugar in three goes, whisking to a firm, glossy meringue.",
+    "Fold a third of the meringue into the chocolate to slacken it, working briskly and not worrying about knocking air out of this first addition.",
+    "Fold in the rest in two additions with a large metal spoon, cutting down through the middle and lifting over. Stop the moment the streaks disappear.",
+    "Divide between six glasses and chill for at least 4 hours, or overnight.",
+    "Serve with the {150 g} raspberries, the {20 g} pistachios and the {1 pinch} flaky salt over the top."
+  ],
+  "tip": "Use an olive oil you would happily dip bread in. It is a headline flavour here, not a fat you can hide.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

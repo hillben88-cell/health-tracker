@@ -1,0 +1,42 @@
+{
+  "title": "Madeleines",
+  "blurb": "The batter rested cold overnight and the tin heavily buttered, which together give the bump on the back.",
+  "cuisine": "French",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 20,
+  "prep": 20,
+  "cook": 12,
+  "ahead": "3 hrs chilling",
+  "nutrition": { "kcal": 128, "protein": 2, "carbs": 14, "fat": 7, "fibre": 0 },
+  "ingredients": [
+    ["3", "eggs", "Dairy & eggs"],
+    ["130 g", "caster sugar", "Cupboard"],
+    ["150 g", "plain flour", "Cupboard"],
+    ["1 tsp", "baking powder", "Bakery & baking"],
+    ["150 g", "unsalted butter, melted and cooled", "Dairy & eggs"],
+    ["1", "lemon, zested", "Fruit & veg"],
+    ["1 tbsp", "honey", "Cupboard"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["30 g", "butter, for the tin", "Dairy & eggs"],
+    ["2 tbsp", "plain flour, for the tin", "Cupboard"],
+    ["2 tbsp", "icing sugar", "Cupboard"]
+  ],
+  "method": [
+    "Whisk the {3} eggs with the {130 g} sugar and {1 tbsp} honey for 5 minutes until pale, thick and tripled in volume.",
+    "Sift in the {150 g} flour, {1 tsp} baking powder and {0.5 tsp} salt and fold gently.",
+    "Fold in the cooled {150 g} melted butter and the zest of the {1} lemon in two additions.",
+    "Cover and refrigerate for at least 3 hours, ideally overnight. Cold batter hitting a hot tin is exactly what produces the characteristic hump.",
+    "Brush a madeleine tin thoroughly with the {30 g} melted butter, getting into every ridge, dust with the {2 tbsp} flour and tap out the excess. Chill the tin too.",
+    "Heat the oven to 200°C fan. Spoon cold batter into each mould, filling about three quarters – do not spread it.",
+    "Bake for 9 to 11 minutes until risen with a domed centre and golden at the edges.",
+    "Turn out immediately onto a rack, dust with the {2 tbsp} icing sugar and eat within the hour. They are a different thing by the next day."
+  ],
+  "tip": "Cold batter, cold tin, hot oven. All three, or you get flat shell-shaped sponges.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend plus half a teaspoon of xanthan gum.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

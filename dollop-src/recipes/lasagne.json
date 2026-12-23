@@ -1,0 +1,49 @@
+{
+  "title": "Lasagne alla Bolognese",
+  "blurb": "A long ragu, a nutmeg-heavy béchamel and thin pasta. Six layers, none of them thick.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["beef", "pork"],
+  "skill": "Advanced",
+  "serves": 8,
+  "prep": 40,
+  "cook": 180,
+  "nutrition": { "kcal": 678, "protein": 44, "carbs": 52, "fat": 32, "fibre": 7 },
+  "ingredients": [
+    ["500 g", "beef mince, 15 percent fat", "Meat & fish"],
+    ["250 g", "pork mince", "Meat & fish"],
+    ["100 g", "pancetta, diced", "Meat & fish"],
+    ["1", "onion, very finely diced", "Fruit & veg"],
+    ["2", "carrots, very finely diced", "Fruit & veg"],
+    ["2", "celery sticks, very finely diced", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["300 ml", "whole milk, for the ragu", "Dairy & eggs"],
+    ["250 ml", "dry white wine", "Cupboard"],
+    ["3 tbsp", "tomato purée", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["500 ml", "beef stock", "Cupboard"],
+    ["80 g", "butter", "Dairy & eggs"],
+    ["80 g", "plain flour", "Cupboard"],
+    ["1 l", "whole milk, for the béchamel", "Dairy & eggs"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["250 g", "dried lasagne sheets", "Cupboard"],
+    ["150 g", "Parmesan, grated", "Dairy & eggs"],
+    ["400 g", "green salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Cook the {100 g} pancetta in the {2 tbsp} oil for 8 minutes, then add the {1} onion, {2} carrots and {2} celery sticks and sweat for 15 minutes until completely soft.",
+    "Raise the heat, add the {500 g} beef and {250 g} pork mince and cook 12 minutes until the water has gone and the meat is frying. Season and add the {0.25 tsp} of the nutmeg.",
+    "Add the {300 ml} ragu milk and simmer until it has almost disappeared, then the {250 ml} wine and reduce for 15 minutes.",
+    "Stir in the {3 tbsp} tomato purée, {400 g} tomatoes and {500 ml} stock and simmer at the barest bubble for 2 hours 30 minutes, until dark brown rather than red.",
+    "For the béchamel, melt the {80 g} butter, whisk in the {80 g} flour and cook 2 minutes, then add the {1 l} milk a ladle at a time, whisking each smooth. Simmer 10 minutes and season with the remaining nutmeg and plenty of salt. It should be pourable, not stiff.",
+    "Layer in a deep dish: a smear of ragu, pasta, ragu, béchamel, Parmesan, and repeat five or six times. Keep every layer thin – a thick layer of anything makes the whole thing collapse when you cut it.",
+    "Finish with béchamel and the rest of the {150 g} Parmesan, and bake at 180°C fan for 45 minutes until browned and bubbling.",
+    "Rest for 30 minutes before cutting. Serve with the {400 g} salad."
+  ],
+  "tip": "Thirty minutes of resting is what lets you cut a square slice instead of ladling out a heap.",
+  "swaps": {
+    "gluten": "Use gluten-free lasagne sheets and a gluten-free flour blend for the béchamel.",
+    "onion": "Leave the onion out of the soffritto and use an extra carrot and celery stick.",
+    "peanut": "free"
+  }
+}

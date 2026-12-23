@@ -1,0 +1,41 @@
+{
+  "title": "Flourless Chocolate and Almond Torte",
+  "blurb": "Held up entirely by whisked egg whites. It rises, cracks and sinks, and all three are meant to happen.",
+  "cuisine": "Italian",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 10,
+  "prep": 25,
+  "cook": 35,
+  "nutrition": { "kcal": 368, "protein": 8, "carbs": 26, "fat": 26, "fibre": 4 },
+  "ingredients": [
+    ["250 g", "dark chocolate, 70 percent", "Cupboard"],
+    ["180 g", "unsalted butter", "Dairy & eggs"],
+    ["150 g", "ground almonds", "Cupboard"],
+    ["5", "eggs, separated", "Dairy & eggs"],
+    ["150 g", "caster sugar", "Cupboard"],
+    ["1 tbsp", "brandy or strong coffee", "Cupboard"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["2 tbsp", "cocoa powder, to dust", "Cupboard"],
+    ["200 g", "crème fraîche, to serve", "Dairy & eggs"],
+    ["200 g", "raspberries", "Fruit & veg"]
+  ],
+  "method": [
+    "Line a 23cm springform tin and heat the oven to 160°C fan.",
+    "Melt the {250 g} chocolate with the {180 g} butter over simmering water, then cool for 10 minutes.",
+    "Whisk the {5} egg yolks with half the {150 g} sugar for 4 minutes until pale and ribbon-like, then fold in the chocolate, {150 g} ground almonds, {1 tbsp} brandy, {1 tsp} vanilla and {0.5 tsp} salt.",
+    "Whisk the {5} egg whites to soft peaks, then add the remaining sugar in three additions and whisk to firm, glossy peaks. Stop at glossy: over-whisked whites go grainy and refuse to fold in.",
+    "Slacken the chocolate mixture with a third of the whites, beating it in properly.",
+    "Fold in the rest in two additions with a large metal spoon, stopping the moment you can no longer see white streaks.",
+    "Bake for 32 to 35 minutes until risen and cracked, with the centre still slightly soft under a light press.",
+    "Cool completely in the tin, where it will sink into a dense middle with a crisp rim. Dust with the {2 tbsp} cocoa and serve with the {200 g} crème fraîche and {200 g} raspberries."
+  ],
+  "tip": "It will crack and collapse as it cools and that is the finished texture, not a fault. Do not be tempted to bake it longer.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

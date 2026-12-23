@@ -1,0 +1,42 @@
+{
+  "title": "Salt and Pepper Squid",
+  "blurb": "A cornflour coat, a very hot fryer and a dry aromatic mix tossed through at the very end.",
+  "cuisine": "Chinese",
+  "course": "snack",
+  "diet": ["seafood"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 10,
+  "nutrition": { "kcal": 342, "protein": 32, "carbs": 22, "fat": 14, "fibre": 2 },
+  "ingredients": [
+    ["600 g", "squid, cleaned, in rings and triangles", "Meat & fish"],
+    ["100 g", "cornflour", "Cupboard"],
+    ["2 tbsp", "plain flour", "Cupboard"],
+    ["2 tsp", "Sichuan peppercorns", "Herbs & spices"],
+    ["2 tsp", "black peppercorns", "Herbs & spices"],
+    ["1 tbsp", "flaky sea salt", "Cupboard"],
+    ["1 l", "groundnut oil, for frying", "Cupboard"],
+    ["4", "garlic cloves, finely chopped", "Fruit & veg"],
+    ["2", "red chillies, sliced", "Fruit & veg"],
+    ["4", "spring onions, sliced", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil, for the aromatics", "Cupboard"],
+    ["2", "limes", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Score the squid bodies lightly in a diamond pattern and cut into pieces. Pat everything bone dry with kitchen paper – wet squid spits violently and will not crisp.",
+    "Toast the {2 tsp} Sichuan peppercorns and {2 tsp} black peppercorns in a dry pan for 2 minutes, then grind coarsely with the {1 tbsp} flaky salt.",
+    "Mix the {100 g} cornflour and {2 tbsp} plain flour with {2 tsp} of that salt and pepper mix.",
+    "Heat the {1 l} oil to 190°C. Toss the squid in the flour just before frying, shaking off the excess – coated early, it goes claggy.",
+    "Fry in three small batches for 60 to 90 seconds only, until pale gold and crisp. Squid fried longer than that turns to elastic.",
+    "Drain on paper. In a separate pan, fry the {4} garlic, {2} chillies and {4} spring onions in the {1 tbsp} oil for 45 seconds.",
+    "Toss the squid with the aromatics and the rest of the salt and pepper mix, and serve immediately with the {2} limes and {25 g} coriander."
+  ],
+  "tip": "Ninety seconds at 190°C, no more. Squid is either cooked fast or cooked for forty minutes; anything in between is rubber.",
+  "swaps": {
+    "gluten": "Use cornflour alone for the coating, leaving out the plain flour.",
+    "onion": "Leave the spring onions out; the garlic and chilli are enough.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

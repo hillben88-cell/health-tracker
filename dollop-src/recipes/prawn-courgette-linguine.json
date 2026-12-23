@@ -1,0 +1,41 @@
+{
+  "title": "Prawn, Courgette and Chilli Linguine",
+  "blurb": "The courgette cooks down into a loose sauce that clings to the pasta without any cream.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 20,
+  "nutrition": { "kcal": 562, "protein": 38, "carbs": 68, "fat": 16, "fibre": 7 },
+  "ingredients": [
+    ["400 g", "raw king prawns, shelled", "Meat & fish"],
+    ["400 g", "linguine", "Cupboard"],
+    ["3", "courgettes, coarsely grated", "Fruit & veg"],
+    ["6", "garlic cloves, thinly sliced", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["1", "red chilli, finely chopped", "Fruit & veg"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["2", "lemons", "Fruit & veg"],
+    ["40 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["30 g", "basil", "Fruit & veg"],
+    ["80 g", "Parmesan, grated (optional)", "Dairy & eggs"],
+    ["200 g", "cherry tomatoes, halved", "Fruit & veg"]
+  ],
+  "method": [
+    "Put a large pan of well-salted water on for the {400 g} linguine and start cooking it 2 minutes short of the packet time.",
+    "Heat {3 tbsp} of the olive oil in a wide pan and cook the {6} sliced garlic, {1} red chilli and {1 tsp} chilli flakes over medium-low heat for 2 minutes until pale gold. Let the garlic brown and the whole dish turns bitter.",
+    "Add the {3} grated courgettes and a good pinch of salt and cook over high heat for 6 minutes, until the water has driven off and they have collapsed into a rough sauce.",
+    "Add the {200 g} cherry tomatoes and cook 2 minutes more.",
+    "Season the {400 g} prawns, add them to the pan and cook for 2 minutes only, until they have just turned opaque.",
+    "Drain the pasta, keeping a mugful of water, and add it to the pan with a ladle of the water and the remaining {2 tbsp} oil. Toss hard over the heat for 90 seconds until the sauce clings to the strands.",
+    "Off the heat, add the zest and juice of the {2} lemons, the {40 g} parsley and {30 g} basil, and the {80 g} Parmesan if you want it."
+  ],
+  "tip": "Grate the courgettes rather than dicing them. Grated, they melt into a sauce in six minutes; diced, they stay as wet cubes.",
+  "swaps": {
+    "gluten": "Use gluten-free linguine.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Focaccia with Rosemary and Sea Salt",
+  "blurb": "A very wet dough, a long cold rise, and enough oil in the tin that the base almost fries.",
+  "cuisine": "Italian",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 10,
+  "prep": 25,
+  "cook": 25,
+  "ahead": "overnight proving",
+  "nutrition": { "kcal": 286, "protein": 6, "carbs": 38, "fat": 12, "fibre": 2 },
+  "ingredients": [
+    ["500 g", "strong white bread flour", "Bakery & baking"],
+    ["7 g", "fast-action yeast", "Bakery & baking"],
+    ["400 ml", "warm water", "Cupboard"],
+    ["10 g", "fine salt", "Cupboard"],
+    ["100 ml", "olive oil", "Cupboard"],
+    ["3", "rosemary sprigs", "Fruit & veg"],
+    ["2 tsp", "flaky sea salt", "Cupboard"],
+    ["200 g", "cherry tomatoes (optional)", "Fruit & veg"],
+    ["2", "garlic cloves, sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Mix the {500 g} flour, {7 g} yeast and {10 g} fine salt, then add the {400 ml} warm water and {2 tbsp} of the oil. Stir to a wet, shaggy dough – it will be far too sticky to knead, and that is correct.",
+    "Over the next hour, do four sets of folds 15 minutes apart: wet your hand, lift one side of the dough up and over itself, and turn the bowl a quarter each time.",
+    "Cover and refrigerate for 8 to 24 hours. The cold rise is where the flavour and the open crumb come from.",
+    "Pour {4 tbsp} of the oil into a 25 by 35cm tin. Tip the dough in and turn it once to coat, then leave at room temperature for 2 to 3 hours until puffy and relaxed to the edges.",
+    "Oil your fingers and push them straight down through the dough to the bottom of the tin, all over, making deep dimples. Do not press it flat.",
+    "Pour the remaining oil over, scatter the {3} rosemary sprigs, {2} sliced garlic, {200 g} tomatoes and {2 tsp} flaky salt.",
+    "Bake at 220°C fan for 22 to 25 minutes until deep golden and crisp underneath. Lift it out of the tin onto a rack immediately or the base goes soft."
+  ],
+  "tip": "Do not be tempted to add flour. The dough should be wet enough to pour, and the fridge is what makes it manageable.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

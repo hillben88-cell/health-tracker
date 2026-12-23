@@ -1,0 +1,48 @@
+{
+  "title": "Boeuf Bourguignon",
+  "blurb": "Beef cheek or shin, a bottle of red reduced before it ever meets the meat, and a sauce finished to a mirror.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 35,
+  "cook": 200,
+  "nutrition": { "kcal": 612, "protein": 52, "carbs": 28, "fat": 32, "fibre": 6 },
+  "ingredients": [
+    ["1.3 kg", "beef cheeks or shin, in large pieces", "Meat & fish"],
+    ["750 ml", "red wine", "Cupboard"],
+    ["150 g", "smoked bacon lardons", "Meat & fish"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["2", "onions, chopped", "Fruit & veg"],
+    ["3", "carrots, in thick rounds", "Fruit & veg"],
+    ["3 tbsp", "plain flour", "Cupboard"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["500 ml", "beef stock", "Cupboard"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["1", "bouquet garni (thyme, bay, parsley stalks)", "Fruit & veg"],
+    ["300 g", "shallots, peeled whole", "Fruit & veg"],
+    ["300 g", "chestnut mushrooms, halved", "Fruit & veg"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["1 kg", "floury potatoes, for mash", "Fruit & veg"],
+    ["400 g", "savoy cabbage", "Fruit & veg"]
+  ],
+  "method": [
+    "Boil the {750 ml} wine in a saucepan and reduce it by a third, about 15 minutes, then set aside. Reducing before it goes in removes the raw alcohol edge that makes long-braised wine taste harsh.",
+    "Dry the {1.3 kg} beef and season heavily. Render the {150 g} lardons in a casserole, lift out, and brown the beef in the fat plus {2 tbsp} of the oil, in three batches, 6 minutes each. Take the colour further than you think.",
+    "Cook the {2} onions and {3} carrots in the same pot for 10 minutes, then add the {4} garlic and {2 tbsp} tomato purée for 2 minutes.",
+    "Return the beef, dust with the {3 tbsp} flour and stir over the heat for 3 minutes to cook the flour out.",
+    "Pour in the reduced wine and {500 ml} stock, add the {1} bouquet garni, and bring to a bare simmer. Cover and cook at 150°C fan for 2 hours 30 minutes.",
+    "Brown the {300 g} shallots and {300 g} mushrooms separately in the {40 g} butter until well coloured, and add them for the last 30 minutes.",
+    "Lift out the meat and garnish. Strain the sauce, skim the fat, and reduce for 10 to 15 minutes until it lightly coats the back of a spoon.",
+    "While the sauce reduces, boil the {1 kg} potatoes in well-salted water for 15 to 18 minutes until a knife slides through. Drain, leave to steam dry for 2 minutes, then mash with the last {1 tbsp} of the oil and a splash of the cooking water.",
+    "Return everything, warm through, and scatter with the {30 g} parsley and the lardons. Serve with the mash and the {400 g} savoy cabbage, shredded and steamed for 4 minutes."
+  ],
+  "tip": "Cheeks are better than shin here and most large supermarkets carry them. Ask at the counter if they are not on the shelf.",
+  "swaps": {
+    "gluten": "Thicken with cornflour slaked in cold water instead of plain flour.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Pollo alla Cacciatore",
+  "blurb": "Thighs braised with rosemary, olives and white wine until the sauce is glossy from the skin alone.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 50,
+  "nutrition": { "kcal": 542, "protein": 48, "carbs": 24, "fat": 28, "fibre": 6 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["2", "red peppers, sliced", "Fruit & veg"],
+    ["5", "garlic cloves, sliced", "Fruit & veg"],
+    ["250 ml", "dry white wine", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["200 ml", "chicken stock", "Cupboard"],
+    ["2", "rosemary sprigs", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["120 g", "black olives, pitted", "Cupboard"],
+    ["2 tbsp", "capers", "Cupboard"],
+    ["6", "anchovy fillets", "Cupboard"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["400 g", "polenta or new potatoes", "Cupboard"]
+  ],
+  "method": [
+    "Season the {8} chicken thighs and brown them skin-side down in the {2 tbsp} oil in a wide casserole for 8 minutes, until the skin is genuinely crisp. Turn for 2 minutes and lift out.",
+    "Cook the {1} onion and {2} red peppers in the fat for 12 minutes until soft.",
+    "Add the {5} sliced garlic and {6} anchovies and press until the anchovies dissolve, about 2 minutes.",
+    "Pour in the {250 ml} wine and reduce by half, scraping the base clean.",
+    "Add the {400 g} tomatoes, {200 ml} stock, {2} rosemary sprigs and {2} bay leaves, and return the chicken skin-side up so the skin sits above the liquid.",
+    "Simmer uncovered for 35 minutes, until the sauce has reduced by a third and the chicken is falling from the bone.",
+    "Stir in the {120 g} olives and {2 tbsp} capers for the last 5 minutes, and finish with the {30 g} parsley. Serve with {400 g} polenta."
+  ],
+  "tip": "Keep the skin above the sauce for the whole braise. Submerged, it turns to rubber and you have wasted the browning.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out and use a third red pepper.",
+    "peanut": "free"
+  }
+}

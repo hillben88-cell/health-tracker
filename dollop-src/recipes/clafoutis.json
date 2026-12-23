@@ -1,0 +1,43 @@
+{
+  "title": "Cherry Clafoutis",
+  "blurb": "A batter closer to custard than cake, poured over fruit into a buttered dish that goes straight in hot.",
+  "cuisine": "French",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 40,
+  "nutrition": { "kcal": 312, "protein": 8, "carbs": 38, "fat": 14, "fibre": 2 },
+  "ingredients": [
+    ["600 g", "cherries, stones left in if you like tradition", "Fruit & veg"],
+    ["100 g", "plain flour", "Cupboard"],
+    ["100 g", "caster sugar", "Cupboard"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["300 ml", "whole milk", "Dairy & eggs"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["30 g", "butter, melted", "Dairy & eggs"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["2 tbsp", "kirsch or brandy (optional)", "Cupboard"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["20 g", "butter, for the dish", "Dairy & eggs"],
+    ["2 tbsp", "icing sugar", "Cupboard"],
+    ["200 g", "crème fraîche, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the oven to 180°C fan. Butter a 25cm baking dish generously with the {20 g} butter and dust it with {1 tbsp} of the {100 g} caster sugar.",
+    "Whisk the {3} eggs with the rest of the sugar and {0.5 tsp} salt for 2 minutes until pale.",
+    "Whisk in the {100 g} flour until completely smooth, then gradually add the {300 ml} milk, {100 ml} cream, {30 g} melted butter, {1 tsp} vanilla and {2 tbsp} kirsch.",
+    "Rest the batter for 20 minutes. It should be the consistency of single cream – much looser than a cake batter.",
+    "Scatter the {600 g} cherries in the dish in a single layer.",
+    "Pour the batter around and over them and put it straight into the hot oven.",
+    "Bake for 35 to 40 minutes until puffed, set at the edges and just barely trembling in the middle. It sinks as it cools and it is supposed to.",
+    "Dust with the {2 tbsp} icing sugar and serve warm with the {200 g} crème fraîche."
+  ],
+  "tip": "Traditionally the stones stay in – they give an almond note as it bakes. Warn anyone eating it if you leave them.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

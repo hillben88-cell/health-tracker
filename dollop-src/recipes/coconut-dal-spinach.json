@@ -1,0 +1,45 @@
+{
+  "title": "Coconut Dal with Spinach and Lime",
+  "blurb": "Red lentils, coconut milk and a mustard-seed tarka, with eighteen grams of fibre a bowl.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 35,
+  "nutrition": { "kcal": 438, "protein": 18, "carbs": 48, "fat": 20, "fibre": 18 },
+  "ingredients": [
+    ["300 g", "red lentils", "Cupboard"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["700 ml", "vegetable stock", "Cupboard"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["2", "tomatoes, chopped", "Fruit & veg"],
+    ["3 tbsp", "coconut oil", "Cupboard"],
+    ["1 tsp", "black mustard seeds", "Herbs & spices"],
+    ["1 tsp", "cumin seeds", "Herbs & spices"],
+    ["15", "curry leaves", "Fruit & veg"],
+    ["2", "dried red chillies", "Herbs & spices"],
+    ["200 g", "spinach", "Fruit & veg"],
+    ["2", "limes", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Rinse the {300 g} red lentils until the water runs clear.",
+    "Put them in a pan with the {700 ml} stock, {30 g} ginger, {6} garlic, {1 tsp} turmeric, {2 tsp} ground cumin and the {2} chopped tomatoes. Bring to the boil and skim off the grey foam.",
+    "Simmer for 20 minutes, stirring now and then, until the lentils have collapsed completely.",
+    "Add the {400 ml} coconut milk and cook for 8 minutes more at a bare simmer, never a boil, or the coconut milk splits. Season with salt only now.",
+    "For the tarka, heat the {3 tbsp} coconut oil in a small pan. Add the {1 tsp} mustard seeds, cover, and wait for them to finish popping.",
+    "Add the {1 tsp} cumin seeds, {15} curry leaves and {2} dried chillies for 15 seconds, then pour the whole thing over the dal and stir once, leaving streaks.",
+    "Wilt the {200 g} spinach through, then finish with the juice of the {2} limes and the {25 g} coriander."
+  ],
+  "tip": "Salt goes in after the lentils have collapsed. Added at the start it slows them down and you end up simmering for an hour.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Korean Fried Chicken",
+  "blurb": "Fried twice with a cornflour-heavy coating, then sauced at the very last second so it stays crisp.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 30,
+  "nutrition": { "kcal": 678, "protein": 42, "carbs": 58, "fat": 30, "fibre": 4 },
+  "ingredients": [
+    ["1 kg", "chicken wings or boneless thighs", "Meat & fish"],
+    ["100 g", "cornflour", "Cupboard"],
+    ["50 g", "plain flour", "Cupboard"],
+    ["1 tsp", "baking powder", "Bakery & baking"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["1 tsp", "white pepper", "Herbs & spices"],
+    ["150 ml", "cold water", "Cupboard"],
+    ["1.2 l", "groundnut oil, for frying", "Cupboard"],
+    ["3 tbsp", "gochujang", "World foods"],
+    ["3 tbsp", "honey", "Cupboard"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "rice vinegar", "World foods"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["4", "spring onions", "Fruit & veg"],
+    ["300 g", "pickled radish or cucumber", "Fruit & veg"]
+  ],
+  "method": [
+    "Pat the {1 kg} chicken completely dry and season with the {1 tsp} fine salt and {1 tsp} white pepper.",
+    "Whisk the {100 g} cornflour, {50 g} plain flour, {1 tsp} baking powder and {150 ml} cold water into a thin batter, about the consistency of single cream.",
+    "Heat the {1.2 l} oil to 160°C. Dip each piece in the batter, let the excess run off, and fry for 8 minutes. Lift out and rest for 10 minutes.",
+    "Raise the oil to 190°C and fry again for 4 minutes until deep golden and audibly crisp. The two-stage fry is the whole reason this stays crunchy under sauce.",
+    "Meanwhile simmer the {3 tbsp} gochujang, {3 tbsp} honey, {2 tbsp} soy, {2 tbsp} rice vinegar and {5} garlic cloves for 4 minutes until glossy, then stir in the {1 tbsp} sesame oil.",
+    "Warm the sauce but do not boil it down further – it should be pourable.",
+    "Toss the chicken through the sauce in a large bowl for no more than 20 seconds, and get it onto plates immediately.",
+    "Scatter the {2 tbsp} sesame seeds and {4} spring onions and serve with the {300 g} pickles."
+  ],
+  "tip": "Sauce it at the table, not in the kitchen. Even ninety seconds sitting in that glaze softens the crust.",
+  "swaps": {
+    "gluten": "Use cornflour alone in the batter and a gluten-free gochujang.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

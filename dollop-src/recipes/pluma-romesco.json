@@ -1,0 +1,42 @@
+{
+  "title": "Pork Pluma with Romesco",
+  "blurb": "Romesco made properly with charred peppers, almonds and bread, against a fast-seared cut that stays pink.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 25,
+  "nutrition": { "kcal": 598, "protein": 48, "carbs": 32, "fat": 32, "fibre": 8 },
+  "ingredients": [
+    ["700 g", "pork pluma or loin steaks", "Meat & fish"],
+    ["2", "red peppers", "Fruit & veg"],
+    ["3", "tomatoes", "Fruit & veg"],
+    ["80 g", "blanched almonds", "Cupboard"],
+    ["40 g", "stale bread, torn", "Bakery & baking"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["1", "dried ancho or 2 tsp smoked paprika", "World foods"],
+    ["2 tbsp", "sherry vinegar", "Cupboard"],
+    ["120 ml", "extra virgin olive oil", "Cupboard"],
+    ["600 g", "new potatoes", "Fruit & veg"],
+    ["400 g", "tenderstem broccoli", "Fruit & veg"],
+    ["2 tsp", "smoked paprika", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"]
+  ],
+  "method": [
+    "Roast the {2} red peppers and {3} tomatoes at 220°C fan for 25 minutes until blackened in patches. Cover for 10 minutes, then peel and deseed the peppers.",
+    "Toast the {80 g} almonds and fry the {40 g} bread and {4} garlic cloves in {2 tbsp} of the oil until golden.",
+    "Blend the peppers, tomatoes, almonds, bread, garlic, the soaked {1} ancho and {2 tbsp} sherry vinegar, then trickle in the remaining oil with the motor running. Leave it slightly coarse; romesco is not a purée.",
+    "Season the romesco hard with salt and more vinegar until it tastes bright rather than sweet.",
+    "Boil the {600 g} potatoes, then crush and roast at 220°C fan for 20 minutes with a little oil and the {2 tsp} smoked paprika.",
+    "Season the {700 g} pork heavily and sear in a very hot dry pan for 3 minutes a side, until well crusted but still faintly pink at the centre, then rest 8 minutes.",
+    "Griddle the {400 g} tenderstem for 4 minutes. Slice the pork against the grain and serve over a thick smear of romesco with the {1} lemon."
+  ],
+  "tip": "Pluma is a cut from the shoulder end of the loin. If your supermarket has not got it, loin steaks work, but take them off at 63°C or they dry.",
+  "swaps": {
+    "gluten": "Use gluten-free bread in the romesco.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

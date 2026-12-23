@@ -1,0 +1,46 @@
+{
+  "title": "Jollof Rice with Chicken",
+  "blurb": "The stew base fried down hard until it darkens, then the rice steamed in it under paper without stirring.",
+  "cuisine": "West African",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 60,
+  "nutrition": { "kcal": 598, "protein": 42, "carbs": 62, "fat": 20, "fibre": 7 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["4", "red peppers", "Fruit & veg"],
+    ["2", "onions, one blended one sliced", "Fruit & veg"],
+    ["3", "scotch bonnet or red chillies", "Fruit & veg"],
+    ["400 g", "tinned plum tomatoes", "Cupboard"],
+    ["4 tbsp", "groundnut or rapeseed oil", "Cupboard"],
+    ["3 tbsp", "tomato purée", "Cupboard"],
+    ["2 tsp", "curry powder", "Herbs & spices"],
+    ["2 tsp", "dried thyme", "Herbs & spices"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1 tsp", "ground ginger", "Herbs & spices"],
+    ["400 g", "long-grain or basmati rice", "Cupboard"],
+    ["600 ml", "chicken stock", "Cupboard"],
+    ["1 tsp", "smoked paprika", "Herbs & spices"],
+    ["300 g", "green beans", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Blend {3} of the red peppers with one {2} onion, the {3} scotch bonnets and the {400 g} tomatoes to a smooth purée.",
+    "Season the {8} chicken thighs with {1 tsp} of the curry powder, {1 tsp} thyme and salt, and brown them skin-side down in {2 tbsp} of the oil for 8 minutes. Lift out.",
+    "Cook the sliced {2} onion in the same pan for 10 minutes, then add the {3 tbsp} tomato purée and fry for 4 minutes until it darkens.",
+    "Pour in the blended pepper base and fry it hard for 20 to 25 minutes, stirring often, until it has reduced by a third, darkened to brick red and the oil has risen to the top. This long fry is the whole dish; a pale, wet base makes bland jollof.",
+    "Stir in the remaining curry powder, thyme, {1 tsp} ground ginger, {1 tsp} smoked paprika and {2} bay leaves.",
+    "Add the washed {400 g} rice and turn it in the base, then pour in the {600 ml} stock. It should just cover the rice. Season the liquid firmly.",
+    "Return the chicken, cover the surface with baking paper and put the lid on tightly. Cook on the lowest heat for 30 minutes without lifting the lid or stirring once.",
+    "Turn the heat up for the last 2 minutes to catch the base, then rest 10 minutes. Fork through, add the blanched {300 g} green beans, sliced remaining pepper and {25 g} coriander."
+  ],
+  "tip": "The slightly scorched layer at the bottom is wanted, not a mistake. Two minutes on high at the end is how you get it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the sliced onion out; keep the blended base, which needs the pepper more than the onion.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

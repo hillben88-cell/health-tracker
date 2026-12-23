@@ -1,0 +1,40 @@
+{
+  "title": "Baked Ricotta with Honey and Thyme",
+  "blurb": "A whole ricotta baked until it sets like a light cheesecake, eaten warm with honey and roasted grapes.",
+  "cuisine": "Italian",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 10,
+  "cook": 35,
+  "nutrition": { "kcal": 268, "protein": 12, "carbs": 22, "fat": 15, "fibre": 1 },
+  "ingredients": [
+    ["600 g", "ricotta", "Dairy & eggs"],
+    ["2", "eggs", "Dairy & eggs"],
+    ["60 g", "caster sugar", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["300 g", "red grapes, on the vine", "Fruit & veg"],
+    ["4 tbsp", "runny honey", "Cupboard"],
+    ["4", "thyme sprigs", "Fruit & veg"],
+    ["40 g", "pistachios, chopped", "Cupboard"],
+    ["1 tbsp", "olive oil", "Cupboard"],
+    ["1 pinch", "salt", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 170°C fan and line a 20cm springform tin.",
+    "Drain the {600 g} ricotta of any standing liquid, then beat it with the {2} eggs, {60 g} caster sugar, the zest of the {1} lemon, {1 tsp} vanilla and {1 pinch} salt until completely smooth.",
+    "Scrape into the tin, level the top and bake for 30 to 35 minutes, until set at the edges with a slight wobble in the middle.",
+    "Meanwhile toss the {300 g} grapes with the {1 tbsp} olive oil and {2} thyme sprigs and roast on a separate tray for 20 minutes, until some have split and released their juice.",
+    "Warm the {4 tbsp} honey with the leaves from the remaining {2} thyme sprigs in a small pan for 1 minute.",
+    "Cool the ricotta in its tin for 15 minutes; it firms up considerably as it settles and will tear if you unmould it hot.",
+    "Serve warm rather than hot, with the grapes, their juices, the thyme honey and the {40 g} pistachios."
+  ],
+  "tip": "Warm, not hot, and definitely not fridge-cold. This is a dessert with a fifteen-minute window where it is exactly right.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

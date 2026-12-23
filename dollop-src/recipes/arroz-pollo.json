@@ -1,0 +1,44 @@
+{
+  "title": "Chicken and Chorizo Arroz",
+  "blurb": "A one-pan rice with a proper sofrito base, thighs browned on the bone and a crust at the bottom.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 50,
+  "nutrition": { "kcal": 622, "protein": 48, "carbs": 58, "fat": 20, "fibre": 7 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["150 g", "cooking chorizo, sliced", "Meat & fish"],
+    ["300 g", "paella or short-grain rice", "Cupboard"],
+    ["900 ml", "chicken stock", "Cupboard"],
+    ["1", "onion, finely chopped", "Fruit & veg"],
+    ["1", "red pepper, diced", "Fruit & veg"],
+    ["6", "garlic cloves, minced", "Fruit & veg"],
+    ["2", "tomatoes, grated", "Fruit & veg"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 pinch", "saffron", "Herbs & spices"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["200 g", "frozen peas", "Frozen"],
+    ["1", "lemon", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["200 g", "green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "Season the {8} chicken thighs and brown them skin-side down in the {2 tbsp} oil in a wide shallow pan for 8 minutes until the skin is crisp. Turn briefly and lift out.",
+    "Fry the {150 g} chorizo for 3 minutes until its oil runs, then lift out too.",
+    "Cook the {1} onion and {1} red pepper in the coloured fat for 10 minutes, then the {6} garlic for 2 minutes.",
+    "Add the {2} grated tomatoes and {2 tsp} smoked paprika and cook down for 6 minutes to a dark sofrito.",
+    "Stir in the {300 g} rice for 2 minutes, then pour in the {900 ml} stock with the {1 pinch} saffron. Season the liquid properly: it is the only chance the rice gets.",
+    "Return the chicken skin-side up and the chorizo, and simmer without stirring for 18 minutes.",
+    "Scatter the {200 g} peas and {200 g} green beans over for the last 5 minutes, then raise the heat for a minute to catch the base. Rest 5 minutes covered with a cloth and serve with the {1} lemon and {30 g} parsley."
+  ],
+  "tip": "Season the stock, not the rice. Once the liquid is absorbed there is no way to season the grains evenly.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out; the pepper and tomato carry the sofrito.",
+    "peanut": "free"
+  }
+}

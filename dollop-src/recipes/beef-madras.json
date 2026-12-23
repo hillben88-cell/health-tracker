@@ -1,0 +1,46 @@
+{
+  "title": "Beef Madras",
+  "blurb": "Shin cooked for three hours in a roasted-spice masala until the collagen turns the sauce glossy. Hot, but built on depth.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 180,
+  "nutrition": { "kcal": 562, "protein": 50, "carbs": 28, "fat": 28, "fibre": 7 },
+  "ingredients": [
+    ["900 g", "beef shin, cut into 4cm cubes", "Meat & fish"],
+    ["3 tbsp", "coconut oil", "Cupboard"],
+    ["2", "onions, finely sliced", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["8", "garlic cloves, crushed", "Fruit & veg"],
+    ["3 tsp", "coriander seeds", "Herbs & spices"],
+    ["2 tsp", "cumin seeds", "Herbs & spices"],
+    ["1 tsp", "black peppercorns", "Herbs & spices"],
+    ["6", "dried Kashmiri chillies", "Herbs & spices"],
+    ["2", "dried birds-eye chillies", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["500 ml", "beef stock", "Cupboard"],
+    ["2 tbsp", "tamarind paste", "World foods"],
+    ["15", "curry leaves", "Fruit & veg"],
+    ["250 g", "green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "Dry-roast the {3 tsp} coriander seeds, {2 tsp} cumin seeds, {1 tsp} peppercorns, {6} Kashmiri chillies and {2} birds-eye chillies in a dry pan for 3 minutes until they smell nutty, then grind to a powder with the {1 tsp} turmeric.",
+    "Season the {900 g} beef shin heavily. Heat the {3 tbsp} coconut oil in a casserole and brown the beef in three batches over high heat until each piece has a dark crust, about 6 minutes a batch. Set aside.",
+    "Turn the heat down and cook the {2} sliced onions in the same fat for 15 minutes until deep brown, scraping up everything stuck to the base.",
+    "Add the {30 g} ginger, {8} garlic and {15} curry leaves for 2 minutes, then the ground masala and {2 tbsp} tomato purée. Fry for 3 minutes.",
+    "Return the beef with any juices, add the {400 g} tomatoes and {500 ml} stock. Bring to a simmer, cover, and cook at the barest bubble for 2 hours 30 minutes, or in a 150°C fan oven for 3 hours.",
+    "Uncover, stir in the {2 tbsp} tamarind and reduce over medium heat for 20 minutes until the sauce is thick, dark and clings to the meat. The shin should shred under light pressure.",
+    "Blanch the {250 g} green beans for 3 minutes and stir them through at the last moment. Rest the curry 15 minutes before serving."
+  ],
+  "tip": "Shin, not braising steak. The collagen is what makes the sauce glossy without any thickener at all.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  }
+}

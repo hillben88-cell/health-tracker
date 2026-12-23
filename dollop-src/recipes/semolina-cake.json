@@ -1,0 +1,44 @@
+{
+  "title": "Pistachio and Cardamom Semolina Cake",
+  "blurb": "Basbousa, soaked in cardamom and orange blossom syrup as it comes out of the oven.",
+  "cuisine": "Middle Eastern",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 12,
+  "prep": 20,
+  "cook": 40,
+  "ahead": "2 hrs soaking",
+  "nutrition": { "kcal": 312, "protein": 7, "carbs": 38, "fat": 15, "fibre": 2 },
+  "ingredients": [
+    ["250 g", "fine semolina", "Cupboard"],
+    ["100 g", "ground almonds", "Cupboard"],
+    ["120 g", "caster sugar", "Cupboard"],
+    ["200 g", "Greek yoghurt", "Dairy & eggs"],
+    ["120 g", "unsalted butter, melted", "Dairy & eggs"],
+    ["2", "eggs", "Dairy & eggs"],
+    ["2 tsp", "baking powder", "Bakery & baking"],
+    ["1 tsp", "ground cardamom", "Herbs & spices"],
+    ["80 g", "pistachios, chopped", "Cupboard"],
+    ["200 g", "caster sugar, for the syrup", "Cupboard"],
+    ["200 ml", "water", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tbsp", "orange blossom water", "World foods"],
+    ["4", "cardamom pods, bruised", "Herbs & spices"]
+  ],
+  "method": [
+    "Make the syrup first so it can cool: simmer the {200 g} syrup sugar with the {200 ml} water, a strip of {1} lemon zest and the {4} bruised cardamom pods for 8 minutes, then add the juice of the lemon and the {1 tbsp} orange blossom water. Cool completely.",
+    "Mix the {250 g} semolina, {100 g} ground almonds, {120 g} caster sugar, {2 tsp} baking powder and {1 tsp} ground cardamom.",
+    "Stir in the {200 g} yoghurt, {120 g} melted butter and {2} eggs until just combined, then rest the batter for 20 minutes so the semolina hydrates.",
+    "Spread into a lined 20 by 30cm tin and smooth the top. Score diamonds through the surface with a knife and press a pistachio into each.",
+    "Bake at 170°C fan for 35 to 40 minutes until golden and firm at the edges.",
+    "Pour the cold syrup over the hot cake as soon as it leaves the oven, in stages, letting each addition soak in. Hot cake, cold syrup: the temperature difference is what makes it absorb rather than pool.",
+    "Leave for at least 2 hours to drink it all up, then cut along the scored lines and scatter the remaining {80 g} pistachios."
+  ],
+  "tip": "Cold syrup onto hot cake. Both hot, or both cold, and you get a soggy top with a dry middle.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

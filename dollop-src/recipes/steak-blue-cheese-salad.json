@@ -1,0 +1,43 @@
+{
+  "title": "Steak Salad with Blue Cheese and Walnuts",
+  "blurb": "A composed salad rather than leaves with meat on top: warm potatoes, blue cheese and a sharp mustard dressing.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 15,
+  "cook": 15,
+  "nutrition": { "kcal": 642, "protein": 48, "carbs": 32, "fat": 38, "fibre": 7 },
+  "ingredients": [
+    ["2", "sirloin steaks, about 220g each", "Meat & fish"],
+    ["400 g", "new potatoes, halved", "Fruit & veg"],
+    ["100 g", "watercress", "Fruit & veg"],
+    ["2", "chicory heads, leaves separated", "Fruit & veg"],
+    ["80 g", "blue cheese, crumbled", "Dairy & eggs"],
+    ["60 g", "walnuts, toasted", "Cupboard"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["2 tbsp", "red wine vinegar", "Cupboard"],
+    ["5 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["1 tsp", "honey", "Cupboard"],
+    ["20 g", "butter", "Dairy & eggs"],
+    ["2", "thyme sprigs", "Fruit & veg"],
+    ["1 tbsp", "capers", "Cupboard"],
+    ["150 g", "green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "Take the {2} steaks out of the fridge 45 minutes ahead and salt them heavily on both sides.",
+    "Boil the {400 g} potatoes for 15 minutes until tender, adding the {150 g} green beans for the last 4 minutes. Drain.",
+    "Whisk the {2 tsp} Dijon, {2 tbsp} red wine vinegar, {1 tsp} honey and {5 tbsp} olive oil into a thick dressing and season it.",
+    "Dress the potatoes and beans while they are still hot, so they drink it in rather than sitting in it.",
+    "Get a heavy pan smoking. Cook the steaks for 2 minutes 30 seconds a side for medium-rare, adding the {20 g} butter and {2} thyme sprigs for the last minute and basting.",
+    "Rest the steaks on a board for 8 minutes, then slice thickly against the grain, keeping any juices.",
+    "Toss the {100 g} watercress and {2} chicory with the remaining dressing, plate with the potatoes, then the steak and its juices, the {80 g} blue cheese, {60 g} walnuts and {1 tbsp} capers."
+  ],
+  "tip": "Dress the potatoes hot. Cold potatoes sit in dressing without ever absorbing it, which is why most potato salads taste of nothing.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

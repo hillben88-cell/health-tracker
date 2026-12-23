@@ -1,0 +1,38 @@
+{
+  "title": "Coconut and Mango Sticky Rice",
+  "blurb": "Rice steamed rather than boiled, then dressed with salted coconut cream while still hot.",
+  "cuisine": "Thai",
+  "course": "sweet",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 40,
+  "ahead": "4 hrs soaking",
+  "nutrition": { "kcal": 422, "protein": 6, "carbs": 72, "fat": 13, "fibre": 4 },
+  "ingredients": [
+    ["250 g", "glutinous (sticky) rice", "World foods"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["80 g", "palm or caster sugar", "Cupboard"],
+    ["0.75 tsp", "salt", "Cupboard"],
+    ["2", "ripe mangoes", "Fruit & veg"],
+    ["2 tbsp", "toasted sesame seeds", "Cupboard"],
+    ["1 tbsp", "cornflour", "Cupboard"],
+    ["2", "pandan leaves (optional)", "Frozen"]
+  ],
+  "method": [
+    "Soak the {250 g} glutinous rice in cold water for at least 4 hours, or overnight. It will not cook properly otherwise, and boiling it instead of steaming turns it to porridge.",
+    "Drain and steam it in a muslin-lined steamer over simmering water for 25 to 30 minutes, turning it over once halfway, until translucent and tender.",
+    "Meanwhile warm {300 ml} of the {400 ml} coconut milk with the {80 g} palm sugar and {0.5 tsp} of the salt until dissolved. Do not boil it.",
+    "Tip the hot rice into a bowl, pour over three quarters of the sweet coconut milk and stir once. Cover and leave for 20 minutes: it absorbs it all in that time.",
+    "For the topping, mix the remaining {100 ml} coconut milk with the {1 tbsp} cornflour and the remaining {0.25 tsp} salt and heat gently, stirring, until it thickens to a pourable cream. It should taste distinctly salty against the sweet rice.",
+    "Slice the {2} mangoes into thick cheeks and then into slices.",
+    "Mound the rice on plates, lay the mango alongside, spoon the salted coconut cream over and scatter the {2 tbsp} sesame seeds."
+  ],
+  "tip": "The salt in the topping is the whole balance of the dish. Under-salt it and the plate is just sweet.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}
