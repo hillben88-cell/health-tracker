@@ -141,7 +141,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const recipes = [...data.recipes, ...data.versions];
       // A second opinion on allergens.json: plain words that must never turn up in the ingredients of a recipe the filter shows.
       const never = {
-        gluten: /(?<!gram.*|rice )\bflour|bread|pasta|spaghetti|soy sauce|barley|couscous|\boats?\b/i, milk: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond )milk|cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|parmesan|feta|ghee/i, eggs: /\beggs?\b|(?<!vegan )mayo|aioli|quorn/i,
+        gluten: /(?<!gram.*|rice )\bflour|bread|pasta|spaghetti|soy sauce|barley|couscous|\boats?\b/i, milk: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond )milk|cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|parmesan|feta|ghee/i, lactose: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond )milk|(?<!hard )cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|feta|ghee|mozzarella|halloumi|paneer|ricotta|mascarpone/i, eggs: /\beggs?\b|(?<!vegan )mayo|aioli|quorn/i,
         nuts: /almond|hazelnut|walnut|pistachio|cashew|pine nut|amarett/i, peanuts: /peanut|groundnut/i, sesame: /sesame|tahini|hoisin/i, soya: /\bsoy|tofu|miso\b|edamame|hoisin/i, fish: /\bfish\b|salmon|\bcod\b|haddock|anchov|tuna|mackerel|sardine|\bbass\b|worcester/i, crustaceans: /prawn|shrimp|\bcrab/i, molluscs: /mussel|clam|squid|oyster sauce/i,
         celery: /celer|stock\b/i, mustard: /mustard|mayo/i, sulphites: /\bwine\b(?! vinegar)|sherry|dried apricot/i, tomato: /salsa fresca|tomato salad/i, strawberry: /strawberr|mixed berries/i, pineapple: /pineapple/i,
       };
@@ -162,7 +162,22 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.waitForTimeout(250);
       check('searching by name still respects it', !(await page.$('.grid a[href*="gazpacho"]')));
       await open('/r/gazpacho');
+      const hard = recipes.filter((x) => x.contains.milk && !x.contains.lactose);
+      check('lactose lets mature hard cheese through, and nothing else with milk', hard.length > 8 && hard.every((x) => x.contains.milk.split(', ').every((f) => /Parmesan|Pecorino|Cheddar|Gruyère|Manchego|Kefalotyri|hard cheese/.test(f))), hard.map((x) => `${x.id}: ${x.contains.milk}`));
+      check('every recipe without lactose says so, and swaps are sentences', recipes.every((x) => (x.swaps[3] === 'free') === !x.contains.lactose && /^$|^free$|[.]$/.test(x.swaps[3])));
       check('a recipe says what it contains', /Raw tomato\s*very ripe tomatoes/.test(await page.textContent('.contains')), await page.textContent('.contains').catch(() => 'missing'));
+      await open('/r/butter-chicken');
+      check('milk and lactose share a line when they’re the same', /Milk and lactose\s*Greek yoghurt, butter, double cream/.test(await page.textContent('.contains')) && !/Lactose\s*Greek/.test(await page.textContent('.contains')), await page.textContent('.contains'));
+      check('and says how to make it lactose free', /Lactose free\?\s*Use lactose-free or plant-based yoghurt, butter and cream\./.test(await page.textContent('.swaps')), await page.textContent('.swaps'));
+      await open('/r/carbonara');
+      check('a hard cheese has milk but no lactose', /Milk\s*P/.test(await page.textContent('.contains')) && !(await page.textContent('.contains')).includes('actose') && /Lactose free\?\s*Yes, as it/.test(await page.textContent('.swaps')));
+      await open('/search?free=lactose');
+      await page.waitForSelector('.card');
+      const free = new Set(recipes.filter((x) => !x.contains.lactose).map((x) => x.of ?? x.id)).size;
+      check('Search can leave out lactose', (await page.textContent('.found')) === `${free} recipes, without lactose`, [await page.textContent('.found'), free]);
+      await open('/search?needs=lactose');
+      await page.waitForSelector('.card');
+      check('and find what’s fine with a swap', parseInt(await page.textContent('[data-count]'), 10) > free, await page.textContent('[data-count]'));
     }),
 
     group('versions', {}, async ({ page, open, saved, shot }) => {

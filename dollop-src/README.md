@@ -34,7 +34,8 @@ syncing. There are two small server functions, both optional:
      steps with nothing to teach. The recipe shows the question and opens the answer on a tap; cook mode shows both.
    - `swaps` says how to make it without gluten, onion or peanut: `"free"` if it already is, a
      sentence if there's a swap, or `null` if there isn't one. A swap has to cover everything the recipe contains: English
-     mustard, black vinegar and sausages are easy to miss.
+     mustard, black vinegar and sausages are easy to miss. The lactose one is worked out by `scripts/allergens.mjs`; add
+     `"lactose"` to `swaps` only to say something better.
    - `tomato` is needed if it uses fresh tomatoes: `"raw"`, or `"cooked"` if every one of them gets a good 15 minutes of heat.
    - `also` lists anything the method uses that isn't an ingredient, such as flour to seal a lid.
    - `allergens.json` says what every food brings with it, and the build stops at a food it doesn't know. Go by what's
