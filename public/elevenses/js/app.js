@@ -1,6 +1,6 @@
 // Elevenses — app shell: routing, home, archive, stats, settings.
 import {
-  h, svg, store, today, addDays, longDate, dayMonth, monthName, shortDate, puzzleNo, isPlayable, EPOCH, LAST,
+  h, svg, store, today, addDays, daysBetween, longDate, dayMonth, monthName, shortDate, puzzleNo, isPlayable, EPOCH, LAST,
   modal, closeModal, modalOpen, toast, share, countdownEl, ICON, iconBtn, flush, appUrl, persistStorage, isStandalone,
   reduceMotion, wait, fadeIn, hash, seeded, APP_PITCH, confetti, streaks,
 } from './core.js';
@@ -358,12 +358,22 @@ function exportScores() {
 }
 
 /* ---------------- Share prompt ---------------- */
-// Once ever: after a player's second finished puzzle of the day, ask them to pass Elevenses on.
-const SHARE_PROMPT_KEY = 'elevenses.sharePrompt';
+// After a player's second finished puzzle of the day, ask them to pass Elevenses on: the first
+// time, then again at most once a week, and never again once they've shared it from here.
+// It shows when they close the result sheet, when they tap Play next (over the next game's
+// start screen), or on the home screen, so it isn't missed by players who go straight on.
+const SHARE_PROMPT_KEY = 'elevenses.sharePrompt'; // date it last showed
+const SHARED_KEY = 'elevenses.sharedApp'; // set once they share from the prompt
+const SHARE_EVERY = 7; // days
+function sharePromptDue(d = today()) {
+  if (!appUrl() || ls.get(SHARED_KEY)) return false;
+  const last = ls.get(SHARE_PROMPT_KEY);
+  if (last && !(/^\d{4}-\d{2}-\d{2}$/.test(last) && daysBetween(last, d) >= SHARE_EVERY)) return false;
+  return GAMES.filter((g) => rec(g, d)?.done).length >= 2;
+}
 function sharePrompt() {
-  if (!appUrl() || modalOpen() || ls.get(SHARE_PROMPT_KEY)) return false;
   const d = today();
-  if (GAMES.filter((g) => rec(g, d)?.done).length < 2 || !ls.set(SHARE_PROMPT_KEY, d)) return false;
+  if (modalOpen() || !sharePromptDue(d) || !ls.set(SHARE_PROMPT_KEY, d)) return false;
   trackPrompt('share');
   const sheet = modal(
     h('div', { class: 'notice share-prompt' },
@@ -377,6 +387,7 @@ function sharePrompt() {
           onclick: async () => {
             trackPrompt('shareTap');
             if (await share(APP_PITCH)) {
+              ls.set(SHARED_KEY, d);
               sheet.close();
               toast('Thank you for sharing!');
             }
@@ -738,6 +749,7 @@ function playNextTile(cur, d, leave) {
       leave();
       nextDir = reduceMotion() ? 'fade' : 'forward';
       go(`play/${g.id}/${d}`, true); // replaces this game in the history, so Back goes home
+      if (d === today()) setTimeout(sharePrompt, 700); // over the next game's start screen, once it has slid in
     },
   },
     h('div', { class: 'card-icon upnext-icon', html: GAME_ICONS[g.id] }),
