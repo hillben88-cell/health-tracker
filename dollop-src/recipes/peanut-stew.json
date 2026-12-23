@@ -41,6 +41,7 @@
     "2": "tomato-puree"
   },
   "tip": "The lime at the end is not a garnish. Without that much acid the peanut butter makes the whole pot taste flat and cloying.",
+  "freeze": {"as": "stew", "after": 7, "ml": 600, "add": "rice", "what": "Freeze all of it, spinach included."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out and add an extra 200g of sweet potato.",

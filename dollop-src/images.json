@@ -163,6 +163,10 @@
 "#5a77f4",
 "#3b61e6"
 ],
+"broccoli-stilton-soup": [
+"#f99e87",
+"#f58f71"
+],
 "bubble-squeak": [
 "#f99e86",
 "#f79478"
@@ -206,6 +210,10 @@
 "carbonara": [
 "#5a77f4",
 "#4166eb"
+],
+"carrot-coriander-soup": [
+"#48acac",
+"#2a908c"
 ],
 "cassoulet": [
 "#b7e0f7",
@@ -294,6 +302,10 @@
 "chicken-leek-pie": [
 "#f99e86",
 "#f79478"
+],
+"chicken-noodle-soup": [
+"#f86e5f",
+"#f3563e"
 ],
 "chicken-parfait": [
 "#c2f6dc",
@@ -402,6 +414,10 @@
 "curried-lentil-soup": [
 "#488263",
 "#2b6949"
+],
+"curry-base": [
+"#5a77f4",
+"#4166ec"
 ],
 "curry-goat": [
 "#48acab",
@@ -639,6 +655,10 @@
 "#488263",
 "#316e4e"
 ],
+"katsu-sauce": [
+"#d5c3f8",
+"#d0bcf4"
+],
 "kedgeree": [
 "#48acac",
 "#309796"
@@ -715,9 +735,17 @@
 "#488263",
 "#306e4e"
 ],
+"leek-potato-soup": [
+"#965478",
+"#7a365b"
+],
 "lemon-herb-chicken-traybake": [
 "#b7e0f7",
 "#b0dbf3"
+],
+"lentil-ragu": [
+"#f9b7be",
+"#f6afb6"
 ],
 "lomo-saltado": [
 "#48acab",
@@ -1083,6 +1111,10 @@
 "#488263",
 "#316f4f"
 ],
+"roast-tomato-soup": [
+"#b7e0f7",
+"#acd7ee"
+],
 "rogan-josh": [
 "#ddf5b4",
 "#d3eaa5"
@@ -1199,6 +1231,14 @@
 "#48acab",
 "#2b908e"
 ],
+"split-pea-ham-soup": [
+"#f9cd70",
+"#f5c451"
+],
+"squash-sage-soup": [
+"#488263",
+"#2a6647"
+],
 "sri-lankan-fish-curry": [
 "#f8ead1",
 "#f3e3c6"
@@ -1290,6 +1330,10 @@
 "tom-yum": [
 "#b7e0f7",
 "#add8ef"
+],
+"tomato-sauce": [
+"#c2f7dc",
+"#b6edcf"
 ],
 "tonkatsu": [
 "#c2f6dc",

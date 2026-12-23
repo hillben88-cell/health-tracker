@@ -1,0 +1,45 @@
+{
+  "title": "Proper Chicken Noodle Soup",
+  "blurb": "A whole chicken, gently simmered. You get the broth, the meat and dinner for six out of one pan.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 20,
+  "cook": 110,
+  "ingredients": [
+    ["1.5 kg", "whole chicken", "Meat & fish"],
+    ["2", "onions, quartered", "Fruit & veg"],
+    ["4", "carrots", "Fruit & veg"],
+    ["3", "celery sticks", "Fruit & veg"],
+    ["6", "garlic cloves, bashed", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1 tsp", "black peppercorns", "Herbs & spices"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["2.5 l", "water", "Cupboard"],
+    ["1", "leek, sliced", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["250 g", "egg noodles", "World foods"]
+  ],
+  "method": [
+    "Put the {1.5 kg} chicken in a large pan with the {2} onions, two of the {4} carrots and one of the {3} celery sticks in chunks, the {6} garlic cloves, {2} bay leaves, {1 tsp} peppercorns and the stalks of the {30 g} parsley. Pour in the {2.5 l} water.",
+    "Bring it slowly to a simmer and skim off any foam. Cook at a bare simmer for 1 hour 15 minutes, until a leg pulls away easily and there’s no pink at the bone.",
+    "Lift out the chicken and shred the meat once it’s cool enough to handle. Strain the broth and throw away the vegetables.",
+    "Boil the broth hard for 10 minutes, then season it well with salt. Slice the rest of the carrots and celery, add them with the {1} leek and simmer for 10 minutes, until tender.",
+    "Return the chicken to the pan and sharpen the broth with juice from the {1} lemon.",
+    "Cook the {250 g} noodles in their own pan, then drain and share between bowls. Ladle over the soup and scatter with the chopped parsley leaves."
+  ],
+  "why": {
+    "2": "gentle-stock",
+    "5": "acid-end",
+    "6": ["Why cook the noodles separately?", "In the soup they keep drinking the broth and turn it cloudy with starch. Cooked on their own, they stay springy and the broth stays clear."]
+  },
+  "tip": "Chill the broth overnight if you have time. The fat sets on top and lifts straight off.",
+  "freeze": {"as": "soup", "after": 5, "ml": 475, "add": "noodles", "what": "Freeze the broth, chicken and vegetables together, before the noodles go in."},
+  "swaps": {
+    "gluten": "Use rice noodles.",
+    "onion": "Leave out the onions and leek and use two more carrots.",
+    "peanut": "free"
+  }
+}

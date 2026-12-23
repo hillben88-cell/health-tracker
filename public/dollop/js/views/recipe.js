@@ -2,6 +2,7 @@ import { html, raw, state, save, iso, addDays, dayName, shortDate, plural } from
 import { asText } from '../mine.js';
 import { recipe, RECIPES, SKILLS, ALLERGENS, amount, agree, stepPieces, SKILL, addToShop, family } from '../data.js';
 import { nutritionHtml } from '../nutrition.js';
+import { cubes } from '../freezer.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration, blob } from '../ui.js';
 import { awake } from '../awake.js';
 
@@ -21,6 +22,13 @@ export const stepHtml = (step, f) => html`${stepPieces(step, f).map(([t, hot]) =
 
 /** The short "why" under a step: just the question until it's tapped, so the method stays quick to read. */
 const whyHtml = (w, open) => (w ? html`<details class="why"${open ? ' open' : ''}><summary>${w[0]}</summary><p>${w[1]}${w[2] ? html` <a href="#/skills/${w[2]}">More on ${SKILLS[w[2]].short.toLowerCase().replace(", ", " and ").replace("choc", "chocolate")}</a>` : ''}</p></details>` : '');
+
+/** Where to stop, how much of the tray it fills, and what to add on the night. */
+const freezeHtml = (r, serves) => { const { after, add, what } = r.freeze; return html`<h2>${icon('snow')} Freeze it</h2><dl>
+  <div><dt>${after < r.method.length ? `Stop after step ${after}` : 'Once it’s cooked'}</dt><dd>${what}</dd></div>
+  <div><dt>Fill the tray</dt><dd>${cubes(r.freeze, serves)}</dd></div>
+  <div><dt>On the night, just add</dt><dd>${add[0].toUpperCase()}${add.slice(1)}.</dd></div></dl>
+  <p>It keeps for 3 months. Defrost it in the fridge overnight, eat it within 24 hours, and heat it until it’s steaming hot all the way through. <a href="#/freezer">More for the freezer</a></p>`; };
 
 /** Choose a day (and how many are eating) to add a recipe to the plan. */
 export function planSheet(r, done) {
@@ -73,7 +81,7 @@ export default function view(params, id) {
     body: html`<article class="recipe ${r.mine ? 'own' : ''}" style="--bg:${r.colour[1]};--top:${r.colour[0]}" data-tone="${r.dark ? 'dark' : 'light'}" data-id="${id}">
       <div class="lead"><span class="pic hero"><img src="${thumb(id)}" data-full="${full(id)}" alt="${r.mine ? '' : `Illustration of ${r.title}`}" width="800" height="1000" /></span>
         <header class="title"><p class="kicker">${r.mine ? 'Your recipe' : `${r.cuisine} · ${SKILL[r.skill]}`}</p><h1>${r.title}</h1>${r.blurb ? html`<p class="blurb">${r.blurb}</p>` : ''}${site ? html`<p class="source">From <a href="${r.from}" target="_blank" rel="noopener">${site}</a></p>` : ''}
-          <ul class="facts"><li>${icon('clock')}<span><b>${duration(r.time)}</b>${r.cook ? html`${duration(r.prep)} prep, ${duration(r.cook)} cook` : 'No cooking'}</span></li>${r.ahead ? html`<li class="ahead">${icon('plan')}<span><b>Start ahead</b>Plus ${r.ahead}</span></li>` : ''}</ul></header></div>
+          <ul class="facts"><li>${icon('clock')}<span><b>${duration(r.time)}</b>${r.cook ? html`${duration(r.prep)} prep, ${duration(r.cook)} cook` : 'No cooking'}</span></li>${r.ahead ? html`<li class="ahead">${icon('plan')}<span><b>Start ahead</b>Plus ${r.ahead}</span></li>` : ''}${r.freeze ? html`<li><button data-freeze>${icon('snow')}<span><b>Freezes well</b>Then just add ${r.freeze.add}</span></button></li>` : ''}</ul></header></div>
       <div class="paper">
         ${r.kinds ? html`<nav class="kinds" aria-label="Make it with"><h2>Make it with</h2><div>${r.kinds.map((k) => html`<a class="pill" href="#/r/${k.id}" data-swap data-kind ${k === r ? raw('aria-current="page"') : ''}>${k.uses}${k.diet.includes('plant-based') ? html` <small>vegan</small>` : ''}</a>`)}</div></nav>` : ''}
         ${r.n ? html`<dl class="macros" aria-label="In one portion"><div><dt>protein</dt><dd>${protein}g</dd></div><div><dt>carbs</dt><dd>${carbs}g</dd></div><div><dt>fat</dt><dd>${fat}g</dd></div><div><dt>fibre</dt><dd>${fibre}g</dd></div></dl>` : ''}
@@ -83,6 +91,7 @@ export default function view(params, id) {
           <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul></section>
           <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}<button class="with" data-with>${icon('dishes')}<span><b>Cooking something with it?</b>Get one running order for the lot</span>${icon('next')}</button></section>
         </div>
+        ${r.freeze ? html`<section class="freeze" data-freezing>${freezeHtml(r, serves)}</section>` : ''}
         ${nutritionHtml(r)}
         ${r.contains ? html`<section class="contains"><h2>Contains</h2>${Object.keys(r.contains).length ? html`<ul>${Object.entries(r.contains).map(([k, from]) => html`<li><b>${ALLERGENS[k][0]}</b> ${from}</li>`)}</ul>` : html`<p>None of the ${Object.keys(ALLERGENS).length} things Dollop looks for.</p>`}<p class="note">This goes by what’s usually in the supermarket version. Brands differ, above all for stock, sauces, spice mixes and chocolate, so check the label if it matters.</p></section>` : ''}
         ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${SWAPS.map(([name, yes, no], i) => html`<div class="${r.swaps[i] === 'free' ? 'yes' : r.swaps[i] ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${r.swaps[i] === 'free' ? yes : r.swaps[i] ? r.swaps[i] : no}</dd></div>`)}</dl></section>`}
@@ -94,7 +103,7 @@ export default function view(params, id) {
     mount(el, go) {
       state.recent = [id, ...state.recent.filter((x) => x !== id)].slice(0, 20);
       save();
-      const method = () => { const f = serves / r.serves; el.querySelector('[data-method]').innerHTML = r.method.map((s, i) => `<li><p>${stepHtml(s, f)}</p>${whyHtml(r.why?.[i + 1], opened.has(i))}</li>`).join(''); };
+      const method = () => { const f = serves / r.serves; el.querySelector('[data-method]').innerHTML = r.method.map((s, i) => `<li><p>${stepHtml(s, f)}</p>${whyHtml(r.why?.[i + 1], opened.has(i))}${r.freeze?.after === i + 1 && i + 1 < r.method.length ? html`<p class="stop">${icon('snow')} Freezing it? Stop here.</p>` : ''}</li>`).join(''); };
       const opened = new Set(); // whys someone has open stay open when the portions change
       method();
       el.querySelector('[data-method]').addEventListener('toggle', (e) => { const i = [...e.currentTarget.children].indexOf(e.target.closest('li')); if (e.target.open) opened.add(i); else opened.delete(i); }, true);
@@ -121,6 +130,7 @@ export default function view(params, id) {
           el.querySelector('[data-n]').innerHTML = String(stepper(serves, 'servings'));
           el.querySelector(`[data-n] [data-step="${dir}"]`).focus({ preventScroll: true });
           el.querySelector('[data-ings]').innerHTML = String(ingredientRows(r, serves, ticks));
+          if (r.freeze) el.querySelector('[data-freezing]').innerHTML = String(freezeHtml(r, serves));
           method();
         } else if (b.dataset.ing) {
           const i = Number(b.dataset.ing);
@@ -135,7 +145,8 @@ export default function view(params, id) {
             save();
           }
           go.to('#/together');
-        } else if ('plan' in b.dataset) planSheet(r);
+        } else if ('freeze' in b.dataset) el.querySelector('[data-freezing]').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        else if ('plan' in b.dataset) planSheet(r);
         else if ('shop' in b.dataset) {
           const before = JSON.stringify(state.shop);
           addToShop(id, serves);

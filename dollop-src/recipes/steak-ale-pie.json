@@ -42,6 +42,7 @@
     "5": "cold-butter"
   },
   "tip": "Cold filling, cold pastry, hot oven. Get any one of those wrong and the base is soggy.",
+  "freeze": {"as": "stew", "after": 4, "ml": 300, "add": "pastry or mash", "what": "Freeze the filling on its own. Defrost it fully before it goes anywhere near the pastry."},
   "swaps": {
     "gluten": null,
     "onion": null,

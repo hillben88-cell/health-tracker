@@ -69,6 +69,24 @@ other, and stops if the words still mention what was taken out. Each needs its o
 `render/dishes.py` makes one from the original by swapping the piece. Search and filters show one card for each dish: as
 it's written if that matches, or else the first version that does.
 
+## Freezing
+
+A recipe that freezes well has a `freeze`, which puts it on the **Fill the freezer** page, in the Search filter and in Home's rail,
+and marks where to stop in the method and in cook mode:
+
+```json
+"freeze": {"as": "curry", "after": 6, "ml": 200, "add": "paneer and rice", "what": "Freeze the sauce on its own, then carry on from step 7 with fresh paneer."}
+```
+
+- `as` is its group: `soup`, `curry`, `stew`, `sauce` or `bake`. `after` is the last step to do before freezing.
+- `ml` is what one person's portion takes up, without the rice or pasta. `js/freezer.js` turns that into cubes of 125, 250 or 500 ml.
+- `add` finishes the sentence "Just add…". Leave garnishes out, so anything that only needs a carb is found by that filter.
+- Leave out what freezes badly (pasta, rice, boiled eggs, crisp things) and never stop at a step where meat is only part-cooked.
+- A version under `proteins` can have its own `freeze` with whatever differs.
+
+The safety advice (into the freezer within two hours, defrost in the fridge, eat within 24 hours, reheat once until steaming) follows
+the Food Standards Agency.
+
 ## Nutrition
 
 `scripts/nutrition.mjs` works out a portion from the ingredients, using `nutrition/foods.json`: what's in 100 g of each food

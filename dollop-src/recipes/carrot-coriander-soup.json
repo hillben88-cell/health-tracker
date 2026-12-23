@@ -1,0 +1,43 @@
+{
+  "title": "Carrot and Coriander Soup",
+  "blurb": "The one everybody knows, made properly: whole seeds toasted at the start, a big handful of leaves at the end.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 40,
+  "ingredients": [
+    ["1 tbsp", "coriander seeds", "Herbs & spices"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["1", "large onion, chopped", "Fruit & veg"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["60 g", "coriander", "Fruit & veg"],
+    ["1 kg", "carrots, sliced", "Fruit & veg"],
+    ["200 g", "floury potatoes, peeled, in small chunks", "Fruit & veg"],
+    ["1.3 l", "vegetable stock", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["300 g", "crusty bread", "Bakery & baking"]
+  ],
+  "method": [
+    "Toast the {1 tbsp} coriander seeds in a large dry pan for 2 minutes, until they smell of oranges, then crush them.",
+    "Heat the {3 tbsp} oil in the same pan and cook the {1} onion for 10 minutes, until soft. Stir in the crushed seeds, {2} garlic cloves, {1 tsp} cumin and the chopped stalks of the {60 g} coriander for 1 minute.",
+    "Add the {1 kg} carrots, {200 g} potatoes and {1.3 l} stock. Simmer for 25 minutes, until the carrots squash easily against the side of the pan.",
+    "Blend until silky. Season well with salt and juice from the {1} lemon, a squeeze at a time.",
+    "Chop the coriander leaves and stir in most of them. Scatter over the rest and serve with the {300 g} bread."
+  ],
+  "why": {
+    "1": "toast-spices",
+    "4": "acid-end",
+    "5": "herbs-end"
+  },
+  "tip": "Buy the carrots loose, or with their tops on. Tired ones make tired soup.",
+  "freeze": {"as": "soup", "after": 4, "ml": 400, "add": "bread", "what": "Freeze it before the coriander leaves go in, as they lose their colour. Add those fresh."},
+  "swaps": {
+    "gluten": "Serve it with gluten-free bread, and check the stock.",
+    "onion": "Use a stick of celery in place of the onion, and check the stock.",
+    "peanut": "free"
+  }
+}

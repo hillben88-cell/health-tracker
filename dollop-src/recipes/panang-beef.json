@@ -38,6 +38,7 @@
     "5": "low-slow"
   },
   "tip": "Reduce it further than you think. If the sauce runs off the back of a spoon it is a red curry, not a panang.",
+  "freeze": {"as": "curry", "after": 6, "ml": 225, "add": "rice and green beans", "what": "Freeze the whole curry, before the green beans and basil go in."},
   "swaps": {
     "gluten": "free",
     "onion": "free",

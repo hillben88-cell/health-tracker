@@ -41,6 +41,7 @@
     "3": "soft-onions"
   },
   "tip": "Only the rind. Preserved lemon flesh carries all the salt of the jar and will wreck the balance of the sauce.",
+  "freeze": {"as": "stew", "after": 6, "ml": 375, "add": "couscous", "what": "Pull the chicken off the bone first, so it fits the tray."},
   "swaps": {
     "gluten": "Swap the couscous for rice or quinoa.",
     "onion": null,

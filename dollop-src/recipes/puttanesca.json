@@ -35,6 +35,7 @@
     "6": "finish-pasta"
   },
   "tip": "Melt the anchovies patiently over low heat. Rushed on high they seize into salty threads instead of dissolving.",
+  "freeze": {"as": "sauce", "after": 5, "ml": 200, "add": "spaghetti", "what": "Freeze the sauce on its own."},
   "swaps": {
     "gluten": "Use gluten-free spaghetti.",
     "onion": "free",

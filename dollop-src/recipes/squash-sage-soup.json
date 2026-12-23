@@ -1,0 +1,41 @@
+{
+  "title": "Roast Squash and Sage Soup",
+  "blurb": "Squash roasted until it caramelises, then blended with its own soft garlic. Crisp sage on top, for the crunch.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 55,
+  "ingredients": [
+    ["1", "large butternut squash", "Fruit & veg"],
+    ["2", "onions, in wedges", "Fruit & veg"],
+    ["6", "garlic cloves, skins on", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["0.5 tsp", "chilli flakes", "Herbs & spices"],
+    ["1.1 l", "vegetable stock", "Cupboard"],
+    ["0.25 tsp", "grated nutmeg", "Herbs & spices"],
+    ["18", "sage leaves", "Fruit & veg"],
+    ["150 g", "crème fraîche", "Dairy & eggs"],
+    ["300 g", "crusty bread", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Halve the {1} squash, scoop out the seeds and cut it into 3cm chunks. Don’t peel it: the skin softens and blends in.",
+    "Toss the squash, {2} onions and {6} garlic cloves with {3 tbsp} of the oil, the {0.5 tsp} chilli and a good pinch of salt. Spread over two trays and roast for 45 minutes, until browned at the edges.",
+    "Squeeze the garlic out of its skins into a large pan. Add everything from the trays and the {1.1 l} stock, and simmer for 5 minutes.",
+    "Blend until completely smooth. Season with the {0.25 tsp} nutmeg, salt and pepper.",
+    "Fry the {18} sage leaves in the last {1 tbsp} oil for 30 seconds, until crisp. Serve the soup with a spoonful of the {150 g} crème fraîche, the sage and the {300 g} bread."
+  ],
+  "why": {
+    "2": "roast-space",
+    "5": ["Why does sage go crisp?", "The leaves are mostly water. Hot oil drives it out in seconds, and what’s left is thin and brittle. Lift them out when the bubbling stops."]
+  },
+  "tip": "Pour the sage oil over the soup as well. It’s taken on all the flavour.",
+  "freeze": {"as": "soup", "after": 4, "ml": 375, "add": "crème fraîche and bread", "what": "Freeze all of it, then carry on from step 5."},
+  "swaps": {
+    "gluten": "Serve it with gluten-free bread, and check the stock.",
+    "onion": "Use two carrots in place of the onions, and check the stock.",
+    "peanut": "free"
+  }
+}

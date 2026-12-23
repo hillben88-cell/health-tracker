@@ -43,6 +43,7 @@
     "3": "bloom-spices"
   },
   "tip": "Give the florets space on the tray. Crowded cauliflower steams, and the golden edges are what stop this tasting flat.",
+  "freeze": {"as": "curry", "after": 4, "ml": 150, "add": "roast cauliflower, cream and rice", "what": "Freeze the sauce on its own. Roast the cauliflower fresh, then carry on from step 5."},
   "swaps": {
     "gluten": "Use a gluten-free stock cube. Everything else already is.",
     "onion": null,
@@ -65,7 +66,8 @@
         "6": "Drain the paneer, fold it in and warm through for 5 minutes. Don’t let it boil."
       },
       "why": {"1": "paneer", "3": "bloom-spices"},
-      "tip": "Dry the paneer well before you fry it. It colours faster and spits less."
+      "tip": "Dry the paneer well before you fry it. It colours faster and spits less.",
+      "freeze": {"after": 4, "ml": 150, "add": "paneer, cream and rice", "what": "Freeze the sauce on its own. Fry the paneer fresh, then carry on from step 5."}
     },
     "chicken": {
       "name": "Chicken",
@@ -83,7 +85,8 @@
         "6": "Return the chicken with any juices and simmer gently for 10 minutes, until it’s cooked through with no pink in the middle."
       },
       "why": {"1": "brown-meat", "3": "bloom-spices"},
-      "tip": "Thighs work too, and they’re harder to overcook. Give them 5 minutes longer."
+      "tip": "Thighs work too, and they’re harder to overcook. Give them 5 minutes longer.",
+      "freeze": {"after": 6, "ml": 275, "add": "rice or naan", "what": "Freeze the whole curry, once the chicken is cooked through."}
     },
     "lamb": {
       "name": "Lamb",
@@ -102,7 +105,8 @@
         "6": "Warm through for 5 minutes, and skim off any fat that has risen to the top."
       },
       "why": {"1": "brown-meat", "3": "bloom-spices", "4": "low-slow"},
-      "tip": "Keep it at the barest simmer. A hard boil toughens the lamb and splits the coconut milk."
+      "tip": "Keep it at the barest simmer. A hard boil toughens the lamb and splits the coconut milk.",
+      "freeze": {"after": 4, "ml": 275, "add": "cream and rice", "what": "Freeze the lamb in its sauce, then carry on from step 5."}
     },
     "quorn": {
       "name": "Quorn",
@@ -119,7 +123,8 @@
         "6": "Return the Quorn and simmer gently for 8 minutes, until piping hot all the way through."
       },
       "why": {"3": "bloom-spices", "4": "coconut-gentle"},
-      "tip": "Brown the Quorn properly at the start. It has very little flavour of its own, so the butter does the work."
+      "tip": "Brown the Quorn properly at the start. It has very little flavour of its own, so the butter does the work.",
+      "freeze": {"after": 4, "ml": 150, "add": "Quorn, cream and rice", "what": "Freeze the sauce on its own. Fry the Quorn on the night, then carry on from step 5."}
     },
     "tofu": {
       "name": "Tofu",
@@ -140,7 +145,8 @@
         "6": "Return the tofu and warm it through for 5 minutes, so it takes up some of the sauce."
       },
       "why": {"1": "press-tofu", "3": "bloom-spices"},
-      "tip": "Press the tofu under something heavy for 15 minutes. The drier it is, the better it fries."
+      "tip": "Press the tofu under something heavy for 15 minutes. The drier it is, the better it fries.",
+      "freeze": {"after": 4, "ml": 150, "add": "tofu, soya cream and rice", "what": "Freeze the sauce on its own. Fry the tofu fresh, then carry on from step 5."}
     }
   }
 }

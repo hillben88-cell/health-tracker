@@ -43,7 +43,8 @@
     "3": "bloom-spices",
     "4": "reduce-tomato"
   },
-  "tip": "The sauce freezes well. Stop after step 6, freeze it, then add fresh paneer when you reheat it.",
+  "tip": "Blend the sauce for a full two minutes. That’s the whole difference between home and restaurant smooth.",
+  "freeze": {"as": "curry", "after": 6, "ml": 200, "add": "paneer and rice", "what": "Freeze the sauce on its own, then carry on from step 7 with fresh paneer."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onion out and cook the tomatoes 5 minutes longer. The butter and cream give it enough body.",
@@ -65,7 +66,8 @@
         "7": "Return the chicken and simmer gently for 12 minutes, until it’s cooked through with no pink in the middle."
       },
       "why": {"1": "brown-meat", "3": "bloom-spices", "4": "reduce-tomato"},
-      "tip": "The sauce freezes well. Stop after step 6, freeze it, then add freshly browned chicken when you reheat it."
+      "tip": "Thighs, not breast. They stay juicy in the sauce, and breast dries out.",
+      "freeze": {"after": 7, "ml": 325, "add": "rice or naan", "what": "Freeze the whole curry, once the chicken is cooked through."}
     },
     "lamb": {
       "name": "Lamb",
@@ -82,7 +84,8 @@
         "7": "Warm through for 5 minutes. Skim off any fat that has risen to the top."
       },
       "why": {"1": "brown-meat", "3": "bloom-spices", "5": "low-slow"},
-      "tip": "It’s even better the next day. Make it as far as step 5 and add the butter and cream when you reheat it."
+      "tip": "It’s even better the next day, once the lamb has sat in the sauce.",
+      "freeze": {"after": 5, "ml": 325, "add": "cream and rice", "what": "Freeze the lamb in its sauce, then carry on from step 6."}
     },
     "quorn": {
       "name": "Quorn",
@@ -96,7 +99,8 @@
       "steps": {
         "7": "Add the {350 g} Quorn pieces straight from the freezer and simmer gently for 12 minutes, until piping hot all the way through."
       },
-      "tip": "The sauce freezes well. Stop after step 6, freeze it, then add the Quorn when you reheat it."
+      "tip": "Blend the sauce for a full two minutes. That’s the whole difference between home and restaurant smooth.",
+      "freeze": {"after": 6, "ml": 200, "add": "Quorn and rice", "what": "Freeze the sauce on its own. The Quorn goes in from its bag at step 7."}
     },
     "cauliflower": {
       "name": "Cauliflower",
@@ -112,7 +116,8 @@
         "7": "Fold in the roasted cauliflower and warm it through for 5 minutes."
       },
       "why": {"1": "roast-space", "3": "bloom-spices", "4": "reduce-tomato"},
-      "tip": "The sauce freezes well. Stop after step 6, freeze it, then add freshly roasted cauliflower when you reheat it."
+      "tip": "Leave the cauliflower alone on the tray. Turning it too early tears off the brown edges.",
+      "freeze": {"after": 6, "ml": 200, "add": "roast cauliflower and rice", "what": "Freeze the sauce on its own. Roast the cauliflower fresh, then carry on from step 7."}
     },
     "tofu": {
       "name": "Tofu",
@@ -132,8 +137,9 @@
         "7": "Return the tofu and warm it through gently for 5 minutes, so it takes up some of the sauce."
       },
       "why": {"1": "press-tofu", "3": "bloom-spices", "4": "reduce-tomato"},
-      "tip": "The sauce freezes well. Stop after step 6, freeze it, then add freshly fried tofu when you reheat it.",
-      "swaps": {"onion": "Leave the onion out and cook the tomatoes 5 minutes longer. The soya cream gives it enough body."}
+      "tip": "Press the tofu under something heavy for 15 minutes. The drier it is, the better it fries.",
+      "swaps": {"onion": "Leave the onion out and cook the tomatoes 5 minutes longer. The soya cream gives it enough body."},
+      "freeze": {"after": 6, "ml": 200, "add": "tofu and rice", "what": "Freeze the sauce on its own. Fry the tofu fresh, then carry on from step 7."}
     }
   }
 }

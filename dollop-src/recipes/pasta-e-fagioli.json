@@ -39,6 +39,7 @@
     "4": "crush-beans"
   },
   "tip": "It should be thick enough that a spoon stands for a second before falling. Anything thinner is minestrone.",
+  "freeze": {"as": "soup", "after": 4, "ml": 450, "add": "pasta and greens", "what": "Freeze it before the pasta goes in, then carry on from step 5."},
   "swaps": {
     "gluten": "Use gluten-free pasta, added 2 minutes later than the recipe says, and the Parmesan rind rather than the yeast extract.",
     "onion": "Leave the onion out; the celery and carrot carry the soffritto.",

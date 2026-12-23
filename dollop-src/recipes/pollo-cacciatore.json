@@ -40,6 +40,7 @@
     "5": "skin-up"
   },
   "tip": "Keep the skin above the sauce for the whole braise. Submerged, it turns to rubber and you have wasted the browning.",
+  "freeze": {"as": "stew", "after": 7, "ml": 350, "add": "polenta or potatoes", "what": "Pull the chicken off the bone first, so it fits the tray."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onion out and use a third red pepper.",

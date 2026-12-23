@@ -42,6 +42,7 @@
     "2": ["Why cook the flour so long?", "Toasting flour gives it a deep, nutty flavour but weakens its power to thicken. That’s why a dark roux tastes so rich but stays loose."]
   },
   "tip": "Forty minutes of whisking, with your full attention. Walk away for two minutes near the end and the roux is ruined.",
+  "freeze": {"as": "stew", "after": 6, "ml": 400, "add": "prawns, okra and rice", "what": "Freeze it before the okra and prawns go in, then carry on from step 7."},
   "swaps": {
     "gluten": "Make the roux with a gluten-free flour blend – it browns noticeably faster, so watch it closely. Use a gluten-free sausage and Worcestershire sauce too.",
     "onion": "Leave the onions out and double the celery and green pepper.",

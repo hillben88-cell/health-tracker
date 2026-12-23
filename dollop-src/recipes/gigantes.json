@@ -40,6 +40,7 @@
     "2": "tomato-puree"
   },
   "tip": "This is better warm than straight from the oven, and better still the next day. Make it in the morning if you can.",
+  "freeze": {"as": "stew", "after": 5, "ml": 550, "add": "feta and bread", "what": "Freeze it before the feta goes on."},
   "swaps": {
     "gluten": "Serve with gluten-free bread.",
     "onion": null,

@@ -41,6 +41,7 @@
     "5": "low-slow"
   },
   "tip": "The last forty minutes need near-constant attention. That is when it goes from curry to rendang, and also when it catches and burns.",
+  "freeze": {"as": "curry", "after": 7, "ml": 175, "add": "rice", "what": "Freeze the whole curry. It’s so rich and dry that it keeps better than almost anything."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the shallots out of the paste and add three more garlic cloves.",

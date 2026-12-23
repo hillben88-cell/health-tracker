@@ -41,6 +41,7 @@
     "5": "quick-pickle"
   },
   "tip": "Achiote paste comes in a block in the world food aisle. If you cannot find it, 2 tbsp sweet paprika with 1 tsp turmeric gets you close on colour and near enough on flavour.",
+  "freeze": {"as": "stew", "after": 6, "ml": 200, "add": "tortillas", "what": "Freeze the shredded pork in its juices, which stop it drying out. The onions keep in the fridge."},
   "swaps": {
     "gluten": "free",
     "onion": "Use quick-pickled radishes in place of the pickled red onions – same vinegar, same hour.",

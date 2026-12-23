@@ -41,6 +41,7 @@
     "3": "tomato-puree"
   },
   "tip": "Pour the flour slurry in slowly while stirring, or it will set into lumps you cannot break up afterwards.",
+  "freeze": {"as": "soup", "after": 6, "ml": 550, "add": "vermicelli", "what": "Leave out the vermicelli, which goes soggy. Cook it in the soup for 8 minutes when you reheat it."},
   "swaps": {
     "gluten": "Leave out the vermicelli and thicken with cornflour instead of plain flour.",
     "onion": "Leave the onions out and use two extra celery sticks.",

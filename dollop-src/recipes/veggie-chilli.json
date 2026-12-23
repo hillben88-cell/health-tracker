@@ -40,7 +40,8 @@
     "2": "bloom-spices",
     "6": "crush-beans"
   },
-  "tip": "It’s better tomorrow. Make double, and freeze it without the rice.",
+  "tip": "It’s better tomorrow, once the spices have settled in, so make double.",
+  "freeze": {"as": "stew", "after": 6, "ml": 375, "add": "rice", "what": "Freeze all of it."},
   "swaps": {
     "gluten": "Use a gluten-free mince and stock cube.",
     "onion": "Leave the onion out and use a second pepper. Check the stock cube too.",

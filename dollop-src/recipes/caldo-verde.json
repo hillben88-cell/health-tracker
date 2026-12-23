@@ -34,6 +34,7 @@
     "1": "render-fat"
   },
   "tip": "Shred the kale far finer than feels reasonable. In Portugal it is cut on a machine to the thickness of grass.",
+  "freeze": {"as": "soup", "after": 4, "ml": 450, "add": "kale, chorizo and bread", "what": "Freeze the smooth potato soup. Fry the chorizo and shred the kale fresh."},
   "swaps": {
     "gluten": "Serve with gluten-free bread.",
     "onion": "Leave the onion out; the chorizo oil and garlic carry it.",

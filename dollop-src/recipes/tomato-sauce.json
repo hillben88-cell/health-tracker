@@ -1,0 +1,41 @@
+{
+  "title": "Big-Batch Tomato Sauce",
+  "blurb": "Four tins, one pan and most of an hour. For pasta, for pizza, for meatballs, for the night you can’t be bothered.",
+  "cuisine": "Italian",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 8,
+  "prep": 15,
+  "cook": 70,
+  "ingredients": [
+    ["6 tbsp", "olive oil", "Cupboard"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["2", "carrots, finely grated", "Fruit & veg"],
+    ["8", "garlic cloves, thinly sliced", "Fruit & veg"],
+    ["3 tbsp", "tomato purée", "Cupboard"],
+    ["1.6 kg", "tinned plum tomatoes", "Cupboard"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["30 g", "basil", "Fruit & veg"],
+    ["1 tbsp", "red wine vinegar", "Cupboard"]
+  ],
+  "method": [
+    "Warm the {6 tbsp} oil in a wide pan over a low heat. Add the {2} onions, {2} carrots and a good pinch of salt and cook for 15 minutes, until very soft.",
+    "Add the {8} garlic cloves for 2 minutes, then the {3 tbsp} tomato purée. Cook for 3 minutes, until it darkens.",
+    "Crush in the {1.6 kg} tomatoes with your hands. Add the {1 tsp} oregano and the stalks of the {30 g} basil and simmer, uncovered, for 45 minutes, until thick and the oil shows at the edges.",
+    "Fish out the basil stalks. Season well with salt and the {1 tbsp} vinegar, then blend it smooth or leave it as it is.",
+    "Tear in the basil leaves and toss it through pasta with a splash of the cooking water, or spread it thinly over a pizza."
+  ],
+  "why": {
+    "1": "soft-onions",
+    "2": "tomato-puree",
+    "3": "reduce-tomato"
+  },
+  "tip": "Buy the best tins you can. There’s nothing here for a poor tomato to hide behind.",
+  "freeze": {"as": "sauce", "after": 4, "ml": 200, "add": "pasta or pizza dough", "what": "Freeze all of it, before the basil leaves go in. For pizza, a ½-cup cube (125 ml) covers one base."},
+  "swaps": {
+    "gluten": "free",
+    "onion": "Use a third carrot and a stick of celery in place of the onions.",
+    "peanut": "free"
+  }
+}

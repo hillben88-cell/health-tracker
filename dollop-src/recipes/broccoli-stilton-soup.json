@@ -1,0 +1,39 @@
+{
+  "title": "Broccoli and Stilton Soup",
+  "blurb": "Bright green rather than khaki, with the Stilton stirred in at the very end so it stays creamy.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 35,
+  "ingredients": [
+    ["40 g", "butter", "Dairy & eggs"],
+    ["1", "onion, chopped", "Fruit & veg"],
+    ["1", "leek, sliced", "Fruit & veg"],
+    ["200 g", "floury potatoes, peeled, in small chunks", "Fruit & veg"],
+    ["800 g", "broccoli", "Fruit & veg"],
+    ["1.1 l", "vegetable stock", "Cupboard"],
+    ["150 g", "Stilton, crumbled", "Dairy & eggs"],
+    ["300 g", "crusty bread", "Bakery & baking"]
+  ],
+  "method": [
+    "Melt the {40 g} butter in a large pan. Add the {1} onion, {1} leek and a pinch of salt and cook gently for 10 minutes, until soft.",
+    "Cut the {800 g} broccoli into florets and slice the stalks. Add the stalks, {200 g} potatoes and {1.1 l} stock and simmer for 15 minutes, until soft.",
+    "Add the florets and simmer for 5 minutes, until just tender and still bright green.",
+    "Blend until smooth straight away, and season with black pepper. Go easy on the salt, as the cheese brings plenty.",
+    "Warm it through, take the pan off the heat and stir in two thirds of the {150 g} Stilton until it melts. Crumble over the rest and serve with the {300 g} bread."
+  ],
+  "why": {
+    "3": ["Why do the florets go in last?", "Long cooking turns broccoli khaki and brings out its cabbagey smell. Five minutes keeps it green and sweet."],
+    "5": "cheese-off-heat"
+  },
+  "tip": "Most Stilton is vegetarian, but not all of it. Check the label if it matters.",
+  "freeze": {"as": "soup", "after": 4, "ml": 375, "add": "Stilton and bread", "what": "Freeze it before the cheese goes in, as that can turn grainy. Then carry on from step 5."},
+  "swaps": {
+    "gluten": "Serve it with gluten-free bread, and check the stock.",
+    "onion": "Use a stick of celery in place of the onion and leek, and check the stock.",
+    "peanut": "free"
+  }
+}

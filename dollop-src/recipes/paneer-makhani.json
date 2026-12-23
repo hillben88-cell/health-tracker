@@ -39,6 +39,7 @@
     "6": "yoghurt-gentle"
   },
   "tip": "Warm salted water after searing is the trick restaurants use. Paneer straight from the pan to the sauce sets firm and stays that way.",
+  "freeze": {"as": "curry", "after": 5, "ml": 200, "add": "paneer, yoghurt and rice", "what": "Freeze the smooth sauce on its own. Sear the paneer fresh, then carry on from step 6."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onion out. The cashews and tomato already give the sauce its body.",

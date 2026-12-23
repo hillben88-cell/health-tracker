@@ -45,6 +45,7 @@
     "8": "rest-bake"
   },
   "tip": "Thirty minutes of resting is what lets you cut a square slice instead of ladling out a heap.",
+  "freeze": {"as": "bake", "after": 8, "ml": 500, "add": "salad", "what": "Freeze it once it’s baked and cold, cut into squares and wrapped. Reheat them under foil at 180°C fan for 25 minutes."},
   "swaps": {
     "gluten": "Use gluten-free lasagne sheets and a gluten-free flour blend for the béchamel.",
     "onion": "Leave the onion out of the soffritto and use an extra carrot and celery stick.",

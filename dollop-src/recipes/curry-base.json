@@ -1,0 +1,46 @@
+{
+  "title": "Curry House Base Sauce",
+  "blurb": "The sauce that sits behind every curry house menu. Make a big pan once, and a proper curry is ten minutes away for weeks.",
+  "cuisine": "Indian",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 8,
+  "prep": 20,
+  "cook": 85,
+  "ingredients": [
+    ["5 tbsp", "neutral oil", "Cupboard"],
+    ["1.2 kg", "onions, sliced", "Fruit & veg"],
+    ["60 g", "fresh ginger, chopped", "Fruit & veg"],
+    ["10", "garlic cloves, chopped", "Fruit & veg"],
+    ["2 tbsp", "ground cumin", "Herbs & spices"],
+    ["2 tbsp", "ground coriander", "Herbs & spices"],
+    ["1 tbsp", "medium curry powder", "Herbs & spices"],
+    ["2 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "sweet paprika", "Herbs & spices"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["2", "carrots, sliced", "Fruit & veg"],
+    ["1", "red pepper, chopped", "Fruit & veg"],
+    ["1 l", "water", "Cupboard"]
+  ],
+  "method": [
+    "Heat the {5 tbsp} oil in your biggest pan. Add the {1.2 kg} onions with a good pinch of salt and cook for 25 minutes, stirring now and then, until soft, sweet and pale gold.",
+    "Add the {60 g} ginger and {10} garlic cloves for 3 minutes. Stir in the {2 tbsp} cumin, {2 tbsp} ground coriander, {1 tbsp} curry powder, {2 tsp} turmeric and {2 tsp} paprika with a splash of water, and fry for 1 minute.",
+    "Stir in the {2 tbsp} tomato purée for 2 minutes, then add the {400 g} tomatoes, {2} carrots, {1} pepper and {1 l} water. Cover and simmer for 40 minutes, until the carrots fall apart.",
+    "Blend for a full 2 minutes, until completely smooth. Simmer for 10 minutes more, until it coats a spoon, and season well with salt.",
+    "To make a curry for two, brown 300g of chicken, paneer or chickpeas in a hot pan with a teaspoon of garam masala. Add two portions of sauce and simmer for 10 minutes, until any chicken is cooked through. Finish it with cream, coconut milk or spinach."
+  ],
+  "why": {
+    "1": "soft-onions",
+    "2": "bloom-spices",
+    "3": "tomato-puree"
+  },
+  "tip": "Keep it mild. You can always add chilli to one portion, but you can’t take it out of eight.",
+  "freeze": {"as": "curry", "after": 4, "ml": 250, "add": "chicken or chickpeas, and rice", "what": "Freeze all of it. On the night, brown whatever you’re putting in it, then carry on from step 5."},
+  "swaps": {
+    "gluten": "Yes, as long as the curry powder is gluten free. Some contain flour.",
+    "onion": "",
+    "peanut": "Check your neutral oil isn’t groundnut, which is another name for peanut."
+  }
+}

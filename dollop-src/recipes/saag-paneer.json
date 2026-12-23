@@ -41,6 +41,7 @@
     "3": "paneer"
   },
   "tip": "Blanch and refresh, then chop by hand. Those two steps are the entire difference between bright saag and grey sludge.",
+  "freeze": {"as": "curry", "after": 6, "ml": 175, "add": "paneer, cream and chapatis", "what": "Freeze the spinach on its own. Sear the paneer fresh, then carry on from step 7."},
   "swaps": {
     "gluten": "Serve with rice or gluten-free flatbreads instead of chapatis.",
     "onion": "Leave the onion out and add another green chilli and more ginger.",

@@ -15,13 +15,14 @@ import plan from './views/plan.js';
 import shop from './views/shop.js';
 import saved from './views/saved.js';
 import fridge from './views/fridge.js';
+import freezer from './views/freezer.js';
 import syncView from './views/sync.js';
 import settings from './views/settings.js';
 import edit from './views/edit.js';
 import together from './views/together.js';
 import skills from './views/skills.js';
 
-const ROUTES = [[/^$/, home], [/^search$/, search], [/^c\/([\w-]+)$/, search], [/^r\/([\w-]+)$/, recipeView], [/^cook\/([\w-]+)$/, cook], [/^plan$/, plan], [/^shop$/, shop], [/^saved$/, saved], [/^fridge$/, fridge], [/^together$/, together], [/^sync$/, syncView], [/^settings$/, settings], [/^add$/, edit], [/^edit\/([\w-]+)$/, edit], [/^skills(?:\/(\w+))?$/, skills]];
+const ROUTES = [[/^$/, home], [/^search$/, search], [/^c\/([\w-]+)$/, search], [/^r\/([\w-]+)$/, recipeView], [/^cook\/([\w-]+)$/, cook], [/^plan$/, plan], [/^shop$/, shop], [/^saved$/, saved], [/^fridge$/, fridge], [/^freezer$/, freezer], [/^together$/, together], [/^sync$/, syncView], [/^settings$/, settings], [/^add$/, edit], [/^edit\/([\w-]+)$/, edit], [/^skills(?:\/(\w+))?$/, skills]];
 const TABS = [['home', 'Home', '#/'], ['search', 'Search', '#/search'], ['plan', 'Plan', '#/plan'], ['shop', 'Shop', '#/shop'], ['saved', 'Yours', '#/saved', 'heart']];
 
 const app = document.getElementById('app');

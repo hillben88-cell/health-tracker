@@ -42,6 +42,7 @@
     "5": "crush-beans"
   },
   "tip": "Crushing a quarter of the chickpeas is what gives the sauce body without flour or cream.",
+  "freeze": {"as": "curry", "after": 6, "ml": 275, "add": "rice", "what": "Freeze it before the lemon and charred onion go in."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave both onions out; add an extra tomato and another 10g of ginger.",

@@ -42,6 +42,7 @@
     "5": "low-slow"
   },
   "tip": "Shin, not braising steak. The collagen is what makes the sauce glossy without any thickener at all.",
+  "freeze": {"as": "curry", "after": 6, "ml": 300, "add": "rice and green beans", "what": "Freeze the whole curry, before the green beans go in."},
   "swaps": {
     "gluten": "free",
     "onion": null,
@@ -101,7 +102,8 @@
       },
       "why": {"1": "toast-spices", "2": "paneer"},
       "tip": "Add the paneer at the end. A long simmer makes it tough.",
-      "swaps": {"gluten": "Use a gluten-free stock cube."}
+      "swaps": {"gluten": "Use a gluten-free stock cube."},
+      "freeze": {"after": 5, "ml": 200, "add": "paneer, green beans and rice", "what": "Freeze the sauce on its own. Fry the paneer fresh, then carry on from step 6."}
     },
     "tofu": {
       "name": "Tofu",
@@ -120,7 +122,8 @@
       },
       "why": {"1": "toast-spices", "2": "press-tofu"},
       "tip": "Press the tofu under something heavy for 15 minutes. The drier it is, the better it fries.",
-      "swaps": {"gluten": "Use a gluten-free stock cube."}
+      "swaps": {"gluten": "Use a gluten-free stock cube."},
+      "freeze": {"after": 5, "ml": 200, "add": "tofu, green beans and rice", "what": "Freeze the sauce on its own. Fry the tofu fresh, then carry on from step 6."}
     }
   }
 }

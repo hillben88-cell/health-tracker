@@ -43,6 +43,7 @@
     "8": "better-rested"
   },
   "tip": "Rinse the sauerkraut but keep some of its sourness. Rinsed to blandness, the whole pot tastes of nothing but pork fat.",
+  "freeze": {"as": "stew", "after": 7, "ml": 450, "add": "potatoes or rye bread", "what": "Freeze all of it. This is a stew that’s meant to be reheated."},
   "swaps": {
     "gluten": "Use a gluten-free smoked sausage, and serve with potatoes rather than rye bread.",
     "onion": "Leave the onions out; the sauerkraut and mushrooms carry it.",

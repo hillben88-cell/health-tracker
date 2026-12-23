@@ -45,6 +45,7 @@
     "5": "gentle-stock"
   },
   "tip": "The broth must never boil after the first skim. A rolling boil emulsifies the fat into it and turns it grey and greasy.",
+  "freeze": {"as": "soup", "after": 7, "ml": 500, "add": "noodles, steak and herbs", "what": "Freeze the strained broth, with the sliced brisket in it if you like."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the charred onion out and double the ginger. Skip the spring onion garnish.",

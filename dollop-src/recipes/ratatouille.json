@@ -39,6 +39,7 @@
     "7": "better-rested"
   },
   "tip": "Cooking everything in one pot gives you a grey stew. Separate pans, one after another, is the whole recipe.",
+  "freeze": {"as": "stew", "after": 6, "ml": 425, "add": "bread", "what": "Freeze all of it. The courgettes soften, but the flavour gets better."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out. The peppers and tomato give plenty of sweetness.",

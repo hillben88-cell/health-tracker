@@ -40,6 +40,7 @@
     "7": "oil-separates"
   },
   "tip": "Half an hour of onions in a dry pan sounds wrong and is right. Add fat at the start and you get a fried onion curry instead.",
+  "freeze": {"as": "curry", "after": 7, "ml": 275, "add": "boiled eggs and flatbreads", "what": "Pull the chicken off the bone first, so it fits the tray. Boil the eggs fresh, as they turn rubbery in the freezer."},
   "swaps": {
     "gluten": "Use 100 percent teff injera – many are blended with wheat – or serve with rice.",
     "onion": "There is no version of this without onion – it is four fifths of the sauce.",

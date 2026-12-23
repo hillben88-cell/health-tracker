@@ -41,6 +41,7 @@
     "5": "low-slow"
   },
   "tip": "Fry the curry powder in bare oil first. Added later with the liquid it tastes raw and dusty however long you cook it.",
+  "freeze": {"as": "curry", "after": 6, "ml": 400, "add": "rice and peas", "what": "Lift out the whole chilli, then freeze all of it. The potatoes will thicken the gravy a bit more."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out and add extra ginger and thyme.",

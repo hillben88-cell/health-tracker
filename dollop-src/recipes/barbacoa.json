@@ -43,6 +43,7 @@
     "6": "low-slow"
   },
   "tip": "Keep the braising liquid shallow. Meat half-submerged roasts and braises at once, which is where the depth comes from.",
+  "freeze": {"as": "stew", "after": 7, "ml": 200, "add": "tortillas", "what": "Freeze the shredded beef in its juices, which stop it drying out."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave both onions out. The adobo carries the whole braise.",
