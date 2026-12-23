@@ -222,7 +222,7 @@ img.missing { visibility: hidden; }
 .swaps dd { color: var(--soft); text-wrap: pretty; }
 .notes textarea { margin-top: 10px; }
 .cta { position: fixed; inset: auto 0 0; z-index: 12; padding: 26px var(--gap) calc(max(var(--bottom-safe), 14px)); pointer-events: none; }
-.scrolled .cta { background: linear-gradient(transparent, #fff 46%); }
+.cta::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent var(--from, 0px), var(--fade, #fff) calc(var(--from, 0px) + 36px)); }
 .cta .btn { display: flex; max-width: 480px; margin: 0 auto; pointer-events: auto; }
 
 /* ---------------------------------------------------------------- cook mode */
