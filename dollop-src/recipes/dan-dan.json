@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 15,
-  "nutrition": { "kcal": 598, "protein": 32, "carbs": 62, "fat": 26, "fibre": 6 },
   "ingredients": [
     ["300 g", "pork mince", "Meat & fish"],
     ["400 g", "wheat noodles", "World foods"],

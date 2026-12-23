@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 35,
   "cook": 25,
-  "nutrition": { "kcal": 542, "protein": 24, "carbs": 68, "fat": 20, "fibre": 11 },
   "ingredients": [
     ["300 g", "short-grain brown rice", "Cupboard"],
     ["200 g", "spinach", "Fruit & veg"],

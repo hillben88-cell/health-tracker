@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 35,
-  "nutrition": { "kcal": 512, "protein": 32, "carbs": 28, "fat": 32, "fibre": 6 },
   "ingredients": [
     ["400 g", "pork belly, sliced", "Meat & fish"],
     ["400 g", "sour kimchi, roughly chopped", "Chilled"],

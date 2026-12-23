@@ -1,0 +1,47 @@
+{
+  "title": "Smoky Meat-Free Chicken with Patatas Bravas",
+  "blurb": "Crisp potatoes, charred peppers and meat-free chicken in a smoky tomato sauce, with mayo on the side.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 15,
+  "cook": 40,
+  "tomato": "cooked",
+  "ingredients": [
+    ["500 g", "potatoes, in 2cm chunks", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["1", "red onion, sliced", "Fruit & veg"],
+    ["1", "red pepper, sliced", "Fruit & veg"],
+    ["1", "yellow pepper, sliced", "Fruit & veg"],
+    ["165 g", "plant-based chicken pieces", "Chilled"],
+    ["1", "garlic clove, crushed", "Fruit & veg"],
+    ["1 tbsp", "smoked paprika", "Herbs & spices"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["0.5 tsp", "chilli flakes", "Herbs & spices"],
+    ["1 tbsp", "tomato purée", "Cupboard"],
+    ["1", "tomato, diced", "Fruit & veg"],
+    ["3 tbsp", "vegan mayonnaise", "Cupboard"],
+    ["5 g", "flat-leaf parsley, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 210°C fan. Toss the {500 g} potatoes with half the {3 tbsp} oil and plenty of salt, spread them out on a tray and roast for 35 minutes, turning once, until crisp.",
+    "Meanwhile, heat the rest of the oil in a wide pan. Cook the {1} onion and both peppers over a high heat for 8 minutes, until charred at the edges.",
+    "Add the {165 g} meat-free chicken and cook for 5 minutes, until golden.",
+    "Turn the heat down. Stir in the {1} garlic, {1 tbsp} paprika, {2 tsp} ground coriander, {0.5 tsp} chilli flakes and {1 tbsp} tomato purée for 1 minute.",
+    "Add the {1} tomato and {150 ml} water and simmer for 15 minutes, until you have a thick, glossy sauce.",
+    "Pile everything over the potatoes and finish with the {3 tbsp} mayonnaise and {5 g} parsley."
+  ],
+  "why": {
+    "1": "roast-space",
+    "2": "char",
+    "4": "paprika"
+  },
+  "tip": "Get the potatoes in the oven before you chop anything else. They take the longest and they’re the best bit.",
+  "swaps": {
+    "gluten": "Use a gluten-free meat-free chicken.",
+    "onion": "Leave the onion out and use a third pepper. Check the meat-free chicken too.",
+    "peanut": "free"
+  }
+}

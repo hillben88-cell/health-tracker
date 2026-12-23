@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 30,
   "cook": 45,
-  "nutrition": { "kcal": 512, "protein": 46, "carbs": 32, "fat": 22, "fibre": 8 },
   "ingredients": [
     ["800 g", "chicken thighs, skinless boneless, halved", "Meat & fish"],
     ["150 g", "Greek yoghurt", "Dairy & eggs"],

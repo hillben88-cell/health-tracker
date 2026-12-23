@@ -1,0 +1,48 @@
+{
+  "title": "Creamy Halloumi and Cauliflower Curry",
+  "blurb": "Salty, squeaky halloumi in a coconut and tomato sauce. It shouldn’t work, and it really does.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 45,
+  "from": "https://www.mobkitchen.co.uk/recipes/creamy-halloumi-curry",
+  "ingredients": [
+    ["500 g", "halloumi, in 2cm cubes", "Dairy & eggs"],
+    ["2 tbsp", "neutral oil", "Cupboard"],
+    ["2", "onions, finely sliced", "Fruit & veg"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["20 g", "fresh ginger, grated", "Fruit & veg"],
+    ["2 tsp", "mild chilli powder", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "garam masala", "Herbs & spices"],
+    ["1.5 tbsp", "tomato purée", "Cupboard"],
+    ["800 g", "tinned plum tomatoes", "Cupboard"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["1", "cauliflower, in small florets", "Fruit & veg"],
+    ["300 g", "basmati rice", "Cupboard"],
+    ["30 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat half the {2 tbsp} oil in a wide pan and fry the {500 g} halloumi for 5 minutes, turning, until golden on most sides. Lift it out.",
+    "Add the rest of the oil and the {2} onions and cook for 12 minutes, until soft and brown.",
+    "Stir in the {2} garlic, {20 g} ginger, {2 tsp} chilli powder, {1 tsp} turmeric, {2 tsp} garam masala and {1.5 tbsp} tomato purée for 2 minutes.",
+    "Crush in the {800 g} tomatoes and cook over a high heat for 8 minutes, until thick.",
+    "Turn down the heat, stir in the {400 ml} coconut milk and the {1} cauliflower, cover and simmer gently for 12 minutes, until the cauliflower is just tender.",
+    "Meanwhile, cook the {300 g} rice.",
+    "Return the halloumi to the sauce for 3 minutes. Taste before you salt it, as the cheese is salty, then serve with the {30 g} coriander."
+  ],
+  "why": {
+    "1": "leave-it",
+    "3": "bloom-spices",
+    "5": "coconut-gentle"
+  },
+  "tip": "Fry the halloumi first and put it back last. Left to simmer, it turns rubbery and makes the sauce too salty.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  }
+}

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 90,
-  "nutrition": { "kcal": 562, "protein": 24, "carbs": 52, "fat": 26, "fibre": 7 },
   "ingredients": [
     ["1.2 kg", "onions, finely sliced", "Fruit & veg"],
     ["60 g", "butter", "Dairy & eggs"],

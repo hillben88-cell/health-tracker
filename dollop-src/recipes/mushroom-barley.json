@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 50,
-  "nutrition": { "kcal": 438, "protein": 18, "carbs": 58, "fat": 14, "fibre": 14 },
   "ingredients": [
     ["300 g", "pearl barley", "Cupboard"],
     ["30 g", "dried porcini", "Cupboard"],

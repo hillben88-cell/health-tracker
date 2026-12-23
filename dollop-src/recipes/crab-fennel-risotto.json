@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 35,
-  "nutrition": { "kcal": 512, "protein": 32, "carbs": 62, "fat": 16, "fibre": 6 },
   "ingredients": [
     ["320 g", "carnaroli rice", "Cupboard"],
     ["200 g", "white crab meat", "Meat & fish"],

@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 412, "protein": 10, "carbs": 44, "fat": 22, "fibre": 7 },
   "ingredients": [
     ["400 g", "stale sourdough, torn into chunks", "Bakery & baking"],
     ["800 g", "ripe tomatoes, in rough chunks", "Fruit & veg"],

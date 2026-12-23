@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stamp } from './stamp-sw.mjs';
 import { allergensIn } from './allergens.mjs';
+import { portion } from './nutrition.mjs';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.resolve(SRC, '..', 'public', 'dollop');
@@ -35,17 +36,39 @@ const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/
 const stem = (w) => w.replace(/(ies)$/, 'y').replace(/(oes)$/, 'o').replace(/(ves)$/, 'f').replace(/([^s])s$/, '$1');
 const words = (s) => fold(s).split(/[^a-z]+/).filter((w) => w.length > 2).map(stem);
 
-const recipes = files.map((file) => {
+const written = files.map((file) => {
   const id = file.slice(0, -5);
-  const bad = (m) => errors.push(`${id}: ${m}`);
-  let r;
   try {
-    r = read(path.join(SRC, 'recipes', file));
+    return [id, read(path.join(SRC, 'recipes', file))];
   } catch (e) {
-    bad(`not valid JSON (${e.message})`);
+    errors.push(`${id}: not valid JSON (${e.message})`);
     return null;
   }
-  for (const k of ['title', 'blurb', 'cuisine', 'course', 'skill', 'serves', 'prep', 'cook', 'nutrition', 'ingredients', 'method']) if (r[k] == null || r[k] === '') bad(`"${k}" is missing`);
+}).filter(Boolean);
+
+/** The same dish made with something else, from a recipe's "proteins": what changes, on top of everything that doesn't. */
+const versions = written.flatMap(([id, r]) => Object.entries(r.proteins ?? {}).map(([key, v]) => {
+  const own = `${id}--${key}`;
+  const bad = (m) => errors.push(`${own}: ${m}`);
+  if (!r.protein) bad('the recipe needs "protein", the name of what it uses as written');
+  for (const k of ['name', 'title', 'diet', 'use', 'steps']) if (!v[k]) bad(`"${k}" is missing`);
+  for (const name of Object.keys(v.use)) if (!r.ingredients.some((i) => i[1] === name)) bad(`"use" replaces "${name}", which isn't an ingredient`);
+  for (const n of Object.keys(v.steps)) if (!r.method[n - 1]) bad(`"steps" has a step ${n}, which doesn't exist`);
+  const method = r.method.map((s, i) => v.steps[i + 1] ?? s);
+  // What was swapped out shouldn't still be in the words.
+  const ingredients = r.ingredients.map((i) => v.use[i[1]] ?? i);
+  const now = new Set(words(ingredients.map((i) => i[1]).join(' ')));
+  const said = words([...method, v.tip ?? r.tip ?? '', v.blurb ?? r.blurb, v.title].join(' '));
+  for (const [old, [, to]] of Object.entries(v.use)) {
+    const gone = words(old.split(',')[0]).filter((w) => !now.has(w) && !/^(large|neutral|stock|runny|double|percent|fillet|light|bone|paste|short|tbsp)$/.test(w));
+    for (const w of gone) if (said.includes(w)) bad(`still says "${w}", but uses ${to}`);
+  }
+  return [own, { ...r, title: v.title, blurb: v.blurb ?? r.blurb, diet: v.diet, prep: v.prep ?? r.prep, cook: v.cook ?? r.cook, ingredients, method, why: v.why ?? r.why, tip: v.tip ?? r.tip, swaps: { ...r.swaps, ...v.swaps }, protein: v.name, of: id }];
+}));
+
+const recipes = [...written, ...versions].map(([id, r]) => {
+  const bad = (m) => errors.push(`${id}: ${m}`);
+  for (const k of ['title', 'blurb', 'cuisine', 'course', 'skill', 'serves', 'prep', 'cook', 'ingredients', 'method']) if (r[k] == null || r[k] === '') bad(`"${k}" is missing`);
   if (errors.some((e) => e.startsWith(id + ':'))) return null;
   if (!COURSES.includes(r.course)) bad(`course "${r.course}" should be one of ${COURSES.join(', ')}`);
   if (!SKILLS.includes(r.skill)) bad(`skill "${r.skill}" should be one of ${SKILLS.join(', ')}`);
@@ -82,9 +105,12 @@ const recipes = files.map((file) => {
   // What's in it for anyone avoiding something, worked out from allergens.json.
   const contains = allergensIn(r, bad);
 
-  const n = r.nutrition;
-  const worked = n.protein * 4 + n.carbs * 4 + n.fat * 9;
-  if (Math.abs(worked - n.kcal) / n.kcal > 0.12) notes.push(`${id}: ${n.kcal} kcal, but the macros add up to ${worked}`);
+  // What a portion comes to, worked out from the ingredients.
+  const n = portion(r, ingredients, bad);
+  if (n.kcal < 40 || n.kcal > 1500) notes.push(`${id}: ${Math.round(n.kcal)} kcal a portion looks wrong`);
+  if (n.sodium > 2600) notes.push(`${id}: ${(n.sodium / 400).toFixed(1)}g of salt a portion looks wrong`);
+  const whole = (k) => Math.round(n[k]);
+  const fine = (k, dp = 1) => Number(n[k].toFixed(dp));
   if (!images[id]) notes.push(`${id}: no picture yet`);
   if (r.diet.includes('plant-based') && !r.diet.includes('vegetarian')) r.diet.unshift('vegetarian');
 
@@ -100,7 +126,9 @@ const recipes = files.map((file) => {
     prep: r.prep,
     cook: r.cook,
     ahead: r.ahead ?? '',
-    n: [n.kcal, n.protein, n.carbs, n.fat, n.fibre],
+    n: [Math.round(n.kcal / 5) * 5, whole('protein'), whole('carbs'), whole('fat'), whole('fibre')],
+    // saturates, sugars, salt (g), calcium, iron, magnesium, potassium, zinc (mg), vitamin A (µg), C (mg), D, B12, folate (µg)
+    m: [fine('saturates'), fine('sugars'), Number((n.sodium / 400).toFixed(1)), whole('calcium'), fine('iron'), whole('magnesium'), whole('potassium'), fine('zinc'), whole('vitaminA'), whole('vitaminC'), fine('vitaminD'), fine('vitaminB12'), whole('folate')],
     ingredients,
     method: r.method,
     why,
@@ -108,6 +136,9 @@ const recipes = files.map((file) => {
     swaps: [r.swaps?.gluten ?? '', r.swaps?.onion ?? '', r.swaps?.peanut ?? ''],
     contains,
     added: r.added ?? '',
+    ...(r.from ? { from: r.from } : {}),
+    ...(r.protein ? { uses: r.protein } : {}),
+    ...(r.of ? { of: r.of } : {}),
     colour: images[id] ?? ['#f4f4f5', '#f4f4f5'],
   };
 }).filter(Boolean);
@@ -116,7 +147,7 @@ const home = {};
 for (const [key, s] of Object.entries(skills)) {
   const bad = (m) => errors.push(`skills.json: ${key}: ${m}`);
   if (!s.name || !s.short || !s.line || s.how?.length !== 3) bad('needs a name, a short name, a line and three "how" tips');
-  if (!recipes.some((r) => r.id === s.cover)) bad(`cover "${s.cover}" isn't a recipe`);
+  if (!written.some(([id]) => id === s.cover)) bad(`cover "${s.cover}" isn't a recipe`);
   for (const w of s.notes) {
     if (!whys[w]) bad(`"${w}" isn't in whys.json`);
     if (home[w]) bad(`"${w}" is already in ${home[w]}`);
@@ -131,8 +162,8 @@ if (errors.length) {
 }
 const idle = Object.keys(whys).filter((k) => !usedWhys.has(k));
 if (idle.length) console.log(`  note: not used by any recipe in whys.json: ${idle.join(', ')}`);
-console.log(`${recipes.length} recipes checked`);
-for (const k of ["isn't mentioned", 'macros add up', 'no picture']) {
+console.log(`${written.length} recipes checked, and ${versions.length} versions of them with something else in`);
+for (const k of ["isn't mentioned", 'looks wrong', 'no picture']) {
   const m = notes.filter((x) => x.includes(k));
   if (m.length) console.log(`  note: ${m.length} × ${k}\n    ${m.slice(0, 8).join('\n    ')}${m.length > 8 ? '\n    …' : ''}`);
 }
@@ -141,7 +172,7 @@ if (process.argv.includes('--check')) process.exit(0);
 // The order recipes appear in when nothing is searched: mostly dinners, never two of the same colour or cuisine
 // side by side. It only depends on the recipes, so it stays put between builds.
 const seed = (s) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-const pool = [...recipes].sort((a, b) => seed(a.id) - seed(b.id));
+const pool = recipes.filter((r) => !r.of).sort((a, b) => seed(a.id) - seed(b.id));
 const hue = (r) => r.colour[1].slice(1).match(/../g).map((x) => parseInt(x, 16));
 const apart = (a, b) => hue(a).reduce((s, v, i) => s + Math.abs(v - hue(b)[i]), 0);
 const order = [];
@@ -154,6 +185,6 @@ while (pool.length) {
   order.push(pool.splice(best, 1)[0]);
 }
 fs.mkdirSync(path.join(APP, 'data'), { recursive: true });
-fs.writeFileSync(path.join(APP, 'data', 'recipes.json'), `{"whys":${JSON.stringify(whys)},\n"skills":${JSON.stringify(skills)},\n"recipes":[\n` + order.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
+fs.writeFileSync(path.join(APP, 'data', 'recipes.json'), `{"whys":${JSON.stringify(whys)},\n"skills":${JSON.stringify(skills)},\n"recipes":[\n` + order.map((r) => JSON.stringify(r)).join(',\n') + `\n],\n"versions":[\n${recipes.filter((r) => r.of).map((r) => JSON.stringify(r)).join(',\n')}\n]}\n`);
 console.log(`  wrote data/recipes.json (${Math.round(fs.statSync(path.join(APP, 'data', 'recipes.json')).size / 1024)} KB)`);
 if (fs.existsSync(path.join(APP, 'sw.js'))) stamp();

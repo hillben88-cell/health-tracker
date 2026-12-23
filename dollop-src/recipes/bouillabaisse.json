@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 40,
   "cook": 60,
-  "nutrition": { "kcal": 562, "protein": 52, "carbs": 32, "fat": 24, "fibre": 6 },
   "ingredients": [
     ["1 kg", "white fish bones and heads, rinsed", "Meat & fish"],
     ["600 g", "firm white fish (gurnard, monkfish, bream)", "Meat & fish"],

@@ -1,0 +1,49 @@
+{
+  "title": "Veggie Mince and Courgette Chilli",
+  "blurb": "A weeknight chilli with cinnamon and smoked paprika, and plenty of veg you’ll barely notice.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 40,
+  "ingredients": [
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["1", "onion, diced", "Fruit & veg"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["1", "red chilli, finely chopped", "Fruit & veg"],
+    ["1 tbsp", "smoked paprika", "Herbs & spices"],
+    ["1 tbsp", "ground cumin", "Herbs & spices"],
+    ["1 tbsp", "mild chilli powder", "Herbs & spices"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["1 tbsp", "tomato purée", "Cupboard"],
+    ["350 g", "vegetarian mince", "Chilled"],
+    ["1", "courgette, diced", "Fruit & veg"],
+    ["1", "red pepper, diced", "Fruit & veg"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["1", "vegetable stock cube", "Cupboard"],
+    ["240 g", "red kidney beans, drained (1 tin)", "Cupboard"],
+    ["300 g", "white rice", "Cupboard"],
+    ["150 g", "natural yoghurt", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the {2 tbsp} oil in a large pan and cook the {1} onion for 8 minutes, until golden.",
+    "Add the {2} garlic, {1} chilli, {1 tbsp} paprika, {1 tbsp} cumin, {1 tbsp} chilli powder, {1 tsp} cinnamon and {1 tbsp} tomato purée and fry for 1 minute.",
+    "Stir in the {350 g} mince, {1} courgette and {1} pepper and cook for 5 minutes, until coated and starting to colour.",
+    "Add the {400 g} tomatoes, half a tin of water and the crumbled {1} stock cube. Simmer for 15 minutes.",
+    "Meanwhile, cook the {300 g} rice.",
+    "Add the {240 g} kidney beans and simmer for 10 minutes more, until thick. Crush a few beans against the side of the pan.",
+    "Season and serve over the rice with the {150 g} yoghurt."
+  ],
+  "why": {
+    "2": "bloom-spices",
+    "6": "crush-beans"
+  },
+  "tip": "It’s better tomorrow. Make double, and freeze it without the rice.",
+  "swaps": {
+    "gluten": "Use a gluten-free mince and stock cube.",
+    "onion": "Leave the onion out and use a second pepper. Check the stock cube too.",
+    "peanut": "free"
+  }
+}

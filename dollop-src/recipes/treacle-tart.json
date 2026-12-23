@@ -9,7 +9,6 @@
   "prep": 40,
   "cook": 50,
   "ahead": "1 hr cooling",
-  "nutrition": { "kcal": 482, "protein": 6, "carbs": 74, "fat": 18, "fibre": 2 },
   "ingredients": [
     ["200 g", "plain flour", "Cupboard"],
     ["100 g", "cold butter, cubed", "Dairy & eggs"],

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 45,
-  "nutrition": { "kcal": 398, "protein": 20, "carbs": 58, "fat": 10, "fibre": 18 },
   "ingredients": [
     ["300 g", "red lentils", "Cupboard"],
     ["2", "red onions, finely chopped", "Fruit & veg"],

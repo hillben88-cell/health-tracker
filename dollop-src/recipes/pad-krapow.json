@@ -8,7 +8,6 @@
   "serves": 2,
   "prep": 10,
   "cook": 12,
-  "nutrition": { "kcal": 586, "protein": 42, "carbs": 48, "fat": 26, "fibre": 6 },
   "ingredients": [
     ["300 g", "pork mince, 10 percent fat", "Meat & fish"],
     ["3 tbsp", "groundnut oil", "Cupboard"],

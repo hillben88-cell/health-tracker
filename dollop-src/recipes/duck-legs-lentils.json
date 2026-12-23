@@ -9,7 +9,7 @@
   "prep": 20,
   "cook": 120,
   "ahead": "overnight salting",
-  "nutrition": { "kcal": 642, "protein": 48, "carbs": 42, "fat": 32, "fibre": 14 },
+  "eaten": {"flaky sea salt": 0.5},
   "ingredients": [
     ["4", "duck legs", "Meat & fish"],
     ["2 tsp", "flaky sea salt", "Cupboard"],

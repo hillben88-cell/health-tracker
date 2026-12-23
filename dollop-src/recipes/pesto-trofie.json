@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 20,
-  "nutrition": { "kcal": 622, "protein": 22, "carbs": 72, "fat": 28, "fibre": 8 },
   "ingredients": [
     ["60 g", "basil leaves, dry", "Fruit & veg"],
     ["2", "garlic cloves", "Fruit & veg"],

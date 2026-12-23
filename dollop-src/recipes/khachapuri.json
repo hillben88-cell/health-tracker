@@ -10,7 +10,6 @@
   "prep": 30,
   "cook": 25,
   "ahead": "1 hr proving",
-  "nutrition": { "kcal": 712, "protein": 32, "carbs": 68, "fat": 36, "fibre": 4 },
   "ingredients": [
     ["400 g", "strong white bread flour", "Bakery & baking"],
     ["7 g", "fast-action yeast", "Bakery & baking"],

@@ -1,0 +1,41 @@
+{
+  "title": "Roasted Mediterranean Vegetables with Hummus",
+  "blurb": "One tray of vegetables, roasted until they collapse, over a big swoosh of hummus with warm pitta.",
+  "cuisine": "Greek",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 10,
+  "cook": 35,
+  "tomato": "cooked",
+  "ingredients": [
+    ["1", "aubergine, in 3cm chunks", "Fruit & veg"],
+    ["1", "courgette, thickly sliced", "Fruit & veg"],
+    ["1", "red pepper, in chunks", "Fruit & veg"],
+    ["1", "red onion, in wedges", "Fruit & veg"],
+    ["200 g", "cherry tomatoes", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["200 g", "hummus", "Chilled"],
+    ["1", "lemon", "Fruit & veg"],
+    ["2", "wholemeal pittas", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the oven to 210°C fan. Toss the {1} aubergine, {1} courgette, {1} pepper, {1} onion and {200 g} tomatoes with the {3 tbsp} oil, {1 tsp} oregano and plenty of salt. Spread over two trays.",
+    "Roast for 35 minutes, turning once, until the aubergine is soft and everything is brown at the edges.",
+    "Squeeze over half the {1} lemon while the vegetables are hot, and taste for salt.",
+    "Warm the {2} pittas in the oven for the last 3 minutes.",
+    "Spread the {200 g} hummus over two plates, pile the vegetables on top and pour over any juices from the trays. Serve with the pitta and the rest of the lemon."
+  ],
+  "why": {
+    "1": "roast-space",
+    "3": "warm-dress"
+  },
+  "tip": "Two trays, not one. It’s the difference between roasted vegetables and wet ones.",
+  "swaps": {
+    "gluten": "Use gluten-free pittas.",
+    "onion": "Leave the onion out and use a second pepper. Check the hummus too.",
+    "peanut": "free"
+  }
+}

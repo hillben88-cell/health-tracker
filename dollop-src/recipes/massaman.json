@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 30,
   "cook": 210,
-  "nutrition": { "kcal": 642, "protein": 48, "carbs": 42, "fat": 32, "fibre": 8 },
   "ingredients": [
     ["1.2 kg", "beef short rib, bone in", "Meat & fish"],
     ["2 tbsp", "coconut oil", "Cupboard"],
@@ -46,5 +45,67 @@
     "gluten": "free",
     "onion": "Leave the onion wedges out and add another 200g of potato.",
     "peanut": "Swap the roasted peanuts for roasted cashews. Check the curry paste – some brands contain peanut."
+  },
+  "protein": "Beef",
+  "proteins": {
+    "lamb": {
+      "name": "Lamb",
+      "title": "Massaman Lamb Shoulder",
+      "diet": ["lamb"],
+      "cook": 150,
+      "use": {
+        "beef short rib, bone in": ["900 g", "lamb shoulder, in large chunks", "Meat & fish"],
+        "beef stock": ["400 ml", "lamb or beef stock", "Cupboard"]
+      },
+      "steps": {
+        "1": "Heat the oven to 150°C fan. Season the {900 g} lamb well and brown it hard in the {2 tbsp} coconut oil in a casserole, 10 minutes, turning until every piece is dark. Lift out.",
+        "4": "Return the lamb, cover, and braise in the oven for 1 hour 30 minutes.",
+        "6": "Skim the fat from the surface, then season with the {3 tbsp} tamarind, {2 tbsp} fish sauce and {2 tbsp} palm sugar. Adjust until sweet, sour and salty are in balance."
+      },
+      "tip": "Skim the fat before you season. Lamb shoulder gives off a lot, and seasoning a fatty sauce leads you to over-salt it."
+    },
+    "chicken": {
+      "name": "Chicken",
+      "title": "Massaman Chicken",
+      "diet": ["chicken"],
+      "blurb": "Persian-influenced, gently spiced with cardamom and cinnamon, sweet-sour with tamarind. All the depth in a third of the time.",
+      "cook": 60,
+      "use": {
+        "beef short rib, bone in": ["800 g", "chicken thigh fillets, halved", "Meat & fish"],
+        "beef stock": ["300 ml", "chicken stock", "Cupboard"]
+      },
+      "steps": {
+        "1": "Season the {800 g} chicken well and brown it in the {2 tbsp} coconut oil in a casserole for 8 minutes, turning. Lift out.",
+        "3": "Add the {400 ml} coconut milk and bring to a simmer, scraping the base, then the {300 ml} stock, {3} cardamom pods, {1} cinnamon stick and {3} star anise.",
+        "4": "Return the chicken, cover, and simmer gently for 15 minutes.",
+        "5": "Add the {500 g} potatoes and {2} onion wedges, and cook uncovered for 25 minutes until the potatoes are tender and the chicken has no pink in the middle.",
+        "6": "Season with the {3 tbsp} tamarind, {2 tbsp} fish sauce and {2 tbsp} palm sugar. Adjust until sweet, sour and salty are in balance."
+      },
+      "why": {"1": "brown-meat", "2": "fry-paste"},
+      "tip": "Halve the potatoes evenly, about the size of a walnut, so they’re done at the same time as the chicken."
+    },
+    "tofu": {
+      "name": "Tofu",
+      "title": "Massaman Tofu",
+      "diet": ["vegetarian", "plant-based"],
+      "blurb": "Persian-influenced, gently spiced with cardamom and cinnamon, sweet-sour with tamarind. Completely plant-based.",
+      "cook": 55,
+      "use": {
+        "beef short rib, bone in": ["450 g", "extra-firm tofu, pressed, in large cubes", "Chilled"],
+        "massaman curry paste": ["5 tbsp", "vegan massaman curry paste", "World foods"],
+        "beef stock": ["300 ml", "vegetable stock", "Cupboard"],
+        "fish sauce": ["2 tbsp", "light soy sauce", "World foods"]
+      },
+      "steps": {
+        "1": "Fry the {450 g} tofu in the {2 tbsp} coconut oil in a casserole for 8 minutes, turning, until golden. Lift out.",
+        "3": "Add the {400 ml} coconut milk and bring to a simmer, scraping the base, then the {300 ml} stock, {3} cardamom pods, {1} cinnamon stick and {3} star anise.",
+        "4": "Simmer gently for 10 minutes, so the whole spices have time to work.",
+        "5": "Add the {500 g} potatoes and {2} onion wedges, and cook uncovered for 25 minutes until the potatoes are tender. Return the tofu for the last 5 minutes.",
+        "6": "Season with the {3 tbsp} tamarind, {2 tbsp} soy sauce and {2 tbsp} palm sugar. Adjust until sweet, sour and salty are in balance."
+      },
+      "why": {"1": "press-tofu", "2": "fry-paste"},
+      "tip": "Check the paste. most massaman pastes contain shrimp, so look for one marked vegan.",
+      "swaps": {"gluten": "Use tamari and a gluten-free stock cube.", "onion": "Leave the onion wedges out and add another 200g of potato. Check the paste too."}
+    }
   }
 }

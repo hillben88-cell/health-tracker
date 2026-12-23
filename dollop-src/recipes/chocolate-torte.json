@@ -8,7 +8,6 @@
   "serves": 10,
   "prep": 25,
   "cook": 35,
-  "nutrition": { "kcal": 368, "protein": 8, "carbs": 26, "fat": 26, "fibre": 4 },
   "ingredients": [
     ["250 g", "dark chocolate, 70 percent", "Cupboard"],
     ["180 g", "unsalted butter", "Dairy & eggs"],

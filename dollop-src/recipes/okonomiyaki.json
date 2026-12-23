@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 20,
-  "nutrition": { "kcal": 512, "protein": 28, "carbs": 48, "fat": 24, "fibre": 8 },
   "ingredients": [
     ["500 g", "white cabbage, very finely shredded", "Fruit & veg"],
     ["150 g", "plain flour", "Cupboard"],

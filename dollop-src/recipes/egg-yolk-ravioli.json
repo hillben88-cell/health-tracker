@@ -1,0 +1,43 @@
+{
+  "title": "Egg Yolk Ravioli with Broccoli and Lemon Butter",
+  "blurb": "Giant ravioli with a nest of ricotta and spinach, and a whole runny yolk inside. Cut in and it makes its own sauce.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 2,
+  "prep": 50,
+  "cook": 15,
+  "ingredients": [
+    ["100 g", "00 flour, plus extra", "Bakery & baking"],
+    ["1", "egg", "Dairy & eggs"],
+    ["2 tsp", "olive oil", "Cupboard"],
+    ["50 g", "spinach", "Fruit & veg"],
+    ["100 g", "ricotta", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["20 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["4", "egg yolks", "Dairy & eggs"],
+    ["300 g", "broccoli, in florets", "Fruit & veg"],
+    ["15 g", "butter", "Dairy & eggs"]
+  ],
+  "method": [
+    "Make a well in the {100 g} flour and add the {1} egg, {2 tsp} oil and a pinch of salt. Beat the egg with a fork, drawing in the flour until you have a dough. Knead for 8 minutes, until smooth, then wrap and rest for 30 minutes.",
+    "Wilt the {50 g} spinach in a hot pan, squeeze it completely dry and chop it. Mix with the {100 g} ricotta, the zest of half the {1} lemon, half the {20 g} Parmesan and plenty of black pepper. Chill.",
+    "Roll the dough into two long sheets, thin enough to see your hand through. Keep them well floured.",
+    "Spoon {4} mounds of ricotta along one sheet, well apart. Press a deep dip into each and slide a yolk into every one.",
+    "Brush round the filling with water, lay the second sheet over and press down from the filling outwards, pushing out all the air. Cut out {4} large ravioli.",
+    "Boil the {300 g} broccoli for 4 minutes and drain. Slide the ravioli into gently simmering salted water for 3 minutes.",
+    "Melt the {15 g} butter until it foams and add a good squeeze of lemon. Lift the ravioli out with a slotted spoon and serve on the broccoli with the lemon butter and the rest of the Parmesan."
+  ],
+  "why": {
+    "1": "rest-dough",
+    "5": ["Why push the air out?", "Trapped air swells as it heats, and splits the pasta open. Then the yolk goes into the water and not onto your plate."],
+    "6": ["How does the yolk stay runny?", "Thin pasta cooks in about three minutes. The ricotta round the yolk slows the heat down, so the middle never gets hot enough to set."]
+  },
+  "tip": "Separate each egg just before you need it and keep the yolk in half a shell, ready to slide in. It serves four as a starter.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

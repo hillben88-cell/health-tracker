@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 512, "protein": 44, "carbs": 42, "fat": 20, "fibre": 5 },
   "ingredients": [
     ["600 g", "chicken thigh fillets, in 2cm dice", "Meat & fish"],
     ["1", "egg white", "Dairy & eggs"],

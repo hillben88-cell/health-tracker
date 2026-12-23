@@ -8,7 +8,6 @@
   "serves": 12,
   "prep": 30,
   "cook": 35,
-  "nutrition": { "kcal": 286, "protein": 11, "carbs": 20, "fat": 18, "fibre": 2 },
   "ingredients": [
     ["600 g", "good pork sausages, skins removed, or sausagemeat", "Meat & fish"],
     ["1", "apple, coarsely grated and squeezed", "Fruit & veg"],

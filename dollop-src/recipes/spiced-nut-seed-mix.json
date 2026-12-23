@@ -8,7 +8,6 @@
   "serves": 8,
   "prep": 5,
   "cook": 20,
-  "nutrition": { "kcal": 248, "protein": 9, "carbs": 10, "fat": 20, "fibre": 4 },
   "ingredients": [
     ["200 g", "almonds", "Cupboard"],
     ["150 g", "cashews", "Cupboard"],

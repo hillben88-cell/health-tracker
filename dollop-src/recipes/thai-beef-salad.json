@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 402, "protein": 42, "carbs": 20, "fat": 16, "fibre": 6 },
   "ingredients": [
     ["600 g", "sirloin or rump steak, 3cm thick", "Meat & fish"],
     ["2 tbsp", "glutinous or jasmine rice", "Cupboard"],

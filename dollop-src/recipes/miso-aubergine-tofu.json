@@ -1,0 +1,45 @@
+{
+  "title": "Miso Aubergines with Tofu, Sesame and Chilli",
+  "blurb": "Aubergines and tofu roasted in one tin under a miso glaze, with greens that crisp at the edges.",
+  "cuisine": "Japanese",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 45,
+  "from": "https://wiselivingmagazine.co.uk/food-and-drink/recipes/how-to-make-miso-aubergines-tofu-sesame-chilli/",
+  "ingredients": [
+    ["2", "aubergines, halved lengthways", "Fruit & veg"],
+    ["75 g", "white miso paste", "World foods"],
+    ["3 tbsp", "toasted sesame oil", "World foods"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["250 g", "firm tofu, in thick slices", "Chilled"],
+    ["100 g", "spring greens, thickly sliced", "Fruit & veg"],
+    ["300 g", "jasmine rice", "Cupboard"],
+    ["2", "limes", "Fruit & veg"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["1", "red chilli, finely chopped", "Fruit & veg"],
+    ["3", "spring onions, finely sliced", "Fruit & veg"],
+    ["30 g", "sesame seeds", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 180°C fan. Score the cut sides of the {2} aubergines in a deep criss-cross, without going through the skin.",
+    "Mix the {75 g} miso with {1 tbsp} of the sesame oil, half the {30 g} ginger, half the {4} garlic and {2 tbsp} water. Rub most of it into the aubergines and brush the rest over the {250 g} tofu.",
+    "Roast the aubergines in a large tin, cut-side up, for 25 minutes. Add the tofu and roast for 10 minutes, then tuck in the {100 g} spring greens for a final 8 minutes, until the aubergines are completely soft.",
+    "Meanwhile, cook the {300 g} rice.",
+    "Mix the zest and juice of the {2} limes with the {2 tbsp} soy sauce, {1} chilli, {3} spring onions and the rest of the sesame oil, ginger and garlic.",
+    "Spoon the dressing over everything while it’s hot and scatter with the {30 g} sesame seeds. Serve with the rice."
+  ],
+  "why": {
+    "1": ["Why score the aubergine?", "The cuts let the heat and the glaze reach the middle, so it cooks evenly and seasons all the way through. An aubergine left whole goes leathery outside before it’s soft inside."],
+    "6": "warm-dress"
+  },
+  "tip": "If the miso is browning too fast, cover the tin loosely with foil. It’s full of sugar and catches easily.",
+  "swaps": {
+    "gluten": "Use tamari and a rice-based miso.",
+    "onion": "Leave the spring onions out of the dressing.",
+    "peanut": "free"
+  }
+}

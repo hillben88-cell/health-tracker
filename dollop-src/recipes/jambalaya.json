@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 20,
   "cook": 50,
-  "nutrition": { "kcal": 598, "protein": 42, "carbs": 62, "fat": 20, "fibre": 6 },
   "ingredients": [
     ["8", "chicken thighs, skinless boneless, chunked", "Meat & fish"],
     ["250 g", "cooking chorizo or smoked sausage, sliced", "Meat & fish"],

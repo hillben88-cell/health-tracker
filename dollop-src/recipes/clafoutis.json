@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 15,
   "cook": 40,
-  "nutrition": { "kcal": 312, "protein": 8, "carbs": 38, "fat": 14, "fibre": 2 },
   "ingredients": [
     ["600 g", "cherries, stones left in if you like tradition", "Fruit & veg"],
     ["100 g", "plain flour", "Cupboard"],

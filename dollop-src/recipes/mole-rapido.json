@@ -9,7 +9,6 @@
   "serves": 6,
   "prep": 35,
   "cook": 60,
-  "nutrition": { "kcal": 578, "protein": 48, "carbs": 38, "fat": 26, "fibre": 9 },
   "ingredients": [
     ["8", "chicken thighs, skin on bone in", "Meat & fish"],
     ["4", "dried ancho chillies", "World foods"],

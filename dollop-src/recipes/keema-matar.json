@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 50,
-  "nutrition": { "kcal": 512, "protein": 38, "carbs": 36, "fat": 24, "fibre": 10 },
   "ingredients": [
     ["600 g", "lamb mince, 10 percent fat", "Meat & fish"],
     ["2 tbsp", "ghee", "Dairy & eggs"],
@@ -47,5 +46,54 @@
     "gluten": "free",
     "onion": "Leave the onions out; add an extra tomato and another 10g of ginger.",
     "peanut": "free"
+  },
+  "protein": "Lamb",
+  "proteins": {
+    "beef": {
+      "name": "Beef",
+      "title": "Beef Keema Matar",
+      "diet": ["beef"],
+      "use": {
+        "lamb mince, 10 percent fat": ["600 g", "beef mince, 10 percent fat", "Meat & fish"]
+      },
+      "steps": {
+        "1": "Heat the {2 tbsp} ghee in a wide sauté pan until shimmering. Add the {600 g} beef mince in one layer and leave it completely alone for 4 minutes to crust before you break it up. Brown it in two batches if your pan is not wide, then lift it out.",
+        "5": "Return the beef with the {300 g} diced potatoes and {250 ml} water. Cover and simmer for 20 minutes until the potato is tender."
+      }
+    },
+    "quorn": {
+      "name": "Quorn",
+      "title": "Quorn Keema Matar",
+      "diet": ["vegetarian"],
+      "blurb": "Quorn mince fried until it browns, then peas, potato and a heavy hand with the ginger.",
+      "use": {
+        "lamb mince, 10 percent fat": ["350 g", "Quorn mince", "Frozen"]
+      },
+      "steps": {
+        "1": "Heat half the {2 tbsp} ghee in a wide sauté pan until shimmering. Fry the {350 g} Quorn mince from frozen for 6 minutes, until it starts to brown, then lift it out. Add the rest of the ghee.",
+        "5": "Return the Quorn with the {300 g} diced potatoes and {250 ml} water. Cover and simmer for 20 minutes until the potato is tender.",
+        "6": "Add the {300 g} peas and cook uncovered for 6 minutes until the mixture is moist but not wet."
+      },
+      "why": {"3": "bloom-spices", "4": "oil-separates"},
+      "tip": "Give the Quorn its time in the ghee before anything else goes in. That’s where the savoury flavour comes from."
+    },
+    "plant": {
+      "name": "Plant-based mince",
+      "title": "Plant-Based Keema Matar",
+      "diet": ["vegetarian", "plant-based"],
+      "blurb": "Plant-based mince with a proper crust, then peas, potato and a heavy hand with the ginger.",
+      "use": {
+        "lamb mince, 10 percent fat": ["400 g", "plant-based mince", "Chilled"],
+        "ghee": ["2 tbsp", "coconut oil", "Cupboard"]
+      },
+      "steps": {
+        "1": "Heat the {2 tbsp} coconut oil in a wide sauté pan until shimmering. Add the {400 g} plant-based mince and leave it alone for 4 minutes to crust, then break it up, brown for 2 minutes more and lift it out.",
+        "5": "Return the mince with the {300 g} diced potatoes and {250 ml} water. Cover and simmer for 20 minutes until the potato is tender.",
+        "6": "Add the {300 g} peas and cook uncovered for 6 minutes until the mixture is moist but not wet."
+      },
+      "why": {"1": "leave-it", "4": "oil-separates"},
+      "tip": "Don’t stir the mince for the first four minutes. That crust is most of the flavour.",
+      "swaps": {"gluten": "Use a gluten-free mince.", "onion": "Leave the onions out; add an extra tomato and another 10g of ginger. Check the mince too."}
+    }
   }
 }

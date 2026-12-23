@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 90,
-  "nutrition": { "kcal": 412, "protein": 32, "carbs": 52, "fat": 8, "fibre": 3 },
   "ingredients": [
     ["200 g", "short-grain or jasmine rice", "Cupboard"],
     ["2.4 l", "chicken stock", "Cupboard"],

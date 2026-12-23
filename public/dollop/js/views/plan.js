@@ -3,6 +3,7 @@ import { recipe, RECIPES, find, addToShop } from '../data.js';
 import { icon, sheet, stepper, thumb, toast, duration, about, letterhead, PINK_PAGE } from '../ui.js';
 import { servesFor } from './recipe.js';
 import { setTogether } from './together.js';
+import { sendSheet } from './send.js';
 
 const meals = (d) => (state.plan[d] ?? []).filter((p) => recipe(p.id));
 
@@ -63,7 +64,7 @@ export default function plan(params) {
     const past = d < today;
     return html`<section class="day ${d === today ? 'today' : ''} ${past ? 'past' : ''}" data-day="${d}"><header><h2><span>${DAYS[fromIso(d).getDay()].slice(0, 3)}</span>${fromIso(d).getDate()}</h2></header><div class="day-body">
       ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span><b>${r.title}</b><small>${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}</small></span></a><div class="meal-row"><span data-i="${i}">${stepper(p.serves, 'servings')}</span><button class="round quiet" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
-      ${known.length ? html`<p class="sum"><b>${sum('kcal')} kcal</b> · ${sum('protein')}g protein · ${sum('carbs')}g carbs each${known.length < list.length ? ', not counting your own' : ''}</p>` : ''}
+      ${known.length ? html`<p class="sum"><b>${sum('protein')}g protein</b> · ${sum('carbs')}g carbs · ${sum('fat')}g fat each${known.length < list.length ? ', not counting your own' : ''}</p>` : ''}
       ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>${list.length > 1 && !past ? html`<button class="add" data-together>${icon('dishes')} Cook them all at once</button>` : ''}`}</div></section>`;
   };
   const planned = () => days.flatMap(meals);
@@ -74,7 +75,7 @@ export default function plan(params) {
     ...PINK_PAGE,
     live: true,
     body: html`${letterhead()}<div class="plan"><header class="week"><h1 class="page-title">${title}</h1><nav><a class="round quiet" href="${link(-1)}" data-swap aria-label="Week before">${icon('back')}</a><a class="round quiet" href="${link(1)}" data-swap aria-label="Week after">${icon('next')}</a></nav></header>
-      <div class="two"><button class="btn line" data-fill ${days[6] < today ? 'hidden' : ''}>${icon('shuffle')} Fill the gaps</button><button class="btn line" data-shop>${icon('shop')} Shop for it</button></div>
+      <div class="two"><button class="btn line" data-fill ${days[6] < today ? 'hidden' : ''}>${icon('shuffle')} Fill the gaps</button><button class="btn line" data-shop>${icon('shop')} Shop for it</button><button class="btn line all" data-send>${icon('share')} Share the week</button></div>
       <div data-days>${days.map(day)}</div></div>`,
     mount(el, go) {
       const draw = () => { el.querySelector('[data-days]').innerHTML = days.map(day).join(''); };
@@ -84,7 +85,10 @@ export default function plan(params) {
         if (!b) return;
         const d = b.closest('[data-day]')?.dataset.day;
         if ('add' in b.dataset) pickSheet(d, draw);
-        else if ('together' in b.dataset) { setTogether(meals(d), d); go.to('#/together'); }
+        else if ('send' in b.dataset) {
+          if (!planned().length) toast('Plan something first');
+          else sendSheet(days, title.toLowerCase());
+        } else if ('together' in b.dataset) { setTogether(meals(d), d); go.to('#/together'); }
         else if (b.dataset.remove) {
           const i = Number(b.dataset.remove);
           const [gone] = state.plan[d].splice(state.plan[d].indexOf(meals(d)[i]), 1);

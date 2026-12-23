@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 50,
-  "nutrition": { "kcal": 622, "protein": 48, "carbs": 58, "fat": 20, "fibre": 7 },
   "ingredients": [
     ["8", "chicken thighs, skin on bone in", "Meat & fish"],
     ["150 g", "cooking chorizo, sliced", "Meat & fish"],

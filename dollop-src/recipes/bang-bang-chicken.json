@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 25,
-  "nutrition": { "kcal": 512, "protein": 46, "carbs": 32, "fat": 24, "fibre": 6 },
   "ingredients": [
     ["6", "chicken breasts or 8 thighs, skinless", "Meat & fish"],
     ["25 g", "fresh ginger, sliced", "Fruit & veg"],

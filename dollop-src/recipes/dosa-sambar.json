@@ -10,7 +10,6 @@
   "prep": 30,
   "cook": 40,
   "ahead": "2 days fermenting",
-  "nutrition": { "kcal": 562, "protein": 18, "carbs": 88, "fat": 16, "fibre": 14 },
   "ingredients": [
     ["200 g", "idli or basmati rice", "Cupboard"],
     ["70 g", "urad dal", "World foods"],

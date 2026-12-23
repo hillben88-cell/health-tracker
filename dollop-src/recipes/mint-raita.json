@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 10,
   "cook": 0,
-  "nutrition": { "kcal": 55, "protein": 3, "carbs": 4, "fat": 3, "fibre": 0 },
   "ingredients": [
     ["500 g", "natural yoghurt", "Dairy & eggs"],
     ["15 g", "mint, leaves picked", "Fruit & veg"],

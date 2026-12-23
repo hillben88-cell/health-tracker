@@ -95,6 +95,8 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('[data-shuffle]');
       check('shuffle shows a different dish', (await page.textContent('.feature h2')) !== first, first);
       const ids = await page.$$eval('.home .rail .card, .home .feature', (l) => l.map((x) => x.dataset.id));
+      const lost = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); return Object.entries(COLLECTIONS).filter(([, c]) => c.list().length < 8 || !c.list().some((r) => r.id === c.cover)).map(([k]) => k); });
+      check('every collection has plenty in it, its cover included', !lost.length, lost);
       check('no dish appears twice on Home', new Set(ids).size === ids.length, ids.filter((x, i) => ids.indexOf(x) !== i));
       await page.evaluate(() => scrollTo(0, 1500));
       await page.waitForTimeout(150);
@@ -133,10 +135,11 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
     }),
 
     group('free from', {}, async ({ page, open, shot }) => {
-      const { recipes } = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'recipes.json'), 'utf8'));
+      const data = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'recipes.json'), 'utf8'));
+      const recipes = [...data.recipes, ...data.versions];
       // A second opinion on allergens.json: plain words that must never turn up in the ingredients of a recipe the filter shows.
       const never = {
-        gluten: /(?<!gram.*|rice )\bflour|bread|pasta|spaghetti|soy sauce|barley|couscous|\boats?\b/i, milk: /(?<!nut |cocoa |almond )butter(?! bean|nut)|(?<!coconut |almond )milk|cheese|(?<!coconut )yoghurt|(?<!coconut )cream(?!ed coconut)|parmesan|feta|ghee/i, eggs: /\beggs?\b|mayo|aioli/i,
+        gluten: /(?<!gram.*|rice )\bflour|bread|pasta|spaghetti|soy sauce|barley|couscous|\boats?\b/i, milk: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond )milk|cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|parmesan|feta|ghee/i, eggs: /\beggs?\b|(?<!vegan )mayo|aioli|quorn/i,
         nuts: /almond|hazelnut|walnut|pistachio|cashew|pine nut|amarett/i, peanuts: /peanut|groundnut/i, sesame: /sesame|tahini|hoisin/i, soya: /\bsoy|tofu|miso\b|edamame|hoisin/i, fish: /\bfish\b|salmon|\bcod\b|haddock|anchov|tuna|mackerel|sardine|\bbass\b|worcester/i, crustaceans: /prawn|shrimp|\bcrab/i, molluscs: /mussel|clam|squid|oyster sauce/i,
         celery: /celer|stock\b/i, mustard: /mustard|mayo/i, sulphites: /\bwine\b(?! vinegar)|sherry|dried apricot/i, tomato: /salsa fresca|tomato salad/i, strawberry: /strawberr|mixed berries/i, pineapple: /pineapple/i,
       };
@@ -150,7 +153,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await shot('free-from');
       await page.click('[data-done]');
       await page.waitForTimeout(400);
-      const want = recipes.filter((x) => !x.contains.tomato && !x.contains.strawberry && !x.contains.pineapple).length;
+      const want = new Set(recipes.filter((x) => !x.contains.tomato && !x.contains.strawberry && !x.contains.pineapple).map((x) => x.of ?? x.id)).size;
       check('free from hides the right recipes', label === `Show ${want} recipes`, [label, want]);
       check('and says what it left out', (await page.textContent('.found')) === `${want} recipes, without raw tomato, strawberries or pineapple`, await page.textContent('.found'));
       await page.fill('input[type=search]', 'gazpacho');
@@ -158,6 +161,102 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('searching by name still respects it', !(await page.$('.grid a[href*="gazpacho"]')));
       await open('/r/gazpacho');
       check('a recipe says what it contains', /Raw tomato\s*very ripe tomatoes/.test(await page.textContent('.contains')), await page.textContent('.contains').catch(() => 'missing'));
+    }),
+
+    group('versions', {}, async ({ page, open, saved, shot }) => {
+      const kinds = () => page.$$eval('.kinds a', (l) => l.map((a) => a.firstChild.textContent.trim()));
+      const names = () => page.$$eval('.grid .card h3', (l) => l.map((x) => x.textContent));
+      await open('/r/paneer-ruby');
+      check('a curry offers other things to make it with', (await kinds()).join() === 'Paneer,Chicken,Lamb,Quorn,Cauliflower,Tofu', await kinds());
+      await page.click('[data-n] [data-step="1"]');
+      await page.fill('.notes textarea', 'More chilli');
+      await page.click('#tab-m');
+      const depth = await page.evaluate(() => history.length);
+      await page.click('.kinds a[href$="--tofu"]');
+      await page.waitForFunction(() => document.querySelector('.title h1')?.textContent === 'Tofu Ruby');
+      const all = await page.textContent('.recipe');
+      check('the tofu one has no paneer, butter or double cream in it', /tofu/i.test(all) && !/paneer(?!Chicken)|double cream|[^-]\bghee/i.test(await page.textContent('.panes')), await page.textContent('[data-ings]'));
+      check('it stays on the method, with the same number of portions and notes', (await page.getAttribute('#tab-m', 'aria-selected')) === 'true' && (await page.textContent('[data-n] output')) === '5' && (await page.inputValue('.notes textarea')) === 'More chilli');
+      check('swapping doesn’t add a step to Back', (await page.evaluate(() => history.length)) === depth);
+      check('the vegan one says so', (await page.textContent('.kinds [aria-current]')).includes('vegan'));
+      check('it doesn’t contain milk', !(await page.textContent('.contains')).includes('Milk'));
+      await shot('tofu');
+      await page.click('[data-shop]');
+      await page.waitForTimeout(100);
+      check('it shops as the tofu one', (await saved()).shop.recipes[0].id === 'paneer-ruby--tofu');
+      await open('/shop');
+      check('with tofu on the list', /tofu/i.test(await page.textContent('.shop')) && !/paneer/i.test(await page.textContent('.shop [data-list], .shop').then((t) => t.replace(/Paneer Ruby/g, ''))));
+      await open('/cook/paneer-ruby--tofu');
+      check('and cooks as the tofu one', /tofu/i.test(await page.textContent('.screen')));
+      await open('/search?q=ruby');
+      check('one card for each dish', (await names()).filter((n) => /Ruby/.test(n)).join() === 'Paneer Ruby', await names());
+      await open('/search?q=chicken%20korma');
+      check('naming the meat finds that version', (await names())[0] === 'Chicken Korma', (await names()).slice(0, 3));
+      const found = [];
+      for (const q of ['ruby', 'korma', 'madras']) { await open(`/search?diet=plant&q=${q}`); found.push(...(await names())); }
+      check('the plant-based filter finds the tofu versions', ['Tofu Ruby', 'Tofu Korma', 'Tofu Madras'].every((n) => found.includes(n)) && !found.includes('Paneer Ruby'), found);
+      await open('/search?diet=vegetarian&q=madras');
+      check('and the vegetarian one finds the paneer version', (await names()).includes('Paneer Madras'), await names());
+      await open('/r/saag-paneer');
+      check('a curry that’s about one thing stays as it is', !(await page.$('.kinds')));
+      const odd = await page.evaluate(async () => {
+        const d = await (await fetch('data/recipes.json')).json();
+        const base = new Map(d.recipes.map((r) => [r.id, r]));
+        return d.versions.filter((v) => !base.get(v.of)?.uses || !v.uses || v.id !== `${v.of}--${v.id.split('--')[1]}` || (v.diet.includes('plant-based') && (v.contains.milk || v.contains.eggs || v.contains.fish || v.contains.crustaceans)) || (/chicken|lamb|beef/i.test(v.uses) && v.diet.includes('vegetarian'))).map((v) => v.id);
+      });
+      check('every version belongs to a recipe and is labelled right', !odd.length, odd);
+    }),
+
+    group('nutrition', {}, async ({ page, open, shot }) => {
+      await open('/r/paneer-ruby');
+      check('macros are at the top, without calories', (await page.$$eval('.macros dt', (l) => l.map((x) => x.textContent))).join() === 'protein,carbs,fat,fibre');
+      check('the rest is folded away', !(await page.locator('.nutrition table').first().isVisible()) && !/kcal|calorie/i.test(await page.evaluate(() => document.querySelector('.screen').innerText)));
+      await page.click('.nutrition summary');
+      const t = await page.innerText('.nutrition');
+      check('opening it shows vitamins and minerals, with energy in the small print', ['Iron', 'Calcium', 'Vitamin C', 'Vitamin B12', 'Folate', 'Salt', 'of which saturates'].every((x) => t.includes(x)) && /Energy: about \d+ kcal\.$/.test(t.trim()), t.slice(-120));
+      await shot('open');
+      const seen = [];
+      for (const h of ['/', '/search', '/plan', '/c/light', '/c/protein', '/together', '/skills']) { await open(h); if (/kcal|calorie/i.test(await page.evaluate(() => document.body.innerText))) seen.push(h); }
+      await open('/search');
+      await page.click('[data-filter]');
+      check('no calories anywhere else, the filters included', !seen.length && !/kcal|calorie/i.test(await page.innerText('.sheet')), seen);
+      const odd = await page.evaluate(async () => {
+        const d = await (await fetch('data/recipes.json')).json();
+        return [...d.recipes, ...d.versions].filter((r) => { const [k, p, c, f, b] = r.n; const [sat, sug, salt] = r.m; return r.m.length !== 13 || [...r.n, ...r.m].some((x) => typeof x !== 'number' || !(x >= 0)) || Math.abs(p * 4 + c * 4 + f * 9 + b * 2 - k) > 14 || sat > f + 0.6 || sug > c + 0.6 || salt > 8 || k > 1500; }).map((r) => r.id);
+      });
+      check('every recipe’s figures add up', !odd.length, odd);
+    }),
+
+    group('share the week', { permissions: ['clipboard-read', 'clipboard-write'] }, async ({ page, open, shot }) => {
+      await open('/plan');
+      await page.click('[data-send]');
+      check('nothing to share until something’s planned', !(await page.$('.sheet')) && /Plan something/.test(await page.textContent('#toast')));
+      await page.evaluate(() => {
+        const two = (n) => String(n).padStart(2, '0');
+        const day = (n) => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + n); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`; };
+        const s = JSON.parse(localStorage.getItem('dollop:v1') || '{}');
+        localStorage.setItem('dollop:v1', JSON.stringify({ ...s, plan: { [day(0)]: [{ id: 'miso-butter-salmon', serves: 2 }], [day(4)]: [{ id: 'paneer-ruby--tofu', serves: 4 }, { id: 'garlic-naan', serves: 4 }] } }));
+      });
+      await page.reload();
+      await page.click('[data-send]');
+      const note = () => page.textContent('.letter');
+      check('a plain list for someone else', /^What we’re eating, .*\n\nMonday: Miso Butter Salmon.*\nFriday: Tofu Ruby, .*Naan/.test(await note()) && !/\d+g|http/.test(await note()), await note());
+      const wa = async () => decodeURIComponent((await page.getAttribute('[data-whatsapp]', 'href')).split('?text=')[1]);
+      check('WhatsApp gets the same words, with the days in bold', (await wa()).includes('*Friday*: Tofu Ruby') && (await page.getAttribute('[data-whatsapp]', 'href')).startsWith('https://wa.me/?text='), await wa());
+      await page.click('[data-flip=links]');
+      check('links can go in too', (await wa()).includes('#/r/paneer-ruby--tofu') && (await note()).includes('#/r/garlic-naan'));
+      await shot('someone');
+      await page.click('[data-side=claude]');
+      const c = await note();
+      check('Claude gets macros and micros for each meal', ['My meal plan for Monday', 'Tofu Ruby\n  Macros: protein', 'iron ', 'vitamin B12', 'Total: protein', 'AVERAGE FOR A PLANNED DAY (2 days)', 'one portion of each meal'].every((x) => c.includes(x)), c);
+      check('but no calories', !/kcal/.test(c) && c.includes('rather not focus on calories'));
+      await shot('claude');
+      await page.click('[data-flip=energy]');
+      check('unless you ask for them', /energy \d+ kcal/.test(await note()) && !(await note()).includes('rather not focus'));
+      await page.click('[data-flip=energy]');
+      await page.click('[data-copy]');
+      await page.waitForTimeout(100);
+      check('copying puts it all on the clipboard', (await page.evaluate(() => navigator.clipboard.readText())) === c && /paste it into a chat/.test(await page.textContent('#toast')));
     }),
 
     group('start', { started: false, reducedMotion: 'no-preference' }, async ({ page, open }) => {

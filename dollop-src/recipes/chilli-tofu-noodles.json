@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 20,
-  "nutrition": { "kcal": 542, "protein": 28, "carbs": 62, "fat": 20, "fibre": 9 },
   "ingredients": [
     ["450 g", "extra-firm tofu, pressed, in 2cm cubes", "Chilled"],
     ["3 tbsp", "cornflour", "Cupboard"],

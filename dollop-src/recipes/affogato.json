@@ -9,7 +9,6 @@
   "prep": 10,
   "cook": 0,
   "ahead": "30 min freezing",
-  "nutrition": { "kcal": 312, "protein": 6, "carbs": 32, "fat": 18, "fibre": 1 },
   "ingredients": [
     ["8", "scoops good vanilla ice cream", "Frozen"],
     ["300 ml", "strong espresso, hot", "Cupboard"],

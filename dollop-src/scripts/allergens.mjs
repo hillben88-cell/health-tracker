@@ -19,7 +19,7 @@ export function contents(name) {
 
 export const ALLERGENS = ['gluten', 'milk', 'eggs', 'nuts', 'peanuts', 'sesame', 'soya', 'fish', 'crustaceans', 'molluscs', 'celery', 'mustard', 'sulphites', 'tomato', 'strawberry', 'pineapple'];
 const FRESH = /\btomato(?:es)?\b/;
-const TINNED = /tinned (?:chopped|plum)|tomato (?:pur|sauce|ketchup)/;
+const TINNED = /tinned (?:chopped|plum)|tomato (?:pur|sauce|ketchup|frito)/;
 /** Everything a recipe carries and which ingredient brings it: { gluten: 'soy sauce, flour' }. `bad` is told about anything it can't settle. */
 export function allergensIn(r, bad) {
   const found = {};

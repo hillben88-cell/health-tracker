@@ -9,7 +9,6 @@
   "prep": 25,
   "cook": 45,
   "ahead": "1 hr standing",
-  "nutrition": { "kcal": 382, "protein": 8, "carbs": 38, "fat": 22, "fibre": 11 },
   "ingredients": [
     ["3", "aubergines, in 2cm dice", "Fruit & veg"],
     ["6 tbsp", "olive oil", "Cupboard"],

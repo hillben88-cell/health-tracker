@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 35,
-  "nutrition": { "kcal": 598, "protein": 50, "carbs": 32, "fat": 32, "fibre": 10 },
   "ingredients": [
     ["2", "racks of lamb, French trimmed", "Meat & fish"],
     ["80 g", "panko or coarse breadcrumbs", "Bakery & baking"],

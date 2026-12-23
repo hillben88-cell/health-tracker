@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 25,
   "cook": 90,
-  "nutrition": { "kcal": 652, "protein": 44, "carbs": 54, "fat": 28, "fibre": 16 },
   "ingredients": [
     ["6", "Toulouse sausages", "Meat & fish"],
     ["400 g", "pork belly or shoulder, in 3cm cubes", "Meat & fish"],

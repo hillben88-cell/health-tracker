@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 20,
-  "nutrition": { "kcal": 382, "protein": 22, "carbs": 20, "fat": 24, "fibre": 7 },
   "ingredients": [
     ["3", "courgettes, coarsely grated", "Fruit & veg"],
     ["300 g", "spinach", "Fruit & veg"],

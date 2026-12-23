@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 45,
-  "nutrition": { "kcal": 452, "protein": 24, "carbs": 42, "fat": 20, "fibre": 14 },
   "ingredients": [
     ["8", "romano or bell peppers", "Fruit & veg"],
     ["400 g", "black beans, drained", "Cupboard"],

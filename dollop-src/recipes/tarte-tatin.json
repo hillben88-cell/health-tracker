@@ -8,7 +8,6 @@
   "serves": 8,
   "prep": 30,
   "cook": 50,
-  "nutrition": { "kcal": 422, "protein": 4, "carbs": 58, "fat": 20, "fibre": 3 },
   "ingredients": [
     ["8", "firm eating apples (Braeburn or Cox)", "Fruit & veg"],
     ["180 g", "caster sugar", "Cupboard"],

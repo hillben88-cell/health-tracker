@@ -9,7 +9,6 @@
   "prep": 20,
   "cook": 40,
   "ahead": "2 hrs soaking",
-  "nutrition": { "kcal": 312, "protein": 7, "carbs": 38, "fat": 15, "fibre": 2 },
   "ingredients": [
     ["250 g", "fine semolina", "Cupboard"],
     ["100 g", "ground almonds", "Cupboard"],

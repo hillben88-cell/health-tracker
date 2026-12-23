@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 35,
-  "nutrition": { "kcal": 452, "protein": 20, "carbs": 48, "fat": 20, "fibre": 8 },
   "ingredients": [
     ["800 g", "floury potatoes, chunked", "Fruit & veg"],
     ["200 g", "cooking chorizo, sliced", "Meat & fish"],

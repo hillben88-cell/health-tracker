@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 15,
   "cook": 75,
-  "nutrition": { "kcal": 512, "protein": 42, "carbs": 42, "fat": 18, "fibre": 14 },
   "ingredients": [
     ["700 g", "beef mince, 15 percent fat", "Meat & fish"],
     ["800 g", "black beans, drained", "Cupboard"],

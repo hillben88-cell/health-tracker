@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 30,
   "cook": 20,
-  "nutrition": { "kcal": 562, "protein": 40, "carbs": 56, "fat": 18, "fibre": 8 },
   "ingredients": [
     ["500 g", "pork mince, 10 percent fat", "Meat & fish"],
     ["4", "banana shallots, 2 minced and 2 sliced", "Fruit & veg"],

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 50,
-  "nutrition": { "kcal": 386, "protein": 20, "carbs": 28, "fat": 22, "fibre": 10 },
   "ingredients": [
     ["2", "courgettes, diced", "Fruit & veg"],
     ["1", "aubergine, diced", "Fruit & veg"],

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 35,
   "cook": 30,
-  "nutrition": { "kcal": 498, "protein": 42, "carbs": 24, "fat": 26, "fibre": 7 },
   "ingredients": [
     ["700 g", "chicken thigh fillets, sliced", "Meat & fish"],
     ["6", "long green chillies, deseeded", "Fruit & veg"],
@@ -50,5 +49,54 @@
     "gluten": "Use shrimp paste rather than the miso alternative.",
     "onion": "Leave the shallots out of the paste and add an extra stalk of lemongrass.",
     "peanut": "free"
+  },
+  "protein": "Chicken",
+  "proteins": {
+    "prawn": {
+      "name": "Prawn",
+      "title": "Green Curry with Prawns, Paste from Scratch",
+      "diet": ["seafood"],
+      "cook": 27,
+      "use": {
+        "chicken thigh fillets, sliced": ["500 g", "raw king prawns, shelled", "Meat & fish"],
+        "chicken stock": ["200 ml", "fish or chicken stock", "Cupboard"]
+      },
+      "steps": {
+        "5": "Pour in the remaining coconut milk and {200 ml} stock, stirring up the paste. Add the {6} lime leaves, torn.",
+        "6": "Simmer for 5 minutes, add the {200 g} aubergine and cook for 6 minutes, then the {150 g} green beans for 2 minutes. Add the {500 g} prawns for a final 3 minutes, until they’re pink all the way through."
+      }
+    },
+    "beef": {
+      "name": "Beef",
+      "title": "Green Curry with Beef, Paste from Scratch",
+      "diet": ["beef"],
+      "cook": 27,
+      "use": {
+        "chicken thigh fillets, sliced": ["600 g", "rump steak, finely sliced", "Meat & fish"],
+        "chicken stock": ["200 ml", "beef or vegetable stock", "Cupboard"]
+      },
+      "steps": {
+        "5": "Pour in the remaining coconut milk and {200 ml} stock, stirring up the paste. Add the {6} lime leaves, torn.",
+        "6": "Simmer for 5 minutes, add the {200 g} aubergine and cook for 6 minutes, then the {150 g} green beans for 3 minutes. Stir in the {600 g} steak for a final 2 minutes, so it stays tender."
+      }
+    },
+    "tofu": {
+      "name": "Tofu",
+      "title": "Green Curry with Tofu, Paste from Scratch",
+      "diet": ["vegetarian", "plant-based"],
+      "use": {
+        "chicken thigh fillets, sliced": ["450 g", "extra-firm tofu, pressed and cubed", "Chilled"],
+        "shrimp paste or 1 tbsp light miso": ["1 tbsp", "light miso paste", "World foods"],
+        "chicken stock": ["200 ml", "vegetable stock", "Cupboard"],
+        "fish sauce": ["2 tbsp", "light soy sauce", "World foods"]
+      },
+      "steps": {
+        "2": "Add, one at a time and pounding each to a paste before the next, the {3} lemongrass, {25 g} galangal, {6} garlic, {4} shallots, {25 g} coriander stalks, the zest of the {2} limes and the {1 tbsp} miso. Expect 15 minutes of work. A blender gets you 80 percent of the way with a splash of water.",
+        "5": "Add the {450 g} tofu and turn it in the paste for 3 minutes, then pour in the remaining coconut milk and {200 ml} stock. Add the {6} lime leaves, torn.",
+        "7": "Season off the heat with the {2 tbsp} soy sauce, {2 tsp} palm sugar and the juice of the limes. Taste and push it until salty, sweet and sour all register. Finish with the {20 g} Thai basil."
+      },
+      "tip": "Balance at the end, off the heat, and taste three times. You’re after soy, sugar and lime in equal measure, and only your palate can place it.",
+      "swaps": {"gluten": "Use tamari, a rice-based miso and a gluten-free stock cube."}
+    }
   }
 }

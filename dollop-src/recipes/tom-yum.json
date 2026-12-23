@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 20,
-  "nutrition": { "kcal": 286, "protein": 34, "carbs": 18, "fat": 9, "fibre": 4 },
   "ingredients": [
     ["600 g", "whole raw king prawns, shell on", "Meat & fish"],
     ["1.2 l", "water", "Cupboard"],

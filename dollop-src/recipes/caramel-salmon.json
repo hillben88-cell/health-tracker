@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 25,
-  "nutrition": { "kcal": 512, "protein": 40, "carbs": 22, "fat": 30, "fibre": 3 },
   "ingredients": [
     ["4", "salmon fillets, about 150g each", "Meat & fish"],
     ["100 g", "caster sugar", "Cupboard"],

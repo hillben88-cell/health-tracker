@@ -8,7 +8,6 @@
   "serves": 10,
   "prep": 15,
   "cook": 60,
-  "nutrition": { "kcal": 312, "protein": 9, "carbs": 32, "fat": 18, "fibre": 4 },
   "ingredients": [
     ["2", "oranges", "Fruit & veg"],
     ["250 g", "ground almonds", "Cupboard"],

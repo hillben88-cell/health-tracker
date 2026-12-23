@@ -1,5 +1,5 @@
 import { html, raw, plural } from '../core.js';
-import { FILTERS, SORTS, ALLERGENS, find } from '../data.js';
+import { FILTERS, SORTS, ALLERGENS, find, recipe } from '../data.js';
 import { COLLECTIONS, collection } from '../collections.js';
 import { card, icon, sheet, thumb, letterhead, PINK_PAGE } from '../ui.js';
 import { tiles, cuisines } from './home.js';
@@ -66,7 +66,7 @@ export default function search(params, key) {
   };
   const browsing = () => !set && !all && !q.trim() && !count(picks) && sort === 'best';
   const quick = [['time', '30', '30 min'], ['macros', 'p40', '40g+ protein'], ['diet', 'vegetarian', 'Vegetarian'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']];
-  const cover = set && set.list().find((r) => r.id === set.cover);
+  const cover = set && recipe(set.cover);
 
   return {
     tab: set ? 'home' : 'search',

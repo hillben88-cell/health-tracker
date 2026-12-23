@@ -9,7 +9,6 @@
   "serves": 6,
   "prep": 45,
   "cook": 20,
-  "nutrition": { "kcal": 318, "protein": 22, "carbs": 34, "fat": 10, "fibre": 3 },
   "ingredients": [
     ["300 g", "plain flour", "Cupboard"],
     ["170 ml", "warm water", "Cupboard"],

@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 30,
-  "nutrition": { "kcal": 512, "protein": 42, "carbs": 22, "fat": 30, "fibre": 5 },
   "ingredients": [
     ["700 g", "firm white fish (bream, cod or monkfish), in large pieces", "Meat & fish"],
     ["3", "limes", "Fruit & veg"],

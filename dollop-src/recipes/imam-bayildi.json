@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 70,
-  "nutrition": { "kcal": 382, "protein": 7, "carbs": 34, "fat": 26, "fibre": 11 },
   "ingredients": [
     ["4", "medium aubergines", "Fruit & veg"],
     ["150 ml", "olive oil", "Cupboard"],

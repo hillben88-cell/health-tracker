@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 20,
   "cook": 60,
-  "nutrition": { "kcal": 368, "protein": 18, "carbs": 58, "fat": 8, "fibre": 16 },
   "ingredients": [
     ["200 g", "brown or green lentils", "Cupboard"],
     ["400 g", "chickpeas, drained", "Cupboard"],

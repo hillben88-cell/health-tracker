@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 30,
-  "nutrition": { "kcal": 546, "protein": 44, "carbs": 28, "fat": 28, "fibre": 4 },
   "ingredients": [
     ["4", "duck breasts, skin scored", "Meat & fish"],
     ["80 g", "caster sugar", "Cupboard"],

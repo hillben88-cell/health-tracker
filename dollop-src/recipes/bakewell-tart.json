@@ -8,7 +8,6 @@
   "serves": 10,
   "prep": 40,
   "cook": 45,
-  "nutrition": { "kcal": 462, "protein": 8, "carbs": 48, "fat": 26, "fibre": 3 },
   "ingredients": [
     ["200 g", "plain flour", "Cupboard"],
     ["100 g", "cold butter, cubed", "Dairy & eggs"],

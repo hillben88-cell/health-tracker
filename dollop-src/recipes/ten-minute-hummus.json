@@ -1,0 +1,39 @@
+{
+  "title": "Ten-Minute Hummus",
+  "blurb": "A tin of chickpeas, simmered until soft, then blitzed with ice. Quicker than going to the shop for it.",
+  "cuisine": "Middle Eastern",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 5,
+  "cook": 10,
+  "ingredients": [
+    ["400 g", "chickpeas in their liquid (1 tin)", "Cupboard"],
+    ["0.5 tsp", "ground cumin", "Herbs & spices"],
+    ["1", "garlic clove", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["60 g", "tahini", "World foods"],
+    ["0.5 tsp", "fine salt", "Cupboard"],
+    ["3", "ice cubes", "Cupboard"],
+    ["2 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["0.5 tsp", "sumac", "Herbs & spices"]
+  ],
+  "method": [
+    "Tip the {400 g} chickpeas and their liquid into a small pan with the {0.5 tsp} cumin and simmer for 10 minutes, until they squash easily. Drain, keeping the liquid.",
+    "Meanwhile, blitz the {1} garlic clove with the juice of the {1} lemon and leave for 5 minutes.",
+    "Add the {60 g} tahini, {0.5 tsp} salt and {3} ice cubes and blitz until pale and creamy.",
+    "Keep back a spoonful of chickpeas for the top. Add the rest and blitz for 2 minutes, loosening with the warm liquid a spoonful at a time, until smooth.",
+    "Spread it on a plate and finish with the whole chickpeas, {2 tbsp} oil and {0.5 tsp} sumac."
+  ],
+  "why": {
+    "2": "garlic-acid",
+    "3": "tahini"
+  },
+  "tip": "Blend it for longer than feels necessary. Two full minutes is what makes it silky.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

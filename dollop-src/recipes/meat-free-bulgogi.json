@@ -1,0 +1,42 @@
+{
+  "title": "Meat-Free Bulgogi with Spicy Carrot Pickle",
+  "blurb": "Sticky, sweet and hot mince over rice, with a carrot pickle that takes two minutes. Fifteen, start to finish.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 10,
+  "cook": 10,
+  "ingredients": [
+    ["1", "carrot, cut into matchsticks", "Fruit & veg"],
+    ["1 tbsp", "rice vinegar", "World foods"],
+    ["2 tsp", "sriracha", "World foods"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["200 g", "plant-based mince", "Chilled"],
+    ["1 tbsp", "ginger and garlic paste", "Cupboard"],
+    ["1 tbsp", "tamari", "World foods"],
+    ["1.5 tbsp", "chilli jam", "Cupboard"],
+    ["80 g", "baby spinach", "Fruit & veg"],
+    ["300 g", "cooked rice", "Cupboard"],
+    ["2", "spring onions, sliced", "Fruit & veg"],
+    ["2 tsp", "toasted sesame seeds", "Cupboard"]
+  ],
+  "method": [
+    "Toss the {1} carrot with the {1 tbsp} vinegar, half the {2 tsp} sriracha and a pinch of salt. Leave it while you cook.",
+    "Heat the {1 tbsp} sesame oil in a frying pan over a high heat. Add the {200 g} mince and leave it alone for 3 minutes, so it browns, then break it up and cook for 2 minutes more.",
+    "Stir in the {1 tbsp} ginger and garlic paste for 1 minute, then the {1 tbsp} tamari, {1.5 tbsp} chilli jam and the rest of the sriracha. Bubble for 1 minute, until sticky.",
+    "Fold in the {80 g} spinach until it just wilts.",
+    "Warm the {300 g} rice, pile the mince on top and add the drained carrot, {2} spring onions and {2 tsp} sesame seeds."
+  ],
+  "why": {
+    "1": "quick-pickle",
+    "2": "leave-it"
+  },
+  "tip": "The jam catches quickly, so have everything measured out before the pan gets hot.",
+  "swaps": {
+    "gluten": "Use a gluten-free mince, and check the chilli jam.",
+    "onion": "Leave the spring onions off the top. Check the mince too.",
+    "peanut": "free"
+  }
+}

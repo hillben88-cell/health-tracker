@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 10,
   "cook": 45,
-  "nutrition": { "kcal": 452, "protein": 14, "carbs": 72, "fat": 12, "fibre": 11 },
   "ingredients": [
     ["400 g", "long-grain rice", "Cupboard"],
     ["400 g", "red kidney beans, drained (reserve the liquid)", "Cupboard"],

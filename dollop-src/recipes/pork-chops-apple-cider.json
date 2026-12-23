@@ -8,7 +8,7 @@
   "serves": 4,
   "prep": 10,
   "cook": 25,
-  "nutrition": { "kcal": 598, "protein": 48, "carbs": 32, "fat": 32, "fibre": 6 },
+  "eaten": {"fine salt": 0.12},
   "ingredients": [
     ["4", "pork chops, 3cm thick, bone in", "Meat & fish"],
     ["2 tbsp", "fine salt, for the brine", "Cupboard"],

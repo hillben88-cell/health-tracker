@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 40,
   "cook": 15,
-  "nutrition": { "kcal": 312, "protein": 17, "carbs": 30, "fat": 14, "fibre": 3 },
   "ingredients": [
     ["40", "gyoza wrappers", "Frozen"],
     ["400 g", "pork mince, 20 percent fat", "Meat & fish"],

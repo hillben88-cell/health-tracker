@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 20,
   "cook": 35,
-  "nutrition": { "kcal": 712, "protein": 32, "carbs": 62, "fat": 38, "fibre": 4 },
   "ingredients": [
     ["400 g", "macaroni", "Cupboard"],
     ["60 g", "butter", "Dairy & eggs"],

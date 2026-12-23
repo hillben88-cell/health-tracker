@@ -1,0 +1,45 @@
+{
+  "title": "Buffalo Cauliflower Tacos",
+  "blurb": "Cauliflower in a crisp oven-baked batter, tossed in hot sauce, with slaw and a quick tomato salsa.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 25,
+  "cook": 30,
+  "tomato": "raw",
+  "ingredients": [
+    ["1", "small cauliflower, in florets", "Fruit & veg"],
+    ["100 g", "plain flour", "Bakery & baking"],
+    ["150 ml", "cold water", "Cupboard"],
+    ["2 tbsp", "neutral oil", "Cupboard"],
+    ["4 tbsp", "buffalo hot sauce", "Cupboard"],
+    ["1", "carrot, coarsely grated", "Fruit & veg"],
+    ["100 g", "white cabbage, finely shredded", "Fruit & veg"],
+    ["3 tbsp", "mayonnaise", "Cupboard"],
+    ["1", "lime", "Fruit & veg"],
+    ["3", "ripe tomatoes, finely diced", "Fruit & veg"],
+    ["1", "small onion, finely diced", "Fruit & veg"],
+    ["6", "small corn tortillas", "World foods"],
+    ["50 g", "mature Cheddar, grated", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the oven to 210°C fan with a lined tray inside. Whisk the {100 g} flour with the {150 ml} cold water and a good pinch of salt into a thick batter.",
+    "Dip the {1} cauliflower in the batter, shake off the extra and spread out on the hot tray. Drizzle with the {2 tbsp} oil and bake for 20 minutes, turning once, until crisp.",
+    "Toss in the {4 tbsp} hot sauce and bake for 8 minutes more, until sticky.",
+    "Meanwhile, mix the {1} carrot and {100 g} cabbage with the {3 tbsp} mayonnaise and a squeeze of the {1} lime.",
+    "Mix the {3} tomatoes and {1} onion with the rest of the lime juice and a pinch of salt.",
+    "Warm the {6} tortillas in a dry pan. Fill with the slaw, cauliflower and salsa, and finish with the {50 g} Cheddar."
+  ],
+  "why": {
+    "2": "hot-tray",
+    "3": "glaze-late"
+  },
+  "tip": "Leave space between the florets on the tray. If they touch, they steam and the batter goes soft.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend.",
+    "onion": "Leave the onion out of the salsa and add chopped radish.",
+    "peanut": "free"
+  }
+}

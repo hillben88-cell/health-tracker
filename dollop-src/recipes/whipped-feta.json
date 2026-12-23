@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 15,
   "cook": 20,
-  "nutrition": { "kcal": 228, "protein": 12, "carbs": 12, "fat": 16, "fibre": 2 },
   "ingredients": [
     ["250 g", "feta", "Dairy & eggs"],
     ["150 g", "Greek yoghurt", "Dairy & eggs"],

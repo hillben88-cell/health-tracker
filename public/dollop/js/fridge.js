@@ -1,5 +1,5 @@
 // Matching what someone has in against what each recipe needs.
-import { fold, RECIPES, SAME } from './data.js';
+import { fold, family, RECIPES, SAME } from './data.js';
 
 /** What the Fridge screen suggests: first the things people most often need to use up, then the rest. */
 export const SUGGEST = 'spinach|eggs|chicken thighs|carrots|courgettes|mushrooms|peppers|feta|beef mince|yoghurt|cherry tomatoes|broccoli|salmon|potatoes|cauliflower|coriander|aubergines|bacon|cabbage|double cream|prawns|sausages|tofu|leeks|chickpeas|lemons|spring onions|coconut milk|kale|parsley|chicken breasts|lamb mince|pork mince|steak|chorizo|white fish|smoked mackerel|smoked haddock|tuna|mussels|pork belly|pork shoulder|lamb shoulder|beef shin|duck|halloumi|paneer|ricotta|mozzarella|Cheddar|Parmesan|blue cheese|milk|butter|soured cream|crème fraîche|onions|shallots|garlic|ginger|celery|cucumber|green beans|peas|fennel|beetroot|celeriac|pak choi|lettuce|rocket|watercress|avocado|sweet potatoes|asparagus|radishes|beansprouts|tomatoes|chillies|mint|dill|basil|chives|limes|oranges|apples|pears|mangoes|rhubarb|raspberries|blackberries|cherries|bananas|dates|black beans|butter beans|kidney beans|white beans|lentils|rice|pasta|noodles|quinoa|bread|flatbreads|tortillas|tinned tomatoes|puff pastry|kimchi|tahini|miso|olives|capers|walnuts|cashews|almonds|peanuts|pistachios|dark chocolate|honey'.split('|');
@@ -47,7 +47,8 @@ const often = (name) => {
 /** Recipes that use what they have: the most of it first, then the fewest things still to buy. */
 export function useUp(have) {
   const tests = have.map((h) => [h, test(h)]);
-  return RECIPES.map((r) => {
+  const seen = new Set();
+  return RECIPES.flatMap((r) => r.kinds ?? [r]).map((r) => {
     const uses = new Set();
     const need = [];
     for (const i of r.ingredients) {
@@ -59,7 +60,8 @@ export function useUp(have) {
     }
     need.sort((a, b) => often(a) - often(b)); // the unusual things first: nearly everyone has an onion
     return { r, uses: [...uses], need };
-  }).filter((x) => x.uses.length).sort((a, b) => b.uses.length - a.uses.length || a.need.length - b.need.length + (a.r.course === 'main' ? 0 : 1.5) - (b.r.course === 'main' ? 0 : 1.5));
+  }).filter((x) => x.uses.length).sort((a, b) => b.uses.length - a.uses.length || a.need.length - b.need.length + (a.r.course === 'main' ? 0 : 1.5) - (b.r.course === 'main' ? 0 : 1.5))
+    .filter(({ r }) => !seen.has(family(r)) && seen.add(family(r))); // of a dish's versions, only the one that suits best
 }
 /** Does anything in the book use it? */
-export const known = (typed) => { const t = test(typed); return RECIPES.some((r) => r.ingredients.some((i) => t(headOf(i[2])))); };
+export const known = (typed) => { const t = test(typed); return RECIPES.some((r) => (r.kinds ?? [r]).some((k) => k.ingredients.some((i) => t(headOf(i[2]))))); };

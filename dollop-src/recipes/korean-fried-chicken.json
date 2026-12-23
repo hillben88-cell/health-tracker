@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 30,
-  "nutrition": { "kcal": 678, "protein": 42, "carbs": 58, "fat": 30, "fibre": 4 },
   "ingredients": [
     ["1 kg", "chicken wings or boneless thighs", "Meat & fish"],
     ["100 g", "cornflour", "Cupboard"],

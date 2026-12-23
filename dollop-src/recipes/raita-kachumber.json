@@ -9,7 +9,6 @@
   "serves": 6,
   "prep": 15,
   "cook": 5,
-  "nutrition": { "kcal": 112, "protein": 6, "carbs": 10, "fat": 5, "fibre": 2 },
   "ingredients": [
     ["400 g", "Greek yoghurt", "Dairy & eggs"],
     ["1", "cucumber, coarsely grated", "Fruit & veg"],

@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 30,
   "cook": 90,
-  "nutrition": { "kcal": 422, "protein": 14, "carbs": 52, "fat": 17, "fibre": 6 },
   "ingredients": [
     ["350 g", "strong white bread flour", "Bakery & baking"],
     ["7 g", "fast-action yeast", "Bakery & baking"],

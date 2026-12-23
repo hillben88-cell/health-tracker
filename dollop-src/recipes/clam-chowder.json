@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 35,
-  "nutrition": { "kcal": 512, "protein": 32, "carbs": 42, "fat": 24, "fibre": 5 },
   "ingredients": [
     ["1.5 kg", "live clams", "Meat & fish"],
     ["200 g", "smoked bacon lardons", "Meat & fish"],

@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 30,
   "cook": 240,
-  "nutrition": { "kcal": 562, "protein": 44, "carbs": 62, "fat": 16, "fibre": 5 },
   "ingredients": [
     ["2 kg", "beef bones, marrow and knuckle", "Meat & fish"],
     ["500 g", "beef brisket", "Meat & fish"],

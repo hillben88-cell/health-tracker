@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 60,
-  "nutrition": { "kcal": 598, "protein": 44, "carbs": 68, "fat": 18, "fibre": 9 },
   "ingredients": [
     ["700 g", "chicken thigh fillets, in large pieces", "Meat & fish"],
     ["40 g", "butter", "Dairy & eggs"],
@@ -47,5 +46,42 @@
     "gluten": "Make the roux with a gluten-free flour blend, use tamari and a gluten-free Worcestershire sauce, and choose the red cabbage pickle.",
     "onion": null,
     "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  },
+  "protein": "Chicken",
+  "proteins": {
+    "quorn": {
+      "name": "Quorn",
+      "title": "Japanese Curry from Scratch, with Quorn",
+      "diet": ["vegetarian"],
+      "use": {
+        "chicken thigh fillets, in large pieces": ["350 g", "Quorn pieces", "Frozen"],
+        "chicken stock": ["900 ml", "vegetable stock", "Cupboard"],
+        "Worcestershire sauce": ["1 tbsp", "brown sauce", "Cupboard"]
+      },
+      "steps": {
+        "4": "Add the {4} garlic and {25 g} ginger for 2 minutes, then the {350 g} Quorn from frozen and fry for 5 minutes.",
+        "7": "Finish with the grated {1} apple, {1 tbsp} honey, {1 tbsp} soy and {1 tbsp} brown sauce, and season. Serve with the {300 g} rice and {100 g} pickles."
+      },
+      "swaps": {"gluten": "Make the roux with a gluten-free flour blend, use tamari, a gluten-free brown sauce and stock cube, and choose the red cabbage pickle."}
+    },
+    "tofu": {
+      "name": "Tofu",
+      "title": "Japanese Curry from Scratch, with Tofu",
+      "blurb": "A proper roux browned for fifteen minutes, apple and maple syrup for sweetness, no cubes involved.",
+      "diet": ["vegetarian", "plant-based"],
+      "use": {
+        "chicken thigh fillets, in large pieces": ["450 g", "extra-firm tofu, pressed, in large cubes", "Chilled"],
+        "butter": ["40 g", "plant-based butter", "Chilled"],
+        "chicken stock": ["900 ml", "vegetable stock", "Cupboard"],
+        "Worcestershire sauce": ["1 tbsp", "brown sauce", "Cupboard"],
+        "honey": ["1 tbsp", "maple syrup", "Cupboard"]
+      },
+      "steps": {
+        "1": "Make the roux first: melt the {40 g} plant-based butter in a small pan, stir in the {40 g} flour and cook over low heat, stirring almost constantly, for 12 to 15 minutes until it is the colour of peanut butter.",
+        "4": "Add the {4} garlic and {25 g} ginger for 2 minutes, then the {450 g} tofu and fry for 5 minutes, until it takes on some colour.",
+        "7": "Finish with the grated {1} apple, {1 tbsp} maple syrup, {1 tbsp} soy and {1 tbsp} brown sauce, and season. Serve with the {300 g} rice and {100 g} pickles."
+      },
+      "swaps": {"gluten": "Make the roux with a gluten-free flour blend, use tamari, a gluten-free brown sauce and stock cube, and choose the red cabbage pickle."}
+    }
   }
 }

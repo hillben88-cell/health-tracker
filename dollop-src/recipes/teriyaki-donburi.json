@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 20,
-  "nutrition": { "kcal": 578, "protein": 42, "carbs": 58, "fat": 20, "fibre": 7 },
   "ingredients": [
     ["4", "salmon fillets, skin on, about 150g each", "Meat & fish"],
     ["100 ml", "light soy sauce", "World foods"],

@@ -50,7 +50,10 @@
    "tortilla",
    "bun",
    "dough",
-   "oat milk"
+   "oat milk",
+   "crusty rolls",
+   "udon noodles",
+   "penne"
   ],
   "gluten soya": [
    "soy sauce",
@@ -61,7 +64,10 @@
    "red fermented bean curd",
    "white bread",
    "fukujinzuke",
-   "cooked roast duck"
+   "cooked roast duck",
+   "plant-based mince",
+   "plant-based bacon",
+   "plant-based chicken pieces"
   ],
   "gluten soya sesame": [
    "hoisin sauce",
@@ -189,14 +195,18 @@
    "sesame paste",
    "tahini",
    "zaatar",
-   "shichimi togarashi"
+   "shichimi togarashi",
+   "hummus"
   ],
   "soya": [
    "tofu",
    "edamame beans",
    "edamame",
    "douchi",
-   "fermented black beans"
+   "fermented black beans",
+   "tamari",
+   "soya cream",
+   "plant-based butter"
   ],
   "fish": [
    "fish sauce",
@@ -267,7 +277,8 @@
    "curry powder",
    "caribbean or madras curry powder",
    "dhansak or curry masala",
-   "panch phoron"
+   "panch phoron",
+   "tandoori masala"
   ],
   "mustard sulphites": [
    "dijon mustard",
@@ -289,7 +300,8 @@
    "desiccated coconut",
    "sriracha",
    "preserved radish",
-   "preserved lemons"
+   "preserved lemons",
+   "balsamic vinegar"
   ],
   "strawberry": [
    "strawberries",
@@ -308,6 +320,25 @@
   ],
   "crustaceans sulphites": [
    "prawns"
+  ],
+  "gluten soya sesame milk eggs": [
+   "burger buns"
+  ],
+  "gluten soya eggs": [
+   "vegetarian mince"
+  ],
+  "gluten soya eggs milk": [
+   "meatballs"
+  ],
+  "soya mustard": [
+   "vegan mayonnaise"
+  ],
+  "peanuts soya": [
+   "vegan massaman curry paste"
+  ],
+  "eggs milk": [
+   "quorn pieces",
+   "quorn mince"
   ]
  },
  "safePhrases": [
@@ -325,5 +356,5 @@
   "rice paper wrappers",
   "chestnut mushrooms"
  ],
- "safeWords": "a about achar achiote action active adobo aji ajwain aleppo all allspice amarillo amchur an ancho anchovy and anise apple apricot arborio aromatics as asian asparagus at atlantic aubergine avocado baby bacon bag baharat baking balls bamboo banana barberry bashed basil basmati batch baton bavette bay bayonne bean beansprout beaten bee beef beetroot bell belly berbere berries biber bicarbonate bird birds black blackberry blanched blended blossom blue board boiled boiling bomba bone boned boneless bonnet borlotti both bouquet braeburn bramley brandy breast brine brisket broad broccoli broken brown bruised bulb bunch burgundy but butterflied butternut button cabbage cai cake camera can cannellini cap caper caraway carcass cardamom caribbean carnaroli carrot caster cauliflower cavolo cayenne centre chaat chana char charred cheek cherry chicken chickpea chicory chilli chillies chinese chip chipotle chive chives choi chop chopped chuck chunk chunked chunky chutney cime cinnamon clarified cleaned clotted clove cloves cm coarse coarsely coated coating cocoa coconut coffee cold colour conference confit cooked cooking cooled cordial core coriander corn cornflour cos courgette cox cracked cranberry crisp crispy crosswise crumbled crushed crust crusts crusty cube cubed cucumber cumin curry cut cutlet dal dangmyeon dark date deep deggi demerara dende deseeded desiccated deveined di dice diced dill dipping dish double drained dried dripping drumstick dry duck dust dusting each ear eating el elderflower end equal espelette espresso evaporated even extra extract eye fast fat fennel fenugreek fermented few fig fillet filling fine finely finish firm five flageolet flake flaked flakes flaky flank flat flattened floret floury for frangipane free french frenched fresh freshly fried from frond frozen fruit fruity fry frying full g galangal game garam garlic garni garnish gelatine gem gherkin ghost giblet gin ginger glazing glutinous goat gochugaru golden good grain grand granule grape grated gravy greek green ground guajillo guanciale gutted habanero half halved halves ham hand handful hanout hard haricot harissa hawaij head hearts herb hibiscus high hinge holy honey horseradish hot hulled ice iced icing idli if in inch into jackfruit jam japanese jar jasmine jelly juice juiced julienned juniper just kale kashmiri kasoori kept kernel key kidney king kirsch knuckle kohlrabi kombu korean l lamb lankan lardon large layer leaf leave leek left leftover leg lemon lemongrass length lengthway lentil lettuce light like lime limoo liquid little live liver loin long lower ma mace made madras makrut mango maple marinade maris marnier marrow masala mash mashed matchstick mature meat medium medjool melon melted methi mild mince minced mint mirch mirin mix mixed ml mm molasse mooli moon more muscovado mushroom mutton natural neck nero neutral new nib nigella no nori north not nutmeg nutritional of off oil okra old olive olives omani on one onion only optional or orange oregano other outer oven pack padron paella pak palm pancetta panch pandan papaya paper paprika parsley part passata passionfruit paste patted pea pear pearl pearled peel peeled pepper peppercorn per percent perilla picked pickled piece pierced pinch pink piper pitted plain plum pluma plus pod point polenta pomegranate popcorn porcini pork potato pouch powder prawn preferably preserved pressed prosciutto prune pudding pul pulp pumpkin puree pureed purple puy quality quarter quartered quince quinoa ra raab rack radish radishes raisin raising rapa rapeseed rare ras rasher rashers raspberry raw red redcurrant regular removed reserve resting rhubarb rib ribbon rice rind ring rinsed ripe ripest risotto roast roasted roasting rock rocket rolling romaine romano room root rose rosemary rough roughly rouille round rum rump runny saffron sage sake salad salt salted sambar sauce sauerkraut savoury savoy scallion scoop score scored scotch sea seal sealing seed segment self separated serrano serve serving set several shaken shallot shank shaved shell shelled shiitake shin shishito shiso shoot shoots short shot shoulder shred shredded sichuan side silken single sirloin siu skin skinless skinned slab slice sliced slit slivered small smoked smooth soaked soaking soda soft softened some sort sour soured spare spice spiced spinach split spoon sprig spring squash squeezed sri stale stalk standing star steak stem stewing stick sticky still stone streaky string strip strong studded style such sugar sultana sum sumac sunflower swede sweet sweetcorn syrup t taboon tail tamarind tarragon tbsp tea temperature tender tenderstem tendril thai than that the thick thickly thigh thin thinly thread three thyme tied tin tinned tip to toasted tomato toor top topping torn total toulouse tradition treacle triangle trimmed tsp tteok turmeric turnip two uncooked undiluted undyed unsalted unsmoked unsweetened until up urad use vanilla veg vegan vegetable vegetarian velveting venison verde vermicelli very vine vinegar virgin vodka warm washed water watercres watercress waxy wedge weighed well wet white whole wholemeal wholewheat wild wilted wing with without wok wood ya yeast yellow you young your youre youve zest zested"
+ "safeWords": "a about achar achiote action active adobo aji ajwain aleppo all allspice amarillo amchur an ancho anchovy and anise apple apricot arborio aromatics as asian asparagus at atlantic aubergine avocado baby bacon bag baharat baking balls bamboo banana barberry bashed basil basmati batch baton bavette bay bayonne bean beansprout beaten bee beef beetroot bell belly berbere berries biber bicarbonate bird birds bite black blackberry blanched blended blossom blue board boiled boiling bomba bone boned boneless bonnet borlotti both bouquet braeburn bramley brandy breast brine brisket broad broccoli broken brown bruised buffalo bulb bunch burgundy but butterflied butternut button cabbage cai cake camera can cannellini cap caper caraway carcass cardamom caribbean carnaroli carrot caster cauliflower cavolo cayenne centre chaat chana chantenay char charred cheek cherry chia chicken chickpea chicory chilli chillies chinese chip chipotle chive chives choi chop chopped chuck chunk chunked chunky chutney cime cinnamon clarified cleaned clotted clove cloves cm coarse coarsely coated coating cob cocoa coconut coffee cold colour conference confit cooked cooking cooled cordial core coriander corn cornflour cos courgette cox cracked cranberry crisp crispy crosswise crumbled crushed crust crusts crusty cube cubed cucumber cumin curry cut cutlet dal dangmyeon dark date deep deggi demerara dende deseeded desiccated deveined di dice diced dill dipping dish double drained dried dripping drumstick dry duck dust dusting each ear eating el elderflower end equal espelette espresso evaporated even extra extract eye fast fat fennel fenugreek fermented few fig fillet filling fine finely finish firm five flageolet flake flaked flakes flaky flank flat flattened floret floury for frangipane free french frenched fresh freshly fried frito from frond frozen fruit fruity fry frying full g galangal game garam garlic garni garnish gelatine gem gherkin ghost giblet gin ginger glazing glucose glutinous goat gochugaru golden good grain grand granule grape grated gravy greek green ground guajillo guanciale gutted habanero half halved halves ham hand handful hanout hard haricot harissa hawaij head hearts herb hibiscus high hinge holy honey horseradish hot hulled husk ice iced icing idli if in inch into jackfruit jam japanese jar jasmine jelly juice juiced julienned juniper just kale kashmiri kasoori kept kernel key kidney king kirsch knuckle kohlrabi kombu korean l lamb lankan lardon large layer leaf leave leek left leftover leg lemon lemongrass length lengthway lentil lettuce light like lime limoo liquid little live liver loin long lower ma mace made madras makrut mango maple marinade maris marnier marrow masala mash mashed matchstick mature meat medium medjool melon melted methi mild mince minced mint mirch mirin mix mixed ml mm molasse mooli moon more muscovado mushroom mutton natural neck nero neutral new nib nigella no nori north not nutmeg nutritional of off oil okra old olive olives omani on one onion only optional or orange oregano other outer oven pack padron paella pak palm pancetta panch pandan papaya paper paprika parsley part passata passionfruit paste patted pea pear pearl pearled peel peeled pepper peppercorn per percent perilla picked pickled piece pierced pinch pink piper pitted plain plum pluma plus pod point polenta pomegranate popcorn porcini pork potato pouch powder prawn preferably preserved pressed prosciutto prune pudding pul pulp pumpkin puree pureed purple puy quality quarter quartered quince quinoa ra raab rack radish radishes raisin raising rapa rapeseed rare ras rasher rashers raspberry raw red redcurrant regular removed reserve resting rhubarb rib ribbon rice rind ring rinsed ripe ripest risotto roast roasted roasting rock rocket rolling romaine romano room root rose rosemary rough roughly rouille round rum rump runny saffron sage sake salad salt salted sambar sauce sauerkraut savoury savoy scallion scoop score scored scotch sea seal sealing seed segment self separated serrano serve serving set several shaken shallot shank shaved shell shelled shiitake shin shishito shiso shoot shoots short shot shoulder shred shredded sichuan side silken single sirloin siu size skin skinless skinned slab slice sliced slit slivered small smoked smooth soaked soaking soda soft softened some sort sour soured spare spice spiced spinach split spoon sprig spring squash squeezed sri stale stalk standing star steak stem stewing stick sticky still stone streaky string strip strong studded style such sugar sultana sum sumac sunflower swede sweet sweetcorn syrup t taboon tail tamarind tandoori tarragon tbsp tea temperature tender tenderstem tendril thai than that the their thick thickly thigh thin thinly thread three thyme tied tin tinned tip to toasted tomato toor top topping torn total toulouse tradition treacle triangle trimmed tsp tteok turmeric turnip two uncooked undiluted undyed unsalted unsmoked unsweetened until up urad use vanilla veg vegan vegetable vegetarian velveting venison verde vermicelli very vine vinegar virgin vodka warm washed water watercres watercress waxy wedge weighed well wet white whole wholemeal wholewheat wild wilted wing with without wok wood ya yeast yellow you young your youre youve zest zested"
 }

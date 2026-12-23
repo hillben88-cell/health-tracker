@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 25,
-  "nutrition": { "kcal": 562, "protein": 32, "carbs": 68, "fat": 20, "fibre": 9 },
   "ingredients": [
     ["2", "tins sardines in olive oil, about 240g total", "Cupboard"],
     ["2", "fennel bulbs, finely sliced, fronds kept", "Fruit & veg"],

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 25,
-  "nutrition": { "kcal": 452, "protein": 18, "carbs": 44, "fat": 24, "fibre": 9 },
   "ingredients": [
     ["800 g", "cooked potatoes, roughly crushed", "Fruit & veg"],
     ["400 g", "cooked cabbage or greens, chopped", "Fruit & veg"],

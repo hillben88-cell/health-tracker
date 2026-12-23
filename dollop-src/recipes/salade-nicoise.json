@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 15,
-  "nutrition": { "kcal": 512, "protein": 42, "carbs": 28, "fat": 26, "fibre": 8 },
   "ingredients": [
     ["4", "tuna steaks, or 2 tins good tuna in oil", "Meat & fish"],
     ["400 g", "new potatoes", "Fruit & veg"],

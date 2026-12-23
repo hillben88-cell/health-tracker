@@ -1,0 +1,41 @@
+{
+  "title": "Quick Spaghetti and Meatballs",
+  "blurb": "A freezer and cupboard dinner. Brown the meatballs from frozen and let the sauce do the rest.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 5,
+  "cook": 25,
+  "ingredients": [
+    ["12", "frozen beef or meat-free meatballs", "Frozen"],
+    ["1 tbsp", "olive oil", "Cupboard"],
+    ["1", "onion, finely chopped", "Fruit & veg"],
+    ["1 tbsp", "tomato purée", "Cupboard"],
+    ["1 tsp", "garlic granules", "Herbs & spices"],
+    ["1 tsp", "onion granules", "Herbs & spices"],
+    ["2 tsp", "dried oregano", "Herbs & spices"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["1 tbsp", "red wine vinegar", "Cupboard"],
+    ["200 g", "spaghetti", "Cupboard"],
+    ["50 g", "mature Cheddar, grated", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the {1 tbsp} oil in a wide pan and brown the {12} meatballs for 6 minutes, turning, until dark on most sides. Push them to one side.",
+    "Add the {1} onion and cook for 5 minutes, until soft. Stir in the {1 tbsp} tomato purée, {1 tsp} garlic granules, {1 tsp} onion granules and {2 tsp} oregano for 1 minute.",
+    "Pour in the {400 g} tomatoes, half a tin of water and the {1 tbsp} vinegar. Simmer for 12 minutes, until the sauce is thick and the meatballs are piping hot all the way through.",
+    "Meanwhile, boil the {200 g} spaghetti in salted water until it has 1 minute left to go. Save a mugful of the water.",
+    "Toss the spaghetti through the sauce for 1 minute with a splash of its water. Serve with the {50 g} Cheddar."
+  ],
+  "why": {
+    "1": "brown-meat",
+    "4": "pasta-water"
+  },
+  "tip": "The vinegar isn’t a mistake. A tin of tomatoes tastes flat until something sharp wakes it up.",
+  "swaps": {
+    "gluten": "Use gluten-free spaghetti and gluten-free meatballs.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

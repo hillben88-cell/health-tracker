@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 10,
-  "nutrition": { "kcal": 386, "protein": 18, "carbs": 26, "fat": 22, "fibre": 2 },
   "ingredients": [
     ["250 g", "mature Cheddar, grated", "Dairy & eggs"],
     ["30 g", "butter", "Dairy & eggs"],

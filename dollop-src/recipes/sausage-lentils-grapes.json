@@ -1,0 +1,46 @@
+{
+  "title": "Sausages and Lentils with Roast Grapes",
+  "blurb": "Grapes roasted with the sausages until they burst, over lentils cooked in red wine and coriander seed.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 15,
+  "cook": 45,
+  "ingredients": [
+    ["6", "good pork sausages", "Meat & fish"],
+    ["200 g", "red grapes", "Fruit & veg"],
+    ["1 tsp", "coriander seeds", "Herbs & spices"],
+    ["1", "onion, finely diced", "Fruit & veg"],
+    ["2", "celery sticks, finely diced", "Fruit & veg"],
+    ["3", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "rosemary sprigs", "Fruit & veg"],
+    ["1 tbsp", "tomato purée", "Cupboard"],
+    ["175 ml", "red wine", "Cupboard"],
+    ["120 g", "Puy lentils, rinsed", "Cupboard"],
+    ["500 ml", "chicken stock", "Cupboard"],
+    ["20 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["2 tbsp", "crème fraîche", "Dairy & eggs"],
+    ["2 tbsp", "olive oil", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 180°C fan. Toss the {6} sausages and {200 g} grapes with half the oil in a roasting tin. Roast for 30 minutes, turning the sausages halfway, until they’re well browned and the grapes have burst.",
+    "Toast the {1 tsp} coriander seeds in a dry pan for 1 minute, until you can smell them, then crush to a rough powder.",
+    "Heat the rest of the {2 tbsp} oil in a deep pan and soften the {1} onion and {2} celery for 10 minutes. Stir in the {3} garlic, ground coriander, {2} rosemary sprigs and {1 tbsp} tomato purée and fry for 2 minutes, until the purée darkens.",
+    "Pour in the {175 ml} wine and bubble hard for 3 minutes, until it’s nearly gone.",
+    "Add the {120 g} lentils and {500 ml} stock and simmer for 25 minutes, until the lentils are tender but still hold their shape. Fish out the rosemary and season.",
+    "Stir in most of the {20 g} parsley and the sticky juices from the sausage tin. Serve with the sausages and grapes on top, the {2 tbsp} crème fraîche and the last of the parsley."
+  ],
+  "why": {
+    "2": "toast-spices",
+    "3": "tomato-puree",
+    "4": "reduce-wine"
+  },
+  "tip": "Scrape every bit of the roasting tin into the lentils. Grape juice and sausage fat make a better sauce than anything you could add.",
+  "swaps": {
+    "gluten": "Use gluten-free sausages.",
+    "onion": "Leave the onion out and use a third celery stick. Check the sausages and stock too.",
+    "peanut": "free"
+  }
+}

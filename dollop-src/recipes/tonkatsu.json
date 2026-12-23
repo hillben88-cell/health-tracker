@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 15,
-  "nutrition": { "kcal": 642, "protein": 44, "carbs": 52, "fat": 28, "fibre": 6 },
   "ingredients": [
     ["4", "pork loin steaks, 2cm thick", "Meat & fish"],
     ["80 g", "plain flour", "Cupboard"],

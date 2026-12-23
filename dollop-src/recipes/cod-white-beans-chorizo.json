@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 25,
-  "nutrition": { "kcal": 518, "protein": 48, "carbs": 34, "fat": 20, "fibre": 11 },
   "ingredients": [
     ["4", "cod or pollock loin, about 150g each", "Meat & fish"],
     ["150 g", "cooking chorizo, diced", "Meat & fish"],

@@ -1,0 +1,50 @@
+{
+  "title": "Black Bean Tortas with Chipotle Coconut Mayo",
+  "blurb": "Mexican sandwiches with smashed smoky beans, avocado and a mayo made from coconut milk.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 20,
+  "tomato": "raw",
+  "from": "https://kitchfood.blogspot.com/2017/11/black-bean-tortas-with-coconut-chipotle.html",
+  "ingredients": [
+    ["240 ml", "coconut milk", "World foods"],
+    ["4 tbsp", "chipotle hot sauce", "World foods"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["1 tbsp", "ground chia seeds", "Cupboard"],
+    ["0.5 tsp", "garlic granules", "Herbs & spices"],
+    ["2", "limes", "Fruit & veg"],
+    ["1", "onion, chopped", "Fruit & veg"],
+    ["3", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tbsp", "mild chilli powder", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["480 g", "black beans, drained (2 tins)", "Cupboard"],
+    ["350 ml", "vegetable stock", "Cupboard"],
+    ["4", "crusty rolls, split", "Bakery & baking"],
+    ["1", "baby gem lettuce, shredded", "Fruit & veg"],
+    ["2", "tomatoes, sliced", "Fruit & veg"],
+    ["1", "small red onion, finely sliced", "Fruit & veg"],
+    ["1", "avocado, sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Blend the {240 ml} coconut milk, {4 tbsp} chipotle sauce, {3 tbsp} of the oil, {1 tbsp} chia, {0.5 tsp} garlic granules, a squeeze from the {2} limes and a pinch of salt for 1 minute. Chill for 20 minutes, until thick.",
+    "Heat the rest of the oil in a pan and cook the {1} onion for 6 minutes, until golden. Add the {3} garlic, {1 tbsp} chilli powder and {1 tsp} cumin for 30 seconds.",
+    "Tip in the {480 g} beans and {350 ml} stock and simmer for 10 minutes. Smash them with a potato masher until thick and scoopable, then add the juice of half a lime.",
+    "Toast the {4} rolls, cut-side down, in a dry pan for 2 minutes.",
+    "Spread the rolls with plenty of the chipotle mayo. Fill with the beans, {1} lettuce, {2} tomatoes, {1} red onion and {1} avocado, and serve with the rest of the lime."
+  ],
+  "why": {
+    "1": ["Why does it thicken?", "Chia seeds soak up many times their weight in water and turn to gel. That thickens the coconut milk with no egg and no cooking."],
+    "2": "bloom-spices",
+    "3": "crush-beans"
+  },
+  "tip": "Scoop out a little of the bread from the top half of each roll. There’s more room, and it holds together when you bite.",
+  "swaps": {
+    "gluten": "Use gluten-free rolls.",
+    "onion": "Leave both onions out and add a diced pepper to the beans. Check the stock too.",
+    "peanut": "free"
+  }
+}

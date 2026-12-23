@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 50,
-  "nutrition": { "kcal": 452, "protein": 20, "carbs": 64, "fat": 12, "fibre": 17 },
   "ingredients": [
     ["800 g", "borlotti or cannellini beans, drained", "Cupboard"],
     ["3 tbsp", "olive oil", "Cupboard"],

@@ -9,7 +9,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 50,
-  "nutrition": { "kcal": 402, "protein": 20, "carbs": 52, "fat": 13, "fibre": 17 },
   "ingredients": [
     ["150 g", "chana dal", "World foods"],
     ["100 g", "red lentils", "Cupboard"],

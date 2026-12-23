@@ -1,0 +1,40 @@
+{
+  "title": "Chicken and Charred Broccoli with Basil Pesto",
+  "blurb": "Two pans, half an hour and plenty of protein, with fresh pesto pulling it together.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 10,
+  "cook": 20,
+  "ingredients": [
+    ["40 g", "pine nuts", "Cupboard"],
+    ["60 g", "basil", "Fruit & veg"],
+    ["1", "garlic clove", "Fruit & veg"],
+    ["40 g", "Parmesan, grated", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["4 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["2", "chicken breasts", "Meat & fish"],
+    ["350 g", "broccoli, in long florets", "Fruit & veg"]
+  ],
+  "method": [
+    "Toast the {40 g} pine nuts in a dry pan for 3 minutes, until golden, then tip them out.",
+    "Blitz most of the pine nuts with the {60 g} basil, {1} garlic clove, {40 g} Parmesan, the juice of half the {1} lemon and {3 tbsp} of the oil. Loosen with a splash of water and season.",
+    "Put the {2} chicken breasts between two sheets of baking paper and beat them out to an even 2cm. Season well.",
+    "Heat half the remaining oil in a frying pan and cook the chicken for 5 minutes on each side, until golden and cooked through, with no pink in the middle. Rest for 5 minutes.",
+    "Meanwhile, toss the {350 g} broccoli in the last of the oil and char it in a very hot pan for 5 minutes. Add a splash of water, cover and steam for 2 minutes.",
+    "Slice the chicken and serve over the broccoli with the pesto, the last pine nuts and the rest of the lemon."
+  ],
+  "why": {
+    "1": "toast-nuts",
+    "3": "thin-even",
+    "4": "rest-meat"
+  },
+  "tip": "Pour the chicken’s resting juices into the pesto. It loosens it and wastes nothing.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

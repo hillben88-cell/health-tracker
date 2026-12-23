@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 30,
-  "nutrition": { "kcal": 482, "protein": 28, "carbs": 22, "fat": 32, "fibre": 7 },
   "ingredients": [
     ["450 g", "paneer, in 2cm cubes", "Dairy & eggs"],
     ["800 g", "spinach", "Fruit & veg"],

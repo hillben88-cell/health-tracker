@@ -9,7 +9,7 @@
   "prep": 25,
   "cook": 420,
   "ahead": "overnight curing",
-  "nutrition": { "kcal": 678, "protein": 58, "carbs": 22, "fat": 42, "fibre": 3 },
+  "eaten": {"flaky sea salt": 0.6},
   "ingredients": [
     ["3 kg", "beef brisket, point end, fat cap on", "Meat & fish"],
     ["3 tbsp", "smoked paprika", "Herbs & spices"],

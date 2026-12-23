@@ -10,7 +10,6 @@
   "prep": 20,
   "cook": 15,
   "ahead": "30 min soaking",
-  "nutrition": { "kcal": 512, "protein": 32, "carbs": 68, "fat": 14, "fibre": 4 },
   "ingredients": [
     ["1 kg", "live clams", "Meat & fish"],
     ["400 g", "spaghetti", "Cupboard"],

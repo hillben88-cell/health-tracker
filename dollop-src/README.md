@@ -38,10 +38,45 @@ syncing. There are two small server functions, both optional:
    - `also` lists anything the method uses that isn't an ingredient, such as flour to seal a lid.
    - `allergens.json` says what every food brings with it, and the build stops at a food it doesn't know. Go by what's
      usually in the supermarket version, and list it if in doubt. It feeds the "Free from" filter and "Contains" on a recipe.
+   - `eaten` is for things that mostly get left behind, such as frying oil, brine or a salt crust:
+     `"eaten": { "groundnut oil": 0.25 }` counts a quarter of it. Oil marked "for frying" is dealt with already.
+   - `from` credits the site a recipe came from, as a link.
    - `"added": "2027-01-31"` marks it as new.
 3. Give it a picture (below).
 4. Run `node dollop-src/scripts/build.mjs`. It checks every recipe, stops on anything that would look wrong in
    the app, and writes `public/dollop/data/recipes.json`.
+
+## The same dish with something else in it
+
+`proteins` gives a recipe a "Make it with" choice, for dishes that work with several things (not ones that are about one
+thing, like saag paneer). `protein` is the name of what it uses as written. Each choice says only what changes:
+
+```json
+"protein": "Paneer",
+"proteins": {
+  "tofu": {
+    "name": "Tofu", "title": "Tofu Ruby", "diet": ["vegetarian", "plant-based"], "cook": 48,
+    "use": { "paneer, cubed": ["450 g", "extra-firm tofu, pressed and cubed", "Chilled"] },
+    "steps": { "1": "Fry the {450 g} tofu…", "7": "Return the tofu…" }
+  }
+}
+```
+
+`use` replaces an ingredient by its exact name and `steps` replaces a step by its number. `blurb`, `prep`, `cook`, `why`,
+`tip` and `swaps` can change too. The build turns each one into a full recipe (`paneer-ruby--tofu`), checks it like any
+other, and stops if the words still mention what was taken out. Each needs its own picture; `alt()` at the end of
+`render/dishes.py` makes one from the original by swapping the piece. Search and filters show one card for each dish: as
+it's written if that matches, or else the first version that does.
+
+## Nutrition
+
+`scripts/nutrition.mjs` works out a portion from the ingredients, using `nutrition/foods.json`: what's in 100 g of each food
+and what one weighs. Most values come from the US Department of Agriculture's public database (Standard Reference 28);
+the file says where each one is from. The build stops at a food that isn't there, and lists portions that look wrong.
+
+The app shows protein, carbs, fat and fibre at the top of a recipe, and the rest folded away further down. Calories appear
+only in the small print there, on purpose: the app shouldn't push anyone into counting them. Please keep them out of
+cards, filters, sorting and the plan.
 
 ## Skills
 
@@ -55,6 +90,7 @@ so when you add a note, add its name to a skill's `notes` as well. The build say
   "simmer for 20 minutes", "Meanwhile, …", "The night before, …".
 - `js/fridge.js` matches what's typed against ingredient names, with short lists of words that change what a thing is
   (a cherry tomato isn't a cherry).
+- `js/views/send.js` writes out a week's plan, as a plain list for a person or with the figures for Claude.
 - `js/parse.js` turns pasted text into a recipe. Own recipes are saved as they were typed and read afresh each time.
 - `js/sync.js` sends only what changed, item by item, and the latest change to each item wins.
 

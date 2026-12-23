@@ -9,7 +9,6 @@
   "prep": 20,
   "cook": 75,
   "ahead": "1 hr standing",
-  "nutrition": { "kcal": 422, "protein": 16, "carbs": 58, "fat": 14, "fibre": 16 },
   "ingredients": [
     ["400 g", "stale sourdough, torn", "Bakery & baking"],
     ["800 g", "cannellini beans, drained", "Cupboard"],

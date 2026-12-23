@@ -1,4 +1,5 @@
 """How every dish is plated. One entry per recipe id: surface colour, vessel, then layers from the bottom up."""
+import re
 from scene import *
 from oneoffs import *
 def cur(surf, gl, c, items, c2=None, oil=None, v='bowl', *more, **k): return [surf, (v, gl), sauce(c, c2, oil, **k), items, *more]
@@ -307,3 +308,56 @@ D['bakewell-tart'] = pl_('teal', 'glaze', tart('crust', bake('e8b356', 'cf8c30',
 D['tiramisu'] = dish('pink', 'enamel', 'dish', tira(), 'chocshave*16; coffeebean*7 r.5')
 D['panna-cotta'] = pl_('forest', 'glaze', puddle('d8486a', 'ec7a94', .7, h=.012), 'panna s1; rhubarb*7 i.56 r.74 s.95; pistachio*46')
 D['affogato'] = dish('coral', 'glass', 'coupe', sauce('2a140b', '4a2614', 'c48a4a', bump=.003), 'icecream*2 @-.02,.04 r.24 s1.35', drizzle('3a1c0e', 1, .022, .34), 'amaretti @.46,-.28 s.9; almond*9 r.45; chocshave*7 r.45; crumb*50 r.5')
+
+# ---- The second batch
+def burger(x, y, fill, lidname='bunlid', base='bunbase', s=1.0): return f'{base} @{x},{y} s{s}; ' + '; '.join(f'{n} @{x},{y} {o}' for n, o in fill) + f'; {lidname} @{x - .03},{y + .05} s{s} z.12'
+D['cauliflower-cheese'] = dish('cobalt', 'enamel', 'dish', bake('f6cf68', 'e0a03a', '9a5a1a', bump=.04), 'cauliflower*15 s1.3 z.1 dry; mozz_melt*6 s1.05; crumb*420; cheddar*40; pepper*30')
+D['sausage-lentils-grapes'] = dish('lilac', 'glaze', 'pasta', sauce('4a2c18', '6c4428', gloss=.6), 'lentil_dark*620; carrot*4 s.6; celery*9 s.8; sausage*3 @0,.04 a74 >.8 s1.02 z.02 dry; grape*17 r.66; yog @.42,-.4 s.75; parsley*10; pepper*20')
+D['mushroom-bourguignon'] = dish('pistachio', 'glaze', 'pasta', sauce('4c1a0c', '6e2e14', bump=.014), 'mashq*3 @-.4,.2 r.22 s1.05; button*13 @.18,-.1 r.52; carrotchunk*7 @.2,-.1 r.52; shallotw*6 @.2,-.1 r.5; thyme*3 r.5; parsley*9; pepper*26')
+D['white-loaf'] = ['sky', ('board', 'wood'), 'loaf @-.4,.16 a8 s1.12; breadslice @.42,.1 a-8 s1.02; breadslice @.6,-.06 a-16 s1.02; butter*3 @-.5,-.58 r.12 s1.1; crumb*40 @.3,-.4 r.4']
+D['curried-lentil-soup'] = cur('forest', 'glaze', 'de8a2a', 'lentil*110; tomchunk*7 s.8; coriander*12; herbbit*40; flake*24; lime @.5,-.4', 'eda850', 'c2541a', 'bowl', drizzle('fff8ea', 3, .02, .56))
+D['masoor-dal'] = cur('sky', 'dark', 'e0962a', 'lentil*170; tomchunk*8 s.8; curryleaf*10; spice*70; flake*24; coriander*9; lemon @.46,-.42', 'edb452', 'c4661c', 'bowl', drizzle('fff8ea', 1, .014, .5))
+D['pizza-margherita'] = ['teal', ('roundboard', 'wood'), flatbase(1.0, 'flat', .05, 1.0, .11), lambda pl: setattr(pl, 'level', pl.level + .035), sauce_top('b8300e', 'd4511c', .8, .8, round=True), 'mozz_melt*9 r.68 s1.0; tomroast*4 r.6 s.75; basil*9 r.62 s1.1; flake*16 r.7', pools('d9a030', 10, .035, .66)]
+D['veggie-bolognese'] = dish('butter', 'glaze', 'pasta', sauce('a8340f', 'c4501f', gloss=.6), 'penne*78; mince*260 r.6; mushbrown*6 r.55 s.7; carrot*7 r.6 s.8; cheddar*60 r.45; basil*4 @.05,.05 r.18; pepper*16')
+D['veggie-chilli'] = dish('teal', 'glaze', 'pasta', sauce('7c220c', '9e3a16', gloss=.6), half(x=-.4, y=.2, r=.42, h=.24), 'mince*230 @.2,-.12 r.52; kidney*44 @.2,-.12 r.52; courgette*6 @.2,-.12 r.5 s.7; pepper_red*6 @.2,-.12 r.5 s.7; yog @.22,-.1 s.95; coriander*7; chilli*5; paprika_ @0,0' .replace('; paprika_ @0,0', ''))
+D['halloumi-curry'] = cur('pink', 'glaze', 'dc8428', 'cauliflower*7 s1.15 dry; halloumi*8 s.92 r.64; coriander*11; chilli*5; herbbit*40', 'eca64c', 'c4581a', 'bowl', drizzle('fff6e4', 2, .014, .6))
+D['smoky-chicken-bravas'] = pl_('cobalt', 'glaze', 'potato*24 r.68 s1.05', puddle('a8300c', 'c8501c', .46, h=.05), 'quornbit*11 r.46; pepper_red*7 r.5 s.9; pepper_yellow*7 r.5 s.9; onion_pink*5 r.44 s.9; tomchunk*5 r.4; parsley*10', drizzle('fdf3d2', 1, .02, .5, zig=True), 'flake*26')
+D['halloumi-beans'] = cur('mint', 'glaze', 'b4350f', 'whitebean*70; wilted*9; onion_wedge*4 s.8; halloumi*6 r.44 s1.12; oregano*4 r.5; gem*3 @.55,.44 r.2 s.7; pepper*24', 'd2582a', 'd9862a', 'pasta')
+D['meat-free-bulgogi'] = dish('lilac', 'dark', 'bowl', grains('rice', h=.1), 'mince*330 @.12,-.14 r.52; wilted*5 @.12,-.14 r.45 s.8; carrotmatch*40 @-.42,.36 r.28; spring*22 @.1,-.1 r.5; sesame*110 r.66; chilli*4 @-.4,.36 r.2')
+D['plant-carbonara'] = dish('coral', 'glaze', 'pasta', nest('pasta_cream', 180, h=.38, w=.021, twirl=True), 'bacon*20 s1.15 r.58; pepper_red*8 r.55 s.8; rocket*10 @.05,.06 r.3; pepper*130 r.62')
+D['cabbage-lentil-lasagne'] = dish('sky', 'enamel', 'dish', bake('ecca78', 'd2813a', '7c2c10', bump=.06), 'mozz_melt*10 s1.1; cabbage*34 s.9; lentil*120; parmgrate*120; herbbit*40; basil*5')
+D['med-veg-hummus'] = pl_('teal', 'glaze', puddle('e4c890', 'f3e2b8', .84, h=.06), 'aubwedge*6 r.56; courgette*8 r.58; pepper_red*7 r.55; onion_wedge*5 r.5; tomroast*8 r.56; oregano*4 r.5; parsley*5; flake*20', pools('d29a24', 9, .045, .7), props('minibread @-.74,-1.34; minibread @.84,1.42 s.95'))
+D['goats-cheese-salad'] = pl_('plum', 'glaze', 'gem*11 r.72; rocket*14 r.7; pepper_red*8 r.62; onion_pink*18 r.6 s1.05; goatround @-.36,.22 s1.1; goatround @.32,.28 s1.1; goatround @-.2,-.34 s1.1; goatround @.4,-.24 s1.1; pepper*36; thyme*3 r.5', drizzle('7a2436', 2, .013, .66))
+D['miso-aubergine-tofu'] = pl_('forest', 'glaze', grains('rice', r=.32, at=(.5, .46), h=.22), 'aubhalf @-.26,.2 a24 s1.05; aubhalf @-.02,-.32 a24 s1.05; tofu_fried*5 @.5,-.02 r.24; cabbage*20 @-.62,-.3 r.2 s.9; kale*4 @-.6,-.28 r.2 s.8; sesame*160 @-.1,-.04 r.62; spring*24 @-.1,-.04 r.55; chilli*9 @-.1,-.04 r.5; lime @.7,-.38')
+D['black-bean-tortas'] = ['pink', ('board', 'wood'), 'rollbase @-.48,.12 s1.1; blackbean*36 @-.48,.1 r.3; tomatoslice*3 @-.48,.04 r.24; avocado*3 @-.48,.04 r.24 s.9; onion_pink*4 @-.48,.04 r.26 s.8; crustyroll @-.5,.2 s1.08 a4 z.1; rollbase @.5,-.1 s1.1; gem*3 @.5,-.1 r.24 s.85; blackbean*50 @.5,-.1 r.28; tomatoslice*3 @.5,-.14 r.22; avocado*3 @.5,-.08 r.22 s.95; onion_pink*5 @.5,-.1 r.24 s.85', side('bowl', 'dark', .24, (-.02, .62), dip('e98a4a', 'f6b27e', h=.04), 'flake*8'), 'lime*2 @.0,-.62 r.12']
+D['choc-truffle-torte'] = pl_('oat', 'glaze', cake(.88, .27, 'torte', 'cocoa', .55, dome=-.02), 'chocshave*18 r.42; sugar*60 r.7', side('bowl', 'glaze', .24, (-.82, -1.24), 'fff6e4'))
+D['tandoori-chicken-burgers'] = ['mint', ('board', 'wood'), burger(-.47, .16, [('gem*3', 'r.3 s.85'), ('chicken_red*3', 'r.16 s1.5'), ('onion_pink*5', 'r.3 s.8'), ('tomchunk*7', 'r.36 i.24 s.8'), ('coriander*5', 'r.38 i.28')]), burger(.5, -.1, [('gem*3', 'r.3 s.85'), ('chicken_red*3', 'r.16 s1.5'), ('cucumber*4', 'r.34 i.2 s.6'), ('tomchunk*7', 'r.36 i.24 s.8'), ('mint*4', 'r.38 i.28')]), side('bowl', 'glaze', .24, (.02, .62), dip('e6eccd', 'fafaf0', h=.04), 'herbbit*12'), side('bowl', 'dark', .2, (-.1, -.6), 'e08a1c', 'flake*6')]
+D['parmesan-cauliflower-steaks'] = pl_('coral', 'glaze', puddle('6f9a30', '93b850', .8, h=.045), 'caulisteak @-.28,.16 a14 s1.06; caulisteak @.3,-.24 a-12 s1.06; parmgrate*150 r.6; pistachio*80 r.66; chilli*10; basil*7; kale*4 r.6 s.8')
+D['chorizo-loaded-potatoes'] = pl_('butter', 'glaze', 'potato*30 r.68 s1.05; potato*8 r.3', puddle('a82e0c', 'c64a18', .5, h=.05), 'chorizo*24 r.56 s.95; spring*24; parsley*8', drizzle('fcf1d0', 2, .022, .5), 'flake*24')
+D['charred-cabbage-udon'] = dish('butter', 'dark', 'bowl', nest('noodle', 74, h=.2, w=.04), 'cabbage_red*40 r.62 s1.15; charcab*5 r.5; cauliflower*7 s1.05 dry; spring*28; sesame*110; pickle*6 @.42,.36 r.16; lime @-.5,-.42')
+D['ten-minute-hummus'] = dish('sky', 'glaze', 'pasta', dip('ead2a0', 'f7e8c4', h=.075), 'chickpea*20 @.05,.05 r.24; spice*170 r.55; parsley*4 r.4', pools('d2a024', 11, .055, .52), props('minibread @-.76,-1.34'))
+D['egg-yolk-ravioli'] = pl_('mint', 'glaze', puddle('f2d056', 'f8e28a', .66, h=.02), 'broccoli*8 r.7 i.4 s.95; raviolo @-.22,.18 s1.18; raviolo @.24,-.2 s1.18; yolkball @.26,-.17 s.8 z.02; parmgrate*80; pepper*40; herbbit*20', pools('f0b21a', 7, .05, .45))
+D['chocolate-brownies'] = ['pink', ('board', 'wood'), 'brownie*7 r.74 i.3 s1.3; brownie @.02,.03 s1.3; brownie @-.06,.1 s1.2 a30; crumb*0; sugar*160 r.6'.replace('crumb*0; ', '')]
+D['banana-oat-pancakes'] = pl_('cobalt', 'glaze', 'fluffypancake @-.1,-.02 s1.4; fluffypancake @-.04,.04 s1.36; fluffypancake @-.12,.02 s1.34; fluffypancake @-.05,-.02 s1.32; banana*7 @-.06,.03 r.32; chocchunk*20 r.66 s.7; sugar*160 r.6', drizzle('b8640f', 2, .02, .46))
+D['mushroom-lasagne'] = pl_('mint', 'stone', puddle('5a3016', '7c4a24', .56), 'lasagne @-.06,.0 a-18 s1.12; mushbrown*6 @.05,-.45 r.4 s.9; thyme*3 @-.08,.1 r.2; rocket*10 @.62,.42 r.24; parmgrate*50 r.7; pepper*20')
+D['sweet-potato-enchiladas'] = dish('cobalt', 'clayglaze', 'dish', sauce('a8380f', 'c4541e'), 'enchilada*5 @0,0 a90 >1.36 s1.12 z.06', drizzle('8e2a0c', 3, .05, .62), 'blackbean*44; avocado*7 s.9; coriander*14; onion_pink*7 s.8; flake*20', drizzle('fff6e4', 1, .016, .6, zig=True))
+D['maple-tahini-cauliflower'] = pl_('plum', 'glaze', 'cauliflower*17 r.7 s1.25', drizzle('ecd6a6', 3, .016, .62), drizzle('b86a14', 1, .009, .6), 'sesame*160; chives*70; lemon @.74,-.36')
+D['charred-corn-chorizo-salad'] = pl_('forest', 'glaze', 'gem*7 r.62; corn*420 r.64; chorizo*16 r.6 s1.05; pepper_red*8 r.6 s.9; blue*14 r.6 s1.1; almond*14; springlong*7 r.55; parsley*8; corncob @-.42,.5 a18 s.95')
+D['cauliflower-tacos'] = ['lilac', ('board', 'wood'), *taco('cabbage*12 s.8; carrotmatch*8 s.8; buffcauli*4 s1.05', 'tomchunk*2 s.7; onion_pink*2 s.7; coriander*4; cheddar*14'), 'lime*2 @-.88,-.5 r.12']
+D['chicken-broccoli-pesto'] = pl_('sky', 'glaze', puddle('5f8c26', '8fb44a', .8, h=.045), 'charstem*7 @.12,.38 r.46 s1.1; chickengold*7 @-.04,-.22 a14 >1.2 s1.35', drizzle('5c8a24', 2, .03, .46), 'pinenut*36 r.66; basil*7 r.6; parmgrate*70 r.6; lemon @.72,-.02')
+D['crispy-chilli-beef'] = pl_('oat', 'dark', grains('rice', r=.34, at=(-.44, .42), h=.24), 'beefcrisp*62 @.16,-.14 r.54 s1.05; onion_wedge*5 @.16,-.14 r.45 s.8; springlong*13 @.16,-.14 r.52; chilli*16 @.16,-.14 r.52; sesame*70 @.16,-.14 r.52')
+D['honey-chilli-halloumi'] = dish('forest', 'blueglaze', 'oval', sauce('d99a2c', 'e8b850', up=-.12), 'halloumi*7 @-.0,.0 a4 >1.16 s1.4 z.05; chilli*16; thyme*6; mint*11; pepper*40', drizzle('d8901a', 3, .016, .56), props('minibread @-.76,-1.36; lemon @.84,1.34'))
+D['spaghetti-meatballs'] = dish('mint', 'glaze', 'pasta', nest('pasta_red', 170, h=.34, w=.021), puddle('a82e0c', 'c44a1c', .5, h=.04), 'meatball_pale*9 r.56 s1.15; parmgrate*90 r.5; basil*5 r.3; oregano*3 r.5')
+D['coconut-chickpea-curry'] = cur('plum', 'glaze', 'd6802a', 'chickpea*90; tomchunk*10; coriander*12; spice*60; lime @.48,-.4', 'e8a44c', 'c2561a', 'bowl', drizzle('fff8ea', 2, .018, .58), props('minibread @-.76,-1.34'))
+D['pesto-pasta'] = dish('coral', 'glaze', 'pasta', sauce('5c8a24', '86ac44', gloss=.8), 'pennegreen*84; pinenut*34 r.6; parmgrate*110 r.6; basil*7 @.02,.04 r.24; pepper*24')
+
+# ---- The same curry with something else in it: swap one ingredient of the picture for another
+def alt(base, key, old, new, more=''):
+    D[f'{base}--{key}'] = [re.sub(old, new, l, count=1) + more if isinstance(l, str) and re.search(old, l) else l for l in D[base]]
+for k, new in dict(chicken='chicken*12 s1.1', lamb='lamb*12 s1.15', quorn='quornbit*15 s1.05', cauliflower='cauliflower*12 s1.25 dry', tofu='tofu_fried*13 s1.15').items(): alt('paneer-ruby', k, r'paneer\*13 s1\.12', new)
+for k, new in dict(paneer='paneer*13 s1.12', chicken='chicken_pale*12 s1.15', lamb='lamb*12 s1.1', quorn='quornbit*15 s1.05', tofu='tofu_fried*13 s1.15').items(): alt('cauliflower-korma', k, r'cauliflower\*13 s1\.35 dry', new)
+for k, new in dict(prawn='prawn*11 s1.2', beef='beef*10 s1.05', tofu='tofu*12 s1.1').items(): alt('green-curry', k, r'chicken_pale\*9 s1\.1', new)
+for k, new in dict(lamb='lamb*12 s1.2', chicken='chicken*12 s1.15', paneer='paneer*13 s1.1', tofu='tofu_fried*13 s1.15').items(): alt('beef-madras', k, r'beef\*12 s1\.15', new)
+for k, new in dict(lamb='lamb*10 s1.2', chicken='thigh_pale*3 s1.05 r.7', tofu='tofu_fried*11 s1.2').items(): alt('massaman', k, r'ribs\*3 s1\.05', new)
+for k, new in dict(quorn='quornbit*8', tofu='tofu_fried*7').items(): alt('japanese-curry', k, r'chicken\*6', new)
+for k, new in dict(beef='mince*400', quorn='mince_pale*400', plant='mince*380').items(): alt('keema-matar', k, r'mince\*420', new)

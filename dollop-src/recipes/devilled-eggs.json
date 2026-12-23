@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 168, "protein": 11, "carbs": 2, "fat": 13, "fibre": 0 },
   "ingredients": [
     ["8", "eggs", "Dairy & eggs"],
     ["3 tbsp", "light mayonnaise", "Cupboard"],

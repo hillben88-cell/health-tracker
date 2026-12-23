@@ -1,0 +1,45 @@
+{
+  "title": "Curried Lentil, Tomato and Coconut Soup",
+  "blurb": "Red lentils, a tin of tomatoes and a tin of coconut milk. Half an hour, and it tastes like far longer.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 35,
+  "from": "https://4passionfood.com/en/recipe/curried-lentil-tomato-and-coconut-soup-ottolenghi/",
+  "ingredients": [
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["1", "onion, finely chopped", "Fruit & veg"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["30 g", "fresh ginger, finely grated", "Fruit & veg"],
+    ["1 tbsp", "medium curry powder", "Herbs & spices"],
+    ["0.25 tsp", "chilli flakes", "Herbs & spices"],
+    ["150 g", "red lentils, rinsed", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["600 ml", "water", "Cupboard"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["1", "lime", "Fruit & veg"]
+  ],
+  "method": [
+    "Melt the {2 tbsp} coconut oil in a large pan and cook the {1} onion for 8 minutes, until soft and golden.",
+    "Stir in the {2} garlic, {30 g} ginger, {1 tbsp} curry powder and {0.25 tsp} chilli flakes and fry for 2 minutes, until it smells fragrant.",
+    "Chop the stalks of the {25 g} coriander and add them with the {150 g} lentils, {400 g} tomatoes, {600 ml} water and a good pinch of salt. Bring to the boil, then simmer for 20 minutes, until the lentils have collapsed.",
+    "Keep a few spoonfuls of the {400 ml} coconut milk for the top and stir in the rest. Warm through gently for 5 minutes without letting it boil.",
+    "Blitz briefly with a stick blender, leaving some texture. Season, then squeeze in half the {1} lime.",
+    "Serve with the last of the coconut milk, the coriander leaves and the rest of the lime in wedges."
+  ],
+  "why": {
+    "2": "bloom-spices",
+    "4": "coconut-gentle",
+    "5": "acid-end"
+  },
+  "tip": "It thickens as it sits. Loosen leftovers with a splash of water and add another squeeze of lime.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Use two finely diced carrots in place of the onion. Check the curry powder too.",
+    "peanut": "free"
+  }
+}

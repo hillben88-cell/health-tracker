@@ -8,7 +8,7 @@
   "serves": 4,
   "prep": 10,
   "cook": 10,
-  "nutrition": { "kcal": 318, "protein": 28, "carbs": 6, "fat": 20, "fibre": 1 },
+  "eaten": {"olive oil": 0.6},
   "ingredients": [
     ["500 g", "raw king prawns, shelled", "Meat & fish"],
     ["8", "garlic cloves, thinly sliced", "Fruit & veg"],

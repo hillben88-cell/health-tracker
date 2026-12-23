@@ -1,0 +1,41 @@
+{
+  "title": "Roast Cauliflower Cheese",
+  "blurb": "The cauliflower is roasted before it meets the sauce, and the stalk goes into the crunchy top.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 55,
+  "ingredients": [
+    ["1", "large cauliflower", "Fruit & veg"],
+    ["50 g", "panko breadcrumbs", "World foods"],
+    ["50 g", "butter", "Dairy & eggs"],
+    ["50 g", "plain flour", "Bakery & baking"],
+    ["500 ml", "whole milk", "Dairy & eggs"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["0.25 tsp", "grated nutmeg", "Herbs & spices"],
+    ["150 g", "mature Cheddar, grated", "Dairy & eggs"],
+    ["2 tbsp", "olive oil", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Break the {1} cauliflower into florets, keeping the stalk. Toss the florets with half the oil and some salt, spread them out on a tray and roast for 25 minutes, until golden at the edges.",
+    "Meanwhile, dice the stalk small and fry it in the rest of the {2 tbsp} oil for 6 minutes, until it softens. Add the {50 g} panko and stir for 3 minutes, until crisp and golden. Tip onto a plate.",
+    "Melt the {50 g} butter in a saucepan, stir in the {50 g} flour and cook for 2 minutes, until it smells of biscuits. Whisk in the {500 ml} milk a splash at a time, then simmer for 5 minutes, until it coats the back of a spoon.",
+    "Take the pan off the heat and stir in the {2 tsp} mustard, {0.25 tsp} nutmeg and two thirds of the {150 g} Cheddar. Taste it before you add salt.",
+    "Fold the cauliflower through the sauce in a baking dish. Scatter over the rest of the cheese and the crisp crumbs, and bake for 20 minutes, until it’s bubbling at the sides.",
+    "Leave it to stand for 5 minutes, so the sauce thickens and clings."
+  ],
+  "why": {
+    "1": "roast-space",
+    "3": "roux",
+    "4": "cheese-off-heat"
+  },
+  "tip": "Don’t boil the cauliflower. It holds on to the water, then lets it go in the oven and thins the sauce.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend and gluten-free breadcrumbs.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

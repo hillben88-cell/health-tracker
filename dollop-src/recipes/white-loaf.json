@@ -1,0 +1,37 @@
+{
+  "title": "Crusty White Loaf",
+  "blurb": "Four ingredients, one tin and a very hot oven. The loaf to learn first.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 8,
+  "prep": 25,
+  "cook": 35,
+  "ahead": "2 hrs rising",
+  "ingredients": [
+    ["500 g", "strong white bread flour", "Bakery & baking"],
+    ["7 g", "fast-action yeast", "Bakery & baking"],
+    ["10 g", "fine sea salt", "Cupboard"],
+    ["350 ml", "water, at room temperature", "Cupboard"]
+  ],
+  "method": [
+    "Rub the {7 g} yeast into the {500 g} flour with your fingers. Stir in the {10 g} salt, then the {350 ml} water, and bring it together into a rough, sticky dough.",
+    "Knead in a mixer on slow for 4 minutes, then on medium for 10 minutes, until the dough is smooth and springs back. By hand, slap it down and fold it over itself for 15 minutes, without adding flour.",
+    "Shape it into a ball, put it back in the bowl, cover and leave for 1 hour, until doubled in size.",
+    "Turn it out onto a lightly floured surface and press it flat. Fold the front third over, then the back third, roll it up tightly and drop it seam-side down into a greased 900 g loaf tin. Cover and leave for 45 minutes, until it domes just above the rim.",
+    "Heat the oven to 230°C fan with an empty tray in the bottom. Put the loaf in, pour a mugful of boiling water into the hot tray and shut the door quickly. Bake for 10 minutes.",
+    "Turn the oven down to 200°C fan and bake for 25 minutes more, until it’s deep gold and sounds hollow when you tap the bottom. Cool on a rack for at least an hour before you cut it."
+  ],
+  "why": {
+    "2": "knead",
+    "3": "prove",
+    "5": ["Why the tray of water?", "Steam keeps the outside of the dough soft for the first few minutes, so the loaf can rise fully. Once it dries out, the crust turns thin and crackly."]
+  },
+  "tip": "Weigh the water as well: 350 ml is 350 g. Bread is far more forgiving when the amounts are exact.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

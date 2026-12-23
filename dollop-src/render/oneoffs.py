@@ -53,3 +53,29 @@ def tira():
 def saltbed():
     def f(pl): defmat('saltbed', [(0, 'e9e4d8'), (1, 'ffffff')], rough=.6, sss=.15, var=0, bump=(1.2, 40)); _surface(pl, pl.fillr, pl.level + .01, lambda x, y: .07 * fbm(np.stack([x, y, 0 * x], 1), 5, 5, 3) - .02, 'saltbed', pl.sq, pl.ay, tfn=lambda d: .5 + d * 9)
     return f
+
+# ---- pieces for the second batch of recipes
+defmat('loafslice', [(0, 'fbf1da'), (.5, 'f4e2b8'), (.8, 'c98a3e'), (1, 'a05f20')], rough=.6, var=.0, spots=None, bump=(.5, 34)); defmat('loafcrust', [(0, 'e8bd74'), (.5, 'c98436'), (1, '9a5a1e')], rough=.45, coat=.15, var=.06, spots=('e9c98e', 9, .16, .5), bump=(.4, 20))
+defmat('fluffy', [(0, 'f3d79c'), (.45, 'dfa552'), (1, 'c07c30')], rough=.5, coat=.1, var=.05, spots=('b06e28', 7, .35, .4), bump=(.3, 26)); defmat('buffalo', 'd2521a', rough=.26, coat=.6, var=.2, spots=('8a2c0c', 7, .35, .3), bump=(.6, 26)); defmat('cornchar', '5a3310', rough=.4, coat=.3, var=.2)
+defmat('goatrind', [(0, 'fffaf0'), (.5, 'f7e6bc'), (1, 'c98638')], rough=.4, coat=.3, sss=.2, var=.04, spots=('b8702a', 7, .3, .35), bump=(.4, 22)); defmat('raviolo', [(0, 'f8e6a6'), (1, 'f1d27e')], rough=.34, coat=.4, sss=.2, var=.02); defmat('crispbeef', '7a2a10', rough=.2, coat=.8, var=.24, spots=('3a1206', 8, .4, .3), bump=(.7, 28))
+defmat('enchil', [(0, 'e08a3a'), (.5, 'c4521c'), (1, '9c3410')], rough=.26, coat=.7, var=.06, spots=('e6a650', 4, .3, .4)); defmat('quorn', 'f0dcb4', rough=.5, coat=.1, sss=.1, var=.08, spots=('c99a54', 5, .35, .4), bump=(.7, 24))
+def _cob(rng):
+    out = [tube([[-.4, 0, 0], [-.2, 0, 0], [.2, 0, 0], [.44, 0, 0]], [.09, .115, .11, .05], 18, 'corn')]
+    for i in range(17):
+        x = -.4 + i * .049; r = .118 * (1 - .45 * max(0, (i - 11) / 6) ** 2); char = U(rng, 0, 1) < .16
+        for j in range(13): a = j * TAU / 13; out.append(xf(rbox(.024, .026, .02, .014, 3, 'cornchar' if (char and U(rng, 0, 1) < .7) or U(rng, 0, 1) < .07 else 'corn'), rotx(a - math.pi / 2), 1, (x, r * math.cos(a), r * math.sin(a))))
+    return out
+ing('corncob', r=.42, tilt=.03)(_cob)
+ing('goatround', r=.24, tilt=.06)(lambda rng: [with_t(lump(lathe(smooth_prof([(.0005, .1), (.15, .1), (.2, .085), (.225, .03), (.22, -.05), (.0005, -.06)], 6), 60, 'goatrind'), .05, 1.8, I(rng)), lambda V: np.where(V[:, 2] > .05, .95 - np.hypot(V[:, 0], V[:, 1]) * 2.2, .1))])
+ing('loaf', r=.6, tilt=0)(lambda rng: [with_t(lump(rbox(.56, .31, .26, .15, 28, 'loafcrust'), .05, 1.6, I(rng)), lambda V: .5 + V[:, 2] * 2)] + [xf(lump(rbox(.4, .022, .02, .015, 12, 'bread_in'), .1, 3, I(rng)), rotz(.05), 1, (0, 0, .262))]); ing('breadslice', r=.36, tilt=.05)(lambda rng: [lump((lambda p: [np.stack([p[0][:, 0] * (1 + .1 * np.clip(p[0][:, 1] / .27, 0, 1)), p[0][:, 1], p[0][:, 2]], 1), p[1], p[2], np.clip(edge(p[0] / [.33, .27, 1]) ** 7, 0, 1), p[4]])(rbox(.33, .27, .05, .04, 26, 'loafslice')), .012, 3, I(rng))])
+ing('fluffypancake', r=.4, tilt=.02)(lambda rng: [with_t(lump(rnd(rbox(.36, .36, .055, .05, 26, 'fluffy')), .04, 2, I(rng)), lambda V: np.where(V[:, 2] > .02, .55 + .3 * fbm(V * [4, 4, 0], 1.4, 2, 3), .05))])
+ing('buffcauli', r=.15, tilt=.2)(floret('buffalo', 'buffalo', .08, .06, 13)); ing('penne', r=.12, tilt=.5)(lambda rng: [_tube(rng)]); ing('quornbit', r=.13, tilt=.2)(chunk('quorn', .12, .2, .72, .45, 9)); ing('beefcrisp', r=.13, tilt=.4)(lambda rng: [lump(tube(np.stack([np.linspace(-.17, .17, 10) * U(rng, .7, 1.2), .05 * np.sin(np.linspace(0, 3.4, 10) + U(rng, 0, 6)), .02 * np.cos(np.linspace(0, 4, 10))], 1), .04 * U(rng, .7, 1.2), 9, 'crispbeef'), .3, 2, I(rng))])
+from foods import _tubepasta
+def _tube(rng): return _tubepasta(rng, 'pasta', .13, .045)
+ing('enchilada', r=.45, tilt=.01)(lambda rng: [with_t(lump(tube(np.stack([np.linspace(-.4, .4, 24), 0 * np.linspace(0, 1, 24), 0 * np.linspace(0, 1, 24)], 1), .135, 26, 'enchil', flat=.8, cap=False), .06, 1.6, I(rng)), lambda V: .3 + .4 * np.sin(V[:, 1] * 9))])
+ing('raviolo', r=.36, tilt=.02)(lambda rng: [lump(lathe(smooth_prof([(.0005, .125), (.1, .12), (.18, .08), (.235, .03), (.3, .018), (.335, .012), (.33, 0)], 7), 80, 'raviolo'), .04, 2, I(rng))] + [xf(ball(.018, 4, 'raviolo', 1, .5, .4), rotz(a), 1, (.285 * math.cos(a), .285 * math.sin(a), .02)) for a in np.linspace(0, TAU, 34, endpoint=False)])
+ing('bunbase', r=.36, tilt=.0)(lambda rng: [lump(rnd(rbox(.37, .37, .06, .04, 20, 'bun')), .03, 1.6, I(rng))]); ing('crustyroll', r=.4, tilt=.05)(lambda rng: [with_t(lump(ball(.3, 20, 'loafcrust', 1.35, .95, .58), .05, 1.5, I(rng)), lambda V: .35 + V[:, 2] * 1.8)]); ing('rollbase', r=.4, tilt=0)(lambda rng: [lump(rbox(.4, .28, .05, .045, 18, 'loafcrust'), .04, 1.6, I(rng))])
+ing('bunlid', r=.4, tilt=.0)(lambda rng: [with_t(lump(ball(.37, 24, 'bun', 1, 1, .56), .03, 1.4, I(rng)), lambda V: 0 * V[:, 2])] + [xf(ball(.016, 3, 'sesame', 1.6, 1, .6), rotz(U(rng, 0, 6)), 1, (.24 * q * math.cos(a), .24 * q * math.sin(a), .37 * .56 * math.sqrt(1 - (.65 * q) ** 2) + .004)) for q, a in zip(np.sqrt(rng.uniform(0, 1, 34)), rng.uniform(0, 6.3, 34))])
+defmat('pennegreen', 'c3cc74', rough=.24, coat=.7, var=.08, spots=('5c8a24', 9, .4, .3)); ing('pennegreen', r=.12, tilt=.5)(lambda rng: [_tubepasta(rng, 'pennegreen', .13, .045)])
+defmat('goldchick', [(0, 'fbe8cc'), (.6, 'f3d3a0'), (1, 'b5651e')], rough=.34, coat=.4, sss=.1, var=.04); ing('chickengold', r=.18, tilt=.12)(slab(.24, .11, .04, 'goldchick', lambda P: edge(P) ** 5, .03))
+defmat('charcab', [(0, 'a85a8a'), (.5, '6e2458'), (1, '2a0f1e')], rough=.34, coat=.4, var=.1); ing('charcab', r=.2, tilt=.12)(lambda rng: [with_t(xf(lump(leaf(.46, .3, .1 + .1 * i, .2, 14, 9, 'charcab', .6, .05, I(rng)), .1, 2, I(rng)), rotz(.12 * i), 1, (-.2, 0, .03 * i)), lambda V: np.abs(V[:, 1]) * 5 + V[:, 0]) for i in range(4)])

@@ -9,7 +9,6 @@
   "serves": 6,
   "prep": 10,
   "cook": 30,
-  "nutrition": { "kcal": 228, "protein": 11, "carbs": 12, "fat": 16, "fibre": 3 },
   "ingredients": [
     ["500 g", "ricotta", "Dairy & eggs"],
     ["3 tbsp", "extra virgin olive oil", "Cupboard"],

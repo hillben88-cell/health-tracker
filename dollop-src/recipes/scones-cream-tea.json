@@ -8,7 +8,6 @@
   "serves": 10,
   "prep": 20,
   "cook": 15,
-  "nutrition": { "kcal": 342, "protein": 7, "carbs": 48, "fat": 14, "fibre": 2 },
   "ingredients": [
     ["450 g", "self-raising flour", "Cupboard"],
     ["100 g", "cold butter, cubed", "Dairy & eggs"],

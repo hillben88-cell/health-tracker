@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 30,
   "cook": 45,
-  "nutrition": { "kcal": 542, "protein": 44, "carbs": 44, "fat": 20, "fibre": 7 },
   "ingredients": [
     ["400 g", "cod or haddock loin", "Meat & fish"],
     ["300 g", "smoked haddock, undyed", "Meat & fish"],

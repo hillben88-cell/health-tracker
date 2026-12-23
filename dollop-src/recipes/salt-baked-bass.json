@@ -8,7 +8,7 @@
   "serves": 4,
   "prep": 20,
   "cook": 30,
-  "nutrition": { "kcal": 452, "protein": 46, "carbs": 12, "fat": 24, "fibre": 3 },
+  "eaten": {"coarse sea salt": 0.0015},
   "ingredients": [
     ["2", "whole sea bass, about 700g each, gutted", "Meat & fish"],
     ["2 kg", "coarse sea salt", "Cupboard"],

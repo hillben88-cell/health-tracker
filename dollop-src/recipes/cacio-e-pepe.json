@@ -8,7 +8,6 @@
   "serves": 2,
   "prep": 5,
   "cook": 15,
-  "nutrition": { "kcal": 598, "protein": 26, "carbs": 78, "fat": 20, "fibre": 4 },
   "ingredients": [
     ["200 g", "tonnarelli or spaghetti", "Cupboard"],
     ["120 g", "Pecorino Romano or a vegetarian hard cheese, very finely grated", "Dairy & eggs"],

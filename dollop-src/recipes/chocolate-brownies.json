@@ -1,0 +1,38 @@
+{
+  "title": "Fudgy Chocolate Brownies",
+  "blurb": "Ten minutes to mix, twenty to bake, and soft in the middle. The everyday brownie.",
+  "cuisine": "American",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 9,
+  "prep": 10,
+  "cook": 20,
+  "ingredients": [
+    ["100 g", "dark chocolate, 70 percent", "Bakery & baking"],
+    ["115 g", "butter", "Dairy & eggs"],
+    ["140 g", "caster sugar", "Bakery & baking"],
+    ["2", "eggs, beaten", "Dairy & eggs"],
+    ["55 g", "plain flour", "Bakery & baking"],
+    ["0.5 tsp", "baking powder", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the oven to 160°C fan and line a 20cm square tin with baking paper.",
+    "Melt the {100 g} chocolate and {115 g} butter together in a bowl over barely simmering water. Leave it for 5 minutes to cool a little.",
+    "Whisk the {140 g} sugar and {2} eggs for 2 minutes, until pale and thick.",
+    "Fold in the melted chocolate, then the {55 g} flour, {0.5 tsp} baking powder and a pinch of salt. Stop as soon as the flour disappears.",
+    "Pour into the tin and bake for 20 minutes, until the top is set and a skewer comes out sticky.",
+    "Cool completely in the tin, then cut into {9} squares."
+  ],
+  "why": {
+    "2": "chocolate",
+    "4": "dont-overmix",
+    "5": "soft-middle"
+  },
+  "tip": "If a skewer comes out clean, they’re overdone. Set a timer for 18 minutes and start checking.",
+  "swaps": {
+    "gluten": "Use a gluten-free plain flour blend and gluten-free baking powder.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}
