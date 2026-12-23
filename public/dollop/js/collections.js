@@ -26,7 +26,7 @@ export const collection = (key) => COLLECTIONS[key];
 /** Tonight's suggestion: a main that suits the day, the same all day until you shuffle it. */
 export function tonight(day, skip = 0) {
   const weekend = [0, 5, 6].includes(new Date(day + 'T12:00').getDay());
-  const pool = RECIPES.filter((r) => main(r) && (weekend ? r.time >= 40 && r.time <= 200 : r.time <= 45 && !r.long));
+  const pool = RECIPES.filter((r) => main(r) && !r.mine && (weekend ? r.time >= 40 && r.time <= 200 : r.time <= 45 && !r.long));
   const seed = [...day].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   return pool[(seed + skip * 7) % pool.length];
 }

@@ -3,6 +3,9 @@ import { html, onSave } from './core.js';
 import { loadRecipes, setCuisines, toBuy } from './data.js';
 import { icon, toggleSave, toast, share, closeSheet } from './ui.js';
 import { initTimers } from './timers.js';
+import { refreshMine } from './mine.js';
+import { loadPhotos } from './photos.js';
+import { initSync } from './sync.js';
 import home from './views/home.js';
 import search from './views/search.js';
 import recipeView from './views/recipe.js';
@@ -11,10 +14,12 @@ import plan from './views/plan.js';
 import shop from './views/shop.js';
 import saved from './views/saved.js';
 import fridge from './views/fridge.js';
+import syncView from './views/sync.js';
+import edit from './views/edit.js';
 import together from './views/together.js';
 import skills from './views/skills.js';
 
-const ROUTES = [[/^$/, home], [/^search$/, search], [/^c\/([\w-]+)$/, search], [/^r\/([\w-]+)$/, recipeView], [/^cook\/([\w-]+)$/, cook], [/^plan$/, plan], [/^shop$/, shop], [/^saved$/, saved], [/^fridge$/, fridge], [/^together$/, together], [/^skills(?:\/(\w+))?$/, skills]];
+const ROUTES = [[/^$/, home], [/^search$/, search], [/^c\/([\w-]+)$/, search], [/^r\/([\w-]+)$/, recipeView], [/^cook\/([\w-]+)$/, cook], [/^plan$/, plan], [/^shop$/, shop], [/^saved$/, saved], [/^fridge$/, fridge], [/^together$/, together], [/^sync$/, syncView], [/^add$/, edit], [/^edit\/([\w-]+)$/, edit], [/^skills(?:\/(\w+))?$/, skills]];
 const TABS = [['home', 'Home', '#/'], ['search', 'Search', '#/search'], ['plan', 'Plan', '#/plan'], ['shop', 'Shop', '#/shop'], ['saved', 'Yours', '#/saved', 'heart']];
 
 const app = document.getElementById('app');
@@ -28,6 +33,7 @@ let depth = 0; // how many screens deep we are, so Back never leaves the app by 
 const parse = () => { const [path, q = ''] = location.hash.replace(/^#\/?/, '').split('?'); return { path: decodeURIComponent(path), params: new URLSearchParams(q) }; };
 const go = {
   back(fallback = '#/') { if (depth > 0) history.back(); else { history.replaceState({ depth: 0 }, '', fallback); render(); } },
+  to(url) { remember(); depth += 1; history.pushState({ depth, key: `${Date.now()}` }, '', url); swap(() => render(), 'in'); },
   replace(url) { history.replaceState({ ...history.state }, '', url); },
   refresh(kind) { swap(() => render({ keep: true }), kind); },
   share: null,
@@ -143,14 +149,22 @@ history.scrollRestoration = 'manual';
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.dollopInstall = e; });
 document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.classList.add('missing'); }, true);
 onSave(badge);
+// Something changed on another device. Lists show it straight away, unless someone's in the middle of typing.
+const typing = () => /^(?:INPUT|TEXTAREA)$/.test(document.activeElement?.tagName) || document.querySelector('.sheet-wrap');
+let stale = false;
+const freshen = () => { if (!stale || !view?.live || typing()) return; stale = false; render({ keep: true }); };
+document.addEventListener('dollop:fresh', () => { stale = true; freshen(); });
+document.addEventListener('focusout', () => setTimeout(freshen, 300));
 
 try {
-  await loadRecipes();
+  await Promise.all([loadRecipes(), Promise.race([loadPhotos(), new Promise((r) => setTimeout(r, 1500))])]);
+  refreshMine();
   setCuisines();
   if (!history.state) history.replaceState({ depth: 0, key: 'first' }, '');
   depth = history.state.depth ?? 0;
   render();
   initTimers();
+  initSync();
   navigator.storage?.persist?.().catch(() => {});
 } catch (err) {
   console.error(err);

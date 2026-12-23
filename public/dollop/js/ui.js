@@ -1,5 +1,6 @@
 // Pieces used on more than one screen: icons, cards, sheets, messages.
 import { html, raw, state, save, duration, plural } from './core.js';
+import { thumb, full } from './photos.js';
 
 const P = {
   home: '<path d="M4 10.6 12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2a3 3 0 0 0-6 0v5.2H5.5A1.5 1.5 0 0 1 4 19z"/>',
@@ -18,8 +19,7 @@ const P = {
 };
 export const icon = (name, cls = '') => raw(`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[name]}</svg>`);
 
-export const thumb = (id) => `img/thumb/${id}.webp`;
-export const full = (id) => `img/full/${id}.webp`;
+export { thumb, full };
 
 export const heart = (r) => html`<button class="heart" data-save="${r.id}" aria-pressed="${state.saved[r.id] ? 'true' : 'false'}" aria-label="Save ${r.title}">${icon('heart')}</button>`;
 export function toggleSave(id) {
@@ -30,9 +30,11 @@ export function toggleSave(id) {
   return Boolean(state.saved[id]);
 }
 
+/** "Thai · 34g protein", or as much of that as is known. */
+export const about = (r) => [r.mine ? 'Your recipe' : r.cuisine, r.n ? `${r.protein}g protein` : ''].filter(Boolean).join(' · ');
 export const card = (r, { eager = false, meta } = {}) => html`<article class="card" data-id="${r.id}">
   <a href="#/r/${r.id}" class="card-link"><span class="pic" style="background:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" ${eager ? '' : raw('loading="lazy"')} decoding="async" /><span class="tag">${duration(r.time)}</span></span>
-  <h3>${r.title}</h3><p class="meta">${meta ?? html`${r.cuisine} · ${r.protein}g protein`}</p></a>${heart(r)}</article>`;
+  <h3>${r.title}</h3><p class="meta">${meta ?? about(r)}</p></a>${heart(r)}</article>`;
 export const grid = (list, opts) => html`<div class="grid">${list.map((r) => card(r, opts))}</div>`;
 export const rail = (title, list, href) => (list.length ? html`<section class="rail-wrap"><header class="row-head"><h2>${title}</h2>${href ? html`<a class="more" href="${href}">See all</a>` : ''}</header><div class="rail">${list.map((r) => card(r))}</div></section>` : '');
 
@@ -107,7 +109,7 @@ export const closeSheet = () => open?.close(true);
 
 export async function share({ title, text, url }) {
   if (navigator.share) {
-    try { await navigator.share({ title, text, url }); } catch { /* they changed their mind */ }
+    try { await navigator.share(url ? { title, text, url } : { title, text }); } catch { /* they changed their mind */ }
     return;
   }
   try { await navigator.clipboard.writeText([text, url].filter(Boolean).join('\n')); toast('Copied'); } catch { toast('Couldn’t copy that'); }

@@ -12,22 +12,31 @@ export async function loadRecipes() {
   const res = await fetch('data/recipes.json');
   if (!res.ok) throw new Error(`recipes: ${res.status}`);
   const data = await res.json();
-  RECIPES = data.recipes;
+  CORE = data.recipes;
   SKILLS = data.skills;
   WHYS = data.whys;
   const home = {};
   for (const [key, s] of Object.entries(SKILLS)) for (const w of s.notes) home[w] = key;
-  for (const r of RECIPES) {
-    r.time = r.prep + r.cook;
-    [r.kcal, r.protein, r.carbs, r.fat, r.fibre] = r.n;
-    r.long = /overnight|days?|hrs?|1 hr/.test(r.ahead); // needs starting well before you cook
-    r.dark = luminance(r.colour[1]) < 0.36;
-    r.hay = { title: fold(r.title), about: fold([r.cuisine, r.course === 'sweet' ? 'pudding dessert' : '', ...r.diet, r.blurb].join(' ')), items: fold(r.ingredients.map((i) => i[2]).join(' ')) };
-    r.skills = new Set(Object.values(r.why).map((w) => home[w]).filter(Boolean));
-    for (const [step, w] of Object.entries(r.why)) r.why[step] = Array.isArray(w) ? w : [...WHYS[w], home[w]]; // [question, answer, skill]
-    byId.set(r.id, r);
-  }
+  for (const r of CORE) prepare(r, home);
+  setMine([]);
   return RECIPES;
+}
+let CORE = [];
+function prepare(r, home = {}) {
+  r.time = r.prep + r.cook;
+  [r.kcal, r.protein, r.carbs, r.fat, r.fibre] = r.n ?? [NaN, NaN, NaN, NaN, NaN]; // one of your own may not say
+  r.long = /overnight|days?|hrs?|1 hr/.test(r.ahead); // needs starting well before you cook
+  r.dark = luminance(r.colour[1]) < 0.36;
+  r.hay = { title: fold(r.title), about: fold([r.cuisine, r.course === 'sweet' ? 'pudding dessert' : '', ...r.diet, r.blurb].join(' ')), items: fold(r.ingredients.map((i) => i[2]).join(' ')) };
+  r.skills = new Set(Object.values(r.why).map((w) => home[w]).filter(Boolean));
+  for (const [step, w] of Object.entries(r.why)) r.why[step] = Array.isArray(w) ? w : [...WHYS[w], home[w]]; // [question, answer, skill]
+}
+/** Your own recipes, newest first, in front of the rest. */
+export function setMine(list) {
+  for (const r of list) prepare(r);
+  RECIPES = [...list, ...CORE];
+  byId.clear();
+  for (const r of RECIPES) byId.set(r.id, r);
 }
 
 const luminance = (hex) => {
@@ -64,7 +73,7 @@ export function amount(n, unit = '', f = 1) {
   if (unit === 'tsp' && v >= 6 && f !== 1) { v /= 3; unit = 'tbsp'; }
   if (unit === 'tsp' && v < 0.2) return 'a pinch of';
   const text = v >= 10 && f !== 1 ? String(Math.round(v)) : fraction(v < 0.25 ? 0.25 : v);
-  return unit ? `${text} ${unit}` : text;
+  return unit ? `${text} ${unit}${unit === 'cup' && v > 1 ? 's' : ''}` : text;
 }
 
 const PAIRS = 'onion/onions shallot/shallots carrot/carrots egg/eggs lemon/lemons lime/limes orange/oranges clove/cloves chilli/chillies tomato/tomatoes potato/potatoes pepper/peppers aubergine/aubergines courgette/courgettes leek/leeks leaf/leaves sprig/sprigs stick/sticks bulb/bulbs yolk/yolks white/whites fillet/fillets breast/breasts thigh/thighs stalk/stalks pod/pods head/heads steak/steaks apple/apples pear/pears flatbread/flatbreads cucumber/cucumbers avocado/avocados banana/bananas mango/mangoes slice/slices leg/legs chop/chops sausage/sausages radish/radishes'.split(' ').map((p) => p.split('/'));
@@ -157,16 +166,17 @@ export const FILTERS = [
   { key: 'course', name: 'Course', pick: 'one', options: Object.entries(COURSE).map(([k, v]) => [k, v, (r) => r.course === k]) },
   { key: 'diet', name: 'What’s in it', pick: 'any', options: [['vegetarian', 'Vegetarian', has('vegetarian')], ['plant', 'Plant-based', has('plant-based')], ['fish', 'Fish and seafood', has('fish', 'seafood')], ['chicken', 'Chicken', has('chicken')], ['beef', 'Beef', has('beef')], ['lamb', 'Lamb', has('lamb')], ['pork', 'Pork', has('pork')], ['duck', 'Duck and game', has('duck', 'game')]] },
   { key: 'macros', name: 'Per serving', pick: 'all', options: [['p30', '30g+ protein', (r) => r.protein >= 30], ['p40', '40g+ protein', (r) => r.protein >= 40], ['c60', '60g+ carbs', (r) => r.carbs >= 60], ['f10', '10g+ fibre', (r) => r.fibre >= 10], ['k500', 'Under 500 kcal', (r) => r.kcal < 500]] },
-  { key: 'needs', name: 'Can be made', pick: 'all', note: 'Includes recipes that need a swap. The recipe tells you what to change.', options: [['gluten', 'Gluten free', (r) => r.swaps[0]], ['onion', 'Without onion', (r) => r.swaps[1]], ['peanut', 'Peanut free', (r) => r.swaps[2]]] },
+  { key: 'needs', name: 'Can be made', pick: 'all', note: 'Includes recipes that need a swap. The recipe tells you what to change.', options: [['gluten', 'Gluten free', (r) => r.swaps?.[0]], ['onion', 'Without onion', (r) => r.swaps?.[1]], ['peanut', 'Peanut free', (r) => r.swaps?.[2]]] },
   { key: 'skill', name: 'Effort', pick: 'any', options: SKILL.map((s, i) => [String(i), s, (r) => r.skill === i]) },
   { key: 'cuisine', name: 'From', pick: 'any', options: [] },
 ];
 export function setCuisines() {
   const n = new Map();
-  for (const r of RECIPES) n.set(r.cuisine, (n.get(r.cuisine) ?? 0) + 1);
+  for (const r of RECIPES) if (r.cuisine) n.set(r.cuisine, (n.get(r.cuisine) ?? 0) + 1);
   FILTERS.find((f) => f.key === 'cuisine').options = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c]) => [c, c, (r) => r.cuisine === c]);
 }
-export const SORTS = { best: ['Our order', null], quick: ['Quickest', (a, b) => a.time - b.time], protein: ['Most protein', (a, b) => b.protein - a.protein], carbs: ['Most carbs', (a, b) => b.carbs - a.carbs], fibre: ['Most fibre', (a, b) => b.fibre - a.fibre], light: ['Fewest calories', (a, b) => a.kcal - b.kcal], az: ['A to Z', (a, b) => a.title.localeCompare(b.title)] };
+const by = (k, way = -1) => (a, b) => isNaN(a[k]) - isNaN(b[k]) || (a[k] - b[k]) * way || 0; // recipes that don't say go last
+export const SORTS = { best: ['Our order', null], quick: ['Quickest', by('time', 1)], protein: ['Most protein', by('protein')], carbs: ['Most carbs', by('carbs')], fibre: ['Most fibre', by('fibre')], light: ['Fewest calories', by('kcal', 1)], az: ['A to Z', (a, b) => a.title.localeCompare(b.title)] };
 
 /** picks: { time: ['30'], diet: ['fish', 'chicken'] … } */
 export function find({ q = '', picks = {}, sort = 'best', only } = {}) {
@@ -189,6 +199,19 @@ const itemKey = (name) => {
   k = k.split(' ').map((w) => ONE.get(w) ?? w).join(' ');
   return k;
 };
+let aisles;
+/** Where the shop keeps it, going by the recipes that already use it. */
+export function aisleOf(name) {
+  if (!aisles) {
+    aisles = { whole: new Map(), word: new Map() };
+    const note = (m, k, a) => { const c = m.get(k) ?? m.set(k, {}).get(k); c[a] = (c[a] ?? 0) + 1; };
+    for (const r of CORE) for (const [, , n, a] of r.ingredients) { const k = itemKey(n); note(aisles.whole, k, a); note(aisles.word, k.split(' ').at(-1), a); }
+  }
+  const top = (c) => c && Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
+  const key = itemKey(name.replace(/^(?:handful|bunch|knob|splash|drizzle|sprig|few sprigs|slices?|pieces?|\d+cm piece) (?:of )?/, ''));
+  const words = key.split(' ');
+  return top(aisles.whole.get(key)) ?? top(aisles.whole.get(words.slice(-2).join(' '))) ?? top(aisles.word.get(words.at(-1))) ?? words.map((w) => top(aisles.whole.get(w))).find(Boolean) ?? 'Cupboard';
+}
 const EGG = /^(?:whole )?(?:egg )?(egg|yolk|white)$/;
 const kind = (unit) => (unit === 'g' || unit === 'kg' ? 'g' : unit === 'ml' || unit === 'l' ? 'ml' : unit === 'tsp' || unit === 'tbsp' ? 'tsp' : unit);
 const inBase = (n, unit) => (unit === 'kg' || unit === 'l' ? n * 1000 : unit === 'tbsp' ? n * 3 : n);

@@ -5,12 +5,23 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { pathToFileURL } = require('url');
+const database = require('./database.cjs');
 
 const PUBLIC = path.resolve(__dirname, '..', '..', 'public', 'dollop');
 const SHOTS = process.argv[2];
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
-const server = http.createServer((q, s) => {
+const api = {}; // the two small server functions, run here as Vercel would run them
+const server = http.createServer(async (q, s) => {
   let p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
+  if (p === '/api/sync') {
+    let body = '';
+    for await (const c of q) body += c;
+    const r = await api.sync.POST(new Request('http://localhost/api/sync', { method: 'POST', body, headers: { 'sec-fetch-site': q.headers['sec-fetch-site'] } }));
+    s.writeHead(r.status, { 'Content-Type': 'application/json' });
+    return s.end(await r.text());
+  }
+  if (p === '/api/import') { s.writeHead(200, { 'Content-Type': 'application/json' }); return s.end(JSON.stringify({ recipe: api.link.findRecipe(PAGE) })); }
   if (p.endsWith('/')) p += 'index.html';
   const f = path.join(PUBLIC, p);
   if (!f.startsWith(PUBLIC) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); }
@@ -18,10 +29,32 @@ const server = http.createServer((q, s) => {
   fs.createReadStream(f).pipe(s);
 });
 
+// What a recipe website looks like underneath.
+const PAGE = `<html><script type="application/ld+json">${JSON.stringify({ '@graph': [{ '@type': 'WebPage' }, { '@type': 'Recipe', name: 'Pea &amp; Ham Soup', recipeYield: '6 servings', prepTime: 'PT15M', cookTime: 'PT1H30M', recipeIngredient: ['500g/1lb 2oz split peas', '1 ham hock'], recipeInstructions: [{ '@type': 'HowToStep', text: 'Simmer it all.' }], nutrition: { calories: '410 calories', proteinContent: '32g' } }] })}</script></html>`;
+const PASTE = `Nan's Chicken Stew
+A proper Sunday stew that gets better the next day.
+Serves 6
+Prep: 20 mins
+Cook: 1 hr 30 mins
+
+Ingredients
+1.5kg chicken thighs, skin on
+2 onions, sliced
+400ml/14fl oz chicken stock
+For the dumplings:
+200g self-raising flour
+
+Method
+1. Brown the chicken in a hot pan for 10 minutes.
+2. Add the onions, then pour in the 400ml stock.
+3. Simmer for 1 hour.`;
+
 let failed = 0;
 const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : `  (got: ${JSON.stringify(got)})`}`); };
 
 (async () => {
+  const base2 = await database.start();
+  for (const [k, file] of [['sync', 'sync.mjs'], ['link', 'import.mjs']]) api[k] = await import(pathToFileURL(path.join(PUBLIC, 'api', file)));
   await new Promise((r) => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -200,6 +233,157 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('and brings it back', (await page.$$('.shop [data-key]')).length === rows + 1);
     }),
 
+    group('skills', {}, async ({ page, open, shot }) => {
+      await open('/skills');
+      const n = (await page.$$('.tile')).length;
+      check('every skill has a tile', n >= 15, n);
+      await page.click('.tile >> nth=0');
+      await page.waitForSelector('.science');
+      check('a skill explains itself and has recipes to practise on', (await page.$$('.how li')).length === 3 && (await page.$$('.card')).length > 3);
+      await shot('skill');
+      await open('/r/rogan-josh');
+      await page.click('#tab-m');
+      await page.click('.why summary');
+      await page.click('.why a');
+      await page.waitForSelector('.science');
+      check('a why note leads to its skill', page.url().includes('#/skills/'), page.url());
+    }),
+
+    group('fridge', {}, async ({ page, open, saved, shot }) => {
+      await open('/fridge');
+      await page.fill('.fridge input', 'half a cauliflower, spinach and moon dust');
+      await page.press('.fridge input', 'Enter');
+      check('takes several at once, without the amounts', JSON.stringify((await saved()).fridge) === '["cauliflower","spinach","moon dust"]', (await saved()).fridge);
+      check('says when nothing uses it', (await page.textContent('.odd')).includes('moon dust'));
+      const first = await page.textContent('.card .meta');
+      check('says what’s left to buy', /to buy|got it all/.test(first), first);
+      await shot('results');
+      await page.click('[data-off="moon dust"]');
+      check('takes one off', (await saved()).fridge.length === 2);
+    }),
+
+    group('together', {}, async ({ page, open, saved, shot }) => {
+      await page.clock.setFixedTime(new Date(2027, 0, 9, 10, 0)); // a Saturday morning
+      await open('/together');
+      await page.click('[data-menu="0"]');
+      const times = await page.$$eval('.when time', (l) => l.map((t) => t.textContent.split(':').reduce((h, m) => h * 60 + Number(m), 0)));
+      check('the order runs forwards and ends at seven', times.every((t, i) => !i || t > times[i - 1]) && times.at(-1) === 19 * 60, times);
+      check('every step of every dish is in it', (await page.$$('.job')).length >= 27, (await page.$$('.job')).length);
+      await page.click('.job .tick >> nth=0');
+      check('ticking a job keeps it', Object.keys((await saved()).together.done).length === 1);
+      await shot('list');
+      await page.click('[data-late] button');
+      check('running late moves dinner', (await page.textContent('.table time')) === '19:10', await page.textContent('.table time'));
+      await page.click('.picked [data-remove="3"]');
+      check('taking a dish off starts a new list', (await page.$$('.picked .meal')).length === 3 && !Object.keys((await saved()).together.done).length);
+      await page.fill('[data-time]', '11:00');
+      check('says when there isn’t time', (await page.textContent('.together .tip')).includes('needed to start'), await page.textContent('[data-plan-out]').then((t) => t.slice(0, 120)));
+      await open('/r/tiramisu');
+      await page.click('#tab-m');
+      await page.click('[data-with]');
+      await page.waitForSelector('.picked');
+      check('a recipe can be added from its own page', (await saved()).together.dishes.some((d) => d.id === 'tiramisu'));
+      await page.click('[data-back]');
+      await page.waitForSelector('.recipe');
+      check('and Back goes to the recipe', true);
+      check('joining the menu already there', (await saved()).together.dishes.length === 4);
+    }),
+
+    group('own', {}, async ({ page, open, saved, shot }) => {
+      await open('/saved?show=mine');
+      await page.click('.empty a');
+      await page.fill('[name=paste]', PASTE);
+      await page.click('.paste button');
+      const v = (k) => page.inputValue(`[name=${k}]`);
+      check('a pasted recipe fills the form', (await v('title')) === 'Nan\'s Chicken Stew' && (await v('prep')) === '20' && (await v('cook')) === '90' && (await page.textContent('.write .stepper output')) === '6', [await v('title'), await v('prep'), await v('cook')]);
+      check('with the ingredients and method apart', (await v('ingredients')).split('\n').length === 5 && (await v('method')).split('\n').length === 3, await v('method'));
+      await shot('form');
+      await page.reload();
+      await page.waitForSelector('.write');
+      check('half-typed work survives closing the app', (await v('title')).startsWith('Nan'));
+      await page.setInputFiles('[data-photo]', path.join(PUBLIC, 'img/thumb/moussaka.webp'));
+      await page.waitForSelector('.photo.got');
+      await page.click('.write .btn.butter');
+      await page.waitForSelector('.recipe.own');
+      const id = Object.keys((await saved()).mine)[0];
+      check('it opens as a recipe, with the photo', (await page.getAttribute('.hero img', 'src')).startsWith('blob:'));
+      await shot('recipe');
+      check('fits the phone', (await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
+      await page.click('[data-step="1"]');
+      await page.click('#tab-m');
+      check('amounts in the method scale', (await page.textContent('.method')).includes('470ml'), await page.textContent('.method'));
+      await page.click('[data-shop]');
+      await page.click('[data-back]');
+      await open('/shop');
+      const shop = await page.textContent('.shop');
+      check('its shopping lands in the right aisles', /Fruit & veg.*onions/s.test(shop) && /Meat & fish.*chicken thighs/s.test(shop), shop.slice(0, 300));
+      await open('/search?q=stew');
+      check('search finds it', (await page.$$(`[data-id="${id}"]`)).length === 1);
+      await open('/plan');
+      await page.click('.today [data-add]');
+      await page.fill('.sheet input', 'nan');
+      await page.click(`.sheet [data-pick="${id}"]`);
+      check('it can be planned, without made-up nutrition', !/NaN/.test(await page.textContent('.plan')));
+      await open('/search?sort=protein');
+      check('sorting puts it last, not first', (await page.getAttribute('.grid .card', 'data-id')) !== id);
+      await open(`/cook/${id}?step=1`);
+      check('cook mode has its timers', (await page.textContent('.times')).includes('10 min'));
+      await open(`/edit/${id}`);
+      await page.fill('[name=title]', '');
+      await page.click('.write .btn.butter');
+      check('asks for a name', (await page.textContent('[data-err]')).includes('name'));
+      await page.fill('[name=title]', 'Nan’s Best Stew');
+      await page.click('.write .btn.butter');
+      await page.waitForSelector('.recipe.own');
+      check('changes are kept', (await page.textContent('.recipe h1')) === 'Nan’s Best Stew');
+      await page.click('[aria-label="Edit this recipe"]');
+      await page.click('[data-delete]');
+      await page.waitForSelector('.saved');
+      check('it can be deleted', !(await page.$$(`[data-id="${id}"]`)).length);
+      await page.click('#toast button');
+      await page.waitForSelector(`[data-id="${id}"]`);
+      check('and brought back, photo and all', (await page.getAttribute(`[data-id="${id}"] img`, 'src')).startsWith('blob:'));
+      await open('/add');
+      await page.fill('[name=paste]', 'https://example.com/pea-soup');
+      await page.click('.paste button');
+      await page.waitForSelector('.write');
+      check('a link fills the form', (await v('title')) === 'Pea & Ham Soup' && (await v('cook')) === '90' && (await v('n0')) === '410' && (await v('ingredients')).startsWith('500g'), await v('title'));
+    }),
+
+    group('sync', {}, async ({ page: a, ctx, open }) => {
+      const other = await browser.newContext({ viewport: { width: 820, height: 1180 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+      const b = await other.newPage();
+      const seed = (p, s) => p.addInitScript((x) => localStorage.getItem('dollop:v1') || localStorage.setItem('dollop:v1', x), JSON.stringify(s));
+      await seed(a, { saved: { moussaka: 1 }, shop: { recipes: [{ id: 'moussaka', serves: 4 }], extra: [], done: {} } });
+      await seed(b, { saved: { tiramisu: 1 } });
+      const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
+      await open('/sync');
+      await a.click('[data-start]');
+      const code = await a.textContent('[data-code]');
+      check('a code to share', /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(code), code);
+      await b.goto(`${base}#/sync`);
+      await b.fill('[name=code]', code.toLowerCase());
+      await b.click('.join button');
+      await b.waitForSelector('[data-code]');
+      check('joining keeps both devices’ recipes', Object.keys((await has(b)).saved).sort().join() === 'moussaka,tiramisu', (await has(b)).saved);
+      await b.goto(`${base}#/shop`);
+      await open('/shop');
+      await b.click('.aisle [data-key] >> nth=0');
+      const key = await b.getAttribute('.shop [aria-pressed=true]', 'data-key');
+      await a.waitForSelector(`.shop [data-key="${key}"][aria-pressed=true]`, { timeout: 12000 });
+      check('a tick on one shows on the other', true);
+      await a.fill('.adder input', 'Kitchen r'); // still typing when something arrives
+      await b.fill('.adder input', 'Foil');
+      await b.press('.adder input', 'Enter');
+      await a.waitForFunction(() => JSON.parse(localStorage.getItem('dollop:v1')).shop.extra.length, null, { timeout: 12000 });
+      check('and never interrupts typing', (await a.inputValue('.adder input')) === 'Kitchen r');
+      await open('/sync');
+      await a.click('[data-stop]');
+      await a.waitForSelector('[data-start]');
+      check('stopping keeps everything here', Object.keys((await has(a)).saved).length === 2);
+      await other.close();
+    }),
+
     group('awake', {}, async ({ page, open }) => {
       // Stands in for an iPhone: refuses to stay on until the screen has been touched, and lets go when the app is hidden.
       await page.addInitScript(() => {
@@ -261,7 +445,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
 
     ...[[320, 'small phone'], [768, 'tablet'], [1280, 'laptop']].map(([width, name]) =>
       group(name, { viewport: { width, height: 800 }, isMobile: width < 700 }, async ({ page, open, shot }) => {
-        for (const h of ['/', '/search', '/c/curry', '/r/lamb-shoulder-anchovy', '/cook/lamb-shoulder-anchovy?step=2', '/plan', '/shop', '/saved']) {
+        for (const h of ['/', '/search', '/c/curry', '/r/lamb-shoulder-anchovy', '/cook/lamb-shoulder-anchovy?step=2', '/plan', '/shop', '/saved', '/saved?show=mine', '/skills', '/skills/sear', '/fridge', '/together', '/add', '/sync']) {
           await open(h);
           const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
           check(`${name} ${h} fits`, wide <= 0, wide);
@@ -272,6 +456,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
   ]);
   await browser.close();
   server.close();
+  base2.close();
   console.log(failed ? `\n${failed} FAILED` : '\nAll passed');
   process.exit(failed ? 1 : 0);
 })();

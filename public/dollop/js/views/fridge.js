@@ -35,9 +35,10 @@ export default function fridge() {
   return {
     tab: 'search',
     title: 'Use it up',
+    live: true,
     back: true,
     body: html`<div class="fridge under-nav"><h1 class="page-title">Use it up</h1><p class="intro">What needs eating? Add a few things and see what they could be. Oil, salt and spoonfuls from the cupboard don’t count.</p>
-      <form class="field">${icon('plus')}<input type="text" enterkeyhint="done" placeholder="Half a cabbage, spinach…" aria-label="Add something you have" autocomplete="off" autocapitalize="off" maxlength="40" /></form>
+      <form class="field">${icon('plus')}<input type="text" enterkeyhint="done" placeholder="Half a cabbage, spinach…" aria-label="Add something you have" autocomplete="off" autocapitalize="off" maxlength="160" /></form>
       <div class="pills mine" data-have>${chips()}</div><div class="${have.length ? 'quick' : 'pills'} ideas" data-ideas>${ideas()}</div>
       <div data-found role="status">${found()}</div></div>`,
     mount(el) {
