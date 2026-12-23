@@ -76,6 +76,13 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
   await Promise.all([
     group('browse', {}, async ({ page, open, shot }) => {
       await open();
+      check('the logo is on Home and read out as Dollop', (await page.$$eval('.wordmark svg path', (l) => l.length)) === 6 && (await page.getAttribute('.wordmark', 'aria-label')) === 'Dollop');
+      const icons = await page.evaluate(async () => {
+        const m = await (await fetch('manifest.webmanifest')).json();
+        const all = [...m.icons, ...[...document.querySelectorAll('link[rel*="icon"]')].map((l) => ({ src: l.getAttribute('href'), sizes: /\d+/.exec(l.getAttribute('href'))[0] }))];
+        return Promise.all(all.map(async (i) => { const g = new Image(); g.src = i.src; await g.decode().catch(() => {}); return g.naturalWidth === parseInt(i.sizes) ? '' : i.src; }));
+      });
+      check('every app icon is there at the right size', icons.length === 5 && !icons.some(Boolean), icons);
       const first = await page.textContent('.feature h2');
       await page.click('[data-shuffle]');
       check('shuffle shows a different dish', (await page.textContent('.feature h2')) !== first, first);

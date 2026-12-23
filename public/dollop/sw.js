@@ -4,16 +4,16 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-21585ebdf8';
+const VERSION = 'dollop-9bb9c2e3e9';
 const FILES = {
-  'css/app.css': '997413c28d',
+  'css/app.css': 'b41f2cf8c8',
   'data/recipes.json': 'd15b8e6a8a',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
-  'icons/icon-180.png': '713d14222c',
-  'icons/icon-192.png': '0b9762def5',
-  'icons/icon-512.png': 'fae2e622fb',
-  'icons/icon-maskable-512.png': 'a2f196e784',
+  'icons/d-180.png': '29ed449074',
+  'icons/d-192.png': '68c3d5bba5',
+  'icons/d-512.png': '7ecbd590ff',
+  'icons/d-maskable-512.png': '62f1c5a580',
   'img/full/adana.webp': '3b5871542f',
   'img/full/affogato.webp': '85ac87feff',
   'img/full/albondigas.webp': '8fc8c8f377',
@@ -562,13 +562,14 @@ const FILES = {
   'img/thumb/whipped-ricotta-tomatoes.webp': 'a3f00ea59d',
   'img/thumb/yakitori.webp': 'ee6f13a2b6',
   'img/thumb/zaatar-crackers.webp': 'c97d8580c5',
-  'index.html': '1abd4c02ab',
+  'index.html': '255e5247f4',
   'js/app.js': 'bd4d9fa683',
   'js/awake.js': '608b682cd4',
   'js/collections.js': '11be60d0c7',
   'js/core.js': '1085f056b6',
   'js/data.js': 'f5968145df',
   'js/fridge.js': '75ab5a1826',
+  'js/logo.js': 'f44d31a8e6',
   'js/mine.js': '8925e6b93a',
   'js/parse.js': '4b84eaa959',
   'js/photos.js': 'a4c53eecd4',
@@ -579,7 +580,7 @@ const FILES = {
   'js/views/cook.js': '2f24f89017',
   'js/views/edit.js': '77776682bd',
   'js/views/fridge.js': '45ec5c2594',
-  'js/views/home.js': '247d375662',
+  'js/views/home.js': '1823764967',
   'js/views/plan.js': 'a67796f2d7',
   'js/views/recipe.js': '28b4e58481',
   'js/views/saved.js': '49b2089ed3',
@@ -588,7 +589,7 @@ const FILES = {
   'js/views/skills.js': 'e8c94407cb',
   'js/views/sync.js': '4b23c44fbe',
   'js/views/together.js': '6caa41185e',
-  'manifest.webmanifest': '3cd3b443c7',
+  'manifest.webmanifest': '471bac818c',
 };
 // FILES:END
 

@@ -77,7 +77,11 @@ python3 pack.py /tmp/renders                                   # needs Pillow; w
 To use a real photo instead, save it as `/tmp/renders/<recipe>.png` (800 x 1000, on a plain coloured background
 if possible, because the page takes its colour from the picture's edges) and run `pack.py`.
 
-The icon is `icon.py`. `public/dollop/share.jpg` is the picture shown when someone shares the link.
+## Logo
+
+`public/dollop/js/logo.js` holds the logo: the red d, its pink, and the whole name. `node dollop-src/logo/logo.cjs`
+(needs Playwright) draws the app icons and `public/dollop/share.jpg`, the picture shown when someone shares the link.
+If the icon changes, give the files new names: phones hold on to an old icon for as long as its address stays the same.
 
 ## Check it
 

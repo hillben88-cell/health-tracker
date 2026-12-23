@@ -140,7 +140,7 @@ img.missing { visibility: hidden; }
 
 /* ---------------------------------------------------------------- home */
 .top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
-.wordmark { font-size: 33px; letter-spacing: -.055em; line-height: 1; padding-bottom: 4px; }
+.wordmark svg { display: block; height: 41px; width: auto; margin-left: -1px; }
 .hello { font-size: 17px; color: var(--soft); margin: 2px 0 14px; }
 .install { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 42px 14px 14px; border-radius: 22px; background: var(--wash); }
 .install h2 { font-size: 17px; }
