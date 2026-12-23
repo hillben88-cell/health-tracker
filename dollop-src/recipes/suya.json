@@ -4,6 +4,7 @@
   "cuisine": "West African",
   "course": "snack",
   "diet": ["beef"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 6,
   "prep": 25,

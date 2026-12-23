@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stamp } from './stamp-sw.mjs';
+import { allergensIn } from './allergens.mjs';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.resolve(SRC, '..', 'public', 'dollop');
@@ -78,6 +79,9 @@ const recipes = files.map((file) => {
   }
   if (Object.keys(why).length > 3) bad('has more than three why notes; keep the ones that teach the most');
 
+  // What's in it for anyone avoiding something, worked out from allergens.json.
+  const contains = allergensIn(r, bad);
+
   const n = r.nutrition;
   const worked = n.protein * 4 + n.carbs * 4 + n.fat * 9;
   if (Math.abs(worked - n.kcal) / n.kcal > 0.12) notes.push(`${id}: ${n.kcal} kcal, but the macros add up to ${worked}`);
@@ -102,6 +106,7 @@ const recipes = files.map((file) => {
     why,
     tip: r.tip ?? '',
     swaps: [r.swaps?.gluten ?? '', r.swaps?.onion ?? '', r.swaps?.peanut ?? ''],
+    contains,
     added: r.added ?? '',
     colour: images[id] ?? ['#f4f4f5', '#f4f4f5'],
   };

@@ -4,6 +4,7 @@
   "cuisine": "British",
   "course": "main",
   "diet": ["fish"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 10,

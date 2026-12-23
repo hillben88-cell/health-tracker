@@ -4,6 +4,7 @@
   "cuisine": "Indian",
   "course": "snack",
   "diet": ["vegetarian"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 6,
   "prep": 15,

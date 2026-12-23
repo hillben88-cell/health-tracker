@@ -1,6 +1,6 @@
 import { html, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
 import { asText } from '../mine.js';
-import { recipe, RECIPES, SKILLS, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
+import { recipe, RECIPES, SKILLS, ALLERGENS, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration, blob } from '../ui.js';
 import { awake } from '../awake.js';
 
@@ -47,7 +47,7 @@ const similar = (r) => {
 
 const SWAPS = [
   ['Gluten free', 'Yes, as it’s written.', 'Not this one. The flour is what makes it.'],
-  ['Without onion', 'Yes, there’s no onion in it.', 'Not this one. Onion is doing too much of the work.'],
+  ['Without onion', 'Yes, none is added. Check stock, sausages and curry pastes, as many contain it.', 'Not this one. Onion is doing too much of the work.'],
   ['Peanut free', 'Yes, as it’s written.', 'No, it needs the peanuts.'],
 ];
 
@@ -79,7 +79,8 @@ export default function view(params, id) {
           <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul></section>
           <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}<button class="with" data-with>${icon('dishes')}<span><b>Cooking something with it?</b>Get one running order for the lot</span>${icon('next')}</button></section>
         </div>
-        ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${SWAPS.map(([name, yes, no], i) => html`<div class="${r.swaps[i] === 'free' ? 'yes' : r.swaps[i] ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${r.swaps[i] === 'free' ? yes : r.swaps[i] ? r.swaps[i] : no}</dd></div>`)}</dl><p class="note">Cooking for an allergy? Check the labels on everything you use.</p></section>`}
+        ${r.contains ? html`<section class="contains"><h2>Contains</h2>${Object.keys(r.contains).length ? html`<ul>${Object.entries(r.contains).map(([k, from]) => html`<li><b>${ALLERGENS[k][0]}</b> ${from}</li>`)}</ul>` : html`<p>None of the ${Object.keys(ALLERGENS).length} things Dollop looks for.</p>`}<p class="note">This goes by what’s usually in the supermarket version. Brands differ, above all for stock, sauces, spice mixes and chocolate, so check the label if it matters.</p></section>` : ''}
+        ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${SWAPS.map(([name, yes, no], i) => html`<div class="${r.swaps[i] === 'free' ? 'yes' : r.swaps[i] ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${r.swaps[i] === 'free' ? yes : r.swaps[i] ? r.swaps[i] : no}</dd></div>`)}</dl></section>`}
         <section class="notes"><h2>Your notes</h2>${cooked.length ? html`<p class="note">You’ve cooked this ${cooked.length === 1 ? 'once' : cooked.length === 2 ? 'twice' : plural(cooked.length, 'time')}, last on ${shortDate(cooked.at(-1))}.</p>` : ''}<textarea rows="3" placeholder="More chilli next time, 5 minutes less in our oven…" aria-label="Your notes on ${r.title}">${state.notes[id] ?? ''}</textarea></section>
         ${rail('More like this', similar(r))}
       </div>

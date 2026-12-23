@@ -4,6 +4,7 @@
   "cuisine": "Sri Lankan",
   "course": "main",
   "diet": ["fish"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,

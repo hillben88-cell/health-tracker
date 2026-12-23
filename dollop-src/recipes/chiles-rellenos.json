@@ -4,6 +4,7 @@
   "cuisine": "Mexican",
   "course": "main",
   "diet": ["vegetarian"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 4,
   "prep": 25,

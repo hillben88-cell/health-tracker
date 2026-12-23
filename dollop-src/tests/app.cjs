@@ -132,6 +132,34 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('filters survive a reload', (await page.textContent('[data-filter-label]')) === 'Filter (3)', await page.textContent('[data-filter-label]'));
     }),
 
+    group('free from', {}, async ({ page, open, shot }) => {
+      const { recipes } = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'recipes.json'), 'utf8'));
+      // A second opinion on allergens.json: plain words that must never turn up in the ingredients of a recipe the filter shows.
+      const never = {
+        gluten: /(?<!gram.*|rice )\bflour|bread|pasta|spaghetti|soy sauce|barley|couscous|\boats?\b/i, milk: /(?<!nut |cocoa |almond )butter(?! bean|nut)|(?<!coconut |almond )milk|cheese|(?<!coconut )yoghurt|(?<!coconut )cream(?!ed coconut)|parmesan|feta|ghee/i, eggs: /\beggs?\b|mayo|aioli/i,
+        nuts: /almond|hazelnut|walnut|pistachio|cashew|pine nut|amarett/i, peanuts: /peanut|groundnut/i, sesame: /sesame|tahini|hoisin/i, soya: /\bsoy|tofu|miso\b|edamame|hoisin/i, fish: /\bfish\b|salmon|\bcod\b|haddock|anchov|tuna|mackerel|sardine|\bbass\b|worcester/i, crustaceans: /prawn|shrimp|\bcrab/i, molluscs: /mussel|clam|squid|oyster sauce/i,
+        celery: /celer|stock\b/i, mustard: /mustard|mayo/i, sulphites: /\bwine\b(?! vinegar)|sherry|dried apricot/i, tomato: /salsa fresca|tomato salad/i, strawberry: /strawberr|mixed berries/i, pineapple: /pineapple/i,
+      };
+      const missed = Object.entries(never).flatMap(([k, re]) => recipes.filter((x) => !x.contains[k]).flatMap((x) => x.ingredients.filter((i) => re.test(i[2]) && !(k === 'gluten' && /corn tortilla|gluten/.test(i[2])) && !/shaoxing/i.test(i[2] + k.replace('sulphites', ''))).map((i) => `${k}: ${x.id} (${i[2]})`)));
+      check('nothing slips past the free from filter', !missed.length, missed.slice(0, 6));
+      check('raw tomato knows raw from cooked', ['gazpacho', 'panzanella', 'fattoush-halloumi', 'raita-kachumber', 'vongole'].every((id) => recipes.find((x) => x.id === id).contains.tomato) && ['lasagne', 'ratatouille', 'butter-chicken', 'kleftiko'].every((id) => !recipes.find((x) => x.id === id).contains.tomato));
+      await open('/search');
+      await page.click('[data-filter]');
+      for (const k of ['tomato', 'strawberry', 'pineapple']) await page.click(`.sheet [data-g=free][data-k=${k}]`);
+      const label = await page.textContent('[data-done]');
+      await shot('free-from');
+      await page.click('[data-done]');
+      await page.waitForTimeout(400);
+      const want = recipes.filter((x) => !x.contains.tomato && !x.contains.strawberry && !x.contains.pineapple).length;
+      check('free from hides the right recipes', label === `Show ${want} recipes`, [label, want]);
+      check('and says what it left out', (await page.textContent('.found')) === `${want} recipes, without raw tomato, strawberries or pineapple`, await page.textContent('.found'));
+      await page.fill('input[type=search]', 'gazpacho');
+      await page.waitForTimeout(250);
+      check('searching by name still respects it', !(await page.$('.grid a[href*="gazpacho"]')));
+      await open('/r/gazpacho');
+      check('a recipe says what it contains', /Raw tomato\s*very ripe tomatoes/.test(await page.textContent('.contains')), await page.textContent('.contains').catch(() => 'missing'));
+    }),
+
     group('start', { started: false, reducedMotion: 'no-preference' }, async ({ page, open }) => {
       const up = () => page.evaluate(() => Boolean(document.getElementById('start')) && getComputedStyle(document.getElementById('start')).display !== 'none');
       const tint = () => page.getAttribute('meta[name="theme-color"]', 'content');

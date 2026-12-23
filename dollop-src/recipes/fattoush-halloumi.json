@@ -4,6 +4,7 @@
   "cuisine": "Middle Eastern",
   "course": "main",
   "diet": ["vegetarian"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 20,

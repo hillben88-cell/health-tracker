@@ -4,6 +4,7 @@
   "cuisine": "Nepalese",
   "course": "snack",
   "diet": ["chicken"],
+  "tomato": "raw",
   "skill": "Expert",
   "serves": 6,
   "prep": 45,

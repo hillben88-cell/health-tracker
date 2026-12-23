@@ -4,6 +4,7 @@
   "cuisine": "Indian",
   "course": "main",
   "diet": ["chicken"],
+  "also": ["flour for sealing the lid"],
   "skill": "Expert",
   "serves": 6,
   "prep": 50,
@@ -48,7 +49,7 @@
   },
   "tip": "Five minutes on the rice, no more. It finishes in the steam of the dum, and rice boiled through here turns to paste in the pot.",
   "swaps": {
-    "gluten": "free",
+    "gluten": "Seal the lid with foil rather than dough.",
     "onion": null,
     "peanut": "free"
   }

@@ -4,6 +4,7 @@
   "cuisine": "Italian",
   "course": "snack",
   "diet": ["vegetarian"],
+  "tomato": "cooked",
   "skill": "Practised",
   "serves": 6,
   "prep": 10,

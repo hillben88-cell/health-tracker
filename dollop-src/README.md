@@ -32,7 +32,12 @@ syncing. There are two small server functions, both optional:
      `"2": ["Why …?", "Because …"]`. Keep to one or two plain sentences, no more than three notes a recipe, and skip
      steps with nothing to teach. The recipe shows the question and opens the answer on a tap; cook mode shows both.
    - `swaps` says how to make it without gluten, onion or peanut: `"free"` if it already is, a
-     sentence if there's a swap, or `null` if there isn't one.
+     sentence if there's a swap, or `null` if there isn't one. A swap has to cover everything the recipe contains: English
+     mustard, black vinegar and sausages are easy to miss.
+   - `tomato` is needed if it uses fresh tomatoes: `"raw"`, or `"cooked"` if every one of them gets a good 15 minutes of heat.
+   - `also` lists anything the method uses that isn't an ingredient, such as flour to seal a lid.
+   - `allergens.json` says what every food brings with it, and the build stops at a food it doesn't know. Go by what's
+     usually in the supermarket version, and list it if in doubt. It feeds the "Free from" filter and "Contains" on a recipe.
    - `"added": "2027-01-31"` marks it as new.
 3. Give it a picture (below).
 4. Run `node dollop-src/scripts/build.mjs`. It checks every recipe, stops on anything that would look wrong in

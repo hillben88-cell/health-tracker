@@ -4,6 +4,7 @@
   "cuisine": "Thai",
   "course": "main",
   "diet": ["beef"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 20,

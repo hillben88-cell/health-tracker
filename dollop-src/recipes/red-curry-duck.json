@@ -4,6 +4,7 @@
   "cuisine": "Thai",
   "course": "main",
   "diet": ["duck"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,
@@ -41,7 +42,7 @@
   },
   "tip": "This is the best use for a leftover roast duck there is. Buy a cooked one from a Chinese supermarket if you are not roasting your own.",
   "swaps": {
-    "gluten": "free",
+    "gluten": "Use plain duck breasts. Shop-bought roast duck is usually glazed with soy sauce.",
     "onion": "free",
     "peanut": "free"
   }

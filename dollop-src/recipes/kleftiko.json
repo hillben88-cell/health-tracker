@@ -4,6 +4,7 @@
   "cuisine": "Greek",
   "course": "main",
   "diet": ["lamb"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 6,
   "prep": 25,

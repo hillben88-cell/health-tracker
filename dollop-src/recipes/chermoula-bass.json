@@ -4,6 +4,7 @@
   "cuisine": "North African",
   "course": "main",
   "diet": ["fish"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 4,
   "prep": 25,

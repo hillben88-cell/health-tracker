@@ -4,6 +4,7 @@
   "cuisine": "Italian",
   "course": "main",
   "diet": ["seafood"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 10,

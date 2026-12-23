@@ -4,6 +4,7 @@
   "cuisine": "Spanish",
   "course": "main",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 20,
