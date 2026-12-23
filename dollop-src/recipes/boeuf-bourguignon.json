@@ -44,6 +44,7 @@
     "8": "steam-dry"
   },
   "tip": "Cheeks are better than shin here and most large supermarkets carry them. Ask at the counter if they are not on the shelf.",
+  "freeze": {"as": "stew", "after": 7, "ml": 350, "add": "mash", "what": "Put the meat, shallots and mushrooms back in the reduced sauce, then freeze it all together."},
   "swaps": {
     "gluten": "Thicken with cornflour slaked in cold water instead of plain flour.",
     "onion": null,

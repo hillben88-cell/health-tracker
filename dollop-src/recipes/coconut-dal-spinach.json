@@ -41,6 +41,7 @@
     "5": "whole-spices"
   },
   "tip": "Salt goes in after the lentils have collapsed. Added at the start it slows them down and you end up simmering for an hour.",
+  "freeze": {"as": "curry", "after": 6, "ml": 350, "add": "spinach and rice", "what": "Freeze it before the spinach goes in, then carry on from step 7."},
   "swaps": {
     "gluten": "free",
     "onion": "free",

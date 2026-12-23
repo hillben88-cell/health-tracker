@@ -40,6 +40,7 @@
     "6": "rest-bake"
   },
   "tip": "Chop the mushrooms small, or pulse them in a food processor. Big pieces make the layers slide apart.",
+  "freeze": {"as": "bake", "after": 6, "ml": 450, "add": "salad", "what": "Freeze it once it’s baked and cold, cut into squares and wrapped. Reheat them under foil at 180°C fan for 25 minutes."},
   "swaps": {
     "gluten": "Use gluten-free lasagne sheets, a gluten-free flour blend and a gluten-free stock cube.",
     "onion": null,

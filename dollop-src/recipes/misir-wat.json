@@ -38,6 +38,7 @@
     "3": "bloom-spices"
   },
   "tip": "Berbere varies enormously in heat between brands. Add two thirds, taste, and work up from there.",
+  "freeze": {"as": "curry", "after": 6, "ml": 325, "add": "flatbreads", "what": "Freeze all of it, spinach included."},
   "swaps": {
     "gluten": "Use 100 percent teff injera, or serve with rice.",
     "onion": "Leave the onions out and add 2 tbsp more tomato purée, though it loses some body.",

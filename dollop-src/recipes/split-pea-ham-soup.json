@@ -1,0 +1,43 @@
+{
+  "title": "Split Pea and Ham Soup",
+  "blurb": "One ham hock and a bag of split peas, left alone until they turn into something thick, smoky and very filling.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 160,
+  "ingredients": [
+    ["1 kg", "smoked ham hock", "Meat & fish"],
+    ["2 l", "water", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["4", "thyme sprigs", "Fruit & veg"],
+    ["500 g", "green split peas", "Cupboard"],
+    ["2", "onions, chopped", "Fruit & veg"],
+    ["2", "carrots, diced", "Fruit & veg"],
+    ["2", "celery sticks, diced", "Fruit & veg"],
+    ["1 tbsp", "cider vinegar", "Cupboard"],
+    ["20 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["300 g", "rye bread", "Bakery & baking"]
+  ],
+  "method": [
+    "Put the {1 kg} ham hock in a large pan and cover it with cold water. Bring to the boil, then drain and rinse. This gets rid of the scum and the worst of the salt.",
+    "Return the hock to the pan with the {2 l} water, {2} bay leaves and {4} thyme sprigs. Simmer, part-covered, for 1 hour 30 minutes.",
+    "Rinse the {500 g} split peas and add them with the {2} onions, {2} carrots and {2} celery sticks. Simmer for 1 hour, stirring more often towards the end, until the peas have collapsed.",
+    "Lift out the hock and pick out the bay and thyme. Shred the meat, throwing away the skin, fat and bone, and stir it back in.",
+    "Season with the {1 tbsp} vinegar and plenty of black pepper. Taste it before you add any salt.",
+    "Scatter over the {20 g} parsley and serve with the {300 g} rye bread."
+  ],
+  "why": {
+    "1": "blanch-meat",
+    "5": "acid-end"
+  },
+  "tip": "It thickens as it stands, so loosen it with hot water until it pours.",
+  "freeze": {"as": "soup", "after": 5, "ml": 450, "add": "rye bread", "what": "Freeze all of it. It sets solid, so loosen it with a good splash of water as it warms."},
+  "swaps": {
+    "gluten": "Serve it with gluten-free bread.",
+    "onion": "Use a leek or two more sticks of celery in place of the onions.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Roast Tomato and Red Pepper Soup",
+  "blurb": "Two trays, one hot oven and a whole bulb of garlic. The oven does the work, and the sticky edges do the flavour.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 65,
+  "tomato": "cooked",
+  "ingredients": [
+    ["1.5 kg", "ripe tomatoes", "Fruit & veg"],
+    ["3", "red peppers, deseeded, in chunks", "Fruit & veg"],
+    ["2", "red onions, in wedges", "Fruit & veg"],
+    ["1", "garlic bulb", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["1 tsp", "caster sugar", "Bakery & baking"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["700 ml", "vegetable stock", "Cupboard"],
+    ["1 tbsp", "balsamic vinegar", "Cupboard"],
+    ["20 g", "basil", "Fruit & veg"],
+    ["300 g", "crusty bread", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Halve the {1.5 kg} tomatoes and spread them cut side up over two trays with the {3} peppers and {2} onions. Slice the top off the {1} garlic bulb and tuck it in.",
+    "Drizzle over the {4 tbsp} oil, scatter with the {1 tsp} sugar and a good pinch of salt, and roast for 50 minutes, until everything has slumped and the edges are catching.",
+    "Squeeze the soft garlic out of its skin into a large pan. Scrape in everything from the trays, sticky bits included, with the {2 tbsp} tomato purée and {700 ml} stock.",
+    "Simmer for 10 minutes, then blend until completely smooth. Season with the {1 tbsp} balsamic vinegar, salt and pepper.",
+    "Tear over the {20 g} basil and serve with the {300 g} bread."
+  ],
+  "why": {
+    "2": "roast-space",
+    "4": "acid-end"
+  },
+  "tip": "Splash some of the stock onto the hot trays and scrape. What’s stuck there is the best bit.",
+  "freeze": {"as": "soup", "after": 4, "ml": 375, "add": "bread", "what": "Freeze all of it, before the basil goes on."},
+  "swaps": {
+    "gluten": "Serve it with gluten-free bread, and check the stock.",
+    "onion": "Use a fourth pepper in place of the onions, and check the stock.",
+    "peanut": "free"
+  }
+}

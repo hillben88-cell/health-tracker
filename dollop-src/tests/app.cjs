@@ -523,6 +523,47 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('takes one off', (await saved()).fridge.length === 2);
     }),
 
+    group('freezer', {}, async ({ page, open, shot }) => {
+      await open('/');
+      check('Home offers cooking for the freezer', (await page.textContent('.ways')).includes('freeze for later'));
+      const rail = await page.$$eval('.rail-wrap', (l) => [...l.find((x) => x.textContent.includes('freeze the rest')).querySelectorAll('.card .meta')].map((x) => x.textContent));
+      check('its rail says what to add on the night', rail.length === 9 && rail.every((t) => /^Just add \S/.test(t)), rail);
+      await page.click('.ways [href="#/freezer"]');
+      await page.waitForSelector('.freezer');
+      const all = await page.$$eval('.freezer .card', (l) => l.map((x) => x.dataset.id));
+      const heads = await page.$$eval('.freezer h2', (l) => l.map((x) => x.textContent));
+      check('soups, curries, stews, sauces and bakes, once each', heads.join() === 'Soups,Curries,Stews and chillies,Sauces,Bakes' && all.length > 60 && new Set(all).size === all.length, [heads, all.length]);
+      await shot('page');
+      await page.click('[data-show="carb"]');
+      const adds = await page.$$eval('.freezer .meta', (l) => l.map((x) => x.textContent));
+      check('can show only the ones that just need a carb', adds.length > 25 && adds.every((t) => !/paneer|cream|egg|greens|spinach|Quorn/.test(t)) && adds.some((t) => t.endsWith('rice')), adds);
+      check('and remembers that', page.url().endsWith('#/freezer?show=carb'), page.url());
+      await page.click('.how-to > summary');
+      check('explains how to freeze things safely', /two hours[\s\S]*24 hours[\s\S]*only once/.test(await page.textContent('.how-to')));
+
+      await open('/r/paneer-ruby');
+      const box = () => page.textContent('[data-freezing]');
+      check('a recipe says where to stop, how much it fills and what to add', /Stop after step 6[\s\S]*4 × 1-cup cubes \(250 ml\), one each[\s\S]*Paneer and rice/.test(await box()), await box());
+      await page.click('.serves [data-step="1"]');
+      await page.click('.serves [data-step="1"]');
+      check('the cubes follow the servings', (await box()).includes('6 × 1-cup cubes'), await box());
+      await page.click('[data-freeze]');
+      await page.waitForFunction(() => { const y = document.querySelector('[data-freezing]').getBoundingClientRect().top; return y > 0 && y < 400; });
+      check('the note at the top goes to it', true);
+      await page.click('#tab-m');
+      check('the method marks the place to stop', (await page.$$eval('.method li', (l) => l.findIndex((x) => x.querySelector('.stop')))) === 5);
+      await open('/r/paneer-ruby--chicken');
+      check('a version can freeze differently', /Stop after step 7[\s\S]*Rice or naan/.test(await box()), await box());
+      await open('/r/carbonara');
+      check('nothing about it on a dish that doesn’t freeze', !(await page.$('[data-freezing], [data-freeze]')));
+      await open('/cook/paneer-ruby?step=6');
+      check('cook mode says when to stop', (await page.textContent('.slide')).includes('Freezing it? Stop here.'));
+      await open('/search?ahead=freeze');
+      await page.waitForSelector('.card');
+      const found = parseInt(await page.textContent('[data-count]'), 10);
+      check('Search has the same ones as a filter', found === all.length, [found, all.length]);
+    }),
+
     group('together', {}, async ({ page, open, saved, shot }) => {
       await page.clock.setFixedTime(new Date(2027, 0, 9, 10, 0)); // a Saturday morning
       await open('/together');

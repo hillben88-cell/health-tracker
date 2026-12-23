@@ -42,6 +42,7 @@
     "4": "brown-meat"
   },
   "tip": "Picada – fried bread and nuts ground to a paste – is the Spanish answer to a roux. It thickens and seasons in one move.",
+  "freeze": {"as": "stew", "after": 7, "ml": 400, "add": "bread or rice", "what": "Freeze the meatballs in their sauce."},
   "swaps": {
     "gluten": "Use gluten-free breadcrumbs in the meatballs and gluten-free bread in the picada.",
     "onion": "Leave the onion out of the sauce; the almond picada does the thickening.",

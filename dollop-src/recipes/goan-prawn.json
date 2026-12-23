@@ -39,6 +39,7 @@
     "7": "prawns"
   },
   "tip": "Prawns go from perfect to rubber in about 60 seconds. Get the sauce fully seasoned and simmered first, then treat the prawns as the last 3 minutes.",
+  "freeze": {"as": "curry", "after": 6, "ml": 150, "add": "prawns and rice", "what": "Freeze the sauce on its own. The prawns only need 4 minutes, so do those fresh."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onion out and start the masala straight in the oil – the coconut paste carries it.",

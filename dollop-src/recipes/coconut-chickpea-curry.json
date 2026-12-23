@@ -35,6 +35,7 @@
     "4": "coconut-gentle"
   },
   "tip": "Don’t rush the tomatoes. They should look almost dry before the spices go in.",
+  "freeze": {"as": "curry", "after": 4, "ml": 300, "add": "flatbreads", "what": "Freeze all of it. If the coconut milk looks split when it thaws, a good stir over the heat brings it back."},
   "swaps": {
     "gluten": "Serve with rice or gluten-free flatbreads.",
     "onion": null,

@@ -1,0 +1,43 @@
+{
+  "title": "Katsu Curry Sauce",
+  "blurb": "Smooth, sweet and gently spiced, with apple doing the sweetening. Pour it over anything crisp.",
+  "cuisine": "Japanese",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 40,
+  "ingredients": [
+    ["3 tbsp", "neutral oil", "Cupboard"],
+    ["2", "onions, chopped", "Fruit & veg"],
+    ["3", "carrots, sliced", "Fruit & veg"],
+    ["4", "garlic cloves, chopped", "Fruit & veg"],
+    ["25 g", "fresh ginger, chopped", "Fruit & veg"],
+    ["3 tbsp", "plain flour", "Bakery & baking"],
+    ["2 tbsp", "medium curry powder", "Herbs & spices"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["1 l", "vegetable stock", "Cupboard"],
+    ["1", "apple, grated", "Fruit & veg"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["1 tbsp", "light brown sugar", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the {3 tbsp} oil in a large pan and cook the {2} onions and {3} carrots for 12 minutes, until soft and golden at the edges.",
+    "Add the {4} garlic cloves and {25 g} ginger for 2 minutes. Stir in the {3 tbsp} flour, {2 tbsp} curry powder and {1 tsp} garam masala and cook for 2 minutes, until it smells toasty.",
+    "Pour in the {1 l} stock a little at a time, stirring until smooth. Add the {1} apple and simmer for 20 minutes, until the carrots are soft.",
+    "Blend until completely smooth. Stir in the {2 tbsp} soy sauce and {1 tbsp} sugar, and thin it with a splash of water if it’s thicker than double cream.",
+    "Pour it over breaded chicken, tofu or aubergine, with rice and something pickled."
+  ],
+  "why": {
+    "2": "bloom-spices",
+    "3": ["Why add the stock slowly?", "Flour lumps when it gets wet all at once. A little stock at a time lets every grain swell on its own, so the sauce stays smooth."]
+  },
+  "tip": "The recipe for Tonkatsu in here is made for this. So is anything else in breadcrumbs.",
+  "freeze": {"as": "sauce", "after": 4, "ml": 225, "add": "breaded chicken or tofu, and rice", "what": "Freeze all of it. It thickens as it chills, so loosen it with a splash of water."},
+  "swaps": {
+    "gluten": "Use tamari, and 2 tbsp of cornflour mixed with cold water at the end in place of the flour. Check the curry powder and stock.",
+    "onion": "Use two more carrots and another apple. Check the curry powder and stock.",
+    "peanut": "Check your neutral oil isn’t groundnut, which is another name for peanut."
+  }
+}

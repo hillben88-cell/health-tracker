@@ -36,6 +36,7 @@
     "6": "finish-pasta"
   },
   "tip": "A teaspoon of Marmite or soy sauce in the sauce gives veggie mince the savouriness it’s missing.",
+  "freeze": {"as": "sauce", "after": 4, "ml": 250, "add": "penne", "what": "Freeze the sauce on its own."},
   "swaps": {
     "gluten": "Use gluten-free penne and a gluten-free mince.",
     "onion": "Leave the onion out and use a second carrot and celery stick.",

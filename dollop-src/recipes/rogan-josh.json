@@ -40,6 +40,7 @@
     "5": "low-slow"
   },
   "tip": "Split yoghurt is the classic failure here. Take the pan off the boil, whisk the yoghurt smooth first, and add it in stages.",
+  "freeze": {"as": "curry", "after": 6, "ml": 250, "add": "rice", "what": "Freeze the whole curry, then carry on from step 7."},
   "swaps": {
     "gluten": "Use a gluten-free asafoetida, or leave it out. It’s often mixed with wheat flour.",
     "onion": "free",

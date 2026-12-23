@@ -1,0 +1,40 @@
+{
+  "title": "Leek and Potato Soup",
+  "blurb": "Leeks cooked slowly in butter until they’re sweet, and just enough potato to make it silky.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 40,
+  "ingredients": [
+    ["4", "large leeks", "Fruit & veg"],
+    ["1", "onion, chopped", "Fruit & veg"],
+    ["50 g", "butter", "Dairy & eggs"],
+    ["500 g", "floury potatoes, peeled, in small chunks", "Fruit & veg"],
+    ["1.2 l", "vegetable stock", "Cupboard"],
+    ["1", "bay leaf", "Herbs & spices"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["20 g", "chives, snipped", "Fruit & veg"],
+    ["300 g", "crusty bread", "Bakery & baking"]
+  ],
+  "method": [
+    "Slit the {4} leeks lengthways, rinse out the grit and slice them. Melt the {50 g} butter in a large pan, add the leeks, {1} onion and a good pinch of salt, cover and cook gently for 15 minutes, until soft but not brown.",
+    "Stir in the {500 g} potatoes, {1.2 l} stock and {1} bay leaf. Simmer for 20 minutes, until a knife slides straight through the potato.",
+    "Fish out the bay leaf, then blend just until smooth, and stop.",
+    "Stir in the {100 ml} cream and warm it through. Season well with salt and plenty of black pepper.",
+    "Scatter over the {20 g} chives and serve with the {300 g} bread."
+  ],
+  "why": {
+    "1": "soft-onions",
+    "3": ["Why stop blending?", "Potato is full of starch. Keep blending once it’s smooth and the starch turns to glue, so the soup goes stretchy instead of silky."]
+  },
+  "tip": "Keep the dark green leek tops for stock. They’re too tough for the soup, but full of flavour.",
+  "freeze": {"as": "soup", "after": 3, "ml": 375, "add": "cream and bread", "what": "Freeze it before the cream goes in, then carry on from step 4."},
+  "swaps": {
+    "gluten": "Serve it with gluten-free bread, and check the stock.",
+    "onion": "Leave the onion out and use a fifth leek, if leeks are fine for you. Check the stock.",
+    "peanut": "free"
+  }
+}

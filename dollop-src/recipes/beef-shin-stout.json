@@ -42,6 +42,7 @@
     "4": "low-slow"
   },
   "tip": "Reduce the stout before anything else goes back in. This is the step that turns it from bitter to malty.",
+  "freeze": {"as": "stew", "after": 5, "ml": 550, "add": "kale and horseradish cream", "what": "Freeze it before the kale goes in. The barley keeps on drinking, so loosen it with a splash of stock."},
   "swaps": {
     "gluten": null,
     "onion": null,

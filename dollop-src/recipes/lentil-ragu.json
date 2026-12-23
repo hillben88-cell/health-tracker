@@ -1,0 +1,48 @@
+{
+  "title": "Lentil Ragù",
+  "blurb": "All the slow-cooked depth of a bolognese and none of the meat. Red wine and soy sauce make up the difference.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 75,
+  "ingredients": [
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["2", "carrots, finely chopped", "Fruit & veg"],
+    ["2", "celery sticks, finely chopped", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["3 tbsp", "tomato purée", "Cupboard"],
+    ["200 ml", "red wine", "Cupboard"],
+    ["250 g", "dried green lentils", "Cupboard"],
+    ["800 g", "tinned chopped tomatoes", "Cupboard"],
+    ["700 ml", "vegetable stock", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1 tsp", "dried thyme", "Herbs & spices"],
+    ["1 tbsp", "dark soy sauce", "World foods"],
+    ["1 tbsp", "balsamic vinegar", "Cupboard"],
+    ["500 g", "rigatoni", "Cupboard"]
+  ],
+  "method": [
+    "Heat the {4 tbsp} oil in a wide pan. Add the {2} onions, {2} carrots, {2} celery sticks and a pinch of salt and cook gently for 15 minutes, until soft and sweet.",
+    "Add the {4} garlic cloves for 1 minute, then the {3 tbsp} tomato purée. Cook for 3 minutes, until it darkens.",
+    "Pour in the {200 ml} wine and let it bubble until it has almost gone.",
+    "Rinse the {250 g} lentils and add them with the {800 g} tomatoes, {700 ml} stock, {2} bay leaves and {1 tsp} thyme. Simmer, part-covered, for 45 minutes, until the lentils are tender and the sauce is thick. Add a splash of water if it gets dry.",
+    "Pick out the bay leaves. Crush a ladleful of the lentils against the side of the pan, then stir in the {1 tbsp} soy sauce and {1 tbsp} balsamic vinegar and season.",
+    "Cook the {500 g} rigatoni, saving a mugful of the water. Toss it with the ragù and enough of the water to make it glossy."
+  ],
+  "why": {
+    "2": "tomato-puree",
+    "3": "reduce-wine",
+    "6": "finish-pasta"
+  },
+  "tip": "Not all wine is vegan, as some is cleared with egg or fish. The label usually says.",
+  "freeze": {"as": "sauce", "after": 5, "ml": 300, "add": "rigatoni", "what": "Freeze the ragù on its own, then carry on from step 6."},
+  "swaps": {
+    "gluten": "Use gluten-free pasta and tamari, and check the stock.",
+    "onion": "Use another carrot and stick of celery in place of the onions, and check the stock.",
+    "peanut": "free"
+  }
+}

@@ -42,6 +42,7 @@
     "4": "oil-separates"
   },
   "tip": "Do not stir the mince for the first four minutes. That crust is most of the flavour and you cannot get it back later.",
+  "freeze": {"as": "curry", "after": 6, "ml": 325, "add": "rice or chapatis", "what": "Freeze all of it, peas included. The potatoes soften a little, which doesn’t hurt."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out; add an extra tomato and another 10g of ginger.",

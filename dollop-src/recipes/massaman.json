@@ -41,6 +41,7 @@
     "4": "low-slow"
   },
   "tip": "Skim the fat before you season. Short rib renders a lot, and seasoning a fatty sauce leads you to over-salt it.",
+  "freeze": {"as": "curry", "after": 6, "ml": 400, "add": "rice", "what": "Freeze the whole curry, off the bone. The potatoes soften a little, which doesn’t hurt."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onion wedges out and add another 200g of potato.",
@@ -62,7 +63,8 @@
         "4": "Return the lamb, cover, and braise in the oven for 1 hour 30 minutes.",
         "6": "Skim the fat from the surface, then season with the {3 tbsp} tamarind, {2 tbsp} fish sauce and {2 tbsp} palm sugar. Adjust until sweet, sour and salty are in balance."
       },
-      "tip": "Skim the fat before you season. Lamb shoulder gives off a lot, and seasoning a fatty sauce leads you to over-salt it."
+      "tip": "Skim the fat before you season. Lamb shoulder gives off a lot, and seasoning a fatty sauce leads you to over-salt it.",
+      "freeze": {"after": 6, "ml": 400, "add": "rice", "what": "Freeze the whole curry. The potatoes soften a little, which doesn’t hurt."}
     },
     "chicken": {
       "name": "Chicken",
@@ -82,7 +84,8 @@
         "6": "Season with the {3 tbsp} tamarind, {2 tbsp} fish sauce and {2 tbsp} palm sugar. Adjust until sweet, sour and salty are in balance."
       },
       "why": {"1": "brown-meat", "2": "fry-paste"},
-      "tip": "Halve the potatoes evenly, about the size of a walnut, so they’re done at the same time as the chicken."
+      "tip": "Halve the potatoes evenly, about the size of a walnut, so they’re done at the same time as the chicken.",
+      "freeze": {"after": 6, "ml": 375, "add": "rice", "what": "Freeze the whole curry. The potatoes soften a little, which doesn’t hurt."}
     },
     "tofu": {
       "name": "Tofu",
@@ -105,7 +108,8 @@
       },
       "why": {"1": "press-tofu", "2": "fry-paste"},
       "tip": "Check the paste. most massaman pastes contain shrimp, so look for one marked vegan.",
-      "swaps": {"gluten": "Use tamari and a gluten-free stock cube.", "onion": "Leave the onion wedges out and add another 200g of potato. Check the paste too."}
+      "swaps": {"gluten": "Use tamari and a gluten-free stock cube.", "onion": "Leave the onion wedges out and add another 200g of potato. Check the paste too."},
+      "freeze": {"after": 6, "ml": 350, "add": "rice", "what": "Freeze the whole curry. The tofu comes back firmer, and soaks up more of the sauce."}
     }
   }
 }

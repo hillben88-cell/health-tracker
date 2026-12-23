@@ -40,6 +40,7 @@
     "4": "reduce-wine"
   },
   "tip": "An hour of onions, honestly. Anyone who tells you it can be done in twenty is making a different soup.",
+  "freeze": {"as": "soup", "after": 5, "ml": 400, "add": "cheese toasts", "what": "Freeze the soup on its own. It’s that hour of onions you’re saving."},
   "swaps": {
     "gluten": "Thicken with cornflour and use gluten-free bread for the gratin topping.",
     "onion": null,

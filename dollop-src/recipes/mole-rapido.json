@@ -45,6 +45,7 @@
     "6": "fry-sauce"
   },
   "tip": "Toasting the chillies is a 30 second job with a 10 second window. Past fragrant into smoking, and the whole pot turns acrid.",
+  "freeze": {"as": "stew", "after": 7, "ml": 300, "add": "rice", "what": "Pull the chicken off the bone first, so it fits the tray."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onion out of the paste; char an extra tomato in its place.",

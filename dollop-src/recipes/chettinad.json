@@ -44,6 +44,7 @@
     "4": "brown-onions"
   },
   "tip": "The dry-roast is the whole dish. Take the coconut to a proper toasted sand colour and the pepper right to the edge of smoking, or the masala tastes raw and thin.",
+  "freeze": {"as": "curry", "after": 7, "ml": 275, "add": "rice", "what": "Freeze the whole curry, before the crisp curry leaves go on."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out; add two more tomatoes and cook them down harder.",

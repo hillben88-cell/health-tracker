@@ -34,7 +34,7 @@ function prepare(r, home = {}) {
   [r.kcal, r.protein, r.carbs, r.fat, r.fibre] = r.n ?? [NaN, NaN, NaN, NaN, NaN]; // one of your own may not say
   r.long = /overnight|days?|hrs?|1 hr/.test(r.ahead); // needs starting well before you cook
   r.dark = luminance(r.colour[1]) < 0.36;
-  r.hay = { title: fold(r.title), about: fold([r.cuisine, r.course === 'sweet' ? 'pudding dessert' : '', ...r.diet, r.blurb].join(' ')), items: fold(r.ingredients.map((i) => i[2]).join(' ')) };
+  r.hay = { title: fold(r.title), about: fold([r.cuisine, r.course === 'sweet' ? 'pudding dessert' : '', r.freeze ? 'freezer freeze batch cooking' : '', ...r.diet, r.blurb].join(' ')), items: fold(r.ingredients.map((i) => i[2]).join(' ')) };
   r.skills = new Set(Object.values(r.why).map((w) => home[w]).filter(Boolean));
   for (const [step, w] of Object.entries(r.why)) r.why[step] = Array.isArray(w) ? w : [...WHYS[w], home[w]]; // [question, answer, skill]
 }
@@ -190,6 +190,7 @@ export const FILTERS = [
   { key: 'free', name: 'Free from', pick: 'all', note: 'Hides any recipe that lists it, even as an optional extra. Raw tomato also covers tomato that’s only lightly cooked. Your own recipes are hidden, as Dollop can’t check them.', options: Object.entries(ALLERGENS).map(([k, [name]]) => [k, name, (r) => r.contains && !r.contains[k]]) },
   { key: 'macros', name: 'Per serving', pick: 'all', options: [['p30', '30g+ protein', (r) => r.protein >= 30], ['p40', '40g+ protein', (r) => r.protein >= 40], ['c60', '60g+ carbs', (r) => r.carbs >= 60], ['f10', '10g+ fibre', (r) => r.fibre >= 10], ['iron', 'Plenty of iron', (r) => r.m && r.m[4] >= 7]] },
   { key: 'needs', name: 'Fine with a small swap', pick: 'all', note: 'Shows more recipes than Free from, as you may need to change something. The recipe tells you what.', options: [['gluten', 'Gluten free', (r) => r.swaps?.[0]], ['onion', 'Without onion', (r) => r.swaps?.[1]], ['peanut', 'Peanut free', (r) => r.swaps?.[2]]] },
+  { key: 'ahead', name: 'Make ahead', pick: 'any', options: [['freeze', 'Freezes well', (r) => r.freeze]] },
   { key: 'skill', name: 'Effort', pick: 'any', options: SKILL.map((s, i) => [String(i), s, (r) => r.skill === i]) },
   { key: 'cuisine', name: 'From', pick: 'any', options: [] },
 ];

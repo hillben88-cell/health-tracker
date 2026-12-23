@@ -45,6 +45,7 @@
     "8": "rest-bake"
   },
   "tip": "Egg yolks in the béchamel are what make it set into a firm custard layer rather than a sauce that runs off the slice.",
+  "freeze": {"as": "bake", "after": 8, "ml": 500, "add": "salad", "what": "Freeze it once it’s baked and cold, cut into squares and wrapped. Reheat them under foil at 180°C fan for 25 minutes."},
   "swaps": {
     "gluten": "Use a gluten-free flour blend for the béchamel.",
     "onion": "Leave the onions out of the ragu and add an extra 100g of lamb.",

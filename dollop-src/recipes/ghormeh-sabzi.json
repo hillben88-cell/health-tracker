@@ -38,6 +38,7 @@
     "6": "low-slow"
   },
   "tip": "Frying the herbs down for twenty-five minutes is what people skip, and it is the entire difference between this and a green lamb stew.",
+  "freeze": {"as": "stew", "after": 8, "ml": 350, "add": "rice", "what": "Freeze all of it, but fish out the dried limes first, as they turn bitter."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out and use only parsley, coriander and fenugreek, not the chives.",

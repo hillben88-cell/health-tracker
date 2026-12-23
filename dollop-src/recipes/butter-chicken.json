@@ -46,6 +46,7 @@
     "7": "butter-off-heat"
   },
   "tip": "Grill the chicken separately and hard. Chicken simmered raw in the sauce gives you a perfectly nice curry that is not butter chicken.",
+  "freeze": {"as": "curry", "after": 6, "ml": 200, "add": "grilled chicken, cream and rice", "what": "Freeze the smooth sauce on its own. Grill the chicken fresh, then carry on from step 7."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onion out; the cashews and tomato carry the sauce.",

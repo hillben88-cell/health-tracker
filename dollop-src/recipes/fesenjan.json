@@ -39,6 +39,7 @@
     "6": "low-slow"
   },
   "tip": "Do not panic when the sauce splits and oil rises – that is what a finished fesenjan looks like, and it is the sign it has cooked long enough.",
+  "freeze": {"as": "stew", "after": 7, "ml": 300, "add": "rice", "what": "Pull the chicken off the bone first, so it fits the tray."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out – the walnut and pomegranate are doing all the work.",

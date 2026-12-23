@@ -41,6 +41,7 @@
     "6": ["Why does this keep it red?", "Beetroot’s red colour breaks down with long cooking. Acid protects it, so a late handful with vinegar brings the colour back."]
   },
   "tip": "The vinegar is doing chemistry, not just seasoning. Acid fixes the pigment, and without it the soup turns the colour of gravy.",
+  "freeze": {"as": "soup", "after": 7, "ml": 600, "add": "soured cream and rye bread", "what": "Freeze all of it. The potatoes soften a little, which doesn’t hurt."},
   "swaps": {
     "gluten": "Serve with potatoes or gluten-free bread.",
     "onion": "Leave the onions out and add an extra carrot and celery stick.",

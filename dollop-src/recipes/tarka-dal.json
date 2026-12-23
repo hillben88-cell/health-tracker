@@ -41,6 +41,7 @@
     "5": "brown-onions"
   },
   "tip": "Salt at the end. Added early it toughens the skins of the chana dal and you will simmer for an hour without getting there.",
+  "freeze": {"as": "curry", "after": 7, "ml": 300, "add": "rice or chapatis", "what": "Freeze all of it. Garam masala fades in the freezer, so stir in another pinch as it warms."},
   "swaps": {
     "gluten": "free",
     "onion": null,

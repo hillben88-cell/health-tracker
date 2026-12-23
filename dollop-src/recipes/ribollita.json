@@ -41,6 +41,7 @@
     "6": "better-rested"
   },
   "tip": "It should be closer to a wet stuffing than a soup. If a ladle of it runs off the spoon, it needs more bread and more time.",
+  "freeze": {"as": "soup", "after": 4, "ml": 550, "add": "stale bread", "what": "Freeze it before the bread goes in, then carry on from step 5."},
   "swaps": {
     "gluten": "Use gluten-free bread.",
     "onion": "Leave the onions out; the carrot, celery and beans carry the base.",

@@ -42,6 +42,7 @@
     "3": "bloom-spices"
   },
   "tip": "Brown the mince in batches in a dry pan. Mince tipped in all at once boils in its own liquid and never develops any depth.",
+  "freeze": {"as": "stew", "after": 6, "ml": 425, "add": "rice", "what": "Freeze all of it."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out and use a third red pepper.",

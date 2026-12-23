@@ -39,6 +39,7 @@
     "5": "coconut-gentle"
   },
   "tip": "Salt it at the end, when you know how thick it’s going to be.",
+  "freeze": {"as": "curry", "after": 5, "ml": 225, "add": "rice or flatbreads", "what": "Freeze all of it. It sets quite firm, so loosen it with a splash of water."},
   "swaps": {
     "gluten": "free",
     "onion": null,

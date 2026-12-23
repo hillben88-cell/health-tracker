@@ -1,6 +1,7 @@
 import { html, raw, state, save, iso } from '../core.js';
 import { RECIPES, SKILLS, recipe, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
+import { freezable } from '../freezer.js';
 import { skillTiles } from './skills.js';
 import { rail, icon, heart, thumb, full, duration, about, PINK_PAGE } from '../ui.js';
 import { WORDMARK, PINK } from '../logo.js';
@@ -35,7 +36,7 @@ function install() {
   return html`<aside class="install"><img src="icons/d-192.png" alt="" width="56" height="56" /><div><h2>Put Dollop on your Home Screen</h2>${ios ? html`<p>Tap ${icon('share', 'inline')} <b>Share</b>, then <b>Add to Home Screen</b>.</p>` : html`<p>Opens like an app and works offline.</p>`}</div>${ios ? '' : html`<button class="btn small" data-install>Add it</button>`}<button class="x" data-hide-install aria-label="Hide this">${icon('close')}</button></aside>`;
 }
 
-const ways = () => html`<nav class="ways" aria-label="More to do">${[['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
+const ways = () => html`<nav class="ways" aria-label="More to do">${[['snow', 'Cook now, freeze for later', '#/freezer'], ['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
 
 /** Four skills, moving on each week. */
 const learn = (day) => { const k = Object.keys(SKILLS); const at = Math.floor(Date.parse(day) / 6048e5) * 4; return [0, 1, 2, 3].map((i) => k[(at + i) % k.length]); };
@@ -50,7 +51,7 @@ export default function home() {
   const under = [];
   for (let n = 1; under.length < 2 && n < 60; n += 1) { const r = tonight(today, skip + n); if (![PINK, pick.colour[1], ...under.map((x) => x.colour[1])].some((c) => alike(c, r.colour[1]))) under.push(r); }
   const seen = new Set([pick.id, ...under.map((r) => r.id)]);
-  const deal = (key, n = 9) => { const l = COLLECTIONS[key].list().filter((r) => !seen.has(r.id)); const start = (new Date().getDate() * 3) % Math.max(1, l.length - n); const out = [...l.slice(start), ...l.slice(0, start)].slice(0, n); out.forEach((r) => seen.add(r.id)); return out; };
+  const deal = (from, n = 9) => { const l = (Array.isArray(from) ? from : COLLECTIONS[from].list()).filter((r) => !seen.has(r.id)); const start = (new Date().getDate() * 3) % Math.max(1, l.length - n); const out = [...l.slice(start), ...l.slice(0, start)].slice(0, n); out.forEach((r) => seen.add(r.id)); return out; };
   const recent = state.recent.map(recipe).filter((r) => r && r !== pick).slice(0, 10);
   const left = toBuy();
   const project = COLLECTIONS.weekend.list().filter((r) => !seen.has(r.id));
@@ -71,6 +72,7 @@ export default function home() {
       ${rail('Ready in 30', deal('quick'), '#/c/quick')}
       <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['protein', 'carbs', 'veg', 'onepan', 'curry', 'noodles'])}</section>
       ${rail('Big protein', deal('protein'), '#/c/protein')}
+      ${rail('Cook once, freeze the rest', deal(freezable().slice(0, 30)), '#/freezer', (r) => html`<b class="did">Just add</b> ${r.freeze.add}`)}
       <section class="rail-wrap"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>
       ${rail('Meat-free mains', deal('veg'), '#/c/veg')}
       ${feature(big, 'Got the whole afternoon?')}

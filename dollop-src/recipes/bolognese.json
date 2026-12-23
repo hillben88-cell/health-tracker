@@ -42,6 +42,7 @@
     "8": "pasta-water"
   },
   "tip": "If your ragu is still red after three hours, the heat is too high and it has been boiling rather than melting. Dark brown is the target colour.",
+  "freeze": {"as": "sauce", "after": 7, "ml": 250, "add": "tagliatelle", "what": "Freeze the sauce on its own."},
   "swaps": {
     "gluten": "Use gluten-free tagliatelle.",
     "onion": null,

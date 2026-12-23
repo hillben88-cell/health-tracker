@@ -39,6 +39,7 @@
     "2": "bloom-spices"
   },
   "tip": "Crack each egg into a cup first and pour it into its well. Cracking straight into the pan is how you end up fishing out shell.",
+  "freeze": {"as": "sauce", "after": 3, "ml": 275, "add": "eggs and flatbreads", "what": "Freeze the sauce on its own, then carry on from step 4. Eggs from the fridge, dinner in ten minutes."},
   "swaps": {
     "gluten": "Serve with gluten-free flatbreads.",
     "onion": "Leave the onion out and use a third red pepper.",

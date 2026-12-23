@@ -45,6 +45,7 @@
     "6": "fluffy-mash"
   },
   "tip": "Steam-dry the potatoes in the empty pan for five minutes before mashing. Wet mash slides off the filling and never crisps.",
+  "freeze": {"as": "bake", "after": 7, "ml": 500, "add": "greens", "what": "Freeze it before it’s baked, once it’s cold, whole or in portions. Defrost it fully, then carry on from step 8."},
   "swaps": {
     "gluten": "Thicken with cornflour instead of plain flour, and use a gluten-free Worcestershire sauce.",
     "onion": "Leave the onions out and use an extra carrot and celery stick.",

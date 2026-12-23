@@ -44,6 +44,7 @@
     "4": "oil-separates"
   },
   "tip": "Balance it at the very end and take your time. Dhansak is defined by the three-way tension between tamarind, sugar and chilli.",
+  "freeze": {"as": "curry", "after": 7, "ml": 425, "add": "rice", "what": "Freeze the whole curry. It’s even better for the wait."},
   "swaps": {
     "gluten": "free",
     "onion": "Leave the onions out; the lentil and pumpkin purée carries the body.",

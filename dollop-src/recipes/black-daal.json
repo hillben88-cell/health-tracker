@@ -31,6 +31,7 @@
     "5": ["Why simmer it a second time?", "The lentils break down and let out their starch, which thickens the daal. Stirring mixes the butter into it, and that’s what makes it creamy."]
   },
   "tip": "Don’t rush the second simmer. That slow cook after the butter and tomato go in is what turns it from lentil soup into proper black daal.",
+  "freeze": {"as": "curry", "after": 5, "ml": 150, "add": "cream and naan", "what": "Freeze it before the cream goes in, then carry on from step 6."},
   "swaps": {
     "gluten": "free",
     "onion": "free",

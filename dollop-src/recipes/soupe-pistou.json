@@ -39,6 +39,7 @@
     "7": "herbs-end"
   },
   "tip": "Pistou is pesto without the cheese in Provence, though most cooks add it anyway. Either way it goes in raw, off the heat.",
+  "freeze": {"as": "soup", "after": 3, "ml": 500, "add": "pasta, green veg and pistou", "what": "Freeze it before the green beans and pasta go in, then carry on from step 4."},
   "swaps": {
     "gluten": "Use gluten-free pasta.",
     "onion": "Leave the onions out and use two extra celery sticks.",

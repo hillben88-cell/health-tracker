@@ -37,6 +37,7 @@
     "5": "crush-beans"
   },
   "tip": "The vinegar at the end is what stops this tasting heavy. Add it, taste, and add a little more if it still feels flat.",
+  "freeze": {"as": "stew", "after": 5, "ml": 450, "add": "spinach and bread", "what": "Freeze it before the spinach goes in, then carry on from step 6."},
   "swaps": {
     "gluten": "free",
     "onion": "free",

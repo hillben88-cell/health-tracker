@@ -17,6 +17,7 @@ const AISLES = ['Fruit & veg', 'Meat & fish', 'Chilled', 'Dairy & eggs', 'Bakery
 const UNITS = ['', 'g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'pinch', 'large pinch', 'sheet'];
 const COURSES = ['main', 'snack', 'sweet'];
 const SKILLS = ['Practised', 'Advanced', 'Expert'];
+const FREEZE = ['soup', 'curry', 'stew', 'sauce', 'bake']; // the groups on the freezer page
 const DIETS = ['chicken', 'beef', 'lamb', 'pork', 'duck', 'game', 'fish', 'seafood', 'vegetarian', 'plant-based'];
 
 const errors = [];
@@ -63,7 +64,7 @@ const versions = written.flatMap(([id, r]) => Object.entries(r.proteins ?? {}).m
     const gone = words(old.split(',')[0]).filter((w) => !now.has(w) && !/^(large|neutral|stock|runny|double|percent|fillet|light|bone|paste|short|tbsp)$/.test(w));
     for (const w of gone) if (said.includes(w)) bad(`still says "${w}", but uses ${to}`);
   }
-  return [own, { ...r, title: v.title, blurb: v.blurb ?? r.blurb, diet: v.diet, prep: v.prep ?? r.prep, cook: v.cook ?? r.cook, ingredients, method, why: v.why ?? r.why, tip: v.tip ?? r.tip, swaps: { ...r.swaps, ...v.swaps }, protein: v.name, of: id }];
+  return [own, { ...r, title: v.title, blurb: v.blurb ?? r.blurb, diet: v.diet, prep: v.prep ?? r.prep, cook: v.cook ?? r.cook, ingredients, method, why: v.why ?? r.why, tip: v.tip ?? r.tip, swaps: { ...r.swaps, ...v.swaps }, protein: v.name, of: id, ...(r.freeze ? { freeze: { ...r.freeze, ...v.freeze } } : {}) }];
 }));
 
 const recipes = [...written, ...versions].map(([id, r]) => {
@@ -102,6 +103,19 @@ const recipes = [...written, ...versions].map(([id, r]) => {
   }
   if (Object.keys(why).length > 3) bad('has more than three why notes; keep the ones that teach the most');
 
+  // How to freeze it: which step to stop at, how much a portion comes to, and what's left to add on the night.
+  const fz = r.freeze;
+  if (fz) {
+    if (!FREEZE.includes(fz.as)) bad(`freeze "as" should be one of ${FREEZE.join(', ')}`);
+    if (!r.method[fz.after - 1]) bad(`freeze says to stop after step ${fz.after}, which doesn't exist`);
+    if (!(fz.ml >= 100 && fz.ml <= 650)) bad(`freeze "ml" is what one person's portion takes up, so ${fz.ml} looks wrong`);
+    if (!fz.add || /[.]$/.test(fz.add) || fz.add.length > 45) bad('freeze "add" should be a few words that follow "Just add"');
+    if (!/[.]$/.test(fz.what ?? '') || fz.what.length > 170) bad('freeze "what" should be a sentence or two, 170 characters at most');
+    const on = /carry on from step (\d+)/.exec(fz.what)?.[1];
+    if (on && Number(on) !== fz.after + 1) bad(`freeze says to stop after step ${fz.after} but carry on from step ${on}`);
+    if (/freez/i.test(r.tip ?? '')) bad('the tip talks about freezing, which "freeze" already covers');
+  }
+
   // What's in it for anyone avoiding something, worked out from allergens.json.
   const contains = allergensIn(r, bad);
 
@@ -135,6 +149,7 @@ const recipes = [...written, ...versions].map(([id, r]) => {
     tip: r.tip ?? '',
     swaps: [r.swaps?.gluten ?? '', r.swaps?.onion ?? '', r.swaps?.peanut ?? ''],
     contains,
+    ...(fz ? { freeze: { as: fz.as, after: fz.after, ml: fz.ml, add: fz.add, what: fz.what } } : {}),
     added: r.added ?? '',
     ...(r.from ? { from: r.from } : {}),
     ...(r.protein ? { uses: r.protein } : {}),

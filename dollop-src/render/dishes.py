@@ -351,6 +351,19 @@ D['spaghetti-meatballs'] = dish('mint', 'glaze', 'pasta', nest('pasta_red', 170,
 D['coconut-chickpea-curry'] = cur('plum', 'glaze', 'd6802a', 'chickpea*90; tomchunk*10; coriander*12; spice*60; lime @.48,-.4', 'e8a44c', 'c2561a', 'bowl', drizzle('fff8ea', 2, .018, .58), props('minibread @-.76,-1.34'))
 D['pesto-pasta'] = dish('coral', 'glaze', 'pasta', sauce('5c8a24', '86ac44', gloss=.8), 'pennegreen*84; pinenut*34 r.6; parmgrate*110 r.6; basil*7 @.02,.04 r.24; pepper*24')
 
+# ---- Soups and sauces for the freezer
+D['roast-tomato-soup'] = cur('sky', 'glaze', 'c43216', 'crouton*11 r.45; basil*6 @.05,.05 r.3; pepper*50', 'e0532a', None, 'bowl', pools('dfa22c', 14, .045), props('toast @-.72,-1.34 a20 s.9'), bump=.01)
+D['leek-potato-soup'] = cur('plum', 'greenglaze', 'e6e0b4', 'leek*9 r.46 s.95; chives*110; pepper*60', 'f7f3d8', None, 'bowl', drizzle('fffdf4', 2, .02, .56), props('baguette @-.74,-1.34 a20'), bump=.01)
+D['carrot-coriander-soup'] = cur('teal', 'glaze', 'ea7c1a', 'coriander*13 r.5; spice*90 r.55; flake*20', 'f59d40', None, 'bowl', pools('c9651a', 12, .045), props('toast @-.72,-1.34 a20 s.9'), bump=.01)
+D['squash-sage-soup'] = cur('forest', 'blueglaze', 'e59a22', 'yog @.06,.04 s1.15; sage*8 @.06,.04 r.36 s1.1; flake*40; pepper*40', 'f4b950', None, 'bowl', pools('b87414', 12, .045), props('toast @-.72,-1.34 a20 s.9'), bump=.01)
+D['broccoli-stilton-soup'] = cur('coral', 'glaze', '4f6b2c', 'blue*15 r.46 s1.15; broccoli*4 r.42 s.62; pepper*50', '6f8a44', None, 'bowl', pools('d8cf6a', 9, .035), props('toast @-.72,-1.34 a20 s.9'), bump=.012)
+D['split-pea-ham-soup'] = cur('butter', 'dark', '9c9a3e', 'ham*13 r.5 s.8; carrot*9 s.75; pea*24; parsley*9; pepper*50', 'b9b55c', None, 'bowl', props('rye @-.72,-1.34 a20 s.9'), bump=.035)
+D['chicken-noodle-soup'] = dish('tomato', 'glaze', 'bowl', sauce('dba23a', 'edc462', 'f3d98a'), nest('noodle', 56, r=.66, h=.1, w=.02), 'chicken_pale*9 s1.05; carrot*13; celery*10; leek*6 s.8; parsley*11; pepper*30')
+D['curry-base'] = dish('cobalt', 'iron', 'pan', sauce('c46a16', 'dc8d30', 'e9a63a', bump=.03), 'curryleaf*6 @.1,.1 r.34; drychilli*2 @.1,.1 r.3; cumin*60 r.6; spice*110 r.62', props('garlic*3 @-.82,-1.3 r.14; staranise*2 @.84,1.34 r.12'))
+D['tomato-sauce'] = dish('mint', 'enamel', 'pot', sauce('ab270d', 'cc4320', 'e57f32', bump=.035), 'tomroast*5 r.6; garlic*10 r.6; basil*7 @.02,.04 r.28; pepper*40', props('tomato*2 @-.82,-1.3 r.12; basil*3 @.84,1.32 r.12'))
+D['katsu-sauce'] = dish('lilac', 'glaze', 'pasta', sauce('a65a18', 'c27a32', bump=.012), half(x=-.36, y=.24, r=.42, h=.26), 'tonkatsu*6 @.2,-.16 a24 >1.1 s1.05; cabbage_red*16 @-.44,-.4 r.18; sesame*60 @.2,-.16 r.44; herbbit*20')
+D['lentil-ragu'] = dish('pink', 'glaze', 'pasta', 'rigatoni*120 r.62', puddle('9c3214', 'c4532a', .56, h=.07), 'mince*150 @0,0 r.48; lentil_dark*110 @0,0 r.5; tomroast*3 @0,0 r.34 s.8; carrot*8 @0,0 r.4 s.55; basil*5 @.05,.05 r.2; pepper*40')
+
 # ---- The same curry with something else in it: swap one ingredient of the picture for another
 def alt(base, key, old, new, more=''):
     D[f'{base}--{key}'] = [re.sub(old, new, l, count=1) + more if isinstance(l, str) and re.search(old, l) else l for l in D[base]]

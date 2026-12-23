@@ -20,7 +20,7 @@ export function foodFor(name) {
   return FOODS.find(([n]) => n === t)?.[1] ?? look(head.split(' or ')[0]) ?? look(head) ?? look(name);
 }
 /** Bones, shells and heads weigh something at the shop but don't get eaten. */
-const EATEN = [[/live (mussels|clams)|^mussels/, 0.28], [/shell on|whole raw king prawns/, 0.55], [/whole (sea bass|lemon sole)/, 0.5], [/whole chicken/, 0.62], [/bone[- ]in|on the bone|short rib|drumstick|racks? of lamb|lamb cutlets|duck legs/, 0.66], [/for (deep[- ])?frying/, 0.05]];
+const EATEN = [[/live (mussels|clams)|^mussels/, 0.28], [/shell on|whole raw king prawns/, 0.55], [/whole (sea bass|lemon sole)/, 0.5], [/whole chicken/, 0.62], [/ham hock/, 0.35], [/bone[- ]in|on the bone|short rib|drumstick|racks? of lamb|lamb cutlets|duck legs/, 0.66], [/for (deep[- ])?frying/, 0.05]];
 
 /** Grams of an ingredient: 2 'tbsp' of oil → 27. */
 function grams(n, unit, food) {

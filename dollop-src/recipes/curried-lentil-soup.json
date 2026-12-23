@@ -37,6 +37,7 @@
     "5": "acid-end"
   },
   "tip": "It thickens as it sits. Loosen leftovers with a splash of water and add another squeeze of lime.",
+  "freeze": {"as": "soup", "after": 5, "ml": 400, "add": "flatbread", "what": "Freeze all of it. If the coconut milk looks split when it thaws, a good stir over the heat brings it back."},
   "swaps": {
     "gluten": "free",
     "onion": "Use two finely diced carrots in place of the onion. Check the curry powder too.",
