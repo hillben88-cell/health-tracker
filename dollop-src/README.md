@@ -4,13 +4,14 @@ A cooking app for the Home Screen: recipes, search and filters, a weekly plan, a
 step-by-step cook mode with timers. Plain HTML, CSS and JavaScript with no build tools and no server; everything
 a person saves stays on their own phone.
 
-- `public/dollop/` is the app itself, served at `/dollop/`.
+- `public/dollop/` is the app itself. It has its own Vercel project, whose Root Directory is `public/dollop`, so it
+  sits at the top of its own address and shares nothing with Elevenses.
 - `dollop-src/` is what it's made from: the recipes, the kitchen that renders the pictures, and the scripts.
 
 ## Add or change a recipe
 
 1. Copy a file in `dollop-src/recipes/` and rename it. The file name is the recipe's address, so keep it short
-   (`miso-butter-salmon.json` opens at `/dollop/#/r/miso-butter-salmon`).
+   (`miso-butter-salmon.json` opens at `/#/r/miso-butter-salmon`).
 2. Fill it in:
    - `ingredients` are `[amount, name, aisle]`. Write amounts for the number in `serves`, in metric (`"300 g"`,
      `"2 tbsp"`, `"1"`, or `""` for "to taste").
@@ -48,7 +49,7 @@ python3 pack.py /tmp/renders                                   # needs Pillow; w
 To use a real photo instead, save it as `/tmp/renders/<recipe>.png` (800 x 1000, on a plain coloured background
 if possible, because the page takes its colour from the picture's edges) and run `pack.py`.
 
-The icon is `icon.py`.
+The icon is `icon.py`. `public/dollop/share.jpg` is the picture shown when someone shares the link.
 
 ## Check it
 

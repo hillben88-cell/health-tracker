@@ -116,7 +116,21 @@ export default function view(params, id) {
         }
       });
       el.querySelector('textarea').addEventListener('input', (e) => { const v = e.target.value; if (v.trim()) state.notes[id] = v; else delete state.notes[id]; save(); });
+      // Text fades out behind the button, into whichever colour is there: the dish's or the white page's.
+      const cta = el.querySelector('.cta');
+      const paper = el.querySelector('.paper');
+      const behind = () => {
+        const edge = paper.getBoundingClientRect().top;
+        const box = cta.getBoundingClientRect();
+        const colour = edge >= box.bottom;
+        cta.style.setProperty('--fade', colour ? 'var(--bg)' : '#fff');
+        cta.style.setProperty('--from', `${colour ? 0 : Math.max(0, edge - box.top + 20)}px`); // white only ever covers the white page
+      };
+      behind();
+      addEventListener('scroll', behind, { passive: true });
+      addEventListener('resize', behind);
       go.share = () => ({ title: r.title, text: `${r.title}. ${r.blurb}`, url: location.href });
+      return () => { removeEventListener('scroll', behind); removeEventListener('resize', behind); };
     },
   };
 }

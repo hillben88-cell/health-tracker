@@ -14,7 +14,7 @@ const hash = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slic
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name.startsWith('.')) continue;
+    if (e.name.startsWith('.') || e.name === 'vercel.json' || e.name === 'share.jpg') continue; // hosting settings and the link preview: the app never asks for these
     const full = path.join(dir, e.name);
     if (e.isDirectory()) walk(full, out);
     else out.push(path.relative(APP, full).split(path.sep).join('/'));
