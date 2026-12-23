@@ -359,16 +359,18 @@ function exportScores() {
 
 /* ---------------- Share prompt ---------------- */
 // After a player's second finished puzzle of the day, ask them to pass Elevenses on: the first
-// time, then again at most once a week, and never again once they've shared it from here.
+// time, then again once it's been 2 days since they last saw it, or 4 days once they've shared from it.
 // It shows when they close the result sheet, when they tap Play next (over the next game's
 // start screen), or on the home screen, so it isn't missed by players who go straight on.
 const SHARE_PROMPT_KEY = 'elevenses.sharePrompt'; // date it last showed
 const SHARED_KEY = 'elevenses.sharedApp'; // set once they share from the prompt
-const SHARE_EVERY = 7; // days
+const SHARE_EVERY = 2; // days between prompts
+const SHARE_EVERY_SHARED = 4; // days between prompts for players who have shared before
 function sharePromptDue(d = today()) {
-  if (!appUrl() || ls.get(SHARED_KEY)) return false;
+  if (!appUrl()) return false;
+  const gap = ls.get(SHARED_KEY) ? SHARE_EVERY_SHARED : SHARE_EVERY;
   const last = ls.get(SHARE_PROMPT_KEY);
-  if (last && !(/^\d{4}-\d{2}-\d{2}$/.test(last) && daysBetween(last, d) >= SHARE_EVERY)) return false;
+  if (last && !(/^\d{4}-\d{2}-\d{2}$/.test(last) && daysBetween(last, d) >= gap)) return false;
   return GAMES.filter((g) => rec(g, d)?.done).length >= 2;
 }
 function sharePrompt() {
