@@ -91,6 +91,22 @@
 "#c2f6db",
 "#b7edd0"
 ],
+"beef-madras--chicken": [
+"#c2f6db",
+"#b7edd0"
+],
+"beef-madras--lamb": [
+"#c2f6db",
+"#b7edd0"
+],
+"beef-madras--paneer": [
+"#c2f6db",
+"#b7edd0"
+],
+"beef-madras--tofu": [
+"#c2f6db",
+"#b7edd0"
+],
 "beef-shin-stout": [
 "#f9cd70",
 "#f5c555"
@@ -204,6 +220,26 @@
 "#7d385e"
 ],
 "cauliflower-korma": [
+"#965478",
+"#803961"
+],
+"cauliflower-korma--chicken": [
+"#965478",
+"#7f3960"
+],
+"cauliflower-korma--lamb": [
+"#965478",
+"#803961"
+],
+"cauliflower-korma--paneer": [
+"#965478",
+"#803961"
+],
+"cauliflower-korma--quorn": [
+"#965478",
+"#803961"
+],
+"cauliflower-korma--tofu": [
 "#965478",
 "#803961"
 ],
@@ -507,6 +543,18 @@
 "#f99e87",
 "#f69074"
 ],
+"green-curry--beef": [
+"#f99e87",
+"#f69074"
+],
+"green-curry--prawn": [
+"#f99e87",
+"#f69074"
+],
+"green-curry--tofu": [
+"#f99e87",
+"#f69074"
+],
 "green-shakshuka": [
 "#f99e86",
 "#f79478"
@@ -567,6 +615,14 @@
 "#488263",
 "#316e4e"
 ],
+"japanese-curry--quorn": [
+"#488263",
+"#306e4e"
+],
+"japanese-curry--tofu": [
+"#488263",
+"#316e4e"
+],
 "japchae": [
 "#f99e87",
 "#f79479"
@@ -588,6 +644,18 @@
 "#309796"
 ],
 "keema-matar": [
+"#f9b7be",
+"#f5adb3"
+],
+"keema-matar--beef": [
+"#f9b7be",
+"#f5adb3"
+],
+"keema-matar--plant": [
+"#f9b7be",
+"#f5adb3"
+],
+"keema-matar--quorn": [
 "#f9b7be",
 "#f5adb3"
 ],
@@ -692,6 +760,18 @@
 "#add8ef"
 ],
 "massaman": [
+"#c2f6db",
+"#b7edd0"
+],
+"massaman--chicken": [
+"#c2f6db",
+"#b7edd0"
+],
+"massaman--lamb": [
+"#c2f6db",
+"#b7edd0"
+],
+"massaman--tofu": [
 "#c2f6db",
 "#b7edd0"
 ],
@@ -820,6 +900,26 @@
 "#add8ef"
 ],
 "paneer-ruby": [
+"#c2f6dc",
+"#b7eed0"
+],
+"paneer-ruby--cauliflower": [
+"#c2f6dc",
+"#b7eed0"
+],
+"paneer-ruby--chicken": [
+"#c2f6dc",
+"#b7eed0"
+],
+"paneer-ruby--lamb": [
+"#c2f6dc",
+"#b7eed0"
+],
+"paneer-ruby--quorn": [
+"#c2f6dc",
+"#b7eed0"
+],
+"paneer-ruby--tofu": [
 "#c2f6dc",
 "#b7eed0"
 ],
