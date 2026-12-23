@@ -1,7 +1,8 @@
 // Dollop: the router and the frame around every screen.
 import { html, onSave } from './core.js';
 import { loadRecipes, setCuisines, toBuy } from './data.js';
-import { icon, toggleSave, toast, share, closeSheet } from './ui.js';
+import { icon, toggleSave, toast, share, closeSheet, blob, badge as dBadge } from './ui.js';
+import { starting, curtainUp } from './start.js';
 import { initTimers } from './timers.js';
 import { refreshMine } from './mine.js';
 import { loadPhotos } from './photos.js';
@@ -73,9 +74,10 @@ function render({ keep = false, y } = {}) {
   document.title = view.title === 'Dollop' ? 'Dollop' : `${view.title} · Dollop`;
   root.dataset.frame = view.full ? 'full' : view.bare ? 'bare' : 'tabs';
   root.dataset.tone = view.tone ?? '';
-  theme.content = view.tint ?? '#ffffff';
+  root.dataset.look = view.look ?? '';
+  if (!starting()) theme.content = view.tint ?? '#ffffff';
   go.restored = y != null;
-  app.innerHTML = String(html`${view.back ? html`<header class="nav"><button class="round" data-back aria-label="Back">${icon('back')}</button><b class="nav-title">${view.title}</b>${view.actions ?? html`<span></span>`}</header>` : ''}<div class="screen">${view.body}</div>`);
+  app.innerHTML = String(html`${view.back ? html`<header class="nav"><button class="round" data-back aria-label="Back">${icon('back')}</button>${dBadge()}<b class="nav-title">${view.title}</b>${view.actions ?? html`<span></span>`}</header>` : ''}<div class="screen">${view.body}</div>`);
   frame(view);
   leave = view.mount?.(app.querySelector('.screen'), go) ?? null;
   sharpen(app);
@@ -97,6 +99,7 @@ function swap(change, kind, id) {
     const now = id && old && pics(id);
     if (now) now.style.viewTransitionName = 'dish';
   });
+  t.ready.catch(() => {}); // another tap came before this one had finished moving
   t.finished.finally(() => { delete root.dataset.move; for (const p of document.querySelectorAll('.pic[style*="view-transition-name"]')) p.style.viewTransitionName = ''; });
 }
 const dishIn = (hash) => /^#\/r\/([\w-]+)/.exec(hash)?.[1];
@@ -163,12 +166,14 @@ try {
   if (!history.state) history.replaceState({ depth: 0, key: 'first' }, '');
   depth = history.state.depth ?? 0;
   render();
+  curtainUp(theme);
   initTimers();
   initSync();
   navigator.storage?.persist?.().catch(() => {});
 } catch (err) {
   console.error(err);
-  app.innerHTML = String(html`<div class="empty"><h2>The recipes didn’t load</h2><p>Check your signal, then try again.</p><button class="btn butter" onclick="location.reload()">Try again</button></div>`);
+  curtainUp(theme, true);
+  app.innerHTML = String(html`<div class="empty">${blob()}<h2>The recipes didn’t load</h2><p>Check your signal, then try again.</p><button class="btn butter" onclick="location.reload()">Try again</button></div>`);
 }
 
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {

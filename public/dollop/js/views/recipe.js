@@ -1,7 +1,7 @@
 import { html, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
 import { asText } from '../mine.js';
 import { recipe, RECIPES, SKILLS, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
-import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration } from '../ui.js';
+import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration, blob } from '../ui.js';
 import { awake } from '../awake.js';
 
 const ticked = new Map(); // ingredients ticked off, for as long as the app is open
@@ -53,7 +53,7 @@ const SWAPS = [
 
 export default function view(params, id) {
   const r = recipe(id);
-  if (!r) return { tab: 'search', title: 'Not found', back: true, body: html`<div class="empty"><h2>That recipe isn’t here</h2><p>It may have been renamed.</p><a class="btn butter" href="#/search">Search recipes</a></div>` };
+  if (!r) return { tab: 'search', title: 'Not found', back: true, body: html`<div class="empty">${blob()}<h2>That recipe isn’t here</h2><p>It may have been renamed.</p><a class="btn butter" href="#/search">Search recipes</a></div>` };
   let serves = servesFor(r);
   const ticks = ticked.get(id) ?? ticked.set(id, new Set()).get(id);
   const cooked = state.cooked[id] ?? [];

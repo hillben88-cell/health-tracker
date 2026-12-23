@@ -1,7 +1,7 @@
 // Skills: the "why" notes gathered by technique, with recipes to practise each one.
 import { html, raw, state, plural } from '../core.js';
 import { RECIPES, SKILLS, WHYS, recipe } from '../data.js';
-import { card, icon, thumb } from '../ui.js';
+import { card, icon, thumb, greenHead, GREEN_PAGE } from '../ui.js';
 
 const uses = (key) => RECIPES.filter((r) => r.skills?.has(key));
 const cooked = (r) => (state.cooked[r.id]?.length ? 1 : 0);
@@ -18,8 +18,8 @@ function all() {
   return {
     tab: 'home',
     title: 'Skills',
-    back: true,
-    body: html`<div class="skills under-nav"><h1 class="page-title">Skills</h1><p class="intro">Learn one of these and every recipe that uses it gets better.</p>${skillTiles()}</div>`,
+    ...GREEN_PAGE,
+    body: html`${greenHead('Skills', 'Learn one of these and every recipe that uses it gets better.')}<div class=\"skills\">${skillTiles()}</div>`,
   };
 }
 

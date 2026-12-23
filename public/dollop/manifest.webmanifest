@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
+  "background_color": "#ffb3d4",
   "theme_color": "#ffffff",
   "lang": "en-GB",
   "categories": ["food", "lifestyle"],

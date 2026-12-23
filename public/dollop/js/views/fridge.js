@@ -2,7 +2,7 @@
 import { html, state, save, plural } from '../core.js';
 import { fold } from '../data.js';
 import { SUGGEST, useUp, known } from '../fridge.js';
-import { card, icon } from '../ui.js';
+import { card, icon, greenHead, GREEN_PAGE } from '../ui.js';
 
 const list = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
 const needs = ({ need }) => (need.length ? html`<b class="need">${need.length} to buy</b> ${need.slice(0, 3).join(', ')}${need.length > 3 ? '…' : ''}` : html`<b class="did">${icon('check')} You’ve got it all</b>`);
@@ -36,8 +36,8 @@ export default function fridge() {
     tab: 'search',
     title: 'Use it up',
     live: true,
-    back: true,
-    body: html`<div class="fridge under-nav"><h1 class="page-title">Use it up</h1><p class="intro">What needs eating? Add a few things and see what they could be. Oil, salt and spoonfuls from the cupboard don’t count.</p>
+    ...GREEN_PAGE,
+    body: html`${greenHead('Use it up', 'What needs eating? Add a few things and see what they could be. Oil, salt and spoonfuls from the cupboard don’t count.')}<div class=\"fridge\">
       <form class="field">${icon('plus')}<input type="text" enterkeyhint="done" placeholder="Half a cabbage, spinach…" aria-label="Add something you have" autocomplete="off" autocapitalize="off" maxlength="160" /></form>
       <div class="pills mine" data-have>${chips()}</div><div class="${have.length ? 'quick' : 'pills'} ideas" data-ideas>${ideas()}</div>
       <div data-found role="status">${found()}</div></div>`,

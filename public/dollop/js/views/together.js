@@ -2,7 +2,7 @@
 import { html, raw, state, save, iso, fromIso, addDays, dayName, shortDate, duration, plural } from '../core.js';
 import { recipe, RECIPES, find, plainStep, amount, agree, COURSE } from '../data.js';
 import { runningOrder, CHOP } from '../schedule.js';
-import { icon, sheet, stepper, thumb, toast } from '../ui.js';
+import { icon, sheet, stepper, thumb, toast, greenHead, GREEN_PAGE } from '../ui.js';
 import { awake } from '../awake.js';
 import { startTimer } from '../timers.js';
 import { servesFor, stepHtml } from './recipe.js';
@@ -83,8 +83,8 @@ export default function together() {
   return {
     tab: 'plan',
     title: 'All at once',
-    back: true,
-    body: html`<div class="together under-nav"><h1 class="page-title">All at once</h1>${s.dishes.length ? '' : html`<p class="intro">Pick a few dishes and when you want to eat. You’ll get one list of what to do and when, so it all lands on the table together.</p>`}<div data-body>${body()}</div></div>
+    ...GREEN_PAGE,
+    body: html`${greenHead('All at once', s.dishes.length ? '' : 'Pick a few dishes and when you want to eat. You’ll get one list of what to do and when, so it all lands on the table together.')}<div class=\"together\"><div data-body>${body()}</div></div>
       <div class="late" data-late ${s.dishes.length ? '' : raw('hidden')}><button class="btn">${icon('clock')} Running 10 minutes late</button></div>`,
     mount(el, go) {
       // Keep the screen on while there's cooking to do: from just before the start until an hour after eating.

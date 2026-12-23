@@ -1,6 +1,6 @@
 // Keep in sync: the same recipes, plan and list on every device.
 import { html, plural } from '../core.js';
-import { icon, share, toast, sheet } from '../ui.js';
+import { icon, share, toast, sheet, greenHead, GREEN_PAGE } from '../ui.js';
 import { status, code, pretty, start, join, stop, wipe, syncNow } from '../sync.js';
 
 const WHY = {
@@ -15,8 +15,7 @@ const ago = (t) => { const s = Math.round((Date.now() - t) / 1000); return !t ? 
 
 export default function syncView(params) {
   const given = (params.get('code') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
-  const off = () => html`<p class="intro">Have the same saved recipes, plan, shopping list and own recipes on your phone and your tablet. Share it with someone at home and you’ll see each other’s ticks as you shop.</p>
-    ${given ? '' : html`<button class="btn butter big wide-btn" data-start>Start syncing</button><p class="note under">You’ll get a code to type into your other devices.</p><h2 class="or">Already have a code?</h2>`}
+  const off = () => html`${given ? '' : html`<button class="btn butter big wide-btn" data-start>Start syncing</button><p class="note under">You’ll get a code to type into your other devices.</p><h2 class="or">Already have a code?</h2>`}
     <form class="join"><label class="line-in"><span>Code from the other device</span><input type="text" name="code" value="${pretty(given)}" placeholder="ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" /></label><button class="btn ${given ? 'butter' : ''} big wide-btn">Join</button></form><p class="err" role="alert" data-err></p>
     <p class="note under">Whatever’s saved on this device is kept and added to the rest.</p>`;
   const says = () => (status.trouble && WHY[status.trouble] && status.trouble !== 'none' ? WHY[status.trouble] : status.busy && !status.at ? 'Sending everything…' : `Up to date, ${ago(status.at)}`);
@@ -28,8 +27,8 @@ export default function syncView(params) {
   return {
     tab: 'saved',
     title: 'Keep in sync',
-    back: true,
-    body: html`<div class="sync under-nav"><h1 class="page-title">Keep in sync</h1><div data-body>${status.on ? on() : off()}</div></div>`,
+    ...GREEN_PAGE,
+    body: html`${greenHead('Keep in sync', 'The same saved recipes, plan, shopping list and own recipes on your phone and your tablet. Share it with someone at home and you’ll see each other’s ticks as you shop.')}<div class="sync"><div data-body>${status.on ? on() : off()}</div></div>`,
     mount(el, go) {
       const box = el.querySelector('[data-body]');
       const draw = () => { box.innerHTML = String(status.on ? on() : off()); };

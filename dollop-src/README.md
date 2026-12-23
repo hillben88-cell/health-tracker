@@ -80,7 +80,10 @@ if possible, because the page takes its colour from the picture's edges) and run
 ## Logo
 
 `public/dollop/js/logo.js` holds the logo: the red d, its pink, and the whole name. `node dollop-src/logo/logo.cjs`
-(needs Playwright) draws the app icons and `public/dollop/share.jpg`, the picture shown when someone shares the link.
+(needs Playwright) draws everything that carries it: the app icons, `public/dollop/share.jpg` (the picture shown when
+someone shares the link), and the pink start screen. The start screen's markup and styles are written into `index.html`
+between its START markers, so change them in `logo.cjs`. `js/start.js` moves it out of the way. `launch/` holds what an
+iPhone or iPad shows for the moment before it: one picture per screen size, so a new model needs a line in `SCREENS`.
 If the icon changes, give the files new names: phones hold on to an old icon for as long as its address stays the same.
 
 ## Check it

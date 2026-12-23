@@ -1,6 +1,6 @@
 import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural } from '../core.js';
 import { recipe, RECIPES, find, addToShop } from '../data.js';
-import { icon, sheet, stepper, thumb, toast, duration, about } from '../ui.js';
+import { icon, sheet, stepper, thumb, toast, duration, about, letterhead } from '../ui.js';
 import { servesFor } from './recipe.js';
 import { setTogether } from './together.js';
 
@@ -72,7 +72,7 @@ export default function plan(params) {
     tab: 'plan',
     title: 'Plan',
     live: true,
-    body: html`<div class="plan"><header class="week"><h1 class="page-title">${title}</h1><nav><a class="round quiet" href="${link(-1)}" data-swap aria-label="Week before">${icon('back')}</a><a class="round quiet" href="${link(1)}" data-swap aria-label="Week after">${icon('next')}</a></nav></header>
+    body: html`${letterhead()}<div class="plan"><header class="week"><h1 class="page-title">${title}</h1><nav><a class="round quiet" href="${link(-1)}" data-swap aria-label="Week before">${icon('back')}</a><a class="round quiet" href="${link(1)}" data-swap aria-label="Week after">${icon('next')}</a></nav></header>
       <div class="two"><button class="btn line" data-fill ${days[6] < today ? 'hidden' : ''}>${icon('shuffle')} Fill the gaps</button><button class="btn line" data-shop>${icon('shop')} Shop for it</button></div>
       <div data-days>${days.map(day)}</div></div>`,
     mount(el, go) {
