@@ -10,8 +10,9 @@ import cook from './views/cook.js';
 import plan from './views/plan.js';
 import shop from './views/shop.js';
 import saved from './views/saved.js';
+import skills from './views/skills.js';
 
-const ROUTES = [[/^$/, home], [/^search$/, search], [/^c\/([\w-]+)$/, search], [/^r\/([\w-]+)$/, recipeView], [/^cook\/([\w-]+)$/, cook], [/^plan$/, plan], [/^shop$/, shop], [/^saved$/, saved]];
+const ROUTES = [[/^$/, home], [/^search$/, search], [/^c\/([\w-]+)$/, search], [/^r\/([\w-]+)$/, recipeView], [/^cook\/([\w-]+)$/, cook], [/^plan$/, plan], [/^shop$/, shop], [/^saved$/, saved], [/^skills(?:\/(\w+))?$/, skills]];
 const TABS = [['home', 'Home', '#/'], ['search', 'Search', '#/search'], ['plan', 'Plan', '#/plan'], ['shop', 'Shop', '#/shop'], ['saved', 'Yours', '#/saved', 'heart']];
 
 const app = document.getElementById('app');

@@ -232,6 +232,19 @@ img.missing { visibility: hidden; }
 .cta::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent var(--from, 0px), var(--fade, #fff) calc(var(--from, 0px) + 36px)); }
 .cta .btn { display: flex; max-width: 480px; margin: 0 auto; pointer-events: auto; }
 
+/* ---------------------------------------------------------------- skills */
+.under-nav { padding-top: 48px; }
+.intro { margin: -8px 0 20px; font-size: 17px; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.tile .done { position: absolute; z-index: 1; left: 14px; bottom: 13px; display: flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px 0 7px; border-radius: 13px; background: #fff; color: var(--leaf); font: 700 14px/1 var(--body); }
+.done .i, .did .i { width: 16px; height: 16px; stroke-width: 3; }
+.did { display: inline-flex; align-items: center; gap: 4px; color: var(--leaf); }
+.how { margin-top: 24px; } .how h2, .science h2 { font-size: 24px; margin-bottom: 12px; }
+.how ol { counter-reset: h; display: grid; gap: 12px; }
+.how li { counter-increment: h; display: grid; grid-template-columns: 30px 1fr; line-height: 1.45; text-wrap: pretty; }
+.how li::before { content: counter(h); font: 800 21px/1.15 var(--display); letter-spacing: -.04em; }
+.science { margin-top: 36px; }
+.why p a { color: var(--cobalt); font-weight: 600; white-space: nowrap; }
+
 /* ---------------------------------------------------------------- cook mode */
 .cook { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); }
 .cook header { display: flex; align-items: center; gap: 14px; padding: calc(var(--top-safe) + 10px) 14px 8px; }
@@ -393,6 +406,7 @@ img.missing { visibility: hidden; }
   .panes { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; margin-top: 36px; } .pane { display: block; }
   .swaps, .notes { max-width: 640px; }
   .set-head img { right: 4%; top: -40px; width: 380px; }
+  .skills .how, .science { max-width: 640px; }
   .slide { max-width: 760px; } .say { font-size: 34px; }
 }
 @media (hover: hover) {

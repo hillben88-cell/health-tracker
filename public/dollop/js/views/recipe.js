@@ -1,5 +1,5 @@
 import { html, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
-import { recipe, RECIPES, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
+import { recipe, RECIPES, SKILLS, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration } from '../ui.js';
 import { awake } from '../awake.js';
 
@@ -17,7 +17,7 @@ export const ingredientRows = (r, serves, ticks) => {
 export const stepHtml = (step, f) => html`${stepPieces(step, f).map(([t, hot]) => (hot ? html`<b>${t}</b>` : t))}`;
 
 /** The short "why" under a step: just the question until it's tapped, so the method stays quick to read. */
-const whyHtml = (w, open) => (w ? html`<details class="why"${open ? ' open' : ''}><summary>${w[0]}</summary><p>${w[1]}</p></details>` : '');
+const whyHtml = (w, open) => (w ? html`<details class="why"${open ? ' open' : ''}><summary>${w[0]}</summary><p>${w[1]}${w[2] ? html` <a href="#/skills/${w[2]}">More on ${SKILLS[w[2]].short.toLowerCase().replace(", ", " and ").replace("choc", "chocolate")}</a>` : ''}</p></details>` : '');
 
 /** Choose a day (and how many are eating) to add a recipe to the plan. */
 export function planSheet(r, done) {

@@ -23,6 +23,7 @@ const files = fs.readdirSync(path.join(SRC, 'recipes')).filter((f) => f.endsWith
 const images = fs.existsSync(path.join(SRC, 'images.json')) ? read(path.join(SRC, 'images.json')) : {};
 
 const whys = read(path.join(SRC, 'whys.json'));
+const skills = read(path.join(SRC, 'skills.json')); // the Skills pages: every note in whys.json belongs to one of these
 const usedWhys = new Set();
 
 const parseAmount = (s) => {
@@ -72,7 +73,7 @@ const recipes = files.map((file) => {
     if (!r.method[step - 1]) bad(`has a why note for step ${step}, which doesn't exist`);
     if (!note?.[0] || !note[1]) bad(`why note "${w}" isn't in whys.json`);
     else if (note[1].length > 220) bad(`the why note on step ${step} is too long (${note[1].length} characters, 220 at most)`);
-    why[step] = note;
+    why[step] = w;
     if (!Array.isArray(w)) usedWhys.add(w);
   }
   if (Object.keys(why).length > 3) bad('has more than three why notes; keep the ones that teach the most');
@@ -106,6 +107,19 @@ const recipes = files.map((file) => {
   };
 }).filter(Boolean);
 
+const home = {};
+for (const [key, s] of Object.entries(skills)) {
+  const bad = (m) => errors.push(`skills.json: ${key}: ${m}`);
+  if (!s.name || !s.short || !s.line || s.how?.length !== 3) bad('needs a name, a short name, a line and three "how" tips');
+  if (!recipes.some((r) => r.id === s.cover)) bad(`cover "${s.cover}" isn't a recipe`);
+  for (const w of s.notes) {
+    if (!whys[w]) bad(`"${w}" isn't in whys.json`);
+    if (home[w]) bad(`"${w}" is already in ${home[w]}`);
+    home[w] = key;
+  }
+}
+for (const w of Object.keys(whys)) if (!home[w]) errors.push(`whys.json: "${w}" isn't in any skill in skills.json`);
+
 if (errors.length) {
   console.error(`${errors.length} problem${errors.length > 1 ? 's' : ''} to fix:\n  ${errors.join('\n  ')}`);
   process.exit(1);
@@ -135,6 +149,6 @@ while (pool.length) {
   order.push(pool.splice(best, 1)[0]);
 }
 fs.mkdirSync(path.join(APP, 'data'), { recursive: true });
-fs.writeFileSync(path.join(APP, 'data', 'recipes.json'), '{"recipes":[\n' + order.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
+fs.writeFileSync(path.join(APP, 'data', 'recipes.json'), `{"whys":${JSON.stringify(whys)},\n"skills":${JSON.stringify(skills)},\n"recipes":[\n` + order.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
 console.log(`  wrote data/recipes.json (${Math.round(fs.statSync(path.join(APP, 'data', 'recipes.json')).size / 1024)} KB)`);
 if (fs.existsSync(path.join(APP, 'sw.js'))) stamp();

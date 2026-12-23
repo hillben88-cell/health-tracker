@@ -4,17 +4,27 @@ import { state } from './core.js';
 export let RECIPES = [];
 const byId = new Map();
 export const recipe = (id) => byId.get(id);
+/** The techniques on the Skills pages: { sear: { name, short, line, how, cover, notes } } */
+export let SKILLS = {};
+export let WHYS = {};
 
 export async function loadRecipes() {
   const res = await fetch('data/recipes.json');
   if (!res.ok) throw new Error(`recipes: ${res.status}`);
-  RECIPES = (await res.json()).recipes;
+  const data = await res.json();
+  RECIPES = data.recipes;
+  SKILLS = data.skills;
+  WHYS = data.whys;
+  const home = {};
+  for (const [key, s] of Object.entries(SKILLS)) for (const w of s.notes) home[w] = key;
   for (const r of RECIPES) {
     r.time = r.prep + r.cook;
     [r.kcal, r.protein, r.carbs, r.fat, r.fibre] = r.n;
     r.long = /overnight|days?|hrs?|1 hr/.test(r.ahead); // needs starting well before you cook
     r.dark = luminance(r.colour[1]) < 0.36;
     r.hay = { title: fold(r.title), about: fold([r.cuisine, r.course === 'sweet' ? 'pudding dessert' : '', ...r.diet, r.blurb].join(' ')), items: fold(r.ingredients.map((i) => i[2]).join(' ')) };
+    r.skills = new Set(Object.values(r.why).map((w) => home[w]).filter(Boolean));
+    for (const [step, w] of Object.entries(r.why)) r.why[step] = Array.isArray(w) ? w : [...WHYS[w], home[w]]; // [question, answer, skill]
     byId.set(r.id, r);
   }
   return RECIPES;

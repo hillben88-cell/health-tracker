@@ -1,0 +1,110 @@
+{
+  "sear": {
+    "name": "Searing and browning", "short": "Searing", "cover": "bistecca-rocket",
+    "line": "Brown food tastes better than pale food. It’s the most useful thing you can learn at a stove.",
+    "how": ["Pat the food dry, then get the pan hot before anything goes in.", "Leave gaps. If it hisses quietly instead of sizzling, the pan is too full.", "Don’t move it until it lifts easily. If it sticks, it isn’t ready."],
+    "notes": ["brown-meat", "dry-sear", "leave-it", "hot-wok", "char", "deglaze", "butter-baste", "render-fat", "glaze-late"]
+  },
+  "juicy": {
+    "name": "Keeping meat juicy", "short": "Juicy meat", "cover": "rack-lamb-flageolet",
+    "line": "Season it early, stop at the right moment, then leave it alone.",
+    "how": ["Salt big pieces the night before, or at least 40 minutes ahead.", "Trust a thermometer, not the clock. Take meat off the heat 3 to 5°C early.", "Rest it for as long as it takes to finish the sides."],
+    "notes": ["salt-ahead", "brine", "marinade", "yoghurt-marinade", "fruit-enzyme", "thermometer", "carryover", "rest-meat", "across-grain", "poach-gentle", "thin-even", "velvet"]
+  },
+  "skin": {
+    "name": "Crisp skin", "short": "Crisp skin", "cover": "lemon-herb-chicken-traybake",
+    "line": "Dry it, start it gently, and keep it out of the sauce.",
+    "how": ["Dry the skin with kitchen paper. Overnight in the fridge is better still.", "Start skin-side down over medium heat, not high, so the fat has time to melt.", "Keep sauce underneath the skin, never on top."],
+    "notes": ["chicken-skin", "duck-skin", "fish-skin", "dry-skin", "skin-up"]
+  },
+  "mince": {
+    "name": "Meatballs, kebabs and burgers", "short": "Meatballs", "cover": "adana",
+    "line": "The difference between bouncy, tender and tough is all in the mixing.",
+    "how": ["For kebabs, mix until the mince goes sticky. For burgers and meatballs, stop as soon as it holds.", "Chill the shapes before cooking so they don’t fall apart.", "Fry a teaspoonful first and taste it for salt."],
+    "notes": ["knead-mince", "panade", "juicy-mince", "chill-set"]
+  },
+  "fry": {
+    "name": "Frying without the grease", "short": "Frying", "cover": "korean-fried-chicken",
+    "line": "Hot oil, dry food and a bit of patience between batches.",
+    "how": ["Drop in a cube of bread. It should turn golden in about 30 seconds.", "Fry in small batches and let the oil heat up again in between.", "Drain on a rack, not on paper, so the underneath stays crisp."],
+    "notes": ["fry-temp", "double-fry", "crumb", "starch-coat", "steam-fry", "steam-dry", "press-tofu", "paneer"]
+  },
+  "slow": {
+    "name": "Slow cooking", "short": "Slow cooking", "cover": "boeuf-bourguignon",
+    "line": "Cheap cuts, low heat and a few hours. Most of the work is waiting.",
+    "how": ["Look for a bubble or two at a time. If it’s properly boiling, turn it down.", "Go by feel. It’s ready when a fork twists easily, however long that takes.", "Make it a day early if you can. It’ll taste better, and the fat lifts off cold."],
+    "notes": ["low-slow", "seal-steam", "gentle-stock", "blanch-meat", "better-rested"]
+  },
+  "spice": {
+    "name": "Spices and curry pastes", "short": "Spices", "cover": "rogan-josh",
+    "line": "Fat and heat are what bring spices to life.",
+    "how": ["Have everything measured out first. Ground spices burn in under a minute.", "Go by smell. When it fills the kitchen, move on to the next step.", "Fry a paste until oil shows round the edges. It usually takes longer than you think."],
+    "notes": ["bloom-spices", "whole-spices", "toast-spices", "fry-paste", "oil-separates", "split-coconut", "coconut-gentle", "yoghurt-gentle", "fry-sauce", "dried-chilli", "paprika"]
+  },
+  "onions": {
+    "name": "Onions and garlic", "short": "Onions, garlic", "cover": "mujadara",
+    "line": "Where most dinners start, and where most of them get rushed.",
+    "how": ["Add a pinch of salt at the start. It draws out water and stops them catching.", "Soft and see-through takes about 10 minutes. Properly brown takes 30 or more.", "Add garlic last. It needs a minute, not ten."],
+    "notes": ["soft-onions", "brown-onions", "onion-soak", "garlic-gentle", "garlic-acid"]
+  },
+  "sauce": {
+    "name": "Sauces that don’t split", "short": "Sauces", "cover": "cacio-e-pepe",
+    "line": "Glossy, thick and clinging. Mostly it’s about not letting things get too hot.",
+    "how": ["Take the pan off the heat before butter, cheese or egg goes in.", "Drag a spoon through it. If the line holds for a second, it’s thick enough.", "Gone too thick? Whisk in hot water a splash at a time."],
+    "notes": ["roux", "emulsify", "dressing", "butter-off-heat", "cheese-off-heat", "gentle-egg", "reduce-sauce", "reduce-wine", "reduce-tomato", "slurry", "brown-butter", "clarify", "tahini"]
+  },
+  "season": {
+    "name": "Seasoning and balance", "short": "Seasoning", "cover": "thai-beef-salad",
+    "line": "Salt, acid, savouriness and something fresh. When a dish tastes flat, it needs one of these.",
+    "how": ["Season as you go and taste at every stage, not just the end.", "If it tastes dull but salty enough, add lemon or vinegar.", "Save something fresh or crunchy for the top."],
+    "notes": ["salt-draws", "salt-juice", "acid-end", "umami", "tomato-puree", "herbs-end", "quick-pickle", "warm-dress", "toast-nuts"]
+  },
+  "pasta": {
+    "name": "Pasta and noodles", "short": "Pasta, noodles", "cover": "carbonara",
+    "line": "The water, the timing and the last two minutes in the pan.",
+    "how": ["Salt the water until it tastes pleasantly seasoned.", "Drain pasta 1 to 2 minutes before the packet says.", "Always save a mug of the water before you drain it."],
+    "notes": ["pasta-water", "finish-pasta", "rinse-noodles"]
+  },
+  "rice": {
+    "name": "Rice", "short": "Rice", "cover": "paella-marisco",
+    "line": "Fluffy, creamy or crusty. It all depends on what you do with the starch.",
+    "how": ["For fluffy rice, rinse until the water is nearly clear.", "Keep the lid on for 10 minutes after the heat goes off, and don’t peek.", "Loosen it with a fork, not a spoon."],
+    "notes": ["rinse-rice", "rest-rice", "dont-stir-rice", "toast-rice", "risotto", "rice-crust", "toasted-rice"]
+  },
+  "fish": {
+    "name": "Fish and shellfish", "short": "Fish", "cover": "miso-butter-salmon",
+    "line": "It cooks faster than you think, so stop sooner than you want to.",
+    "how": ["Press the thickest part. When it just starts to flake, take it off.", "Look for prawns in a loose C, not a tight O.", "Throw away any mussels or clams that stay shut."],
+    "notes": ["low-fish", "prawns", "shellfish", "shell-stock", "ceviche", "dashi"]
+  },
+  "eggs": {
+    "name": "Eggs and custards", "short": "Eggs", "cover": "tortilla-espanola",
+    "line": "A few degrees separate silky from scrambled.",
+    "how": ["Use a timer for boiled eggs. Every minute counts.", "Take custards and cheesecakes out while the middle still wobbles.", "Make sure the bowl is spotless before you whisk whites."],
+    "notes": ["boiled-egg", "poach-egg", "temper-eggs", "wobble", "water-bath", "eggs-air", "egg-whites", "meringue-sugar", "fold", "slow-cool"]
+  },
+  "bread": {
+    "name": "Bread and dough", "short": "Bread, dough", "cover": "focaccia",
+    "line": "Stretch it, give it time, then hit it with heat.",
+    "how": ["Stretch a small piece. If it goes thin without tearing, you’ve kneaded enough.", "Watch the dough, not the clock. Doubled in size is what matters.", "If it springs back when you roll it, rest it for 10 minutes and try again."],
+    "notes": ["knead", "prove", "rest-dough", "wet-dough", "ferment", "hot-bread", "hot-tray"]
+  },
+  "bake": {
+    "name": "Pastry, cakes and batters", "short": "Pastry, cakes", "cover": "bakewell-tart",
+    "line": "Cold butter for pastry, soft butter for cake, and a light hand for both.",
+    "how": ["If pastry gets soft and sticky, put it back in the fridge.", "Stop mixing as soon as you can’t see any dry flour.", "Give the oven a full 20 minutes to heat up."],
+    "notes": ["cold-butter", "chill-pastry", "blind-bake", "cream-butter", "dont-overmix", "rest-batter", "yorkshire", "soft-middle", "rest-bake"]
+  },
+  "sugar": {
+    "name": "Caramel and chocolate", "short": "Caramel, choc", "cover": "chocolate-torte",
+    "line": "Two things that go wrong in seconds, and how to stop them.",
+    "how": ["Have everything ready before the sugar starts to melt. You can’t walk away.", "Take caramel off a shade lighter than you want. It keeps darkening.", "Keep every drop of water away from melting chocolate."],
+    "notes": ["caramel", "crisp-cools", "chocolate"]
+  },
+  "veg": {
+    "name": "Vegetables and beans", "short": "Veg and beans", "cover": "charred-broccoli-almond",
+    "line": "Get the water out for crisp and golden, or use the starch for creamy.",
+    "how": ["Use two trays instead of piling one high.", "Pull green veg out while it still has a bit of bite.", "Mash a few beans into the sauce when it looks thin."],
+    "notes": ["roast-space", "separately", "blanch", "mushrooms", "char-aubergine", "char-peppers", "fluffy-mash", "crush-beans", "bicarb-beans", "whip-cheese"]
+  }
+}

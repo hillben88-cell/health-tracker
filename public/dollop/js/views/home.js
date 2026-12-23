@@ -1,6 +1,7 @@
 import { html, state, save, iso } from '../core.js';
-import { RECIPES, recipe, toBuy } from '../data.js';
+import { RECIPES, SKILLS, recipe, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
+import { skillTiles } from './skills.js';
 import { card, rail, icon, heart, thumb, full, duration } from '../ui.js';
 
 const greeting = (h) => (h < 5 ? 'Late one? Plan tomorrow.' : h < 11 ? 'Morning. What’s for dinner?' : h < 16 ? 'What are we cooking tonight?' : h < 21 ? 'Right, dinner.' : 'Still hungry?');
@@ -27,6 +28,9 @@ function install() {
   if (!ios && !window.dollopInstall) return '';
   return html`<aside class="install"><img src="icons/icon-192.png" alt="" width="56" height="56" /><div><h2>Put Dollop on your Home Screen</h2>${ios ? html`<p>Tap ${icon('share', 'inline')} <b>Share</b>, then <b>Add to Home Screen</b>.</p>` : html`<p>Opens like an app and works offline.</p>`}</div>${ios ? '' : html`<button class="btn small" data-install>Add it</button>`}<button class="x" data-hide-install aria-label="Hide this">${icon('close')}</button></aside>`;
 }
+
+/** Four skills, moving on each week. */
+const learn = (day) => { const k = Object.keys(SKILLS); const at = Math.floor(Date.parse(day) / 6048e5) * 4; return [0, 1, 2, 3].map((i) => k[(at + i) % k.length]); };
 
 export default function home() {
   const today = iso();
@@ -57,6 +61,7 @@ export default function home() {
       <section class="rail-wrap"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>
       ${rail('Meat-free mains', deal('veg'), '#/c/veg')}
       ${feature(big, 'Got the whole afternoon?')}
+      <section><header class="row-head"><h2>Get better at it</h2><a class="more" href="#/skills">All ${Object.keys(SKILLS).length} skills</a></header>${skillTiles(learn(today))}</section>
       <section><header class="row-head"><h2>And then there’s</h2></header>${tiles(['light', 'fish', 'guests', 'weekend', 'bake', 'bites'])}</section>
       ${rail('Something sweet', deal('sweet'), '#/c/sweet')}
       <a class="btn wide" href="#/search?all=1">See all ${RECIPES.length} recipes</a>
