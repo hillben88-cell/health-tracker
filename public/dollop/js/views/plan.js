@@ -2,6 +2,7 @@ import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, D
 import { recipe, RECIPES, find, addToShop } from '../data.js';
 import { icon, sheet, stepper, thumb, toast, duration } from '../ui.js';
 import { servesFor } from './recipe.js';
+import { setTogether } from './together.js';
 
 const meals = (d) => (state.plan[d] ?? []).filter((p) => recipe(p.id));
 
@@ -62,7 +63,7 @@ export default function plan(params) {
     return html`<section class="day ${d === today ? 'today' : ''} ${past ? 'past' : ''}" data-day="${d}"><header><h2><span>${DAYS[fromIso(d).getDay()].slice(0, 3)}</span>${fromIso(d).getDate()}</h2></header><div class="day-body">
       ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span><b>${r.title}</b><small>${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}</small></span></a><div class="meal-row"><span data-i="${i}">${stepper(p.serves, 'servings')}</span><button class="round quiet" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
       ${list.length ? html`<p class="sum"><b>${sum('kcal')} kcal</b> · ${sum('protein')}g protein · ${sum('carbs')}g carbs each</p>` : ''}
-      ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>`}</div></section>`;
+      ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>${list.length > 1 && !past ? html`<button class="add" data-together>${icon('dishes')} Cook them all at once</button>` : ''}`}</div></section>`;
   };
   const planned = () => days.flatMap(meals);
 
@@ -80,6 +81,7 @@ export default function plan(params) {
         if (!b) return;
         const d = b.closest('[data-day]')?.dataset.day;
         if ('add' in b.dataset) pickSheet(d, draw);
+        else if ('together' in b.dataset) { setTogether(meals(d), d); location.hash = '#/together'; }
         else if (b.dataset.remove) {
           const i = Number(b.dataset.remove);
           const [gone] = state.plan[d].splice(state.plan[d].indexOf(meals(d)[i]), 1);
