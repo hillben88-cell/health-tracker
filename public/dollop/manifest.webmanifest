@@ -2,7 +2,7 @@
   "name": "Dollop",
   "short_name": "Dollop",
   "description": "Find a recipe, plan the week, shop once and cook it step by step.",
-  "id": "/dollop/",
+  "id": "/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

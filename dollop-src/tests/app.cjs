@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const PUBLIC = path.resolve(__dirname, '..', '..', 'public');
+const PUBLIC = path.resolve(__dirname, '..', '..', 'public', 'dollop');
 const SHOTS = process.argv[2];
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
 const server = http.createServer((q, s) => {
@@ -23,7 +23,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
 
 (async () => {
   await new Promise((r) => server.listen(0, r));
-  const base = `http://localhost:${server.address().port}/dollop/`;
+  const base = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
   const group = async (name, opts, fn) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', ...opts });
@@ -194,7 +194,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.waitForFunction(() => navigator.serviceWorker.controller);
       await page.evaluate(() => navigator.serviceWorker.controller.postMessage('pictures'));
       const count = () => page.evaluate(async () => { const c = await caches.open((await caches.keys())[0]); return (await c.keys()).filter((r) => r.url.includes('/thumb/')).length; });
-      const want = fs.readdirSync(path.join(PUBLIC, 'dollop/img/thumb')).length;
+      const want = fs.readdirSync(path.join(PUBLIC, 'img/thumb')).length;
       for (let i = 0; i < 60 && (await count()) < want; i++) await page.waitForTimeout(250);
       check('every small picture is saved', (await count()) === want, `${await count()} of ${want}`);
       await ctx.setOffline(true);
