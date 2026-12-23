@@ -1,0 +1,49 @@
+{
+  "title": "Coq au Vin",
+  "blurb": "Marinated overnight, flamed, then braised. The garnish of lardons, mushrooms and onions is cooked separately and added at the end, as it should be.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 40,
+  "cook": 105,
+  "ahead": "overnight marinating",
+  "nutrition": { "kcal": 598, "protein": 54, "carbs": 26, "fat": 30, "fibre": 6 },
+  "ingredients": [
+    ["8", "chicken thighs and drumsticks, skin on", "Meat & fish"],
+    ["750 ml", "red wine, Burgundy style", "Cupboard"],
+    ["1", "onion, quartered", "Fruit & veg"],
+    ["2", "carrots, chunked", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["4", "thyme sprigs", "Fruit & veg"],
+    ["3 tbsp", "brandy", "Cupboard"],
+    ["150 g", "smoked bacon lardons", "Meat & fish"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["2 tbsp", "plain flour", "Cupboard"],
+    ["300 ml", "chicken stock", "Cupboard"],
+    ["250 g", "button mushrooms", "Fruit & veg"],
+    ["250 g", "shallots, peeled whole", "Fruit & veg"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["800 g", "celeriac and potato, for mash", "Fruit & veg"],
+    ["400 g", "green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "The night before, marinate the {8} chicken pieces in the {750 ml} red wine with the {1} quartered onion, {2} carrots, {2} bay leaves and {4} thyme sprigs. Refrigerate.",
+    "Lift the chicken out and dry it thoroughly, and strain the marinade, keeping both liquid and vegetables. Wet chicken will not brown.",
+    "Render the {150 g} lardons in a casserole until crisp, lift out, then brown the chicken in the fat with {1 tbsp} of the oil, skin-side first, 6 minutes a side. Do this in two batches.",
+    "Warm the {3 tbsp} brandy, pour it over the chicken and set it alight, standing back. Let the flames die completely.",
+    "Lift the chicken out, add the marinade vegetables and cook 8 minutes, then stir in the {2 tbsp} flour and cook 2 minutes. Pour in the strained wine and {300 ml} stock, whisking, and bring to a simmer.",
+    "Return the chicken, cover, and cook at 160°C fan for 1 hour 15 minutes.",
+    "Meanwhile brown the {250 g} shallots in {20 g} of the butter with the {1 tsp} sugar and a splash of water for 15 minutes until glazed, and separately fry the {250 g} mushrooms in the rest of the butter over high heat until browned.",
+    "Lift the chicken out, strain the sauce, and reduce it hard for 10 minutes until it coats a spoon. Return the chicken with the lardons, shallots and mushrooms, warm through, and finish with the {30 g} parsley. Serve with celeriac mash and the {400 g} green beans."
+  ],
+  "tip": "Cooking the garnish separately is what keeps this from being brown stew. Mushrooms braised in wine for an hour taste of nothing.",
+  "swaps": {
+    "gluten": "Thicken with cornflour slaked in cold water instead of plain flour.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

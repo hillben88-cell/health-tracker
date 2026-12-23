@@ -1,0 +1,46 @@
+{
+  "title": "Caribbean Curry Lamb",
+  "blurb": "The curry powder fried in oil until it darkens before anything else goes in, which is the Caribbean method.",
+  "cuisine": "Caribbean",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 150,
+  "ahead": "30 min marinating",
+  "nutrition": { "kcal": 598, "protein": 46, "carbs": 32, "fat": 32, "fibre": 7 },
+  "ingredients": [
+    ["1.2 kg", "lamb shoulder or mutton, in 4cm pieces", "Meat & fish"],
+    ["4 tbsp", "Caribbean or Madras curry powder", "Herbs & spices"],
+    ["3 tbsp", "rapeseed oil", "Cupboard"],
+    ["2", "onions, chopped", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["40 g", "fresh ginger, grated", "Fruit & veg"],
+    ["2", "scotch bonnet chillies, one whole and one chopped", "Fruit & veg"],
+    ["2 tbsp", "fresh thyme leaves", "Fruit & veg"],
+    ["1 tsp", "ground allspice", "Herbs & spices"],
+    ["6", "spring onions, chopped", "Fruit & veg"],
+    ["800 ml", "chicken stock", "Cupboard"],
+    ["600 g", "potatoes, in chunks", "Fruit & veg"],
+    ["2", "carrots, in chunks", "Fruit & veg"],
+    ["2", "limes", "Fruit & veg"],
+    ["400 g", "rice and peas", "Cupboard"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Season the {1.2 kg} lamb and rub it with {2 tbsp} of the curry powder. Leave 30 minutes, or overnight.",
+    "Heat the {3 tbsp} oil in a heavy casserole and add the remaining {2 tbsp} curry powder. Fry it in the oil alone for 60 to 90 seconds, until it darkens and smells toasted. This burning-off of the raw spice is the step that defines Caribbean curry.",
+    "Add the lamb and turn it in the spiced oil over high heat for 8 minutes until it takes on colour.",
+    "Add the {2} onions, {6} garlic, {40 g} ginger, the chopped {1} scotch bonnet, {2 tbsp} thyme and {1 tsp} allspice and cook 5 minutes.",
+    "Pour in the {800 ml} stock and drop in the whole {1} scotch bonnet – do not burst it. Simmer, part-covered, for 1 hour 30 minutes.",
+    "Add the {600 g} potatoes and {2} carrots and cook 40 minutes more, until the lamb shreds under a fork and the potatoes have partly broken down to thicken the gravy.",
+    "Lift out the whole chilli, season, and finish with the {6} spring onions, the juice of {1} lime and the {25 g} coriander. Serve with {400 g} rice and peas and the second lime."
+  ],
+  "tip": "Fry the curry powder in bare oil first. Added later with the liquid it tastes raw and dusty however long you cook it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out and add extra ginger and thyme.",
+    "peanut": "free"
+  }
+}

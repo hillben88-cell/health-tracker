@@ -1,0 +1,46 @@
+{
+  "title": "Mapo Tofu",
+  "blurb": "Numbing, oily, savage. Doubanjiang fried until the oil turns red, silken tofu slid in whole and never stirred.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 15,
+  "cook": 20,
+  "nutrition": { "kcal": 482, "protein": 32, "carbs": 38, "fat": 22, "fibre": 6 },
+  "ingredients": [
+    ["600 g", "silken or soft tofu, in 2.5cm cubes", "Chilled"],
+    ["250 g", "pork mince", "Meat & fish"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["3 tbsp", "doubanjiang (broad bean chilli paste)", "World foods"],
+    ["1 tbsp", "douchi (fermented black beans), rinsed", "World foods"],
+    ["5", "garlic cloves, minced", "Fruit & veg"],
+    ["25 g", "fresh ginger, minced", "Fruit & veg"],
+    ["400 ml", "chicken stock", "Cupboard"],
+    ["1 tbsp", "light soy sauce", "World foods"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["2 tbsp", "cornflour", "Cupboard"],
+    ["2 tsp", "Sichuan peppercorns, toasted and ground", "Herbs & spices"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["6", "spring onions, sliced", "Fruit & veg"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["300 g", "choi sum or spring greens", "Fruit & veg"]
+  ],
+  "method": [
+    "Rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Slide the {600 g} tofu cubes into a pan of barely simmering salted water and leave them there off the heat. This firms them just enough to survive the sauce.",
+    "Toast the {2 tsp} Sichuan peppercorns in a dry pan for 90 seconds until fragrant, then grind to a powder. Pre-ground has no numbing left in it.",
+    "Heat a wok with the {3 tbsp} oil and fry the {250 g} pork mince hard for 4 minutes until browned and slightly crisp, breaking it up.",
+    "Push it aside, add the {3 tbsp} doubanjiang and fry for 2 minutes until the oil turns deep red. Watch for that colour change; it is the signal the paste has cooked out.",
+    "Add the {1 tbsp} douchi, {5} garlic and {25 g} ginger for 1 minute, then the {400 ml} stock, {1 tbsp} soy and {1 tsp} sugar. Simmer 3 minutes.",
+    "Drain the tofu and slide it in. From here, do not stir with a spoon: push the wok back and forth so the cubes move without breaking.",
+    "Mix the {2 tbsp} cornflour with {4 tbsp} cold water and add it in three stages, letting the sauce return to a boil between each, until it is glossy and coats the tofu.",
+    "Off the heat, scatter the ground Sichuan pepper, {1 tsp} chilli flakes and {6} spring onions. Serve with the rice and blanched {300 g} greens."
+  ],
+  "tip": "Add the cornflour slurry in three goes, not one. Restaurant mapo gets its clinging texture from building the thickness in layers.",
+  "swaps": {
+    "gluten": "Use tamari and a gluten-free doubanjiang.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Gochujang Baked Chicken with Rice",
+  "blurb": "One bowl of glaze and one tray. The sugars catch at the edges, and that is the whole appeal.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 40,
+  "ahead": "20 min marinating",
+  "nutrition": { "kcal": 578, "protein": 48, "carbs": 58, "fat": 18, "fibre": 7 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["4 tbsp", "gochujang", "World foods"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "honey", "Cupboard"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["2 tbsp", "rice vinegar", "World foods"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["400 g", "tenderstem broccoli", "Fruit & veg"],
+    ["1", "cucumber, sliced", "Fruit & veg"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["300 g", "kimchi, to serve", "Chilled"]
+  ],
+  "method": [
+    "Whisk the {4 tbsp} gochujang, {2 tbsp} soy sauce, {2 tbsp} honey, {1 tbsp} sesame oil, {2 tbsp} rice vinegar, {6} crushed garlic and {25 g} ginger into a glaze.",
+    "Toss the {8} chicken thighs in two thirds of it and leave for 20 minutes, or overnight in the fridge.",
+    "Heat the oven to 200°C fan. Sit the thighs skin-side up on a lined tray with space between them and roast for 30 minutes.",
+    "Brush with the remaining glaze and roast for 8 to 10 minutes more, until the edges have blackened in patches and a skewer into the thickest thigh runs clear.",
+    "While the chicken roasts, boil the {300 g} brown rice in plenty of salted water for 25 minutes, then drain and keep it covered. Steam the {400 g} tenderstem for 4 minutes.",
+    "Rest the chicken for 5 minutes and spoon the tray juices back over it.",
+    "Serve with the rice, broccoli, sliced {1} cucumber, {2 tbsp} sesame seeds and the {300 g} kimchi."
+  ],
+  "tip": "Line the tray. The glaze welds itself to bare metal and you will spend longer washing up than cooking.",
+  "swaps": {
+    "gluten": "Use tamari and a gluten-free gochujang.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

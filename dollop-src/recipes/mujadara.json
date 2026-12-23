@@ -1,0 +1,45 @@
+{
+  "title": "Mujadara with Crisp Onions",
+  "blurb": "Lentils and rice under a mound of onions fried almost to burnt. A cheap dish that has survived a thousand years for good reason.",
+  "cuisine": "Middle Eastern",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 55,
+  "nutrition": { "kcal": 482, "protein": 18, "carbs": 72, "fat": 14, "fibre": 15 },
+  "ingredients": [
+    ["250 g", "brown or green lentils", "Cupboard"],
+    ["200 g", "basmati or brown rice", "Cupboard"],
+    ["4", "large onions, finely sliced", "Fruit & veg"],
+    ["6 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "ground allspice", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["700 ml", "vegetable stock", "Cupboard"],
+    ["300 g", "Greek yoghurt", "Dairy & eggs"],
+    ["1", "cucumber, grated and squeezed", "Fruit & veg"],
+    ["2", "garlic cloves", "Fruit & veg"],
+    ["30 g", "mint", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["200 g", "rocket or spinach", "Fruit & veg"],
+    ["2 tsp", "sumac", "Herbs & spices"]
+  ],
+  "method": [
+    "Simmer the {250 g} lentils in plenty of unsalted water for 18 minutes until almost tender, then drain. Salt now would keep them firm.",
+    "Meanwhile fry the {4} sliced onions in the {6 tbsp} oil in a wide pan over medium heat. They will take 25 to 30 minutes and go through soft, then golden, then genuinely dark brown. Take about a quarter out when golden and keep frying the rest to the edge of burnt.",
+    "Lift the darkest onions onto kitchen paper and salt them; they crisp as they cool.",
+    "To the golden onions left in the pan add the {2 tsp} cumin, {1 tsp} coriander, {1 tsp} allspice and {1} cinnamon stick for 1 minute.",
+    "Add the {200 g} rice and the drained lentils, stir to coat, then pour in the {700 ml} stock and season properly.",
+    "Cover and cook on the lowest heat for 20 minutes (35 for brown rice), then rest off the heat, still covered, for 10 minutes before forking through.",
+    "Whisk the {300 g} yoghurt with the squeezed {1} cucumber, {2} garlic cloves, {30 g} mint and lemon juice. Pile the crisp onions on the mujadara, dust with the {2 tsp} sumac and serve with the yoghurt and {200 g} rocket."
+  ],
+  "tip": "Take the onions further than looks sensible. The bitterness of the darkest ones is exactly what stops the dish being bland.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  }
+}

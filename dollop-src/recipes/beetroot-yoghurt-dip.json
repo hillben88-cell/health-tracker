@@ -1,0 +1,41 @@
+{
+  "title": "Beetroot, Walnut and Yoghurt Dip",
+  "blurb": "Roasted beetroot rather than boiled, folded through strained yoghurt with dill and walnuts.",
+  "cuisine": "Greek",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 10,
+  "cook": 45,
+  "nutrition": { "kcal": 198, "protein": 8, "carbs": 14, "fat": 12, "fibre": 4 },
+  "ingredients": [
+    ["600 g", "raw beetroot", "Fruit & veg"],
+    ["400 g", "Greek yoghurt", "Dairy & eggs"],
+    ["80 g", "walnuts, toasted", "Cupboard"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["3 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["30 g", "dill, chopped", "Fruit & veg"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tbsp", "red wine vinegar", "Cupboard"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["40 g", "feta, crumbled", "Dairy & eggs"],
+    ["4", "flatbreads, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Wrap the {600 g} beetroot in foil with a splash of water and a pinch of salt and roast at 200°C fan for 45 to 60 minutes, until a knife slides in with no resistance.",
+    "Cool until you can handle them, then rub the skins off with a cloth and grate the flesh coarsely.",
+    "Line a sieve with kitchen paper, add the {400 g} yoghurt and leave it to drain for 20 minutes while the beetroot cools. Straining is what stops the dip going watery once the beetroot goes in.",
+    "Toast the {80 g} walnuts for 8 minutes at 180°C fan and chop them, keeping a handful back.",
+    "Fold the grated beetroot through the strained yoghurt with the {2} crushed garlic, {1 tsp} ground coriander, {1 tbsp} red wine vinegar, the juice of the {1} lemon and most of the {30 g} dill.",
+    "Season with the {1 tsp} flaky salt and taste; beetroot is sweet and needs more acid than you expect.",
+    "Spread on a plate, pour the {3 tbsp} olive oil over, and top with the reserved walnuts, the {40 g} feta and the rest of the dill. Serve with the {4} flatbreads."
+  ],
+  "tip": "Grate the beetroot rather than blending it. Blended, it turns an unpleasant uniform pink and loses all its texture.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbread or raw vegetables.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

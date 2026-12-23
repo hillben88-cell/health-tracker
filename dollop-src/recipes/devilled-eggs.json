@@ -1,0 +1,40 @@
+{
+  "title": "Devilled Eggs with Smoked Paprika",
+  "blurb": "Yolks pushed through a sieve rather than mashed, which is why these are smooth instead of claggy.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 20,
+  "cook": 10,
+  "nutrition": { "kcal": 168, "protein": 11, "carbs": 2, "fat": 13, "fibre": 0 },
+  "ingredients": [
+    ["8", "eggs", "Dairy & eggs"],
+    ["3 tbsp", "light mayonnaise", "Cupboard"],
+    ["2 tbsp", "Greek yoghurt", "Dairy & eggs"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["1 tsp", "English mustard", "Cupboard"],
+    ["1 tbsp", "cider vinegar", "Cupboard"],
+    ["1 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["2 tbsp", "chives, finely chopped", "Fruit & veg"],
+    ["1 tbsp", "capers, chopped", "Cupboard"],
+    ["0.25 tsp", "cayenne", "Herbs & spices"],
+    ["1 tsp", "celery salt", "Herbs & spices"]
+  ],
+  "method": [
+    "Lower the {8} eggs into boiling water and cook for 9 minutes, then plunge into iced water for 5 minutes. Nine minutes gives a set yolk with no grey ring.",
+    "Peel under running water, halve lengthways and pop the yolks into a sieve set over a bowl.",
+    "Push the yolks through the sieve with a spoon. Sieved yolk gives a texture no amount of mashing will match.",
+    "Beat in the {3 tbsp} mayonnaise, {2 tbsp} yoghurt, {2 tsp} Dijon, {1 tsp} English mustard, {1 tbsp} cider vinegar, {1 tbsp} capers and {1 tsp} celery salt until smooth and glossy.",
+    "Taste and push the seasoning further than feels right; the white is bland and will mute it.",
+    "Pipe or spoon back into the whites, mounding generously.",
+    "Dust with the {1 tsp} smoked paprika and {0.25 tsp} cayenne and scatter the {2 tbsp} chives just before serving."
+  ],
+  "tip": "Nine minutes, then straight into iced water. The green ring around the yolk is overcooking, and it tastes as sulphurous as it looks.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the chives out and use extra smoked paprika.",
+    "peanut": "free"
+  }
+}

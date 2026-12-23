@@ -1,0 +1,44 @@
+{
+  "title": "Green Shakshuka",
+  "blurb": "Courgette, spinach and herbs instead of tomato, with feta and a lot of black pepper.",
+  "cuisine": "Middle Eastern",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 20,
+  "nutrition": { "kcal": 382, "protein": 22, "carbs": 20, "fat": 24, "fibre": 7 },
+  "ingredients": [
+    ["3", "courgettes, coarsely grated", "Fruit & veg"],
+    ["300 g", "spinach", "Fruit & veg"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["1", "green chilli, chopped", "Fruit & veg"],
+    ["8", "eggs", "Dairy & eggs"],
+    ["150 g", "feta, crumbled", "Dairy & eggs"],
+    ["40 g", "coriander", "Fruit & veg"],
+    ["30 g", "dill", "Fruit & veg"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tsp", "Aleppo pepper", "Herbs & spices"],
+    ["4", "flatbreads, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Grate the {3} courgettes coarsely, salt them in a colander for 10 minutes, then squeeze them out hard in a clean cloth. Skipping this floods the pan and you never get a set.",
+    "Heat the {3 tbsp} olive oil in a wide pan and cook the {6} sliced garlic and {1} green chilli for 90 seconds without letting the garlic colour.",
+    "Add the {2 tsp} cumin and {1 tsp} ground coriander for 30 seconds, then the squeezed courgette. Cook over high heat for 6 minutes until it stops steaming and starts to fry.",
+    "Add the {300 g} spinach in handfuls until wilted, then most of the {40 g} coriander and {30 g} dill. Season firmly.",
+    "Make eight wells and crack in the {8} eggs. Scatter the {150 g} feta between them.",
+    "Cover and cook over low heat for 6 to 8 minutes, until the whites have just set and the yolks still move when you shake the pan.",
+    "Finish with the {150 g} yoghurt spooned over, the {1 tsp} Aleppo pepper, a squeeze of the {1} lemon and the rest of the herbs. Serve with the {4} flatbreads."
+  ],
+  "tip": "Squeeze the courgette until you think you have overdone it. A cup of liquid should come out of three of them.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbreads.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

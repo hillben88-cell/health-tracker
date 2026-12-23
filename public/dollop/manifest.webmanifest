@@ -1,0 +1,23 @@
+{
+  "name": "Dollop",
+  "short_name": "Dollop",
+  "description": "Find a recipe, plan the week, shop once and cook it step by step.",
+  "id": "/dollop/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "en-GB",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Shopping list", "url": "./#/shop" },
+    { "name": "This week", "url": "./#/plan" }
+  ]
+}

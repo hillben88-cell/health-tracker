@@ -1,0 +1,46 @@
+{
+  "title": "Lamb Keema Matar",
+  "blurb": "Mince browned properly, not stewed grey. Peas, potato and a heavy hand with the ginger.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 50,
+  "nutrition": { "kcal": 512, "protein": 38, "carbs": 36, "fat": 24, "fibre": 10 },
+  "ingredients": [
+    ["600 g", "lamb mince, 10 percent fat", "Meat & fish"],
+    ["2 tbsp", "ghee", "Dairy & eggs"],
+    ["1 tsp", "cumin seeds", "Herbs & spices"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "green chillies, chopped", "Fruit & veg"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["0.5 tsp", "ground turmeric", "Herbs & spices"],
+    ["3", "tomatoes, chopped", "Fruit & veg"],
+    ["300 g", "potatoes, in 1.5cm dice", "Fruit & veg"],
+    ["300 g", "frozen peas", "Frozen"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the {2 tbsp} ghee in a wide sauté pan until shimmering. Add the {600 g} lamb mince in one layer and leave it completely alone for 4 minutes to crust before you break it up. Brown it in two batches if your pan is not wide, then lift it out.",
+    "Add the {1 tsp} cumin seeds to the fat, then the {2} chopped onions. Cook for 12 minutes until browned.",
+    "Add the {30 g} ginger, {6} garlic and {2} green chillies for 2 minutes, then the {2 tsp} ground coriander, {1 tsp} cumin, {1 tsp} Kashmiri chilli and {0.5 tsp} turmeric for 1 minute.",
+    "Add the {3} chopped tomatoes and cook for 8 minutes until thick and split.",
+    "Return the lamb with the {300 g} diced potatoes and {250 ml} water. Cover and simmer for 20 minutes until the potato is tender.",
+    "Add the {300 g} peas and cook uncovered for 6 minutes until the mixture is moist but not wet. Skim any excess fat.",
+    "Finish with the {1 tsp} garam masala, the {25 g} coriander and the juice of the {1} lemon."
+  ],
+  "tip": "Do not stir the mince for the first four minutes. That crust is most of the flavour and you cannot get it back later.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out; add an extra tomato and another 10g of ginger.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Tortilla Española",
+  "blurb": "Potatoes poached slowly in oil, not fried, then rested in the egg before it ever meets the pan.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 20,
+  "cook": 40,
+  "nutrition": { "kcal": 412, "protein": 16, "carbs": 32, "fat": 24, "fibre": 4 },
+  "ingredients": [
+    ["1 kg", "waxy potatoes, thinly sliced", "Fruit & veg"],
+    ["2", "onions, thinly sliced", "Fruit & veg"],
+    ["400 ml", "olive oil", "Cupboard"],
+    ["8", "eggs", "Dairy & eggs"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["300 g", "green salad", "Fruit & veg"],
+    ["2 tbsp", "sherry vinegar", "Cupboard"]
+  ],
+  "method": [
+    "Heat the {400 ml} olive oil in a deep pan to about 130°C – warm, not frying. Add the {1 kg} sliced potatoes and {2} onions with a good pinch of salt.",
+    "Poach them gently for 25 to 30 minutes, stirring occasionally, until completely soft and breaking at the edges but not browned. They should be confit, not crisp.",
+    "Drain in a colander over a bowl, keeping the oil, and leave to drip for 5 minutes.",
+    "Beat the {8} eggs with the {1 tsp} fine salt in a large bowl and tip the warm potatoes in. Leave them to sit for 15 minutes.",
+    "That rest is the step nobody does and it is what makes a tortilla taste seasoned all the way through rather than like potatoes in an omelette.",
+    "Heat {2 tbsp} of the reserved oil in a 24cm non-stick pan over medium heat, pour the mixture in and cook for 5 minutes, pulling the edges in with a spatula.",
+    "Slide it onto a plate, invert the pan over it and flip. Cook 4 minutes more for a soft, slightly runny centre, or 6 for set.",
+    "Rest for 10 minutes and serve warm or at room temperature with the {300 g} salad dressed with the {2 tbsp} sherry vinegar."
+  ],
+  "tip": "The potatoes want to be soft enough to crush against the side of the pan. Anything browned or crisp belongs in a different dish.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out – a tortilla of potato alone is entirely traditional.",
+    "peanut": "free"
+  }
+}

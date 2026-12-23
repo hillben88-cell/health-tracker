@@ -1,0 +1,49 @@
+{
+  "title": "Fish Pie with Leek and Dill",
+  "blurb": "A proper velouté made from the poaching milk, so the sauce tastes of fish rather than flour.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 45,
+  "nutrition": { "kcal": 542, "protein": 44, "carbs": 44, "fat": 20, "fibre": 7 },
+  "ingredients": [
+    ["400 g", "cod or haddock loin", "Meat & fish"],
+    ["300 g", "smoked haddock, undyed", "Meat & fish"],
+    ["300 g", "salmon fillet", "Meat & fish"],
+    ["600 ml", "whole milk", "Dairy & eggs"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1", "onion, halved", "Fruit & veg"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["50 g", "plain flour", "Cupboard"],
+    ["3", "leeks, sliced", "Fruit & veg"],
+    ["200 g", "raw king prawns", "Meat & fish"],
+    ["40 g", "dill, chopped", "Fruit & veg"],
+    ["2 tsp", "English mustard", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 kg", "floury potatoes", "Fruit & veg"],
+    ["200 g", "celeriac", "Fruit & veg"],
+    ["80 ml", "milk, for mash", "Dairy & eggs"],
+    ["60 g", "mature Cheddar, grated", "Dairy & eggs"],
+    ["3", "eggs, hard-boiled and quartered", "Dairy & eggs"],
+    ["400 g", "peas and greens", "Frozen"]
+  ],
+  "method": [
+    "Poach the {400 g} cod, {300 g} smoked haddock and {300 g} salmon in the {600 ml} milk with the {2} bay leaves and halved {1} onion at a bare simmer for 5 minutes. Lift the fish out while still underdone and strain the milk.",
+    "Boil the {1 kg} potatoes and {200 g} celeriac, then mash with {20 g} of the butter and the {80 ml} milk. Keep it stiff; loose mash sinks into the sauce.",
+    "Melt the remaining {40 g} butter and sweat the {3} leeks for 10 minutes until soft.",
+    "Stir in the {50 g} flour and cook for 2 minutes, then add the strained poaching milk a ladle at a time, whisking each addition smooth before the next. Using the poaching milk is what makes this taste like a fish pie rather than a white sauce with fish in it.",
+    "Simmer for 5 minutes, then add the {2 tsp} mustard, {40 g} dill and juice of the {1} lemon. Season carefully; the smoked haddock brings salt.",
+    "Flake the fish into large pieces into a dish, add the {200 g} prawns and {3} quartered eggs, and pour the sauce over. Cool for 15 minutes so it thickens.",
+    "Fork the mash over, starting at the edges and sealing to the rim, then rough the surface up. Scatter the {60 g} Cheddar.",
+    "Bake at 190°C fan for 35 minutes until browned and bubbling at the edges. Serve with the {400 g} peas and greens."
+  ],
+  "tip": "Underdo the fish in the poach. It cooks again in the oven, and twice-cooked fish is what makes most fish pies dry.",
+  "swaps": {
+    "gluten": "Make the velouté with cornflour or a gluten-free flour blend.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

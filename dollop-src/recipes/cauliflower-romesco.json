@@ -1,0 +1,45 @@
+{
+  "title": "Roast Cauliflower Steaks with Romesco",
+  "blurb": "Thick slabs roasted until the cut faces caramelise, over a proper charred-pepper romesco.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 40,
+  "nutrition": { "kcal": 482, "protein": 16, "carbs": 38, "fat": 32, "fibre": 12 },
+  "ingredients": [
+    ["2", "large cauliflowers", "Fruit & veg"],
+    ["6 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["2", "red peppers", "Fruit & veg"],
+    ["3", "tomatoes", "Fruit & veg"],
+    ["80 g", "blanched almonds", "Cupboard"],
+    ["40 g", "hazelnuts", "Cupboard"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["2 tbsp", "sherry vinegar", "Cupboard"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["40 g", "flat-leaf parsley", "Fruit & veg"],
+    ["400 g", "cooked green lentils", "Cupboard"],
+    ["2 tbsp", "capers", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["60 g", "stale bread, torn", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the oven to 220°C fan. Roast the {2} red peppers and {3} tomatoes for 25 minutes until blackened in patches, then cover for 10 minutes and peel the peppers.",
+    "Cut each {2} cauliflower into 3cm slabs through the core, keeping the leaves. You will get two or three proper steaks from each; roast the broken florets alongside.",
+    "Brush the steaks with {3 tbsp} of the oil, the {2 tsp} cumin, {2 tsp} smoked paprika and salt, and roast on a hot tray for 20 minutes a side, until the cut faces are deeply browned.",
+    "Toast the {80 g} almonds and {40 g} hazelnuts for 8 minutes, and fry the {60 g} bread and {4} garlic cloves in {1 tbsp} of the oil until golden.",
+    "Blend the peppers, tomatoes, nuts, bread, garlic, {2 tbsp} sherry vinegar and {1 tsp} chilli flakes, then trickle in the last {2 tbsp} oil. Stop while it still has texture; romesco is not a purée.",
+    "Season the romesco hard with salt and more vinegar until it tastes bright rather than sweet.",
+    "Warm the {400 g} lentils, dress with the juice of the {1} lemon and the {2 tbsp} capers, and serve the cauliflower over the romesco with the lentils and {40 g} parsley."
+  ],
+  "tip": "Cut through the core, not across it. Slabs without a piece of core in them fall apart the moment you turn them.",
+  "swaps": {
+    "gluten": "Use gluten-free bread in the romesco.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

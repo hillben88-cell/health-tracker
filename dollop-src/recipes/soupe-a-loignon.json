@@ -1,0 +1,45 @@
+{
+  "title": "Soupe à l’Oignon Gratinée",
+  "blurb": "An hour of onions in the pan before any liquid, which is what makes this taste of caramel rather than boiled onion.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 90,
+  "nutrition": { "kcal": 562, "protein": 24, "carbs": 52, "fat": 26, "fibre": 7 },
+  "ingredients": [
+    ["1.2 kg", "onions, finely sliced", "Fruit & veg"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["2 tbsp", "plain flour", "Cupboard"],
+    ["200 ml", "dry white wine", "Cupboard"],
+    ["3 tbsp", "brandy", "Cupboard"],
+    ["1.2 l", "beef or vegetable stock", "Cupboard"],
+    ["3", "thyme sprigs", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1 tbsp", "sherry vinegar", "Cupboard"],
+    ["8", "slices baguette", "Bakery & baking"],
+    ["200 g", "Gruyère, grated", "Dairy & eggs"],
+    ["1", "garlic clove", "Fruit & veg"],
+    ["1 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Melt the {60 g} butter with the {2 tbsp} oil in a wide, heavy pan and add the {1.2 kg} sliced onions with a good pinch of salt. They will fill the pan; they cook down to a quarter.",
+    "Cook over medium-low heat for 50 to 60 minutes, stirring every 5 minutes and scraping the base each time. Add the {1 tsp} sugar after 30 minutes.",
+    "They are ready when they are the colour of dark honey and jammy. There is no shortcut: on high heat they burn in patches and stay raw in others.",
+    "Stir in the {2 tbsp} flour and cook 2 minutes, then add the {3 tbsp} brandy and {200 ml} wine and reduce until syrupy.",
+    "Add the {1.2 l} stock, {3} thyme sprigs and {2} bay leaves and simmer for 30 minutes. Season and sharpen with the {1 tbsp} sherry vinegar.",
+    "Toast the {8} baguette slices and rub each with the cut {1} garlic clove.",
+    "Ladle the soup into ovenproof bowls, float two toasts on each and pile the {200 g} Gruyère on top, letting it fall over the rim.",
+    "Grill on high for 4 minutes until blistered and bubbling. Finish with the {1 tsp} black pepper."
+  ],
+  "tip": "An hour of onions, honestly. Anyone who tells you it can be done in twenty is making a different soup.",
+  "swaps": {
+    "gluten": "Thicken with cornflour and use gluten-free bread for the gratin topping.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Prawn Malai Curry",
+  "blurb": "Bengali coconut curry, gently spiced, where the prawns are seared first and returned at the last minute.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 25,
+  "nutrition": { "kcal": 482, "protein": 36, "carbs": 22, "fat": 30, "fibre": 4 },
+  "ingredients": [
+    ["600 g", "raw king prawns, shelled", "Meat & fish"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["3 tbsp", "mustard oil or rapeseed oil", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["4", "green cardamom pods", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["2", "onions, blended to a paste", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["2", "green chillies, slit", "Fruit & veg"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["300 g", "basmati rice", "Cupboard"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Toss the {600 g} prawns with half the {1 tsp} turmeric and a good pinch of salt.",
+    "Heat the {3 tbsp} mustard oil until it just smokes, then let it cool slightly – this takes the raw pungency out, which is why Bengali cooking always heats it first.",
+    "Sear the prawns for 45 seconds a side, then lift them out while still underdone.",
+    "Add the {2} bay leaves, {4} cardamom pods and {1} cinnamon stick to the oil for 30 seconds, then the {2} onion paste. Fry for 12 minutes until it loses its raw smell and turns pale gold.",
+    "Add the {30 g} ginger and {4} garlic for 2 minutes, then the remaining turmeric, {1 tsp} cumin, {1 tsp} ground coriander and {1 tsp} Kashmiri chilli with a splash of water.",
+    "Pour in the {400 ml} coconut milk with the {1 tsp} sugar and {2} slit green chillies and simmer very gently for 8 minutes. Never let it boil.",
+    "Return the prawns for 2 minutes only, then take the pan off the heat, add the {1 tsp} garam masala and rest 5 minutes.",
+    "Serve with the {300 g} rice and {25 g} coriander."
+  ],
+  "tip": "Onion paste needs a full twelve minutes. Under-fried, it tastes raw and slightly bitter and no amount of spice covers it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Swap the onion paste for a paste of 2 cored tomatoes and extra ginger.",
+    "peanut": "free"
+  }
+}

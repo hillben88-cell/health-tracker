@@ -1,0 +1,43 @@
+{
+  "title": "Ratatouille, Cooked Separately",
+  "blurb": "Each vegetable cooked alone and combined at the end. It takes longer and tastes like five things instead of one.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 60,
+  "nutrition": { "kcal": 298, "protein": 9, "carbs": 34, "fat": 15, "fibre": 12 },
+  "ingredients": [
+    ["2", "aubergines, in 2cm dice", "Fruit & veg"],
+    ["3", "courgettes, in 2cm dice", "Fruit & veg"],
+    ["2", "red peppers, in 2cm dice", "Fruit & veg"],
+    ["1", "yellow pepper, in 2cm dice", "Fruit & veg"],
+    ["2", "onions, sliced", "Fruit & veg"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["800 g", "ripe tomatoes, peeled and chopped, or tinned", "Fruit & veg"],
+    ["6 tbsp", "olive oil", "Cupboard"],
+    ["2", "thyme sprigs", "Fruit & veg"],
+    ["1", "bay leaf", "Herbs & spices"],
+    ["30 g", "basil", "Fruit & veg"],
+    ["1 tbsp", "red wine vinegar", "Cupboard"],
+    ["400 g", "cooked white beans, to serve", "Cupboard"],
+    ["4", "eggs (optional)", "Dairy & eggs"]
+  ],
+  "method": [
+    "Salt the {2} diced aubergines in a colander for 20 minutes and pat dry.",
+    "Fry each vegetable separately in a wide pan over medium-high heat in about {1 tbsp} of the {6 tbsp} olive oil each: aubergine 8 minutes until browned and collapsing, courgette 5 minutes until golden but still firm, peppers 6 minutes until blistered. Set each aside in its own pile.",
+    "In the same pan, cook the {2} onions in the remaining oil for 12 minutes until soft and sweet, then add the {6} sliced garlic for 2 minutes.",
+    "Add the {800 g} tomatoes, {2} thyme sprigs and {1} bay leaf and simmer for 25 minutes until thick and jammy, not watery.",
+    "Return the peppers and cook 5 minutes, then the aubergine for 5 minutes, then finally the courgette for just 2 minutes so it holds its shape.",
+    "Season hard, add the {1 tbsp} red wine vinegar to lift it, and tear in most of the {30 g} basil.",
+    "Rest for at least 20 minutes off the heat; it is better warm than hot, and better still the next day. Serve over the {400 g} white beans, with {4} eggs baked into it for 8 minutes if you want the protein."
+  ],
+  "tip": "Cooking everything in one pot gives you a grey stew. Separate pans, one after another, is the whole recipe.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out. The peppers and tomato give plenty of sweetness.",
+    "peanut": "free"
+  }
+}

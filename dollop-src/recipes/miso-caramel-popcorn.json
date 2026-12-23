@@ -1,0 +1,39 @@
+{
+  "title": "Salted Miso Caramel Popcorn",
+  "blurb": "Caramel with white miso in it, baked onto the popcorn at low heat so it dries crisp instead of sticky.",
+  "cuisine": "Japanese",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 8,
+  "prep": 10,
+  "cook": 25,
+  "nutrition": { "kcal": 228, "protein": 3, "carbs": 32, "fat": 10, "fibre": 2 },
+  "ingredients": [
+    ["100 g", "popcorn kernels", "Cupboard"],
+    ["2 tbsp", "groundnut oil", "Cupboard"],
+    ["120 g", "light brown sugar", "Cupboard"],
+    ["80 g", "unsalted butter", "Dairy & eggs"],
+    ["3 tbsp", "golden syrup", "Cupboard"],
+    ["2 tbsp", "white miso paste", "World foods"],
+    ["0.5 tsp", "bicarbonate of soda", "Bakery & baking"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["60 g", "toasted almonds, chopped", "Cupboard"]
+  ],
+  "method": [
+    "Pop the {100 g} kernels in the {2 tbsp} oil in a large lidded pan over medium-high heat, shaking, until the pops slow to one every few seconds. Tip into a very large bowl and pick out any unpopped kernels.",
+    "Heat the oven to 120°C fan and line two large trays.",
+    "Melt the {80 g} butter with the {120 g} brown sugar and {3 tbsp} golden syrup in a heavy pan, then boil without stirring for exactly 4 minutes.",
+    "Take it off the heat and whisk in the {2 tbsp} white miso and {1 tsp} vanilla, then the {0.5 tsp} bicarbonate of soda. It will foam up dramatically and turn opaque: that foam is what makes the coating light and crisp rather than a solid shell.",
+    "Pour over the popcorn immediately and toss with two spatulas until everything is coated. Work fast; it sets as it cools.",
+    "Add the {60 g} almonds, spread over the two trays and bake for 20 minutes, stirring every 7 minutes.",
+    "Scatter the {1 tsp} flaky salt and cool completely on the trays. It crisps as it cools."
+  ],
+  "tip": "The low oven is what dries the caramel onto the popcorn. Skip it and you get a chewy, tooth-welding mass.",
+  "swaps": {
+    "gluten": "Use a rice-based (shiro) miso.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

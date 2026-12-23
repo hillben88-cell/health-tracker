@@ -1,0 +1,38 @@
+{
+  "title": "Tarte Tatin",
+  "blurb": "Caramel made in the pan the tart bakes in, taken dark, with the apples packed tight because they shrink.",
+  "cuisine": "French",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 8,
+  "prep": 30,
+  "cook": 50,
+  "nutrition": { "kcal": 422, "protein": 4, "carbs": 58, "fat": 20, "fibre": 3 },
+  "ingredients": [
+    ["8", "firm eating apples (Braeburn or Cox)", "Fruit & veg"],
+    ["180 g", "caster sugar", "Cupboard"],
+    ["80 g", "unsalted butter, cubed", "Dairy & eggs"],
+    ["320 g", "all-butter puff pastry", "Frozen"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["0.5 tsp", "flaky sea salt", "Cupboard"],
+    ["200 g", "crème fraîche, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Peel, halve and core the {8} apples and toss them with the juice of the {1} lemon.",
+    "Put the {180 g} sugar in a 24cm ovenproof frying pan with {3 tbsp} water and cook over medium heat without stirring, swirling occasionally, until it is a deep amber, about 8 minutes. Take it darker than feels safe – the apples dilute it.",
+    "Take off the heat and add the {80 g} butter piece by piece, swirling until it emulsifies, then the {1 tsp} vanilla and {0.5 tsp} flaky salt.",
+    "Pack the apple halves into the pan cut-side up, standing them on their edges and wedging them tightly against each other. They shrink by a third and a loosely packed tart falls apart.",
+    "Cook on the hob over medium-low heat for 20 minutes, basting the apples with the caramel a few times, until they are half-tender.",
+    "Roll the {320 g} pastry to a circle slightly larger than the pan, lay it over and tuck the edges down inside the rim. Cut two steam vents.",
+    "Bake at 200°C fan for 25 to 30 minutes until the pastry is deep golden and puffed.",
+    "Rest for exactly 5 minutes, then put a plate over the pan and invert it in one confident movement. Any longer and the caramel sets and glues it in. Serve with the {200 g} crème fraîche."
+  ],
+  "tip": "Five minutes, then turn it out decisively. Hesitating is how people end up scraping apples off the bottom of the pan.",
+  "swaps": {
+    "gluten": "Use gluten-free puff pastry.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

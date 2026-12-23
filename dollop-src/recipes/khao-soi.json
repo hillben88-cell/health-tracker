@@ -1,0 +1,44 @@
+{
+  "title": "Khao Soi Gai",
+  "blurb": "Northern Thai curry noodles: soft noodles in the bowl, crisp noodles on top, pickled mustard greens and lime to cut it.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 45,
+  "nutrition": { "kcal": 652, "protein": 44, "carbs": 58, "fat": 28, "fibre": 7 },
+  "ingredients": [
+    ["8", "chicken thighs, skinless bone-in", "Meat & fish"],
+    ["4 tbsp", "red curry paste", "World foods"],
+    ["2 tsp", "ground turmeric", "Herbs & spices"],
+    ["1 tsp", "curry powder", "Herbs & spices"],
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["500 ml", "chicken stock", "Cupboard"],
+    ["2 tbsp", "fish sauce", "World foods"],
+    ["2 tsp", "palm or light brown sugar", "Cupboard"],
+    ["400 g", "fresh egg noodles", "World foods"],
+    ["300 ml", "groundnut oil, for frying", "Cupboard"],
+    ["4", "banana shallots, sliced", "Fruit & veg"],
+    ["2", "limes", "Fruit & veg"],
+    ["80 g", "pickled mustard greens or cornichons, chopped", "World foods"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Set aside {80 g} of the {400 g} egg noodles. Heat the {300 ml} groundnut oil to 170°C and fry them in two batches for 60 to 90 seconds until puffed and golden. Drain on paper and salt lightly.",
+    "In a casserole, fry the {4 tbsp} curry paste in the {2 tbsp} coconut oil for 4 minutes, then add the {2 tsp} turmeric and {1 tsp} curry powder for 1 minute more.",
+    "Add the {8} chicken thighs and turn to coat, then pour in the {400 ml} coconut milk and {500 ml} stock. Simmer, part-covered, for 35 minutes until the chicken is falling off the bone.",
+    "Lift the thighs out, pull the meat into large pieces, discard the bones and return the meat.",
+    "Season the broth with the {2 tbsp} fish sauce, {2 tsp} palm sugar and the juice of half a lime. It should be rich, mildly sweet and clearly salty.",
+    "Boil the remaining egg noodles for 2 minutes, drain and divide between four deep bowls. Ladle the curry over.",
+    "Top each bowl with the crisp noodles, the {4} sliced shallots raw, the {80 g} pickled greens, the {25 g} coriander and the remaining {2} limes in wedges. The raw garnishes are not optional; they are the balance."
+  ],
+  "tip": "Fry the crisp noodles first, while the oil is clean, and keep them out of the broth until the bowl reaches the table.",
+  "swaps": {
+    "gluten": "Use flat rice noodles in the bowl, and fry rice noodles for the crisp topping.",
+    "onion": "Leave the raw shallots off the top; keep the pickles and lime.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

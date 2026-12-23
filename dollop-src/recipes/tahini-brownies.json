@@ -1,0 +1,43 @@
+{
+  "title": "Tahini and Date Brownies",
+  "blurb": "Dates replace half the sugar, tahini is rippled through, and they come out of the oven visibly underdone.",
+  "cuisine": "Middle Eastern",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 12,
+  "prep": 20,
+  "cook": 25,
+  "ahead": "1 hr chilling",
+  "nutrition": { "kcal": 268, "protein": 6, "carbs": 28, "fat": 16, "fibre": 4 },
+  "ingredients": [
+    ["200 g", "dark chocolate, 70 percent", "Cupboard"],
+    ["150 g", "unsalted butter", "Dairy & eggs"],
+    ["150 g", "Medjool dates, pitted", "Fruit & veg"],
+    ["100 g", "light brown sugar", "Cupboard"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["100 g", "plain flour", "Cupboard"],
+    ["30 g", "cocoa powder", "Cupboard"],
+    ["100 g", "tahini", "World foods"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["50 g", "walnuts, chopped", "Cupboard"],
+    ["1 tsp", "baking powder", "Bakery & baking"]
+  ],
+  "method": [
+    "Soak the {150 g} dates in {100 ml} just-boiled water for 15 minutes, then blend with their water to a smooth paste.",
+    "Melt the {200 g} chocolate with the {150 g} butter over a pan of simmering water, then cool for 10 minutes.",
+    "Whisk the {3} eggs with the {100 g} brown sugar for 3 to 4 minutes until pale, thick and tripled in volume. This aeration is what gives brownies their papery top crust.",
+    "Fold in the chocolate mixture, the date paste and the {1 tsp} vanilla.",
+    "Sift over the {100 g} flour, {30 g} cocoa and {1 tsp} baking powder and fold until just combined. Stop while a few streaks remain.",
+    "Scrape into a lined 20 by 30cm tin. Dot the {100 g} tahini over in spoonfuls and drag a skewer through twice to ripple it. Scatter the {50 g} walnuts.",
+    "Bake at 170°C fan for 22 to 25 minutes. The edges should be set and the middle should still wobble when you shake the tin.",
+    "Cool completely in the tin, then chill for an hour before cutting. Sprinkle the {1 tsp} flaky salt over."
+  ],
+  "tip": "A brownie that looks done in the oven is overdone on the plate. Pull it at the wobble and let the residual heat finish it.",
+  "swaps": {
+    "gluten": "Use a gluten-free plain flour blend.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Chicken Congee",
+  "blurb": "Rice cooked with twelve times its volume of stock until the grains dissolve completely.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 90,
+  "nutrition": { "kcal": 412, "protein": 32, "carbs": 52, "fat": 8, "fibre": 3 },
+  "ingredients": [
+    ["200 g", "short-grain or jasmine rice", "Cupboard"],
+    ["2.4 l", "chicken stock", "Cupboard"],
+    ["6", "chicken thighs, skinless boneless", "Meat & fish"],
+    ["40 g", "fresh ginger, half sliced and half julienned", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["1 tsp", "white pepper", "Herbs & spices"],
+    ["6", "spring onions, sliced", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["2 tbsp", "crispy chilli oil", "World foods"],
+    ["4", "eggs (optional)", "Dairy & eggs"],
+    ["200 g", "pak choi", "Fruit & veg"],
+    ["1 tbsp", "toasted sesame oil", "World foods"]
+  ],
+  "method": [
+    "Rinse the {200 g} rice until the water runs clear, then toss it with the {1 tbsp} groundnut oil and a pinch of salt. Coating the grains in oil helps them break down faster.",
+    "Put it in a large pan with the {2.4 l} stock and the sliced half of the {40 g} ginger. That is roughly twelve parts liquid to one of rice, which looks wrong and is right.",
+    "Bring to the boil, then drop to the lowest simmer and cook for 1 hour, stirring every 10 minutes and scraping the base.",
+    "Add the {6} chicken thighs whole and cook for another 25 minutes, until they shred easily and the rice has collapsed into a thick, smooth porridge.",
+    "Lift the chicken out, shred it with two forks and return it.",
+    "If it is thicker than double cream, loosen with hot stock; it thickens considerably as it stands.",
+    "Season with the {2 tbsp} soy and {1 tsp} white pepper. Poach the {4} eggs and wilt the {200 g} pak choi in the congee.",
+    "Serve topped with the julienned ginger, {6} spring onions, {25 g} coriander, {2 tbsp} chilli oil and the {1 tbsp} sesame oil."
+  ],
+  "tip": "Stir and scrape the base every ten minutes. Congee catches and scorches easily, and once it does the whole pot tastes burnt.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Leave the spring onions off the top and add extra ginger.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

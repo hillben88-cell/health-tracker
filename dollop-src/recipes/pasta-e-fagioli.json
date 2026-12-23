@@ -1,0 +1,44 @@
+{
+  "title": "Pasta e Fagioli",
+  "blurb": "Half the beans blended to make the broth silky. A cheap dish that eats like an expensive one, and enormous on fibre.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 50,
+  "nutrition": { "kcal": 452, "protein": 20, "carbs": 64, "fat": 12, "fibre": 17 },
+  "ingredients": [
+    ["800 g", "borlotti or cannellini beans, drained", "Cupboard"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["1", "onion, finely diced", "Fruit & veg"],
+    ["2", "carrots, finely diced", "Fruit & veg"],
+    ["2", "celery sticks, finely diced", "Fruit & veg"],
+    ["4", "garlic cloves, sliced", "Fruit & veg"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["1", "rosemary sprig", "Fruit & veg"],
+    ["1", "bay leaf", "Herbs & spices"],
+    ["1", "Parmesan rind or 1 tsp yeast extract", "Dairy & eggs"],
+    ["900 ml", "vegetable stock", "Cupboard"],
+    ["200 g", "ditalini or broken spaghetti", "Cupboard"],
+    ["200 g", "cavolo nero, shredded", "Fruit & veg"],
+    ["1", "red chilli", "Fruit & veg"],
+    ["3 tbsp", "extra virgin olive oil, to finish", "Cupboard"]
+  ],
+  "method": [
+    "Sweat the {1} onion, {2} carrots and {2} celery sticks in the {3 tbsp} olive oil over low heat for 15 minutes until completely soft. Do not brown them.",
+    "Add the {4} sliced garlic and {2 tbsp} tomato purée and cook for 3 minutes until the purée darkens.",
+    "Add the {800 g} beans, {900 ml} stock, {1} rosemary sprig, {1} bay leaf and the {1} Parmesan rind. Simmer for 25 minutes.",
+    "Remove the rosemary, bay and rind. Blend a third of the soup smooth and stir it back in. This gives you a creamy broth with whole beans still in it.",
+    "Add the {200 g} pasta and cook for 8 minutes, stirring often, until al dente. It will thicken fast, so loosen with hot water as needed.",
+    "Stir in the {200 g} cavolo nero for the last 4 minutes.",
+    "Season hard, rest 5 minutes, then serve with the {3 tbsp} extra virgin olive oil poured over and the {1} chilli sliced on top."
+  ],
+  "tip": "It should be thick enough that a spoon stands for a second before falling. Anything thinner is minestrone.",
+  "swaps": {
+    "gluten": "Use gluten-free pasta, added 2 minutes later than the recipe says.",
+    "onion": "Leave the onion out; the celery and carrot carry the soffritto.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Salmon, Dill and New Potato Traybake",
+  "blurb": "Potatoes get a head start, the salmon goes on for the last twelve minutes, and a caper-dill dressing finishes it.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 40,
+  "nutrition": { "kcal": 562, "protein": 44, "carbs": 42, "fat": 26, "fibre": 7 },
+  "ingredients": [
+    ["4", "salmon fillets, about 150g each", "Meat & fish"],
+    ["800 g", "new potatoes, halved", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["300 g", "asparagus or fine green beans", "Fruit & veg"],
+    ["200 g", "cherry tomatoes", "Fruit & veg"],
+    ["6", "garlic cloves, skin on", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["40 g", "dill, chopped", "Fruit & veg"],
+    ["2 tbsp", "capers, chopped", "Cupboard"],
+    ["150 g", "crème fraîche", "Dairy & eggs"],
+    ["2 tsp", "Dijon mustard", "Cupboard"],
+    ["100 g", "watercress", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Toss the {800 g} potatoes with {2 tbsp} of the oil, the {6} garlic cloves and salt, and roast for 25 minutes until starting to colour.",
+    "Push the potatoes to the edges of the tray and add the {300 g} asparagus and {200 g} cherry tomatoes to the middle.",
+    "Rub the {4} salmon fillets with the remaining {2 tbsp} oil, season, and sit them on the vegetables skin-side down. Lay a slice of {1} lemon on each.",
+    "Roast for 12 to 14 minutes. The salmon is ready when the flakes separate with gentle pressure but the centre is still darker pink.",
+    "Squeeze the roasted garlic out of its skins and mash it into the {150 g} crème fraîche with the {2 tsp} Dijon, half the {40 g} dill, the {2 tbsp} capers and the juice of the second lemon.",
+    "Loosen the dressing with a spoonful of water until it pours.",
+    "Scatter the rest of the dill over the tray and serve with the dressing and the {100 g} watercress."
+  ],
+  "tip": "Salmon carries on cooking on a hot tray. Pull it at the point where the middle still looks slightly underdone.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

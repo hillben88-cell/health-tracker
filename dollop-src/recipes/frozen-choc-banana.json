@@ -1,0 +1,36 @@
+{
+  "title": "Frozen Chocolate and Peanut Banana Bites",
+  "blurb": "Bananas, peanut butter and dark chocolate, frozen twice. Genuinely useful when you want something sweet that is mostly fruit.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 10,
+  "prep": 15,
+  "cook": 0,
+  "ahead": "2 hrs freezing",
+  "nutrition": { "kcal": 148, "protein": 4, "carbs": 16, "fat": 8, "fibre": 3 },
+  "ingredients": [
+    ["4", "bananas, ripe but firm", "Fruit & veg"],
+    ["100 g", "smooth peanut butter", "Cupboard"],
+    ["200 g", "dark chocolate, 70 percent", "Cupboard"],
+    ["1 tbsp", "coconut oil", "Cupboard"],
+    ["40 g", "roasted peanuts, crushed", "Cupboard"],
+    ["1 tsp", "flaky sea salt", "Cupboard"]
+  ],
+  "method": [
+    "Line a tray that fits in your freezer with baking paper.",
+    "Cut the {4} bananas into 2cm rounds. Firm bananas hold their shape; very ripe ones collapse when you dip them.",
+    "Sandwich pairs of rounds with a small blob of the {100 g} peanut butter, pressing gently so it does not squeeze out.",
+    "Freeze on the tray for at least 1 hour, until completely solid. Dipping anything less than frozen solid means the chocolate slides off.",
+    "Melt the {200 g} chocolate with the {1 tbsp} coconut oil over a pan of barely simmering water, then let it cool for 5 minutes so it is fluid but not hot.",
+    "Working quickly with a fork, dip each frozen sandwich, let the excess drip off and return it to the paper. The chocolate sets almost on contact.",
+    "Scatter the {40 g} crushed peanuts and {1 tsp} flaky salt over while still tacky, then freeze for another 30 minutes. Keep frozen and eat within a month."
+  ],
+  "tip": "Cool the melted chocolate for five minutes before dipping. Hot chocolate melts the surface of the banana and slides straight off.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "Use almond or cashew butter in place of the peanut butter, and chopped roasted almonds instead of the peanuts."
+  }
+}

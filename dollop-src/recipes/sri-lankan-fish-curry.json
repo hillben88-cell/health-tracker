@@ -1,0 +1,48 @@
+{
+  "title": "Sri Lankan Fish Curry",
+  "blurb": "Roasted curry powder, goraka or tamarind for sourness, and coconut milk that never boils.",
+  "cuisine": "Sri Lankan",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 30,
+  "nutrition": { "kcal": 482, "protein": 42, "carbs": 22, "fat": 26, "fibre": 5 },
+  "ingredients": [
+    ["700 g", "firm white fish (kingfish, monkfish or cod), in chunks", "Meat & fish"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["1 tsp", "fenugreek seeds", "Herbs & spices"],
+    ["1 tsp", "black mustard seeds", "Herbs & spices"],
+    ["20", "curry leaves", "Fruit & veg"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tbsp", "roasted Sri Lankan curry powder", "Herbs & spices"],
+    ["1 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["2", "tomatoes, chopped", "Fruit & veg"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["2 tbsp", "tamarind paste", "World foods"],
+    ["2", "green chillies, slit", "Fruit & veg"],
+    ["1", "lime", "Fruit & veg"],
+    ["300 g", "red or brown rice", "Cupboard"]
+  ],
+  "method": [
+    "Season the {700 g} fish with the {1 tsp} turmeric and salt and leave 15 minutes.",
+    "Heat the {2 tbsp} coconut oil and add the {1 tsp} fenugreek seeds, {1 tsp} mustard seeds and {20} curry leaves. Wait for the mustard to finish popping.",
+    "Add the {1} sliced onion and cook 10 minutes until soft and pale gold.",
+    "Add the {30 g} ginger, {6} garlic and {2} slit green chillies for 2 minutes, then the {2 tbsp} roasted curry powder, {1 tsp} Kashmiri chilli and {1} cinnamon stick. Fry for 1 minute with a splash of water.",
+    "Add the {2} chopped tomatoes and cook 5 minutes until broken down.",
+    "Pour in the {400 ml} coconut milk and {2 tbsp} tamarind and bring to a bare tremble, never a boil.",
+    "Slide the fish in in one layer and cook 8 minutes, spooning the sauce over rather than stirring, until it flakes.",
+    "Finish with the juice of the {1} lime and serve with the {300 g} rice."
+  ],
+  "tip": "Roasted curry powder is dark brown and quite different from ordinary curry powder. Most large supermarkets stock it, or dry-roast standard curry powder for three minutes.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out and use extra curry leaves and ginger.",
+    "peanut": "free"
+  }
+}

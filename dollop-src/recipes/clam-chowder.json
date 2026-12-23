@@ -1,0 +1,44 @@
+{
+  "title": "New England Clam Chowder",
+  "blurb": "Clam liquor as the base, potatoes cooked in it, and the cream added at the end without boiling.",
+  "cuisine": "American",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 35,
+  "nutrition": { "kcal": 512, "protein": 32, "carbs": 42, "fat": 24, "fibre": 5 },
+  "ingredients": [
+    ["1.5 kg", "live clams", "Meat & fish"],
+    ["200 g", "smoked bacon lardons", "Meat & fish"],
+    ["2", "onions, diced", "Fruit & veg"],
+    ["3", "celery sticks, diced", "Fruit & veg"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["3 tbsp", "plain flour", "Cupboard"],
+    ["700 g", "waxy potatoes, in 2cm dice", "Fruit & veg"],
+    ["400 ml", "fish or chicken stock", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["3", "thyme sprigs", "Fruit & veg"],
+    ["300 ml", "double cream", "Dairy & eggs"],
+    ["1 tsp", "white pepper", "Herbs & spices"],
+    ["30 g", "chives, chopped", "Fruit & veg"],
+    ["300 g", "crusty bread or crackers", "Bakery & baking"]
+  ],
+  "method": [
+    "Soak the {1.5 kg} clams in cold salted water for 30 minutes, then lift them out, leaving the grit behind.",
+    "Steam them in a covered pan with {200 ml} water for 4 minutes until they open. Strain the liquor through a fine sieve, leaving the last gritty spoonful behind, and pick most of the meat from the shells.",
+    "Render the {200 g} lardons in a heavy pan for 8 minutes until crisp, then lift out.",
+    "Add the {40 g} butter and cook the {2} onions and {3} celery sticks for 10 minutes without colouring.",
+    "Stir in the {3 tbsp} flour and cook 2 minutes, then add the clam liquor and {400 ml} stock gradually, whisking smooth.",
+    "Add the {700 g} potatoes, {2} bay leaves and {3} thyme sprigs and simmer 15 minutes until tender. Crush a few against the side to thicken.",
+    "Add the {300 ml} cream and the clams and warm through without letting it boil – boiled cream splits and boiled clams turn to rubber.",
+    "Season with the {1 tsp} white pepper and salt only if needed, then serve with the lardons, {30 g} chives and {300 g} bread."
+  ],
+  "tip": "Taste before salting. Clam liquor is seawater, and most chowders need none at all.",
+  "swaps": {
+    "gluten": "Thicken with cornflour instead of flour and serve with gluten-free bread.",
+    "onion": "Leave the onions out and double the celery; skip the chives.",
+    "peanut": "free"
+  }
+}

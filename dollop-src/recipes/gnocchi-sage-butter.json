@@ -1,0 +1,41 @@
+{
+  "title": "Potato Gnocchi with Sage Butter",
+  "blurb": "Potatoes baked rather than boiled, riced while hot, and worked as little as you can bear.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 40,
+  "cook": 30,
+  "nutrition": { "kcal": 562, "protein": 16, "carbs": 72, "fat": 24, "fibre": 6 },
+  "ingredients": [
+    ["1 kg", "floury potatoes", "Fruit & veg"],
+    ["200 g", "00 or plain flour, plus extra", "Cupboard"],
+    ["1", "egg yolk", "Dairy & eggs"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["100 g", "unsalted butter", "Dairy & eggs"],
+    ["20", "sage leaves", "Fruit & veg"],
+    ["80 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["200 g", "peas or broad beans", "Frozen"],
+    ["1 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Bake the {1 kg} potatoes whole at 200°C fan for 1 hour until completely soft. Baking rather than boiling keeps water out, and water is what forces you to add more flour.",
+    "Cut them open and scoop the flesh straight into a ricer or through a sieve while still too hot to handle comfortably. Spread it out to steam for 5 minutes.",
+    "Scatter the {200 g} flour, {1 tsp} fine salt and {0.5 tsp} nutmeg over, add the {1} egg yolk, and bring it together with a scraper into a soft dough. Stop the moment it holds; every extra turn makes them chewier.",
+    "Roll into ropes 2cm thick, cut into 2cm pillows, and press each over the back of a fork if you want ridges.",
+    "Cook a test gnocco in simmering salted water. It should rise in about 90 seconds and hold together. If it dissolves, work another tablespoon of flour into the dough.",
+    "Cook in batches for 2 minutes, lifting them out about 20 seconds after they float. Boil the {200 g} peas with them for the last minute.",
+    "Melt the {100 g} butter in a wide pan and cook until it foams and smells nutty, then add the {20} sage leaves for 30 seconds until crisp.",
+    "Toss the drained gnocchi through with a spoonful of their water, the {80 g} Parmesan, the zest of the {1} lemon and the {1 tsp} black pepper."
+  ],
+  "tip": "Always cook one first. Gnocchi dough varies with the potatoes, and that single test tells you whether to add flour.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend, added a spoonful at a time – it needs less than wheat flour.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

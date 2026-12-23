@@ -1,0 +1,46 @@
+{
+  "title": "Cochinita Pibil",
+  "blurb": "Achiote and bitter orange, wrapped and cooked until it shreds under a fork, with pink pickled onions cutting through.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 240,
+  "ahead": "4 hrs marinating",
+  "nutrition": { "kcal": 542, "protein": 46, "carbs": 32, "fat": 24, "fibre": 7 },
+  "ingredients": [
+    ["1.5 kg", "pork shoulder, in large chunks", "Meat & fish"],
+    ["80 g", "achiote paste", "World foods"],
+    ["200 ml", "orange juice", "Fruit & veg"],
+    ["100 ml", "lime juice", "Fruit & veg"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["2", "red onions, very finely sliced", "Fruit & veg"],
+    ["150 ml", "white wine vinegar", "Cupboard"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["2", "habanero or scotch bonnet chillies", "Fruit & veg"],
+    ["12", "corn tortillas", "Bakery & baking"],
+    ["300 g", "white cabbage, shredded", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["400 g", "black beans, drained", "Cupboard"]
+  ],
+  "method": [
+    "Blend the {80 g} achiote paste with the {200 ml} orange juice, half the {100 ml} lime juice, {4} garlic cloves, {1 tsp} cumin and {1 tsp} oregano until smooth.",
+    "Toss the {1.5 kg} pork in the marinade with {2 tsp} salt and leave overnight, or at least 4 hours.",
+    "Line a casserole with banana leaves if you have them, or a double layer of baking paper. Tip in the pork with all its marinade and the {2} bay leaves, fold the leaves over and cover tightly with a lid.",
+    "Cook at 150°C fan for 4 hours. Do not lift the lid before 3 hours; this is a steam environment, not a roast.",
+    "Meanwhile pickle the {2} red onions in the {150 ml} vinegar with the remaining lime juice, {1 tsp} sugar and {1 tsp} salt for at least an hour. They will turn bright pink.",
+    "Shred the pork in its juices with two forks, discarding any large fat. Reduce the liquid in a pan for 10 minutes if it is loose, then fold it back in so the meat is wet but not swimming.",
+    "Warm the {12} tortillas in a dry pan. Serve the pork with the pickled onions, {300 g} shredded cabbage, warmed {400 g} black beans, the {30 g} coriander and the {2} habaneros sliced for whoever wants them."
+  ],
+  "tip": "Achiote paste comes in a block in the world food aisle. If you cannot find it, 2 tbsp sweet paprika with 1 tsp turmeric gets you close on colour and near enough on flavour.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Use quick-pickled radishes in place of the pickled red onions – same vinegar, same hour.",
+    "peanut": "free"
+  }
+}

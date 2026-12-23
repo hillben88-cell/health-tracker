@@ -1,0 +1,41 @@
+{
+  "title": "Sausage Rolls with Fennel and Apple",
+  "blurb": "Grated apple keeps the filling moist and fennel seed stops it tasting like a supermarket one.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 12,
+  "prep": 30,
+  "cook": 35,
+  "nutrition": { "kcal": 286, "protein": 11, "carbs": 20, "fat": 18, "fibre": 2 },
+  "ingredients": [
+    ["600 g", "good pork sausages, skins removed, or sausagemeat", "Meat & fish"],
+    ["1", "apple, coarsely grated and squeezed", "Fruit & veg"],
+    ["2 tsp", "fennel seeds, toasted and crushed", "Herbs & spices"],
+    ["1 tsp", "dried sage", "Herbs & spices"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["1 tsp", "black pepper, coarsely ground", "Herbs & spices"],
+    ["2", "shallots, very finely diced", "Fruit & veg"],
+    ["40 g", "fresh breadcrumbs", "Bakery & baking"],
+    ["320 g", "all-butter puff pastry", "Frozen"],
+    ["1", "egg, beaten", "Dairy & eggs"],
+    ["2 tbsp", "sesame or nigella seeds", "Herbs & spices"],
+    ["2 tbsp", "English mustard, to serve", "Cupboard"]
+  ],
+  "method": [
+    "Mix the {600 g} sausagemeat with the squeezed {1} grated apple, {2 tsp} crushed fennel seeds, {1 tsp} sage, {0.5 tsp} nutmeg, {1 tsp} black pepper, {2} shallots, {40 g} breadcrumbs and {1 tsp} salt.",
+    "Fry a teaspoon of the mixture and taste it. This is the only chance you get to correct the seasoning.",
+    "Chill the filling for 20 minutes, then roll it into two long sausages on cling film, each about 3cm thick, and chill again while you deal with the pastry.",
+    "Roll the {320 g} pastry into two rectangles about 12cm wide. Lay a meat log down the centre of each.",
+    "Brush one long edge with {1} beaten egg, fold the pastry over and press to seal, then trim so there is a narrow overlap rather than a thick seam. Turn them seam-side down.",
+    "Chill the logs for 20 minutes, then cut each into six. Slash the tops twice, glaze with the rest of the egg and scatter the {2 tbsp} sesame seeds.",
+    "Bake at 200°C fan for 30 to 35 minutes until deep golden and the base is crisp when you lift one. Cool 10 minutes and serve with the {2 tbsp} mustard."
+  ],
+  "tip": "Chill the assembled logs before cutting and baking. Warm pastry slumps, the seam bursts and the filling boils out.",
+  "swaps": {
+    "gluten": "Use gluten-free puff pastry and gluten-free breadcrumbs.",
+    "onion": "Leave the shallots out; the fennel seed and apple carry the filling.",
+    "peanut": "free"
+  }
+}

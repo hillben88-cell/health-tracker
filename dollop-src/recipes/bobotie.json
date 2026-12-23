@@ -1,0 +1,48 @@
+{
+  "title": "Bobotie",
+  "blurb": "Curried mince with dried fruit under a savoury baked custard, with bay leaves standing up in the top.",
+  "cuisine": "South African",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 60,
+  "nutrition": { "kcal": 562, "protein": 38, "carbs": 38, "fat": 28, "fibre": 7 },
+  "ingredients": [
+    ["900 g", "beef mince, 15 percent fat", "Meat & fish"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["2 tbsp", "rapeseed oil", "Cupboard"],
+    ["2 tbsp", "medium curry powder", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["80 g", "dried apricots, chopped", "Cupboard"],
+    ["60 g", "sultanas", "Cupboard"],
+    ["2", "slices white bread", "Bakery & baking"],
+    ["300 ml", "whole milk", "Dairy & eggs"],
+    ["2 tbsp", "mango chutney", "World foods"],
+    ["2 tbsp", "white wine vinegar", "Cupboard"],
+    ["1 tbsp", "apricot jam", "Cupboard"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["6", "bay leaves", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["300 g", "green salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Soak the {2} slices of bread in {100 ml} of the milk.",
+    "Fry the {2} onions in the {2 tbsp} oil for 12 minutes until golden, then add the {2 tbsp} curry powder, {1 tsp} turmeric and {1 tsp} ground coriander for 90 seconds.",
+    "Add the {900 g} mince and brown it hard for 10 minutes, breaking it up, until the water has gone and it begins to fry.",
+    "Squeeze the bread out and crumble it in, along with the {80 g} apricots, {60 g} sultanas, {2 tbsp} chutney, {2 tbsp} vinegar and {1 tbsp} apricot jam. Season hard: this layer needs to taste slightly too strong, because the custard on top is bland.",
+    "Cook 5 minutes more, then press it into a baking dish in an even layer and let it cool for 10 minutes.",
+    "Beat the {3} eggs with the remaining {200 ml} milk and a pinch of salt, and pour it gently over the back of a spoon so it sits on top rather than sinking in.",
+    "Stand the {6} bay leaves up in the custard.",
+    "Bake at 170°C fan for 35 to 40 minutes until the custard is set and golden. Rest 10 minutes and serve with the {300 g} rice, {300 g} salad and the {1} lemon."
+  ],
+  "tip": "Pour the custard over the back of a spoon onto cooled mince. Poured straight onto hot meat it sinks in and never sets as a layer.",
+  "swaps": {
+    "gluten": "Use gluten-free bread in the mince mixture.",
+    "onion": "Leave the onions out; the dried fruit and curry powder carry it.",
+    "peanut": "free"
+  }
+}

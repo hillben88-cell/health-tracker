@@ -1,0 +1,44 @@
+{
+  "title": "Fesenjan",
+  "blurb": "Walnuts ground and toasted until their oil comes out, and pomegranate molasses cooked down for two hours until it turns almost black.",
+  "cuisine": "Persian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 20,
+  "cook": 150,
+  "nutrition": { "kcal": 642, "protein": 42, "carbs": 32, "fat": 42, "fibre": 7 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["400 g", "walnuts", "Cupboard"],
+    ["200 ml", "pomegranate molasses", "World foods"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["3 tbsp", "rapeseed oil", "Cupboard"],
+    ["1 l", "chicken stock", "Cupboard"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["1 pinch", "saffron threads", "Herbs & spices"],
+    ["80 g", "pomegranate seeds", "Fruit & veg"],
+    ["300 g", "basmati rice", "Cupboard"],
+    ["25 g", "flat-leaf parsley", "Fruit & veg"]
+  ],
+  "method": [
+    "Toast the {400 g} walnuts at 180°C fan for 10 minutes, cool, then blitz them to a fine paste in a processor – keep going past the crumb stage until the oil comes out and it clumps, about 3 minutes.",
+    "Brown the {8} chicken thighs skin-side down in the {3 tbsp} oil in a heavy casserole for 8 minutes and lift out.",
+    "Cook the {2} onions in the same pan for 12 minutes until soft and golden, then add the {1 tsp} turmeric, {1 tsp} cinnamon and {0.5 tsp} nutmeg.",
+    "Add the walnut paste and stir over medium heat for 8 minutes until it smells toasted and the oil separates out at the edges.",
+    "Add the {1 l} stock gradually, whisking, then the {200 ml} pomegranate molasses and {1 pinch} saffron steeped in a little hot water.",
+    "Return the chicken and simmer very gently, uncovered, for 2 hours, stirring every 20 minutes and scraping the base – the walnut oil catches easily.",
+    "It is ready when the sauce is very dark brown, thick and glossy with oil sitting on the surface. Balance it with the {2 tbsp} sugar and salt until it is sour first and sweet second.",
+    "Serve with the {300 g} rice, {80 g} pomegranate seeds and {25 g} parsley."
+  ],
+  "tip": "Do not panic when the sauce splits and oil rises – that is what a finished fesenjan looks like, and it is the sign it has cooked long enough.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out – the walnut and pomegranate are doing all the work.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Miso Butter Salmon with Greens and Rice",
+  "blurb": "A miso and butter glaze that bubbles and blackens in the last two minutes under the grill.",
+  "cuisine": "Japanese",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 20,
+  "nutrition": { "kcal": 542, "protein": 42, "carbs": 48, "fat": 20, "fibre": 6 },
+  "ingredients": [
+    ["4", "salmon fillets, about 150g each", "Meat & fish"],
+    ["3 tbsp", "white miso paste", "World foods"],
+    ["40 g", "unsalted butter, softened", "Dairy & eggs"],
+    ["2 tbsp", "mirin", "World foods"],
+    ["1 tbsp", "light soy sauce", "World foods"],
+    ["2 tsp", "runny honey", "Cupboard"],
+    ["20 g", "fresh ginger, grated", "Fruit & veg"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["300 g", "tenderstem broccoli", "Fruit & veg"],
+    ["200 g", "pak choi, halved", "Fruit & veg"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["1", "lime", "Fruit & veg"]
+  ],
+  "method": [
+    "Boil the {300 g} brown rice in plenty of salted water for 25 minutes, until tender but not soft. Drain, put it back in the pan and keep it covered.",
+    "Beat the {3 tbsp} miso, {40 g} softened butter, {2 tbsp} mirin, {1 tbsp} soy sauce, {2 tsp} honey and {20 g} grated ginger to a smooth paste.",
+    "Line a tray and sit the {4} salmon fillets on it, skin-side down. Spread half the miso butter over the tops in a thick, even layer.",
+    "Bake at 190°C fan for 12 minutes, until the salmon is just set and still deep pink at the thickest point.",
+    "Switch to the grill on high and give it 2 to 3 minutes more, watching constantly, until the glaze bubbles and blackens in spots. Miso and honey burn in seconds, so do not walk away.",
+    "Steam the {300 g} tenderstem and {200 g} pak choi for 4 minutes, then toss with the {1 tbsp} sesame oil and the rest of the miso butter melted into them.",
+    "Serve on the rice with the {2 tbsp} sesame seeds and the {1} lime cut into wedges."
+  ],
+  "tip": "Bake first, grill last. Grilling from the start burns the glaze long before the middle of the fillet is warm.",
+  "swaps": {
+    "gluten": "Use tamari and a rice-based (shiro) miso.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

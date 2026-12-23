@@ -1,0 +1,44 @@
+{
+  "title": "Weeknight Cassoulet",
+  "blurb": "The three-day classic compressed into an evening, with the crust broken back into the beans twice, which is the part that matters.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 90,
+  "nutrition": { "kcal": 652, "protein": 44, "carbs": 54, "fat": 28, "fibre": 16 },
+  "ingredients": [
+    ["6", "Toulouse sausages", "Meat & fish"],
+    ["400 g", "pork belly or shoulder, in 3cm cubes", "Meat & fish"],
+    ["4", "duck legs, confit or plain", "Meat & fish"],
+    ["1.2 kg", "haricot beans, drained (3 tins)", "Cupboard"],
+    ["2", "onions, chopped", "Fruit & veg"],
+    ["3", "carrots, diced", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["700 ml", "chicken stock", "Cupboard"],
+    ["1", "bouquet garni", "Fruit & veg"],
+    ["2 tsp", "thyme leaves", "Fruit & veg"],
+    ["80 g", "coarse breadcrumbs", "Bakery & baking"],
+    ["2 tbsp", "duck fat or olive oil", "Cupboard"],
+    ["400 g", "green salad, to serve", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the {2 tbsp} duck fat in a large casserole and brown the {6} sausages and {400 g} pork cubes all over, about 12 minutes. Set aside. If using plain {4} duck legs, brown them skin-side down for 8 minutes too.",
+    "Cook the {2} onions and {3} carrots in the fat for 12 minutes, then add the {6} garlic and {2 tbsp} tomato purée for 2 minutes.",
+    "Add the {400 g} tomatoes, {700 ml} stock, {1} bouquet garni and {2 tsp} thyme and bring to a simmer.",
+    "Stir in the {1.2 kg} beans, then bury the pork and duck legs in them, leaving the sausages for later so they keep their texture.",
+    "Cover and cook at 160°C fan for 45 minutes. Add the sausages, pushing them halfway into the beans, scatter the {80 g} breadcrumbs over and return uncovered for 25 minutes.",
+    "When a crust has formed, break it and press it down into the beans with the back of a spoon. Cook 20 minutes more until a second crust forms.",
+    "Rest for 15 minutes. Serve with the {400 g} green salad sharply dressed, which is the only thing that makes this eatable in quantity."
+  ],
+  "tip": "Breaking the crust into the beans twice is the technique. It thickens the whole pot and gives you a fresh crust on top.",
+  "swaps": {
+    "gluten": "Use gluten-free breadcrumbs for the crust.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

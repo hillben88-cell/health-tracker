@@ -1,0 +1,41 @@
+{
+  "title": "Tzatziki",
+  "blurb": "Cucumber salted and wrung dry, yoghurt strained, and garlic left to mellow in the lemon first.",
+  "cuisine": "Greek",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 0,
+  "ahead": "1 hr chilling",
+  "nutrition": { "kcal": 128, "protein": 7, "carbs": 6, "fat": 8, "fibre": 1 },
+  "ingredients": [
+    ["500 g", "Greek yoghurt", "Dairy & eggs"],
+    ["1", "large cucumber", "Fruit & veg"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["3 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["25 g", "dill, chopped", "Fruit & veg"],
+    ["15 g", "mint, chopped", "Fruit & veg"],
+    ["1 tbsp", "red wine vinegar", "Cupboard"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["4", "flatbreads, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Line a sieve with kitchen paper, add the {500 g} yoghurt and leave it to drain over a bowl for 30 minutes.",
+    "Halve the {1} cucumber lengthways and scrape the watery seeds out with a teaspoon, then grate the rest coarsely.",
+    "Toss the grated cucumber with the {1 tsp} fine salt and leave in a sieve for 20 minutes, then wring it out hard in a clean cloth. You should get a small cupful of water out.",
+    "Crush the {2} garlic cloves with a pinch of salt and mix with the juice of half the {1} lemon and the {1 tbsp} red wine vinegar. Leave 10 minutes – the acid takes the harsh edge off raw garlic.",
+    "Fold the strained yoghurt, cucumber and garlic mixture together with the {25 g} dill and {15 g} mint.",
+    "Season and add more lemon until it tastes sharp, then chill for at least an hour.",
+    "Serve with the {3 tbsp} olive oil poured over, the {1 tsp} dried oregano and the {4} flatbreads."
+  ],
+  "tip": "Two separate draining jobs: the yoghurt and the cucumber. Skip either and you have a bowl of thin white liquid by dinner.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbread or raw vegetables.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

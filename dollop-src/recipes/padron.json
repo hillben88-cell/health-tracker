@@ -1,0 +1,34 @@
+{
+  "title": "Blistered Padrón Peppers with Lemon Salt",
+  "blurb": "Three minutes in a screaming pan. The only difficulty is having the pan hot enough.",
+  "cuisine": "Spanish",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 5,
+  "cook": 8,
+  "nutrition": { "kcal": 112, "protein": 3, "carbs": 8, "fat": 8, "fibre": 3 },
+  "ingredients": [
+    ["300 g", "Padrón or shishito peppers", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "flaky sea salt", "Cupboard"],
+    ["1", "lemon, zested", "Fruit & veg"],
+    ["1 tsp", "sweet smoked paprika", "Herbs & spices"]
+  ],
+  "method": [
+    "Wash the {300 g} peppers and dry them completely. Any water will cause them to steam and spit rather than blister.",
+    "Crush the {2 tsp} flaky salt with the zest of the {1} lemon and the {1 tsp} smoked paprika between your fingers so the oils release into the salt.",
+    "Heat a heavy frying pan, dry, over the highest heat for a full 3 minutes until it is genuinely smoking.",
+    "Add the {2 tbsp} olive oil and immediately tip in the peppers in one layer. Work in two batches rather than crowding them.",
+    "Leave them completely still for 90 seconds until blackened underneath, then toss and cook for another 90 seconds until blistered and collapsing.",
+    "Tip straight onto a plate and scatter the lemon salt over while they are still glistening.",
+    "Eat immediately with your fingers, holding the stalks. About one pepper in ten will be fiercely hot; that is the game."
+  ],
+  "tip": "The pan must be smoking before anything goes in. A moderate pan gives you soft, sad peppers with no char at all.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

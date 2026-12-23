@@ -1,0 +1,45 @@
+{
+  "title": "Aloo Gobi with Panch Phoron",
+  "blurb": "Roasted rather than stewed, so the cauliflower keeps its edges. Bengali five-spice tempering does the heavy lifting.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 40,
+  "nutrition": { "kcal": 368, "protein": 14, "carbs": 48, "fat": 15, "fibre": 13 },
+  "ingredients": [
+    ["1", "large cauliflower, in florets", "Fruit & veg"],
+    ["600 g", "new potatoes, halved", "Fruit & veg"],
+    ["4 tbsp", "cold-pressed rapeseed oil", "Cupboard"],
+    ["2 tsp", "panch phoron", "World foods"],
+    ["1", "onion, finely sliced", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "green chillies, slit", "Fruit & veg"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["200 g", "frozen peas", "Frozen"],
+    ["400 g", "cooked chickpeas", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["150 g", "natural yoghurt, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the oven to 220°C fan. Toss the {600 g} potatoes with {1 tbsp} of the oil and salt and roast for 15 minutes.",
+    "Add the cauliflower florets tossed in another {1 tbsp} oil to the same tray and roast for 20 minutes more, until both are browned at the edges. Roasting rather than simmering is the entire point of this version.",
+    "Meanwhile heat the remaining {2 tbsp} oil in a large sauté pan and add the {2 tsp} panch phoron. Wait until the mustard seeds in it pop and the fennel smells sweet, about 40 seconds.",
+    "Add the {1} sliced onion and cook for 8 minutes until golden, then the {25 g} ginger, {4} garlic and {2} green chillies for 2 minutes.",
+    "Stir in the {1 tsp} turmeric, {2 tsp} ground coriander and {1 tsp} cumin with a splash of water to stop them catching, and fry for 1 minute.",
+    "Add the {400 g} chickpeas and {200 g} peas with {100 ml} water and cook for 4 minutes.",
+    "Fold the roast vegetables through, season well, and finish with the juice of the {1} lemon and the {25 g} coriander. Serve with the {150 g} yoghurt."
+  ],
+  "tip": "Panch phoron is fenugreek, nigella, cumin, black mustard and fennel. Buy it ready-mixed in the world food aisle, or mix equal parts yourself.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out – the panch phoron and ginger carry the dish.",
+    "peanut": "free"
+  }
+}

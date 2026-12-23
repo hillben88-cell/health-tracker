@@ -1,0 +1,41 @@
+{
+  "title": "Sea Bass Ceviche with Leche de Tigre",
+  "blurb": "No heat at all: the cure is lime, and the leche de tigre is blended with fish trim, ginger and chilli.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 25,
+  "cook": 0,
+  "nutrition": { "kcal": 288, "protein": 32, "carbs": 20, "fat": 10, "fibre": 5 },
+  "ingredients": [
+    ["600 g", "sea bass or bream fillet, skinned, very fresh", "Meat & fish"],
+    ["10", "limes", "Fruit & veg"],
+    ["1", "red onion, very finely sliced", "Fruit & veg"],
+    ["2", "celery sticks, one chopped and one finely sliced", "Fruit & veg"],
+    ["20 g", "fresh ginger", "Fruit & veg"],
+    ["2", "garlic cloves", "Fruit & veg"],
+    ["2", "red chillies, one chopped and one sliced", "Fruit & veg"],
+    ["25 g", "coriander, stalks and leaves separated", "Fruit & veg"],
+    ["2", "sweet potatoes", "Fruit & veg"],
+    ["200 g", "cooked sweetcorn", "Cupboard"],
+    ["1", "avocado", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"]
+  ],
+  "method": [
+    "Roast the {2} sweet potatoes at 200°C fan for 40 minutes, then cool and cut into rounds. Soak the {1} sliced red onion in iced water for 15 minutes to take the harshness out, then drain.",
+    "Trim the {600 g} sea bass, keeping any ragged offcuts, and cut the good fillet into 1.5cm cubes. Keep it very cold.",
+    "For the leche de tigre, blend the offcuts with the juice of {8} of the limes, the {20 g} ginger, {2} garlic cloves, the chopped {1} celery stick, the chopped {1} chilli, the coriander stalks, {2 tbsp} olive oil and 4 ice cubes for 30 seconds only.",
+    "Pass it through a fine sieve and season it firmly with salt. Taste it: it should be sharp, savoury and slightly thick.",
+    "No more than 10 minutes before serving, toss the fish cubes with a good pinch of salt, then pour over the leche de tigre and leave for exactly 3 to 5 minutes. Longer and the flesh goes chalky and opaque all the way through.",
+    "Fold in the drained onion, the sliced {1} celery stick and the {200 g} sweetcorn.",
+    "Spoon into cold bowls with the sweet potato rounds, sliced {1} avocado, the sliced {1} chilli, the coriander leaves and the juice of the remaining {2} limes."
+  ],
+  "tip": "Buy the fish the same day and ask whether it has been frozen. Very fresh, very cold, and cured for minutes rather than hours.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the red onion out – the celery gives you the crunch.",
+    "peanut": "free"
+  }
+}

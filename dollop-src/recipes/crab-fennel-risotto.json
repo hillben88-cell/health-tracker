@@ -1,0 +1,42 @@
+{
+  "title": "Crab, Fennel and Lemon Risotto",
+  "blurb": "Fennel in place of the usual onion base, brown crab meat stirred into the stock, white folded in at the end.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 35,
+  "nutrition": { "kcal": 512, "protein": 32, "carbs": 62, "fat": 16, "fibre": 6 },
+  "ingredients": [
+    ["320 g", "carnaroli rice", "Cupboard"],
+    ["200 g", "white crab meat", "Meat & fish"],
+    ["80 g", "brown crab meat", "Meat & fish"],
+    ["2", "fennel bulbs, very finely diced, fronds kept", "Fruit & veg"],
+    ["1.2 l", "fish or chicken stock, hot", "Cupboard"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["50 g", "unsalted butter, cold", "Dairy & eggs"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["3", "garlic cloves, sliced", "Fruit & veg"],
+    ["1", "red chilli, finely chopped", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["2 tbsp", "extra virgin olive oil", "Cupboard"]
+  ],
+  "method": [
+    "Whisk the {80 g} brown crab meat into the hot {1.2 l} stock and keep it at a bare simmer beside your risotto pan. This is where most of the flavour comes from.",
+    "Sweat the {2} finely diced fennel bulbs in the {3 tbsp} olive oil over low heat for 12 minutes until completely soft with no colour, then add the {3} sliced garlic and {1} chilli for 2 minutes.",
+    "Add the {320 g} carnaroli and toast for 3 minutes, until the grains are hot and translucent at the edges with chalky white centres.",
+    "Pour in the {150 ml} wine and stir until it has completely evaporated.",
+    "Add the stock a ladle at a time, stirring steadily and waiting for each to be absorbed, at a lively simmer rather than a boil, for 16 to 18 minutes.",
+    "Taste a grain: tender with the faintest resistance at the core. Pull it off the heat one ladle before you think it is ready.",
+    "Beat in the {50 g} cold butter hard for a minute, then fold in the {200 g} white crab meat, the zest and juice of {2} lemons and the {30 g} parsley. Loosen with stock until it spreads slowly on the plate, and finish with the fennel fronds and {2 tbsp} extra virgin olive oil."
+  ],
+  "tip": "Fold the white meat in at the very end, off the heat. Cooked into the risotto it goes stringy and you lose what you paid for.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

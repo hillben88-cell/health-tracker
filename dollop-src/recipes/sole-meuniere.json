@@ -1,0 +1,38 @@
+{
+  "title": "Lemon Sole Meunière",
+  "blurb": "Flour, butter, lemon, parsley. The entire dish is the moment the butter turns to hazelnut and you stop it with acid.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Expert",
+  "serves": 2,
+  "prep": 10,
+  "cook": 12,
+  "nutrition": { "kcal": 498, "protein": 44, "carbs": 20, "fat": 28, "fibre": 4 },
+  "ingredients": [
+    ["2", "whole lemon sole or 4 fillets, about 500g", "Meat & fish"],
+    ["3 tbsp", "plain flour", "Cupboard"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["80 g", "unsalted butter", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["20 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["1 tbsp", "capers, drained", "Cupboard"],
+    ["400 g", "new potatoes", "Fruit & veg"],
+    ["200 g", "fine green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "Boil the {400 g} new potatoes and blanch the {200 g} green beans, and have them ready and warm. This dish takes six minutes and will not wait for anything.",
+    "Season the {2} sole and dust with the {3 tbsp} flour, then pat firmly to knock off every loose speck. Excess flour burns in the butter and turns the sauce gritty.",
+    "Heat the {1 tbsp} oil with {20 g} of the butter in a large frying pan over medium-high until foaming.",
+    "Lay the fish in, skinned side down, and cook for 3 to 4 minutes without moving it, basting the top with the fat, until golden. Turn once and give it 2 minutes more. Lift onto warm plates.",
+    "Wipe the pan, return it to medium heat and add the remaining {60 g} butter. Swirl constantly as it foams, subsides and the milk solids at the bottom turn hazelnut brown, about 90 seconds. It goes from perfect to burnt in ten seconds, so watch the colour, not the clock.",
+    "Kill the heat immediately with the juice of the {1} lemon, which will spit, then add the {1 tbsp} capers and {20 g} parsley.",
+    "Pour foaming over the fish and serve at once with the potatoes and beans."
+  ],
+  "tip": "Have plates warm and everything else finished before the fish goes in the pan. Meunière waits for no one.",
+  "swaps": {
+    "gluten": "Dust the fish in cornflour or a gluten-free flour blend.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

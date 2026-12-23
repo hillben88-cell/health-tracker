@@ -1,0 +1,47 @@
+{
+  "title": "Lemongrass Pork Banh Mi Bowl",
+  "blurb": "All the components of the sandwich over rice: caramelised lemongrass pork, quick pickles, pâté-rich mayo and a lot of herbs.",
+  "cuisine": "Vietnamese",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 20,
+  "nutrition": { "kcal": 598, "protein": 42, "carbs": 54, "fat": 24, "fibre": 8 },
+  "ingredients": [
+    ["600 g", "pork shoulder steaks, thinly sliced", "Meat & fish"],
+    ["3", "lemongrass stalks, tender core minced", "Fruit & veg"],
+    ["5", "garlic cloves, minced", "Fruit & veg"],
+    ["2 tbsp", "fish sauce", "World foods"],
+    ["2 tbsp", "light brown sugar", "Cupboard"],
+    ["1 tbsp", "dark soy sauce", "World foods"],
+    ["1 tsp", "black pepper", "Herbs & spices"],
+    ["2 tbsp", "groundnut oil", "Cupboard"],
+    ["1", "large carrot, julienned", "Fruit & veg"],
+    ["200 g", "mooli or radishes, julienned", "Fruit & veg"],
+    ["100 ml", "rice vinegar", "World foods"],
+    ["3 tbsp", "caster sugar", "Cupboard"],
+    ["1", "cucumber, in batons", "Fruit & veg"],
+    ["40 g", "coriander", "Fruit & veg"],
+    ["3 tbsp", "light mayonnaise", "Cupboard"],
+    ["1 tsp", "Sriracha", "World foods"],
+    ["250 g", "brown rice", "Cupboard"],
+    ["2", "red chillies, sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Marinate the {600 g} sliced pork with the {3} minced lemongrass, {5} garlic, {2 tbsp} fish sauce, {2 tbsp} brown sugar, {1 tbsp} dark soy and {1 tsp} black pepper for at least 20 minutes, or overnight.",
+    "Dissolve the {3 tbsp} caster sugar and {1 tsp} salt in the {100 ml} rice vinegar with {100 ml} water, then add the {1} carrot and {200 g} mooli. Leave 20 minutes, turning once.",
+    "Boil the {250 g} brown rice in plenty of salted water for 25 minutes, until tender but not soft. Drain, put it back in the pan and keep it covered.",
+    "Mix the {3 tbsp} mayonnaise with the {1 tsp} Sriracha and a squeeze of lime.",
+    "Get a heavy frying pan or griddle very hot with the {2 tbsp} oil. Cook the pork in two batches in a single layer, 3 minutes a side, so the sugar in the marinade caramelises rather than steams. It should be lacquered and dark in patches.",
+    "Rest the pork 3 minutes, then slice against the grain if the pieces are thick.",
+    "Build bowls with rice, pork, drained pickles, {1} cucumber in batons, plenty of the {40 g} coriander, the {2} sliced chillies and the Sriracha mayo."
+  ],
+  "tip": "Two batches, always. A crowded pan drops below caramelising temperature and the marinade sugar boils instead of browning.",
+  "swaps": {
+    "gluten": "Use tamari in place of both soy sauces.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

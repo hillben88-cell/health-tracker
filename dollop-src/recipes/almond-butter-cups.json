@@ -1,0 +1,38 @@
+{
+  "title": "Salted Almond Butter Cups",
+  "blurb": "Two layers of tempered-enough chocolate around a salted almond butter filling. No baking at all.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 12,
+  "prep": 20,
+  "cook": 0,
+  "ahead": "1 hr chilling",
+  "nutrition": { "kcal": 212, "protein": 5, "carbs": 16, "fat": 15, "fibre": 3 },
+  "ingredients": [
+    ["300 g", "dark chocolate, 70 percent", "Cupboard"],
+    ["150 g", "smooth almond butter", "Cupboard"],
+    ["2 tbsp", "maple syrup or honey", "Cupboard"],
+    ["2 tbsp", "coconut oil", "Cupboard"],
+    ["30 g", "ground almonds", "Cupboard"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["1 pinch", "fine salt", "Cupboard"]
+  ],
+  "method": [
+    "Line a 12-hole muffin tin with paper cases.",
+    "Melt {200 g} of the chocolate with {1 tbsp} of the coconut oil over a pan of barely simmering water, then take it off the heat and stir in the remaining {100 g} chocolate in pieces until it has all melted. This crude tempering gives you a proper snap rather than a soft, dull set.",
+    "Spoon a teaspoon of chocolate into each case and tilt to coat the base and a little way up the sides. Chill for 10 minutes.",
+    "Beat the {150 g} almond butter with the {2 tbsp} maple syrup, {30 g} ground almonds, remaining {1 tbsp} coconut oil, {1 tsp} vanilla and {1 pinch} fine salt into a thick, spreadable paste.",
+    "Roll it into 12 small discs and press one into each case, leaving a clear border so the chocolate can seal around it.",
+    "Spoon the rest of the chocolate over, tap the tin firmly on the worktop twice to level it and knock out air bubbles.",
+    "Scatter the {1 tsp} flaky salt over and chill for 1 hour. Keep them in the fridge; they soften quickly at room temperature."
+  ],
+  "tip": "Stirring the last third of the chocolate in off the heat is what sets it hard and glossy. Fully melted chocolate sets soft and streaky.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

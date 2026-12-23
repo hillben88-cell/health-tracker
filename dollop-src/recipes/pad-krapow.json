@@ -1,0 +1,44 @@
+{
+  "title": "Pad Krapow Moo with Crisp Egg",
+  "blurb": "Thailand’s default weeknight plate. Everything hinges on a screaming hot wok and holy basil going in off the heat.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 2,
+  "prep": 10,
+  "cook": 12,
+  "nutrition": { "kcal": 586, "protein": 42, "carbs": 48, "fat": 26, "fibre": 6 },
+  "ingredients": [
+    ["300 g", "pork mince, 10 percent fat", "Meat & fish"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["5", "garlic cloves", "Fruit & veg"],
+    ["4", "red birds-eye chillies", "Fruit & veg"],
+    ["1", "long red chilli, sliced", "Fruit & veg"],
+    ["1 tbsp", "oyster sauce", "World foods"],
+    ["1 tbsp", "light soy sauce", "World foods"],
+    ["1 tsp", "dark soy sauce", "World foods"],
+    ["1 tbsp", "fish sauce", "World foods"],
+    ["1 tsp", "palm or light brown sugar", "Cupboard"],
+    ["100 g", "green beans, finely sliced", "Fruit & veg"],
+    ["30 g", "holy or Thai basil", "Fruit & veg"],
+    ["2", "eggs", "Dairy & eggs"],
+    ["150 g", "brown jasmine rice", "Cupboard"],
+    ["1", "lime", "Fruit & veg"]
+  ],
+  "method": [
+    "Rinse the {150 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Pound the {5} garlic cloves and {4} birds-eye chillies to a rough paste in a mortar, leaving some texture.",
+    "Mix the {1 tbsp} oyster sauce, {1 tbsp} light soy, {1 tsp} dark soy, {1 tbsp} fish sauce and {1 tsp} palm sugar in a small bowl with {2 tbsp} water. Having the sauce premixed matters when the cook is 90 seconds long.",
+    "Heat a wok until it smokes. Add {1 tbsp} of the oil, then the garlic and chilli paste for 15 seconds only.",
+    "Add the {300 g} pork mince and press it flat against the wok for 45 seconds to sear before breaking it up. Stir-fry for 2 minutes until browned and slightly crisp in places.",
+    "Add the {100 g} sliced green beans and stir-fry 1 minute, then pour in the sauce and let it bubble down for 45 seconds until it glazes the meat.",
+    "Kill the heat, throw in the {30 g} holy basil and the {1} sliced long red chilli, and toss twice. Residual heat wilts it; direct heat turns it black and bitter.",
+    "Fry the {2} eggs in the remaining {2 tbsp} oil, very hot, spooning oil over until the whites are blistered and lacy and the yolk still runs. Serve over the rice with the {1} lime."
+  ],
+  "tip": "Premix the sauce and prep everything before the wok goes on. From first garlic to plate is under three minutes and there is no time to measure.",
+  "swaps": {
+    "gluten": "Use tamari and a gluten-free oyster sauce.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Galbi Jjim",
+  "blurb": "Short ribs braised in soy, pear and garlic until the sauce is a dark glaze and the meat slides off the bone.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 180,
+  "nutrition": { "kcal": 678, "protein": 52, "carbs": 42, "fat": 34, "fibre": 6 },
+  "ingredients": [
+    ["1.3 kg", "beef short ribs", "Meat & fish"],
+    ["1", "Asian or Conference pear, grated", "Fruit & veg"],
+    ["8", "garlic cloves, crushed", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["120 ml", "light soy sauce", "World foods"],
+    ["3 tbsp", "mirin", "World foods"],
+    ["2 tbsp", "light brown sugar", "Cupboard"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["700 ml", "beef stock", "Cupboard"],
+    ["2", "onions, in wedges", "Fruit & veg"],
+    ["3", "carrots, in large chunks", "Fruit & veg"],
+    ["300 g", "mooli or turnip, in chunks", "Fruit & veg"],
+    ["8", "dried shiitake mushrooms, soaked", "World foods"],
+    ["6", "spring onions", "Fruit & veg"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["300 g", "spinach", "Fruit & veg"]
+  ],
+  "method": [
+    "Soak the {1.3 kg} short ribs in cold water for 30 minutes, changing the water twice, to draw out the blood. Then blanch them in boiling water for 8 minutes and rinse well. Skipping this leaves the braise cloudy and metallic.",
+    "Blend the grated {1} pear with the {8} garlic, {30 g} ginger, {120 ml} soy, {3 tbsp} mirin, {2 tbsp} brown sugar and {1 tbsp} sesame oil. The pear enzymes tenderise as well as sweeten.",
+    "Put the ribs in a heavy casserole with the marinade and {700 ml} stock, bring to a simmer and skim thoroughly.",
+    "Cover and cook at 150°C fan for 2 hours.",
+    "Add the {2} onions, {3} carrots, {300 g} mooli and the {8} soaked shiitake, and cook uncovered for 45 minutes more.",
+    "Lift out the meat and vegetables. Skim the fat off the sauce and reduce it hard for 10 to 15 minutes until it is syrupy and dark.",
+    "Return everything and turn to glaze. Scatter the {6} spring onions and {2 tbsp} sesame seeds and serve with the {300 g} rice and wilted {300 g} spinach."
+  ],
+  "tip": "The soak and blanch at the start is not fussiness. It is the difference between a clear, glossy braise and a greasy one.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Leave the onion wedges and spring onions out; add more mooli and carrot.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Whipped Feta with Charred Peppers and Honey",
+  "blurb": "Feta beaten with yoghurt until it is genuinely aerated, under blistered peppers and hot honey.",
+  "cuisine": "Greek",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 20,
+  "nutrition": { "kcal": 228, "protein": 12, "carbs": 12, "fat": 16, "fibre": 2 },
+  "ingredients": [
+    ["250 g", "feta", "Dairy & eggs"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["2 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["3", "romano peppers", "Fruit & veg"],
+    ["1", "red chilli, sliced", "Fruit & veg"],
+    ["2 tbsp", "runny honey", "Cupboard"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["1 tsp", "Aleppo pepper", "Herbs & spices"],
+    ["30 g", "pistachios, chopped", "Cupboard"],
+    ["20 g", "mint", "Fruit & veg"],
+    ["4", "wholemeal flatbreads", "Bakery & baking"]
+  ],
+  "method": [
+    "Blister the {3} romano peppers under a hot grill or over a flame for 10 minutes until blackened in patches. Cover for 10 minutes, then peel, deseed and tear into strips.",
+    "Break the {250 g} feta into a food processor with the {150 g} yoghurt, {2 tbsp} olive oil and the zest and juice of half the {1} lemon.",
+    "Blitz for a full 2 minutes, scraping down twice. It goes from grainy to smooth at about 90 seconds, and from smooth to airy only if you keep going.",
+    "Spread it across a plate in a thick swoosh with the back of a spoon, leaving ridges to catch the oil.",
+    "Warm the {2 tbsp} honey with the {1} sliced chilli and {1 tsp} Aleppo pepper in a small pan for 1 minute, just to infuse.",
+    "Pile the peppers on the feta, drizzle the hot honey over, and scatter the {30 g} pistachios, {20 g} mint and {1 tsp} dried oregano.",
+    "Serve with the {4} flatbreads, warmed and torn."
+  ],
+  "tip": "Two full minutes in the processor. Most versions stop at smooth, which is where the texture stops being interesting.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbread or raw vegetables.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

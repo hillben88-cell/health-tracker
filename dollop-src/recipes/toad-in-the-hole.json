@@ -1,0 +1,44 @@
+{
+  "title": "Toad in the Hole with Onion Gravy",
+  "blurb": "The batter rested, the tin smoking and the sausages already browned before the batter goes anywhere near them.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 45,
+  "ahead": "1 hr resting",
+  "nutrition": { "kcal": 678, "protein": 32, "carbs": 58, "fat": 36, "fibre": 6 },
+  "ingredients": [
+    ["8", "good pork sausages", "Meat & fish"],
+    ["140 g", "plain flour", "Cupboard"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["200 ml", "whole milk", "Dairy & eggs"],
+    ["3 tbsp", "beef dripping or oil", "Cupboard"],
+    ["3", "onions, finely sliced", "Fruit & veg"],
+    ["30 g", "butter", "Dairy & eggs"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["1 tbsp", "plain flour, for the gravy", "Cupboard"],
+    ["400 ml", "beef stock", "Cupboard"],
+    ["100 ml", "red wine", "Cupboard"],
+    ["2 tsp", "Worcestershire sauce", "Cupboard"],
+    ["1 tsp", "English mustard", "Cupboard"],
+    ["600 g", "greens and carrots", "Fruit & veg"]
+  ],
+  "method": [
+    "Whisk the {140 g} flour, {4} eggs, {200 ml} milk, {100 ml} water and {1 tsp} salt to a smooth batter and rest for at least an hour, ideally overnight, at room temperature.",
+    "Cook the {3} onions in the {30 g} butter with the {1 tsp} sugar over low heat for 30 minutes until deep brown and jammy. Stir in the {1 tbsp} gravy flour, then the {100 ml} wine, {400 ml} stock, {2 tsp} Worcestershire sauce and {1 tsp} mustard, and simmer 15 minutes.",
+    "Heat the oven to 220°C fan. Put the {3 tbsp} dripping in a roasting tin about 20 by 30cm and heat for 10 minutes.",
+    "Add the {8} sausages to the hot fat and roast for 12 minutes, turning once, until browned on all sides.",
+    "Return the tin to the oven for 5 minutes so the fat is smoking again, then pour the batter around the sausages in one go and shut the door immediately.",
+    "Bake for 30 minutes without opening the oven at any point. Opening it early collapses the rise for good.",
+    "Serve straight from the tin with the onion gravy and {600 g} vegetables."
+  ],
+  "tip": "Smoking fat and a cold batter poured in one movement. Hesitate, or open the door at twenty minutes, and it will not climb.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Skip the onion gravy and make a plain one from stock, mustard and redcurrant jelly.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Pad Thai",
+  "blurb": "Tamarind, palm sugar and fish sauce in the right ratio, noodles soaked not boiled, and a wok cooked in two batches.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 10,
+  "ahead": "30 min soaking",
+  "nutrition": { "kcal": 598, "protein": 32, "carbs": 72, "fat": 20, "fibre": 5 },
+  "ingredients": [
+    ["250 g", "flat rice noodles", "World foods"],
+    ["300 g", "raw king prawns, shelled", "Meat & fish"],
+    ["200 g", "firm tofu, in small cubes", "Chilled"],
+    ["3 tbsp", "tamarind paste", "World foods"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["3 tbsp", "palm or light brown sugar", "Cupboard"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["4", "garlic cloves, minced", "Fruit & veg"],
+    ["3", "eggs, beaten", "Dairy & eggs"],
+    ["200 g", "beansprouts", "Fruit & veg"],
+    ["6", "spring onions, in lengths", "Fruit & veg"],
+    ["2 tbsp", "dried shrimp, chopped (optional)", "World foods"],
+    ["2 tbsp", "preserved radish, chopped (optional)", "World foods"],
+    ["80 g", "roasted peanuts, crushed", "Cupboard"],
+    ["2", "limes", "Fruit & veg"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"]
+  ],
+  "method": [
+    "Soak the {250 g} rice noodles in warm water for 30 minutes until pliable but still firm. Boiled noodles turn to paste the moment they hit a wok.",
+    "Mix the {3 tbsp} tamarind, {3 tbsp} fish sauce and {3 tbsp} palm sugar into a sauce and warm briefly until the sugar dissolves. Taste: it should be aggressively sour, salty and sweet all at once, because the noodles dilute it heavily.",
+    "Fry the {200 g} tofu in {1 tbsp} of the oil until golden on all sides, about 6 minutes, and set aside.",
+    "Heat half the remaining oil in a wok until smoking. Add half the {4} garlic, then half the {300 g} prawns, and cook 90 seconds.",
+    "Push aside, pour in half the {3} beaten eggs and scramble for 20 seconds, then add half the drained noodles and half the sauce.",
+    "Toss constantly for 2 minutes until the noodles have absorbed the sauce and are tender. Add half the {200 g} beansprouts, {6} spring onions, tofu, {2 tbsp} dried shrimp and {2 tbsp} preserved radish and toss 30 seconds.",
+    "Tip out and repeat with the second half. Cooking it in two batches is the only way to get enough heat in a domestic wok.",
+    "Serve with the {80 g} crushed peanuts, {2} limes and {1 tsp} chilli flakes."
+  ],
+  "tip": "Two batches, always. One big panful drops the wok temperature and you end up stewing noodles in tamarind.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the spring onions out and add more beansprouts.",
+    "peanut": "Use sunflower oil and leave the crushed peanuts out; toasted sesame seeds give a similar crunch."
+  }
+}

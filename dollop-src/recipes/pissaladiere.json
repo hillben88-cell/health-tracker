@@ -1,0 +1,43 @@
+{
+  "title": "Pissaladière",
+  "blurb": "Onions cooked down for an hour to a jam, anchovy and olive on a slow-risen base. Provençal, not pizza.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 90,
+  "nutrition": { "kcal": 422, "protein": 14, "carbs": 52, "fat": 17, "fibre": 6 },
+  "ingredients": [
+    ["350 g", "strong white bread flour", "Bakery & baking"],
+    ["7 g", "fast-action yeast", "Bakery & baking"],
+    ["220 ml", "warm water", "Cupboard"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["1 kg", "onions, very finely sliced", "Fruit & veg"],
+    ["4", "thyme sprigs", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["4", "garlic cloves, sliced", "Fruit & veg"],
+    ["24", "anchovy fillets in oil", "Cupboard"],
+    ["80 g", "black olives, pitted", "Cupboard"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["200 g", "rocket", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["100 g", "goat cheese (optional)", "Dairy & eggs"]
+  ],
+  "method": [
+    "Mix the {350 g} flour, {7 g} yeast and {1 tsp} salt, add the {220 ml} warm water and {1 tbsp} of the oil, and knead for 8 minutes to a smooth dough. Prove 1 hour until doubled.",
+    "Meanwhile cook the {1 kg} sliced onions in the remaining {2 tbsp} oil in a wide pan with the {4} thyme sprigs, {2} bay leaves and a good pinch of salt, covered, over low heat for 30 minutes.",
+    "Uncover, add the {1 tsp} sugar and cook for another 30 minutes, stirring every 5, until they are a pale golden jam with no liquid left. If they are wet they will make the base soggy.",
+    "Stir in the {4} sliced garlic for the last 5 minutes and season. Cool slightly.",
+    "Roll the dough to fit an oiled 30 by 40cm tray, pressing it into the corners, and let it relax for 15 minutes.",
+    "Spread the onions right to the edges. Lay the {24} anchovies in a lattice and put an olive from the {80 g} in each diamond. Crumble over the {100 g} goat’s cheese, if you’re using it.",
+    "Bake at 220°C fan for 22 to 25 minutes until the base is crisp underneath, lifting a corner to check. Serve warm with the {200 g} rocket dressed with the {1} lemon."
+  ],
+  "tip": "The onions must be dry before they go on the dough. An hour is not an exaggeration and there is no shortcut.",
+  "swaps": {
+    "gluten": null,
+    "onion": null,
+    "peanut": "free"
+  }
+}

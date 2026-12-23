@@ -1,0 +1,43 @@
+{
+  "title": "Duck Breast with Cherry and Star Anise",
+  "blurb": "Rendered from a cold pan, with a sauce built on cherries, star anise and a splash of red wine vinegar.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["duck"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 30,
+  "nutrition": { "kcal": 562, "protein": 44, "carbs": 32, "fat": 30, "fibre": 6 },
+  "ingredients": [
+    ["4", "duck breasts, skin scored", "Meat & fish"],
+    ["300 g", "cherries, pitted (or frozen)", "Fruit & veg"],
+    ["3", "star anise", "Herbs & spices"],
+    ["2", "shallots, finely diced", "Fruit & veg"],
+    ["150 ml", "red wine", "Cupboard"],
+    ["400 ml", "chicken stock", "Cupboard"],
+    ["2 tbsp", "red wine vinegar", "Cupboard"],
+    ["1 tbsp", "redcurrant jelly", "Cupboard"],
+    ["20 g", "cold butter", "Dairy & eggs"],
+    ["2", "thyme sprigs", "Fruit & veg"],
+    ["800 g", "celeriac, in chunks", "Fruit & veg"],
+    ["400 g", "cavolo nero", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["300 g", "new potatoes", "Fruit & veg"]
+  ],
+  "method": [
+    "Score the skin of the {4} duck breasts in a close diamond pattern, cutting into the fat but not the meat, and salt the skin heavily 20 minutes ahead.",
+    "Roast the {800 g} celeriac with the {2 tbsp} olive oil at 200°C fan for 35 minutes, and boil the {300 g} potatoes.",
+    "Lay the duck skin-side down in a cold, dry pan, then turn the heat to medium-low. Render for 12 to 15 minutes, pouring off the fat twice, until the skin is thin and deep gold. Starting cold is what renders the fat rather than seizing it.",
+    "Turn and cook for 3 minutes for pink, then rest on a board for 10 minutes.",
+    "Pour off all but a spoonful of fat. Cook the {2} shallots for 2 minutes, add the {3} star anise and {2} thyme sprigs, then the {150 ml} red wine and reduce to a syrup.",
+    "Add the {400 ml} stock and reduce by half, then two thirds of the {300 g} cherries, the {2 tbsp} red wine vinegar and {1 tbsp} redcurrant jelly. Simmer 5 minutes and strain.",
+    "Whisk in the {20 g} cold butter off the heat, add the remaining cherries whole, and any resting juices. Wilt the {400 g} cavolo nero and serve the sliced duck over the celeriac."
+  ],
+  "tip": "Pull the star anise out with the strainer. Left in the finished sauce it keeps infusing and takes over completely.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallots out of the sauce.",
+    "peanut": "free"
+  }
+}

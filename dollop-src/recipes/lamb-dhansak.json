@@ -1,0 +1,49 @@
+{
+  "title": "Lamb Dhansak",
+  "blurb": "The Parsi classic: three lentils cooked to a purée with pumpkin, sweet, sour and hot at once.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 120,
+  "nutrition": { "kcal": 598, "protein": 46, "carbs": 48, "fat": 24, "fibre": 16 },
+  "ingredients": [
+    ["900 g", "lamb shoulder, in 4cm cubes", "Meat & fish"],
+    ["100 g", "toor dal", "World foods"],
+    ["100 g", "red lentils", "Cupboard"],
+    ["80 g", "chana dal", "World foods"],
+    ["300 g", "pumpkin or butternut squash, diced", "Fruit & veg"],
+    ["1", "aubergine, diced", "Fruit & veg"],
+    ["3 tbsp", "ghee", "Dairy & eggs"],
+    ["2", "onions, sliced", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tbsp", "dhansak or curry masala", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["2 tbsp", "tamarind paste", "World foods"],
+    ["1 tbsp", "light brown sugar", "Cupboard"],
+    ["40 g", "coriander", "Fruit & veg"],
+    ["30 g", "mint", "Fruit & veg"],
+    ["300 g", "brown basmati rice", "Cupboard"]
+  ],
+  "method": [
+    "Rinse the {100 g} toor dal, {100 g} red lentils and {80 g} chana dal and simmer them with the {300 g} pumpkin, {1} aubergine, {1 tsp} turmeric and {1.2 l} of water for 45 minutes, until everything has collapsed. Blend smooth and set aside.",
+    "Meanwhile brown the {900 g} lamb hard in the {3 tbsp} ghee in three batches and lift out.",
+    "Cook the {2} onions in the same pot for 15 minutes until deep golden, then add the {30 g} ginger and {6} garlic for 2 minutes.",
+    "Add the {2 tbsp} dhansak masala and {2 tsp} cumin for 1 minute, then the {400 g} tomatoes, and cook hard for 8 minutes until the oil separates.",
+    "Return the lamb with {400 ml} water, cover, and simmer for 1 hour until tender.",
+    "Stir the lentil purée in and cook uncovered for 20 minutes, stirring often as it catches easily, until thick.",
+    "Season with the {2 tbsp} tamarind, {1 tbsp} brown sugar and plenty of salt. It should land sweet, sour and hot in that order – keep adjusting until it does.",
+    "Fold in most of the {40 g} coriander and {30 g} mint and serve with the {300 g} rice."
+  ],
+  "tip": "Balance it at the very end and take your time. Dhansak is defined by the three-way tension between tamarind, sugar and chilli.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out; the lentil and pumpkin purée carries the body.",
+    "peanut": "free"
+  }
+}

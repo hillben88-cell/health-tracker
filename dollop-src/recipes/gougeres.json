@@ -1,0 +1,40 @@
+{
+  "title": "Cheddar and Black Pepper Gougères",
+  "blurb": "Choux made properly: the panade dried out on the hob, eggs added by feel rather than by count.",
+  "cuisine": "French",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 8,
+  "prep": 20,
+  "cook": 25,
+  "nutrition": { "kcal": 186, "protein": 8, "carbs": 12, "fat": 12, "fibre": 1 },
+  "ingredients": [
+    ["125 ml", "water", "Cupboard"],
+    ["125 ml", "whole milk", "Dairy & eggs"],
+    ["100 g", "unsalted butter", "Dairy & eggs"],
+    ["150 g", "strong white flour", "Bakery & baking"],
+    ["4", "eggs, beaten", "Dairy & eggs"],
+    ["120 g", "mature Cheddar, finely grated", "Dairy & eggs"],
+    ["2 tsp", "black pepper, coarsely ground", "Herbs & spices"],
+    ["1 tsp", "English mustard powder", "Cupboard"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["20 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"]
+  ],
+  "method": [
+    "Bring the {125 ml} water, {125 ml} milk, {100 g} butter and {0.5 tsp} salt to a rolling boil in a saucepan.",
+    "Take it off the heat, tip in the {150 g} flour all at once and beat hard with a wooden spoon until it forms a ball.",
+    "Return to medium heat and beat the paste for 2 to 3 minutes until a thin film forms on the pan base and the dough pulls cleanly away from the sides. Drying the panade out is what gives the gougères their rise.",
+    "Scrape into a bowl and cool for 5 minutes, stirring, until it is warm rather than hot.",
+    "Add the {4} beaten eggs a little at a time, beating each addition in fully. Stop when the dough falls from the spoon in a slow V and holds a soft peak. You may not need all the egg.",
+    "Beat in {100 g} of the Cheddar, the {2 tsp} black pepper and {1 tsp} mustard powder.",
+    "Pipe or spoon walnut-sized mounds onto lined trays, well spaced. Top with the rest of the Cheddar and the {20 g} Parmesan.",
+    "Bake at 200°C fan for 12 minutes, then drop to 180°C fan for 12 minutes more. Do not open the oven before the 20 minute mark or they collapse. Pierce each one and give them 3 minutes back in the switched-off oven to dry."
+  ],
+  "tip": "Judge the eggs by texture, not quantity. Egg size varies enough that a fixed number is always a guess.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Harira",
+  "blurb": "Chickpeas, lentils and a flour-and-water tadouira that gives it body. Enormous fibre and a genuinely complete protein.",
+  "cuisine": "North African",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 20,
+  "cook": 60,
+  "nutrition": { "kcal": 368, "protein": 18, "carbs": 58, "fat": 8, "fibre": 16 },
+  "ingredients": [
+    ["200 g", "brown or green lentils", "Cupboard"],
+    ["400 g", "chickpeas, drained", "Cupboard"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["3", "celery sticks, finely chopped", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["2 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "ground cinnamon", "Herbs & spices"],
+    ["1 tbsp", "ras el hanout", "Herbs & spices"],
+    ["800 g", "tinned chopped tomatoes", "Cupboard"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["1.5 l", "vegetable stock", "Cupboard"],
+    ["80 g", "vermicelli or broken spaghetti", "Cupboard"],
+    ["3 tbsp", "plain flour", "Cupboard"],
+    ["50 g", "coriander, chopped", "Fruit & veg"],
+    ["50 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"]
+  ],
+  "method": [
+    "Sweat the {2} onions and {3} celery sticks in the {2 tbsp} oil for 15 minutes over low heat until soft.",
+    "Add the {30 g} ginger, {2 tsp} turmeric, {2 tsp} cinnamon and {1 tbsp} ras el hanout and fry for 2 minutes.",
+    "Add the {2 tbsp} tomato purée, cook 2 minutes, then the {800 g} tomatoes and cook hard for 10 minutes.",
+    "Add the {200 g} lentils and {1.5 l} stock and simmer for 30 minutes until the lentils are soft.",
+    "Add the {400 g} chickpeas and {80 g} vermicelli and cook 8 minutes more.",
+    "Whisk the {3 tbsp} flour into {200 ml} cold water until completely smooth, then pour it into the simmering soup in a thin stream, stirring constantly. Simmer 10 minutes to cook the flour out. This tadouira is what gives harira its velvety texture.",
+    "Stir in most of the {50 g} coriander and {50 g} parsley, season hard, and serve with the {2} lemons cut into wedges and the rest of the herbs."
+  ],
+  "tip": "Pour the flour slurry in slowly while stirring, or it will set into lumps you cannot break up afterwards.",
+  "swaps": {
+    "gluten": "Leave out the vermicelli and thicken with cornflour instead of plain flour.",
+    "onion": "Leave the onions out and use two extra celery sticks.",
+    "peanut": "free"
+  }
+}

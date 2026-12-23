@@ -1,0 +1,42 @@
+{
+  "title": "Musakhan",
+  "blurb": "Palestinian roast chicken over onions cooked with an almost improper quantity of sumac, on bread that soaks up the juices.",
+  "cuisine": "Middle Eastern",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 70,
+  "nutrition": { "kcal": 652, "protein": 52, "carbs": 52, "fat": 28, "fibre": 9 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["4", "large onions, finely sliced", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["4 tbsp", "sumac", "Herbs & spices"],
+    ["1 tsp", "ground allspice", "Herbs & spices"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["0.5 tsp", "ground cardamom", "Herbs & spices"],
+    ["80 g", "pine nuts", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["4", "taboon or wholemeal flatbreads", "Bakery & baking"],
+    ["200 g", "Greek yoghurt", "Dairy & eggs"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["300 g", "green salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Rub the {8} chicken thighs with {1 tbsp} of the oil, {1 tbsp} of the sumac, the {1 tsp} allspice, {1 tsp} cinnamon, {0.5 tsp} cardamom and plenty of salt. Leave for 30 minutes.",
+    "Cook the {4} sliced onions in {3 tbsp} of the oil over low heat for 30 minutes, covered for the first 15, until they are completely soft and pale gold. They should be sweet and collapsing, not browned and crisp.",
+    "Stir the remaining {3 tbsp} sumac into the onions with a good pinch of salt. It will look like far too much. It is not.",
+    "Roast the chicken skin-side up at 200°C fan for 30 minutes until the skin is crisp and the juices run clear.",
+    "Toast the {80 g} pine nuts in the last {1 tbsp} oil until golden, about 3 minutes, watching them constantly.",
+    "Warm the {4} flatbreads and lay them on a platter. Spread the sumac onions over, then the chicken, then pour every drop of the roasting juices over the top.",
+    "Scatter with the pine nuts and {30 g} parsley, squeeze over the {1} lemon and serve with the {200 g} yoghurt and salad."
+  ],
+  "tip": "Four tablespoons of sumac is correct. The dish is defined by that sourness and half the amount makes a pleasant but pointless traybake.",
+  "swaps": {
+    "gluten": "Serve on gluten-free flatbreads.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

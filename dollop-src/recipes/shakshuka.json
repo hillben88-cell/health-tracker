@@ -1,0 +1,44 @@
+{
+  "title": "Shakshuka with Feta and Harissa",
+  "blurb": "The peppers cooked long enough to sweeten, the sauce reduced properly, the eggs pulled early.",
+  "cuisine": "Middle Eastern",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 35,
+  "nutrition": { "kcal": 382, "protein": 22, "carbs": 26, "fat": 22, "fibre": 8 },
+  "ingredients": [
+    ["2", "red peppers, sliced", "Fruit & veg"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["4", "garlic cloves, sliced", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["2 tsp", "rose harissa", "World foods"],
+    ["800 g", "tinned plum tomatoes", "Cupboard"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["8", "eggs", "Dairy & eggs"],
+    ["150 g", "feta, crumbled", "Dairy & eggs"],
+    ["30 g", "coriander or parsley", "Fruit & veg"],
+    ["4", "wholemeal flatbreads", "Bakery & baking"],
+    ["1", "lemon", "Fruit & veg"],
+    ["100 g", "Greek yoghurt", "Dairy & eggs"]
+  ],
+  "method": [
+    "Cook the {1} onion and {2} sliced peppers in the {3 tbsp} olive oil over medium-low heat for 18 to 20 minutes until genuinely soft and starting to caramelise at the edges. This is the step that separates a good shakshuka from a thin one.",
+    "Add the {4} sliced garlic, {2 tsp} cumin and {1 tsp} smoked paprika for 90 seconds, then the {2 tsp} harissa.",
+    "Add the {800 g} plum tomatoes, crushed by hand, and the {1 tsp} sugar. Simmer for 15 minutes until thick enough to hold a channel when you drag a spoon through.",
+    "Season the sauce hard, then make eight wells and crack in the {8} eggs.",
+    "Cover and cook over low heat for 6 to 8 minutes, until the whites are set but the yolks still wobble. Check at 6 minutes; there is no way back from an overcooked yolk here.",
+    "Scatter the {150 g} feta over, then the {30 g} coriander and a squeeze of the {1} lemon.",
+    "Serve straight from the pan with warm {4} flatbreads and the {100 g} yoghurt."
+  ],
+  "tip": "Crack each egg into a cup first and pour it into its well. Cracking straight into the pan is how you end up fishing out shell.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbreads.",
+    "onion": "Leave the onion out and use a third red pepper.",
+    "peanut": "free"
+  }
+}

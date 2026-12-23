@@ -1,0 +1,40 @@
+{
+  "title": "Chocolate Pots de Crème",
+  "blurb": "A baked chocolate custard, cooked in a water bath below a simmer so it sets to silk rather than grain.",
+  "cuisine": "French",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 15,
+  "cook": 35,
+  "ahead": "4 hrs chilling",
+  "nutrition": { "kcal": 382, "protein": 7, "carbs": 26, "fat": 28, "fibre": 3 },
+  "ingredients": [
+    ["200 g", "dark chocolate, 70 percent, chopped", "Cupboard"],
+    ["400 ml", "double cream", "Dairy & eggs"],
+    ["200 ml", "whole milk", "Dairy & eggs"],
+    ["6", "egg yolks", "Dairy & eggs"],
+    ["60 g", "caster sugar", "Cupboard"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["0.5 tsp", "flaky sea salt", "Cupboard"],
+    ["1 tbsp", "espresso powder or strong coffee", "Cupboard"],
+    ["150 g", "crème fraîche, to serve", "Dairy & eggs"],
+    ["30 g", "pistachios, chopped", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 140°C fan. Sit six ramekins in a deep roasting tin.",
+    "Warm the {400 ml} cream and {200 ml} milk with the {1 tbsp} espresso powder to just below a simmer, then pour it over the {200 g} chopped chocolate and leave for 2 minutes before stirring smooth.",
+    "Whisk the {6} egg yolks with the {60 g} sugar and {1 tsp} vanilla, without beating air in.",
+    "Pour the warm chocolate cream over the yolks in a thin stream, whisking constantly. Tipping it in all at once scrambles them.",
+    "Strain the mixture twice through a fine sieve and skim off any foam; bubbles set as holes in the surface.",
+    "Divide between the ramekins, pour hot water into the tin to come halfway up them, and bake for 30 to 35 minutes until set with a slight wobble at the centre.",
+    "If the water ever bubbles, splash in some cold. Cool, then chill for 4 hours and serve with the {150 g} crème fraîche, the {0.5 tsp} flaky salt and the {30 g} pistachios."
+  ],
+  "tip": "A custard is set when the middle moves as one piece rather than rippling. Take them out at that point, not when they look firm.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

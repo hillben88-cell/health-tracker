@@ -1,0 +1,40 @@
+{
+  "title": "Crema Catalana",
+  "blurb": "Set with cornflour on the hob rather than baked, infused with citrus and cinnamon, and burnt to order.",
+  "cuisine": "Spanish",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 20,
+  "cook": 20,
+  "ahead": "4 hrs chilling",
+  "nutrition": { "kcal": 286, "protein": 7, "carbs": 38, "fat": 12, "fibre": 0 },
+  "ingredients": [
+    ["750 ml", "whole milk", "Dairy & eggs"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["1", "lemon, zest in strips", "Fruit & veg"],
+    ["1", "orange, zest in strips", "Fruit & veg"],
+    ["8", "egg yolks", "Dairy & eggs"],
+    ["150 g", "caster sugar", "Cupboard"],
+    ["40 g", "cornflour", "Cupboard"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["6 tbsp", "caster sugar, for the tops", "Cupboard"],
+    ["150 g", "raspberries, to serve", "Fruit & veg"]
+  ],
+  "method": [
+    "Warm the {750 ml} milk with the {1} cinnamon stick and the strips of {1} lemon and {1} orange zest to just below a simmer, then take off the heat and infuse for 20 minutes.",
+    "Whisk the {8} egg yolks with the {150 g} sugar, {40 g} cornflour and {0.5 tsp} salt until smooth and pale.",
+    "Strain the warm milk and pour it over the yolks in a thin stream, whisking constantly.",
+    "Return everything to the pan over medium-low heat and stir continuously with a spatula, getting into the corners, for 6 to 8 minutes. Unlike a baked custard, this one is meant to reach a boil – the cornflour needs it to thicken and it protects the yolks.",
+    "The moment it thickens and one or two bubbles break the surface, take it off and beat hard for 30 seconds.",
+    "Pour into six shallow dishes and press cling film onto the surface. Chill for at least 4 hours.",
+    "No more than 10 minutes before serving, scatter {1 tbsp} of the {6 tbsp} sugar over each and blowtorch or grill until dark amber. Serve with the {150 g} raspberries."
+  ],
+  "tip": "Shallow dishes, not ramekins. The pleasure is the ratio of burnt sugar to custard, and a deep pot ruins it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

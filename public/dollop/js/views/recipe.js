@@ -1,0 +1,122 @@
+import { html, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
+import { recipe, RECIPES, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
+import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration } from '../ui.js';
+
+const ticked = new Map(); // ingredients ticked off, for as long as the app is open
+export const servesFor = (r) => state.serves[r.id] ?? r.serves;
+
+export const ingredientRows = (r, serves, ticks) => {
+  const f = serves / r.serves;
+  return html`${r.ingredients.map(([n, unit, name], i) => {
+    const text = agree(name, n * f, unit);
+    const cut = text.search(/,| \(/);
+    return html`<li><button class="ing" data-ing="${i}" aria-pressed="${ticks.has(i) ? 'true' : 'false'}"><span class="box">${icon('check')}</span><span class="name"><b>${cut < 0 ? text : text.slice(0, cut)}</b>${cut < 0 ? '' : html`<small>${text.slice(cut).replace(/^, /, '').replace(/^ \((.*)\)$/, '$1')}</small>`}</span><span class="amt">${amount(n, unit, f)}</span></button></li>`;
+  })}`;
+};
+export const stepHtml = (step, f) => html`${stepPieces(step, f).map(([t, hot]) => (hot ? html`<b>${t}</b>` : t))}`;
+
+/** Choose a day (and how many are eating) to add a recipe to the plan. */
+export function planSheet(r, done) {
+  let serves = servesFor(r);
+  const days = Array.from({ length: 14 }, (_, i) => iso(addDays(new Date(), i)));
+  sheet(html`<h2>When are you making it?</h2><div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot"><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>`,
+    (el, close) => el.addEventListener('click', (e) => {
+      const s = e.target.closest('[data-step]');
+      if (s) { serves = Math.min(24, Math.max(1, serves + Number(s.dataset.step))); el.querySelector('[data-n]').innerHTML = String(stepper(serves, 'people')); }
+      const d = e.target.closest('[data-day]')?.dataset.day;
+      if (!d) return;
+      (state.plan[d] ??= []).push({ id: r.id, serves });
+      save();
+      close();
+      toast(`Planned for ${dayName(d).toLowerCase().replace(/^\w/, (c) => (['today', 'tomorrow'].includes(dayName(d).toLowerCase()) ? c : c.toUpperCase()))}`);
+      done?.(d);
+    }), { label: `Plan ${r.title}`, tall: true });
+}
+
+const similar = (r) => {
+  const items = new Set(r.hay.items.split(/[^a-z]+/).filter((w) => w.length > 4));
+  return RECIPES.filter((x) => x !== r && x.course === r.course)
+    .map((x) => [x, (x.cuisine === r.cuisine ? 4 : 0) + x.diet.filter((d) => r.diet.includes(d)).length * 3 - Math.abs(x.time - r.time) / 60 + x.hay.items.split(/[^a-z]+/).filter((w) => items.has(w)).length * 0.15])
+    .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([x]) => x);
+};
+
+const SWAPS = [
+  ['Gluten free', 'Yes, as it’s written.', 'Not this one. The flour is what makes it.'],
+  ['Without onion', 'Yes, there’s no onion in it.', 'Not this one. Onion is doing too much of the work.'],
+  ['Peanut free', 'Yes, as it’s written.', 'No, it needs the peanuts.'],
+];
+
+export default function view(params, id) {
+  const r = recipe(id);
+  if (!r) return { tab: 'search', title: 'Not found', back: true, body: html`<div class="empty"><h2>That recipe isn’t here</h2><p>It may have been renamed.</p><a class="btn butter" href="#/search">Search recipes</a></div>` };
+  let serves = servesFor(r);
+  const ticks = ticked.get(id) ?? ticked.set(id, new Set()).get(id);
+  const cooked = state.cooked[id] ?? [];
+  const [kcal, protein, carbs, fat, fibre] = r.n;
+
+  return {
+    title: r.title,
+    back: true,
+    tint: r.colour[0],
+    tone: r.dark ? 'dark' : 'light',
+    bare: true,
+    actions: html`<button class="round" data-share aria-label="Share">${icon('share')}</button>${heart(r)}`,
+    body: html`<article class="recipe" style="--bg:${r.colour[1]};--top:${r.colour[0]}" data-tone="${r.dark ? 'dark' : 'light'}" data-id="${id}">
+      <div class="lead"><span class="pic hero"><img src="${thumb(id)}" data-full="${full(id)}" alt="Illustration of ${r.title}" width="800" height="1000" /></span>
+        <header class="title"><p class="kicker">${r.cuisine} · ${SKILL[r.skill]}</p><h1>${r.title}</h1><p class="blurb">${r.blurb}</p>
+          <ul class="facts"><li>${icon('clock')}<span><b>${duration(r.time)}</b>${r.cook ? html`${duration(r.prep)} prep, ${duration(r.cook)} cook` : 'No cooking'}</span></li>${r.ahead ? html`<li class="ahead">${icon('plan')}<span><b>Start ahead</b>Plus ${r.ahead}</span></li>` : ''}</ul></header></div>
+      <div class="paper">
+        <dl class="macros" aria-label="Per serving"><div><dt>kcal</dt><dd>${kcal}</dd></div><div><dt>protein</dt><dd>${protein}g</dd></div><div><dt>carbs</dt><dd>${carbs}g</dd></div><div><dt>fat</dt><dd>${fat}g</dd></div><div><dt>fibre</dt><dd>${fibre}g</dd></div></dl>
+        <div class="two"><button class="btn line" data-plan>${icon('plan')} Plan it</button><button class="btn line" data-shop>${icon('shop')} Add to shop</button></div>
+        <div class="seg" role="tablist" aria-label="Recipe"><button role="tab" id="tab-i" aria-controls="pane-i" aria-selected="true">Ingredients</button><button role="tab" id="tab-m" aria-controls="pane-m" aria-selected="false" tabindex="-1">Method</button></div>
+        <div class="panes">
+          <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul></section>
+          <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}</section>
+        </div>
+        <section class="swaps"><h2>Can it be made…</h2><dl>${SWAPS.map(([name, yes, no], i) => html`<div class="${r.swaps[i] === 'free' ? 'yes' : r.swaps[i] ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${r.swaps[i] === 'free' ? yes : r.swaps[i] ? r.swaps[i] : no}</dd></div>`)}</dl><p class="note">Cooking for an allergy? Check the labels on everything you use.</p></section>
+        <section class="notes"><h2>Your notes</h2>${cooked.length ? html`<p class="note">You’ve cooked this ${cooked.length === 1 ? 'once' : cooked.length === 2 ? 'twice' : plural(cooked.length, 'time')}, last on ${shortDate(cooked.at(-1))}.</p>` : ''}<textarea rows="3" placeholder="More chilli next time, 5 minutes less in our oven…" aria-label="Your notes on ${r.title}">${state.notes[id] ?? ''}</textarea></section>
+        ${rail('More like this', similar(r))}
+      </div>
+      <div class="cta"><a class="btn butter big" href="#/cook/${id}">${state.cooking?.id === id && state.cooking.step > 0 ? 'Carry on cooking' : 'Start cooking'}</a></div>
+    </article>`,
+    mount(el, go) {
+      state.recent = [id, ...state.recent.filter((x) => x !== id)].slice(0, 20);
+      save();
+      const method = () => { const f = serves / r.serves; el.querySelector('[data-method]').innerHTML = r.method.map((s) => `<li><p>${stepHtml(s, f)}</p></li>`).join(''); };
+      method();
+      const show = (name) => { for (const t of ['i', 'm']) { const on = t === name; const b = el.querySelector(`#tab-${t}`); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; el.querySelector(`#pane-${t}`).classList.toggle('on', on); } };
+      const seg = el.querySelector('.seg');
+      seg.addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; const n = el.querySelector('#tab-i').getAttribute('aria-selected') === 'true' ? 'm' : 'i'; show(n); el.querySelector(`#tab-${n}`).focus(); });
+      el.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.role === 'tab' || b.getAttribute('role') === 'tab') {
+          show(b.id.slice(-1));
+          const y = seg.getBoundingClientRect().top + scrollY - 64;
+          if (scrollY > y) scrollTo({ top: y });
+        } else if (b.dataset.step) {
+          serves = Math.min(24, Math.max(1, serves + Number(b.dataset.step)));
+          if (serves === r.serves) delete state.serves[id]; else state.serves[id] = serves;
+          save();
+          const dir = b.dataset.step;
+          el.querySelector('[data-n]').innerHTML = String(stepper(serves, 'servings'));
+          el.querySelector(`[data-n] [data-step="${dir}"]`).focus({ preventScroll: true });
+          el.querySelector('[data-ings]').innerHTML = String(ingredientRows(r, serves, ticks));
+          method();
+        } else if (b.dataset.ing) {
+          const i = Number(b.dataset.ing);
+          if (ticks.has(i)) ticks.delete(i); else ticks.add(i);
+          b.setAttribute('aria-pressed', String(ticks.has(i)));
+        } else if ('plan' in b.dataset) planSheet(r);
+        else if ('shop' in b.dataset) {
+          const before = JSON.stringify(state.shop);
+          addToShop(id, serves);
+          save();
+          toast(`On your list, for ${serves}`, 'Undo', () => { Object.assign(state.shop, JSON.parse(before)); save(); });
+        }
+      });
+      el.querySelector('textarea').addEventListener('input', (e) => { const v = e.target.value; if (v.trim()) state.notes[id] = v; else delete state.notes[id]; save(); });
+      go.share = () => ({ title: r.title, text: `${r.title}. ${r.blurb}`, url: location.href });
+    },
+  };
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Lamb Chops with Anchovy and Cannellini",
+  "blurb": "Chops cooked on the fat edge first, over beans simmered with anchovy and rosemary.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 25,
+  "nutrition": { "kcal": 598, "protein": 50, "carbs": 32, "fat": 32, "fibre": 11 },
+  "ingredients": [
+    ["12", "lamb cutlets or 8 loin chops", "Meat & fish"],
+    ["800 g", "cannellini beans, drained", "Cupboard"],
+    ["6", "anchovy fillets", "Cupboard"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["3", "rosemary sprigs", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["300 ml", "chicken stock", "Cupboard"],
+    ["200 g", "spinach", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["40 g", "flat-leaf parsley", "Fruit & veg"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["400 g", "tenderstem broccoli", "Fruit & veg"],
+    ["2 tbsp", "capers", "Cupboard"]
+  ],
+  "method": [
+    "Take the {12} lamb cutlets out of the fridge 45 minutes ahead and salt them well.",
+    "Warm {3 tbsp} of the oil in a pan with the {6} sliced garlic, {6} anchovy fillets, {2} rosemary sprigs and {1 tsp} chilli flakes over low heat for 4 minutes, pressing until the anchovies dissolve completely.",
+    "Add the {800 g} beans and {300 ml} stock and simmer for 12 minutes, crushing a third of the beans against the pan to thicken.",
+    "Get a heavy pan very hot with the last {1 tbsp} oil. Stand the cutlets on their fat edge, holding them together with tongs, and render for 2 minutes until the fat is golden.",
+    "Lay them flat and cook for 2 minutes 30 seconds a side for pink, adding the last rosemary sprig for the final minute.",
+    "Rest the chops on a warm plate for 6 minutes.",
+    "Wilt the {200 g} spinach through the beans, add the juice of {1} lemon, the {2 tbsp} capers and most of the {40 g} parsley. Serve the chops on the beans with the resting juices, the second lemon and steamed {400 g} tenderstem."
+  ],
+  "tip": "Render the fat edge first. Cutlets cooked flat from the start leave you with a strip of raw white fat nobody eats.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

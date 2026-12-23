@@ -1,0 +1,40 @@
+{
+  "title": "Spaghetti alla Puttanesca",
+  "blurb": "Anchovies melted into the oil, capers and olives, and no cheese anywhere near it.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 20,
+  "nutrition": { "kcal": 522, "protein": 20, "carbs": 72, "fat": 18, "fibre": 7 },
+  "ingredients": [
+    ["400 g", "spaghetti", "Cupboard"],
+    ["8", "anchovy fillets in oil", "Cupboard"],
+    ["5", "garlic cloves, thinly sliced", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["3 tbsp", "capers, rinsed", "Cupboard"],
+    ["120 g", "black olives, pitted and torn", "Cupboard"],
+    ["800 g", "tinned plum tomatoes", "Cupboard"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["40 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"]
+  ],
+  "method": [
+    "Put a large pan of salted water on for the {400 g} spaghetti.",
+    "Warm the {5 tbsp} olive oil in a wide pan over low heat with the {5} sliced garlic and {8} anchovies. Press the anchovies with a spoon for 3 minutes until they dissolve completely into the oil. They should disappear, not sit there in pieces.",
+    "Add the {1 tsp} chilli flakes, {3 tbsp} capers and {120 g} olives and cook 2 minutes.",
+    "Crush the {800 g} plum tomatoes in by hand, add the {1 tsp} oregano, and simmer hard for 12 to 15 minutes until thick and glossy and the oil has separated at the edges.",
+    "Taste before adding any salt: between the anchovies, capers and olives it rarely needs any.",
+    "Cook the pasta 2 minutes short of the packet time, then drain and add it to the sauce with a ladle of its water.",
+    "Toss over high heat for 2 minutes until the sauce clings, then finish off the heat with the {40 g} parsley and a squeeze of the {1} lemon."
+  ],
+  "tip": "Melt the anchovies patiently over low heat. Rushed on high they seize into salty threads instead of dissolving.",
+  "swaps": {
+    "gluten": "Use gluten-free spaghetti.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

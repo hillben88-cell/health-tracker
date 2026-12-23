@@ -1,0 +1,42 @@
+{
+  "title": "Sicilian Sardine, Fennel and Saffron Pasta",
+  "blurb": "Sardines, wild fennel, raisins, pine nuts and saffron: the sweet-savoury Arab influence on Sicilian cooking, from tins and a supermarket bulb.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 25,
+  "nutrition": { "kcal": 562, "protein": 32, "carbs": 68, "fat": 20, "fibre": 9 },
+  "ingredients": [
+    ["2", "tins sardines in olive oil, about 240g total", "Cupboard"],
+    ["2", "fennel bulbs, finely sliced, fronds kept", "Fruit & veg"],
+    ["1", "onion, finely sliced", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["1 pinch", "saffron threads", "Herbs & spices"],
+    ["50 g", "raisins", "Cupboard"],
+    ["40 g", "pine nuts", "Cupboard"],
+    ["6", "anchovy fillets", "Cupboard"],
+    ["400 g", "bucatini or linguine", "Cupboard"],
+    ["60 g", "coarse breadcrumbs", "Bakery & baking"],
+    ["1", "lemon", "Fruit & veg"],
+    ["0.5 tsp", "chilli flakes", "Herbs & spices"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"]
+  ],
+  "method": [
+    "Soak the {50 g} raisins and the {1 pinch} saffron in {100 ml} warm water.",
+    "Toast the {60 g} breadcrumbs in {1 tbsp} of the oil with a pinch of salt until deep gold and crisp, about 5 minutes. Tip out. These are the pangrattato and they replace cheese, which never goes near fish pasta in Sicily.",
+    "In the same pan heat {3 tbsp} oil and cook the {1} onion and {2} sliced fennel bulbs over medium-low heat for 15 minutes until soft and sweet.",
+    "Add the {6} anchovy fillets and {0.5 tsp} chilli flakes and stir until the anchovies dissolve completely, about 2 minutes.",
+    "Add the raisins with their saffron water and the {40 g} pine nuts, and simmer for 3 minutes.",
+    "Cook the {400 g} bucatini 2 minutes short. Meanwhile flake the {2} tins of sardines, oil and all, into the pan and warm through gently without breaking them up further.",
+    "Drain the pasta and toss it through with a ladle of its water for 2 minutes until the sauce clings. Finish with the {30 g} parsley, the fennel fronds, the zest and juice of the {1} lemon, and the breadcrumbs at the table."
+  ],
+  "tip": "Add the breadcrumbs at the table, not in the pan. Thirty seconds in the sauce and they go soft.",
+  "swaps": {
+    "gluten": "Use gluten-free pasta and gluten-free breadcrumbs.",
+    "onion": "Leave the onion out and use a third fennel bulb.",
+    "peanut": "free"
+  }
+}

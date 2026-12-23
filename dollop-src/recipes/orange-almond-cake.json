@@ -1,0 +1,40 @@
+{
+  "title": "Whole Orange and Almond Cake",
+  "blurb": "The oranges are boiled whole for an hour and used skin and all, which is where the flavour and the bitterness come from.",
+  "cuisine": "Spanish",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 10,
+  "prep": 15,
+  "cook": 60,
+  "nutrition": { "kcal": 312, "protein": 9, "carbs": 32, "fat": 18, "fibre": 4 },
+  "ingredients": [
+    ["2", "oranges", "Fruit & veg"],
+    ["250 g", "ground almonds", "Cupboard"],
+    ["220 g", "caster sugar", "Cupboard"],
+    ["6", "eggs", "Dairy & eggs"],
+    ["1 tsp", "baking powder", "Bakery & baking"],
+    ["0.5 tsp", "salt", "Cupboard"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["40 g", "flaked almonds", "Cupboard"],
+    ["2 tbsp", "icing sugar", "Cupboard"],
+    ["200 g", "crème fraîche, to serve", "Dairy & eggs"],
+    ["150 g", "raspberries", "Fruit & veg"]
+  ],
+  "method": [
+    "Put the {2} whole oranges in a pan, cover with cold water and simmer for 1 hour, topping up the water as needed, until a skewer goes through the skin with no resistance.",
+    "Drain and cool them completely, then cut them open, flick out any pips and blitz the whole fruit – skin, pith and flesh – to a smooth purée.",
+    "Heat the oven to 160°C fan and line a 23cm springform tin.",
+    "Whisk the {6} eggs with the {220 g} caster sugar for 4 minutes until pale and thick.",
+    "Fold in the orange purée, then the {250 g} ground almonds, {1 tsp} baking powder, {1 tsp} cinnamon and {0.5 tsp} salt, until just combined.",
+    "Pour into the tin, scatter the {40 g} flaked almonds over and bake for 55 to 60 minutes. Cover loosely with foil at 40 minutes if the top is browning fast.",
+    "A skewer should come out with a few moist crumbs, not clean. Cool completely in the tin, dust with the {2 tbsp} icing sugar and serve with the {200 g} crème fraîche and {150 g} raspberries."
+  ],
+  "tip": "Boil the oranges properly soft. Underdone skin stays chewy and bitter and no amount of blitzing will fix it.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Home-Cured Gravadlax on Rye",
+  "blurb": "Two days in a salt and sugar cure with dill and gin. Nothing you buy comes close.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["fish"],
+  "skill": "Expert",
+  "serves": 8,
+  "prep": 20,
+  "cook": 0,
+  "ahead": "48 hrs curing",
+  "nutrition": { "kcal": 248, "protein": 22, "carbs": 12, "fat": 13, "fibre": 2 },
+  "ingredients": [
+    ["800 g", "salmon fillet, skin on, centre cut", "Meat & fish"],
+    ["100 g", "coarse sea salt", "Cupboard"],
+    ["80 g", "caster sugar", "Cupboard"],
+    ["2 tbsp", "white peppercorns, crushed", "Herbs & spices"],
+    ["80 g", "dill, chopped", "Fruit & veg"],
+    ["3 tbsp", "gin or vodka", "Cupboard"],
+    ["1", "lemon, zested", "Fruit & veg"],
+    ["2 tbsp", "Dijon mustard", "Cupboard"],
+    ["1 tbsp", "honey", "Cupboard"],
+    ["2 tbsp", "cider vinegar", "Cupboard"],
+    ["4 tbsp", "rapeseed oil", "Cupboard"],
+    ["8", "slices dark rye bread", "Bakery & baking"],
+    ["1", "cucumber", "Fruit & veg"]
+  ],
+  "method": [
+    "Check the {800 g} salmon for pin bones by running a finger along the fillet and pulling any you find with tweezers.",
+    "Mix the {100 g} salt, {80 g} sugar, {2 tbsp} crushed peppercorns and the zest of the {1} lemon.",
+    "Lay the salmon skin-side down on a double layer of cling film. Rub the {3 tbsp} gin over the flesh, pack the cure over it, then press two thirds of the {80 g} dill on top.",
+    "Wrap tightly, put it in a dish, and weight it with a board and two tins. Refrigerate for 48 hours, turning the parcel and pouring off the liquid every 12 hours. The brine that forms must be drained or the fish over-salts.",
+    "Unwrap, rinse the cure off briefly under cold water and pat completely dry. The flesh should be noticeably firmer and darker.",
+    "Press the remaining dill onto the surface and slice on a shallow angle, as thinly as you can, leaving the skin behind.",
+    "Whisk the {2 tbsp} Dijon, {1 tbsp} honey, {2 tbsp} cider vinegar and {4 tbsp} rapeseed oil into a thick mustard sauce. Serve the salmon on the {8} slices of rye with the sauce and shaved {1} cucumber."
+  ],
+  "tip": "Buy salmon that has been frozen, or freeze it for 24 hours first, since it is not being cooked. Most supermarket salmon has already been frozen at sea; ask at the counter.",
+  "swaps": {
+    "gluten": "Serve on gluten-free rye bread or oatcakes.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

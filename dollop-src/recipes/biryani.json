@@ -1,0 +1,50 @@
+{
+  "title": "Chicken Dum Biryani",
+  "blurb": "Parboiled basmati layered over marinated chicken and sealed for the dum. The most technical dish here and worth every minute.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 50,
+  "cook": 60,
+  "ahead": "2 hrs marinating",
+  "nutrition": { "kcal": 598, "protein": 44, "carbs": 62, "fat": 18, "fibre": 7 },
+  "ingredients": [
+    ["1 kg", "chicken thighs, skinless bone-in", "Meat & fish"],
+    ["300 g", "full-fat yoghurt", "Dairy & eggs"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["8", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "garam masala", "Herbs & spices"],
+    ["500 g", "basmati rice", "Cupboard"],
+    ["4", "green cardamom pods", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["4", "cloves", "Herbs & spices"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1 tsp", "caraway or cumin seeds", "Herbs & spices"],
+    ["3", "onions, finely sliced", "Fruit & veg"],
+    ["4 tbsp", "ghee", "Dairy & eggs"],
+    ["100 ml", "whole milk", "Dairy & eggs"],
+    ["1 pinch", "saffron threads", "Herbs & spices"],
+    ["25 g", "mint", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["1", "lime", "Fruit & veg"]
+  ],
+  "method": [
+    "Marinate the {1 kg} chicken with the {300 g} yoghurt, {30 g} ginger, {8} garlic, {2 tsp} Kashmiri chilli, {1 tsp} turmeric, {2 tsp} garam masala and {2 tsp} salt. Refrigerate for at least 2 hours, ideally overnight.",
+    "Fry the {3} sliced onions in the {4 tbsp} ghee over medium heat for 20 minutes until dark brown and crisp. Drain on kitchen paper, keeping the ghee. These are your birista and half go in the marinade now.",
+    "Warm the {100 ml} milk and steep the {1 pinch} saffron in it.",
+    "Rinse the {500 g} basmati until the water runs clear, then soak for 30 minutes. Boil a large pan of well-salted water with the {4} cardamom, {1} cinnamon stick, {4} cloves, {2} bay leaves and {1 tsp} caraway. Cook the drained rice for exactly 5 minutes: it must still snap in the middle. Drain immediately.",
+    "Spread the marinated chicken in a heavy casserole with {3 tbsp} of the reserved ghee. Layer over half the rice, half the {25 g} mint and {25 g} coriander, then the rest of the rice. Pour the saffron milk over in stripes and scatter the remaining birista.",
+    "Seal the lid with a strip of foil or a rope of flour-and-water dough. Cook on the lowest possible heat for 45 minutes, using a heat diffuser or an upturned tawa if you have one, or in a 160°C fan oven for 50 minutes.",
+    "Rest sealed for 10 minutes, then break the crust and fold up from the bottom in one movement so the layers stay distinct. Serve with the {1} lime cut into wedges."
+  ],
+  "tip": "Five minutes on the rice, no more. It finishes in the steam of the dum, and rice boiled through here turns to paste in the pot.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  }
+}

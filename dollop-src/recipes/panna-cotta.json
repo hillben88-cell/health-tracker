@@ -1,0 +1,40 @@
+{
+  "title": "Vanilla Panna Cotta with Roasted Rhubarb",
+  "blurb": "Just enough gelatine to hold it and no more, so it barely stands up and collapses on the spoon.",
+  "cuisine": "Italian",
+  "course": "sweet",
+  "diet": [],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 20,
+  "cook": 10,
+  "ahead": "4 hrs chilling",
+  "nutrition": { "kcal": 382, "protein": 5, "carbs": 32, "fat": 26, "fibre": 2 },
+  "ingredients": [
+    ["600 ml", "double cream", "Dairy & eggs"],
+    ["200 ml", "whole milk", "Dairy & eggs"],
+    ["80 g", "caster sugar", "Cupboard"],
+    ["1", "vanilla pod, split", "Bakery & baking"],
+    ["3", "gelatine leaves", "Cupboard"],
+    ["1 pinch", "salt", "Cupboard"],
+    ["400 g", "rhubarb, in 4cm lengths", "Fruit & veg"],
+    ["60 g", "caster sugar, for the rhubarb", "Cupboard"],
+    ["1", "orange, zest and juice", "Fruit & veg"],
+    ["30 g", "pistachios, chopped", "Cupboard"]
+  ],
+  "method": [
+    "Soak the {3} gelatine leaves in cold water for 5 minutes until floppy.",
+    "Warm the {600 ml} cream, {200 ml} milk, {80 g} sugar, {1 pinch} salt and the split {1} vanilla pod to just below a simmer, then take off the heat and infuse for 15 minutes.",
+    "Squeeze the gelatine out hard and stir it into the warm cream until completely dissolved. If the cream is hot enough to steam, it is hot enough; boiling weakens gelatine.",
+    "Strain into six moulds or glasses and chill for at least 4 hours.",
+    "Roast the {400 g} rhubarb with the {60 g} sugar and the zest and juice of the {1} orange, covered, at 190°C fan for 15 minutes, then uncovered for 5 more, until tender but still in pieces.",
+    "Cool the rhubarb completely and drain the syrup into a pan, reducing it to a few spoonfuls.",
+    "To unmould, dip each mould in hot water for 3 seconds only and invert. Serve with the rhubarb, its syrup and the {30 g} pistachios."
+  ],
+  "tip": "Three leaves to 800ml of liquid is deliberately at the low end. It should wobble alarmingly; a panna cotta that holds a sharp edge is rubbery.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

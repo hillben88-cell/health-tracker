@@ -1,0 +1,47 @@
+{
+  "title": "Beef Barbacoa",
+  "blurb": "Brisket braised in adobo with cloves and bay until it collapses. The cooking liquid becomes the sauce.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 240,
+  "nutrition": { "kcal": 562, "protein": 52, "carbs": 26, "fat": 28, "fibre": 7 },
+  "ingredients": [
+    ["1.5 kg", "beef brisket, in large chunks", "Meat & fish"],
+    ["4", "dried guajillo chillies", "World foods"],
+    ["2", "chipotles in adobo", "World foods"],
+    ["6", "garlic cloves", "Fruit & veg"],
+    ["2", "onions, one quartered and one sliced", "Fruit & veg"],
+    ["3 tbsp", "apple cider vinegar", "Cupboard"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["4", "cloves", "Herbs & spices"],
+    ["3", "bay leaves", "Herbs & spices"],
+    ["500 ml", "beef stock", "Cupboard"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["12", "corn tortillas", "Bakery & baking"],
+    ["2", "limes", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["400 g", "black beans", "Cupboard"],
+    ["300 g", "radishes and white cabbage", "Fruit & veg"]
+  ],
+  "method": [
+    "Toast the {4} guajillos for 30 seconds a side and soak in boiling water for 20 minutes.",
+    "Blend them with the {2} chipotles, {6} garlic, the quartered {1} onion, {3 tbsp} vinegar, {1 tsp} cumin, {1 tsp} oregano and {4} cloves to a smooth adobo.",
+    "Season the {1.5 kg} brisket hard and brown it in the {2 tbsp} oil in a casserole, 10 minutes, until darkly crusted on all sides.",
+    "Add the sliced {1} onion for 5 minutes, then pour in the adobo and fry it for 5 minutes until it darkens.",
+    "Add the {500 ml} stock and {3} bay leaves. The liquid should come halfway up the meat, no more.",
+    "Cover tightly and cook at 150°C fan for 4 hours, turning the meat once at the halfway point, until it shreds with no resistance.",
+    "Shred the beef, skim the fat from the liquid and reduce it hard for 10 minutes, then fold it back through the meat.",
+    "Serve in warmed {12} tortillas with the {400 g} black beans, sliced {300 g} radishes and cabbage, {30 g} coriander and the {2} limes."
+  ],
+  "tip": "Keep the braising liquid shallow. Meat half-submerged roasts and braises at once, which is where the depth comes from.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave both onions out. The adobo carries the whole braise.",
+    "peanut": "free"
+  }
+}

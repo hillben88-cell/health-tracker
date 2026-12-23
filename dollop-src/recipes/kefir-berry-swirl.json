@@ -1,0 +1,39 @@
+{
+  "title": "Frozen Kefir and Berry Swirl",
+  "blurb": "A frozen yoghurt you can make without a machine, because the honey and kefir keep it from setting rock solid.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 0,
+  "ahead": "4 hrs freezing",
+  "nutrition": { "kcal": 186, "protein": 8, "carbs": 28, "fat": 5, "fibre": 3 },
+  "ingredients": [
+    ["500 g", "kefir or thick Greek yoghurt", "Dairy & eggs"],
+    ["300 g", "frozen mixed berries", "Frozen"],
+    ["100 g", "honey", "Cupboard"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["30 g", "pistachios, chopped", "Cupboard"],
+    ["1 pinch", "salt", "Cupboard"]
+  ],
+  "method": [
+    "Blitz {200 g} of the frozen berries with the {2 tbsp} caster sugar and the juice of half the {1} lemon to a thick purée, then push it through a sieve to remove the seeds.",
+    "Whisk the {500 g} kefir with the {100 g} honey, {1 tsp} vanilla, {1 pinch} salt and the zest of the lemon until smooth.",
+    "Whip the {100 ml} double cream to soft peaks and fold it in. The fat and the honey both lower the freezing point, which is how this stays scoopable without churning.",
+    "Pour into a loaf tin lined with cling film.",
+    "Dot the berry purée over the surface and drag a skewer through in figure-of-eights two or three times only, so it stays as distinct ribbons.",
+    "Scatter the remaining {100 g} whole frozen berries over, press them in lightly, and freeze for 4 hours.",
+    "Take it out of the freezer 10 minutes before serving and scatter with the {30 g} pistachios."
+  ],
+  "tip": "Do not over-swirl. Three passes with a skewer gives ribbons; ten gives you uniformly pink frozen yoghurt.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

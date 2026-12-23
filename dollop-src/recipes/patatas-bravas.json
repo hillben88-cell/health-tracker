@@ -1,0 +1,43 @@
+{
+  "title": "Patatas Bravas",
+  "blurb": "Potatoes boiled, dried and fried twice, under a proper cooked brava sauce rather than ketchup and chilli.",
+  "cuisine": "Spanish",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 45,
+  "nutrition": { "kcal": 382, "protein": 7, "carbs": 44, "fat": 20, "fibre": 5 },
+  "ingredients": [
+    ["900 g", "Maris Piper potatoes, in 3cm cubes", "Fruit & veg"],
+    ["800 ml", "groundnut oil, for frying", "Cupboard"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["4", "garlic cloves, sliced", "Fruit & veg"],
+    ["1 tbsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 tsp", "hot smoked paprika", "Herbs & spices"],
+    ["1 tbsp", "plain flour", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["200 ml", "chicken or vegetable stock", "Cupboard"],
+    ["2 tbsp", "sherry vinegar", "Cupboard"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["3 tbsp", "aioli or garlic mayonnaise", "Cupboard"],
+    ["20 g", "flat-leaf parsley", "Fruit & veg"]
+  ],
+  "method": [
+    "Boil the {900 g} potato cubes in well-salted water for 8 minutes until the edges are just softening, then drain and leave to steam-dry on a tray for 20 minutes. They must be bone dry.",
+    "For the sauce, warm the {2 tbsp} olive oil and cook the {4} sliced garlic for 2 minutes, then take the pan off the heat and add both paprikas and the {1 tbsp} flour. Paprika scorches in seconds on direct heat.",
+    "Return to low heat, add the {400 g} tomatoes and {200 ml} stock, and simmer 20 minutes until thick.",
+    "Blend smooth, then season with the {2 tbsp} sherry vinegar, {1 tsp} sugar and salt. It should be sharp and smoky rather than sweet.",
+    "Heat the {800 ml} groundnut oil to 140°C and fry the potatoes for 6 minutes until pale and soft. Lift out and rest 10 minutes.",
+    "Raise the oil to 190°C and fry them again for 4 minutes until deep golden and crunchy.",
+    "Drain, salt hard with the {1 tsp} flaky salt, and serve immediately under the warm sauce and {3 tbsp} aioli, with the {20 g} parsley."
+  ],
+  "tip": "The rest between the two fries is not optional. It lets the surface dry so the second fry makes a shell rather than more soft potato.",
+  "swaps": {
+    "gluten": "Thicken the brava sauce with cornflour instead of plain flour.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

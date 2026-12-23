@@ -1,0 +1,41 @@
+{
+  "title": "Eton Mess",
+  "blurb": "Half the strawberries roasted to concentrate them, and the meringue folded in at the last possible moment.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 20,
+  "cook": 90,
+  "nutrition": { "kcal": 382, "protein": 5, "carbs": 48, "fat": 20, "fibre": 3 },
+  "ingredients": [
+    ["4", "egg whites", "Dairy & eggs"],
+    ["220 g", "caster sugar", "Cupboard"],
+    ["1 tsp", "white wine vinegar", "Cupboard"],
+    ["1 tsp", "cornflour", "Cupboard"],
+    ["800 g", "strawberries, hulled", "Fruit & veg"],
+    ["2 tbsp", "caster sugar, for roasting", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["400 ml", "double cream", "Dairy & eggs"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["20 g", "mint", "Fruit & veg"],
+    ["2 tbsp", "elderflower cordial", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 120°C fan. Whisk the {4} egg whites to soft peaks, then add the {220 g} sugar a spoonful at a time, whisking 20 seconds between each, until stiff and glossy with no grit when you rub it between your fingers.",
+    "Fold in the {1 tsp} vinegar and {1 tsp} cornflour, spread in rough mounds on a lined tray, and bake for 1 hour 15 minutes. Turn the oven off and leave them inside until cold.",
+    "Roast half the {800 g} strawberries with the {2 tbsp} sugar at 190°C fan for 20 minutes, until slumped and syrupy. Cool completely.",
+    "Blend a third of the roasted fruit with the {2 tbsp} elderflower cordial and the juice of the {1} lemon to a loose coulis.",
+    "Slice the remaining raw strawberries and toss with a little of the coulis.",
+    "Whip the {400 ml} cream to soft peaks only – it firms as you fold – and fold in the {150 g} yoghurt and {1 tsp} vanilla.",
+    "Assemble in the serving bowl no more than 10 minutes before eating: crushed meringue, cream, both lots of strawberries and the coulis, folded twice so it stays streaked. Finish with the {20 g} mint."
+  ],
+  "tip": "Assemble at the table. Meringue folded into cream turns to sweet sludge within half an hour.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

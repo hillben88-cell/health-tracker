@@ -1,0 +1,43 @@
+{
+  "title": "Roast Duck Red Curry",
+  "blurb": "Leftover or shop-bought roast duck in a cracked-cream red curry with pineapple and tomato.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["duck"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 30,
+  "nutrition": { "kcal": 598, "protein": 42, "carbs": 28, "fat": 38, "fibre": 6 },
+  "ingredients": [
+    ["1", "cooked roast duck, meat shredded, or 4 duck breasts", "Meat & fish"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["4 tbsp", "red curry paste", "World foods"],
+    ["300 ml", "chicken stock", "Cupboard"],
+    ["200 g", "pineapple, in chunks", "Fruit & veg"],
+    ["200 g", "cherry tomatoes", "Fruit & veg"],
+    ["8", "makrut lime leaves, torn", "Frozen"],
+    ["2 tbsp", "fish sauce", "World foods"],
+    ["2 tsp", "palm or light brown sugar", "Cupboard"],
+    ["2", "red chillies, sliced", "Fruit & veg"],
+    ["30 g", "Thai basil", "Fruit & veg"],
+    ["1", "lime", "Fruit & veg"],
+    ["300 g", "brown jasmine rice", "Cupboard"],
+    ["200 g", "green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "If using {4} duck breasts rather than a cooked duck, score the skin, start them skin-side down in a cold dry pan and render over medium-low heat for 12 minutes, then cook 3 minutes on the flesh side and rest.",
+    "Spoon the thick cream from the top of the unshaken {400 ml} coconut milk into a wide pan and fry over medium-high heat for 5 minutes until it splits and oil pools.",
+    "Add the {4 tbsp} red curry paste and fry for 4 minutes until it darkens and smells sweet rather than raw.",
+    "Pour in the remaining coconut milk and {300 ml} stock, add the {8} lime leaves, and simmer 10 minutes.",
+    "Add the {200 g} pineapple, {200 g} cherry tomatoes and {200 g} green beans and cook 5 minutes. The pineapple is not a garnish; its acidity is what cuts the duck fat.",
+    "Slice or shred the duck and add it to warm through for 3 minutes only.",
+    "Season off the heat with the {2 tbsp} fish sauce, {2 tsp} palm sugar and the juice of the {1} lime, and finish with the {2} chillies and {30 g} Thai basil. Serve with the {300 g} rice."
+  ],
+  "tip": "This is the best use for a leftover roast duck there is. Buy a cooked one from a Chinese supermarket if you are not roasting your own.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

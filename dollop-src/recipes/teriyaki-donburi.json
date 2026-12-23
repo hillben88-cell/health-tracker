@@ -1,0 +1,44 @@
+{
+  "title": "Salmon Teriyaki Donburi",
+  "blurb": "Teriyaki made in the pan from soy, mirin, sake and sugar, reduced to a lacquer.",
+  "cuisine": "Japanese",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 20,
+  "nutrition": { "kcal": 578, "protein": 42, "carbs": 58, "fat": 20, "fibre": 7 },
+  "ingredients": [
+    ["4", "salmon fillets, skin on, about 150g each", "Meat & fish"],
+    ["100 ml", "light soy sauce", "World foods"],
+    ["100 ml", "mirin", "World foods"],
+    ["3 tbsp", "sake or dry sherry", "Cupboard"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["20 g", "fresh ginger, sliced", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["300 g", "short-grain brown rice", "Cupboard"],
+    ["300 g", "tenderstem broccoli", "Fruit & veg"],
+    ["200 g", "edamame beans", "Frozen"],
+    ["1", "cucumber, sliced", "Fruit & veg"],
+    ["2 tbsp", "rice vinegar", "World foods"],
+    ["4", "spring onions, sliced", "Fruit & veg"],
+    ["2 tbsp", "sesame seeds", "Cupboard"],
+    ["1 sheet", "nori, shredded", "World foods"]
+  ],
+  "method": [
+    "Simmer the {300 g} brown rice, covered, in twice its volume of water for 25 minutes. Take it off the heat and leave the lid on until you need it. Dress the {1} sliced cucumber with the {2 tbsp} rice vinegar and a pinch of salt.",
+    "Simmer the {100 ml} soy, {100 ml} mirin, {3 tbsp} sake, {2 tbsp} sugar and {20 g} sliced ginger in a small pan for 8 to 10 minutes until reduced by about a third and just syrupy enough to coat a spoon. Strain out the ginger.",
+    "Pat the {4} salmon fillets dry and season the skin. Heat the {1 tbsp} oil in a non-stick pan and cook the salmon skin-side down for 5 minutes, pressing gently, until the skin is crisp.",
+    "Turn and cook 2 minutes more, then pour off any fat.",
+    "Add the teriyaki to the pan and spoon it over the fish for 90 seconds, turning once, until the fillets are lacquered and the sauce has tightened. Add it at the end, never at the start: the sugar burns long before the salmon cooks.",
+    "Blanch the {300 g} tenderstem and {200 g} edamame.",
+    "Build bowls with rice, salmon, greens and cucumber, pour the pan sauce over, and finish with the {4} spring onions, {2 tbsp} sesame seeds and shredded {1 sheet} nori."
+  ],
+  "tip": "Reduce the sauce separately first. Trying to reduce it around the fish overcooks the salmon while the glaze is still thin.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

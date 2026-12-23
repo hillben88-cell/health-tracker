@@ -1,0 +1,47 @@
+{
+  "title": "West African Peanut Stew",
+  "blurb": "Peanut butter, tomato and sweet potato, with enough chilli and lime to stop it being heavy.",
+  "cuisine": "West African",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 45,
+  "nutrition": { "kcal": 512, "protein": 18, "carbs": 52, "fat": 26, "fibre": 13 },
+  "ingredients": [
+    ["150 g", "smooth peanut butter, unsweetened", "Cupboard"],
+    ["600 g", "sweet potatoes, in 3cm chunks", "Fruit & veg"],
+    ["2", "onions, diced", "Fruit & veg"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tbsp", "rapeseed oil", "Cupboard"],
+    ["3 tbsp", "tomato purée", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["1", "scotch bonnet or red chilli, whole", "Fruit & veg"],
+    ["1 l", "vegetable stock", "Cupboard"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["400 g", "chickpeas, drained", "Cupboard"],
+    ["250 g", "spinach or kale", "Fruit & veg"],
+    ["2", "limes", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["200 g", "brown rice", "Cupboard"]
+  ],
+  "method": [
+    "Cook the {2} onions in the {2 tbsp} oil for 12 minutes until soft and golden, then add the {30 g} ginger and {5} garlic for 2 minutes.",
+    "Add the {3 tbsp} tomato purée, {2 tsp} ground coriander and {1 tsp} cumin and fry for 3 minutes until the purée darkens.",
+    "Add the {400 g} tomatoes and cook hard for 8 minutes.",
+    "Whisk the {150 g} peanut butter with {300 ml} of the {1 l} stock in a bowl until smooth, then stir that in along with the rest of the stock. Loosening it separately stops it seizing into lumps in the pan.",
+    "Add the {600 g} sweet potatoes and the whole {1} scotch bonnet – left whole it gives perfume without ferocious heat, and you lift it out at the end.",
+    "Simmer, part-covered, for 25 minutes until the sweet potato is tender and the stew has thickened and darkened.",
+    "Add the {400 g} chickpeas and {250 g} spinach for the last 5 minutes, then remove the chilli.",
+    "Season hard and finish with the juice of the {2} limes and the {25 g} coriander. Serve with the {200 g} rice."
+  ],
+  "tip": "The lime at the end is not a garnish. Without that much acid the peanut butter makes the whole pot taste flat and cloying.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out and add an extra 200g of sweet potato.",
+    "peanut": "Swap the peanut butter for smooth almond or sunflower seed butter, used in exactly the same way."
+  }
+}

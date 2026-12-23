@@ -1,0 +1,41 @@
+{
+  "title": "Duck Breast à l’Orange",
+  "blurb": "The gastrique is the skill: caramel taken to the edge, deglazed with vinegar, then built into a stock reduction. Duck rendered from cold.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["duck"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 20,
+  "cook": 30,
+  "nutrition": { "kcal": 546, "protein": 44, "carbs": 28, "fat": 28, "fibre": 4 },
+  "ingredients": [
+    ["4", "duck breasts, skin scored", "Meat & fish"],
+    ["80 g", "caster sugar", "Cupboard"],
+    ["80 ml", "red wine vinegar", "Cupboard"],
+    ["3", "oranges", "Fruit & veg"],
+    ["400 ml", "chicken or duck stock", "Cupboard"],
+    ["2 tbsp", "Grand Marnier or brandy", "Cupboard"],
+    ["20 g", "cold butter", "Dairy & eggs"],
+    ["1", "shallot, finely diced", "Fruit & veg"],
+    ["600 g", "new potatoes", "Fruit & veg"],
+    ["400 g", "chicory or spring greens", "Fruit & veg"],
+    ["1 tbsp", "olive oil", "Cupboard"]
+  ],
+  "method": [
+    "Score the skin of the {4} duck breasts in a close diamond pattern, cutting into the fat but not the meat, and season the skin heavily with salt 20 minutes ahead.",
+    "Lay them skin-side down in a cold, dry frying pan and only then turn the heat to medium-low. Render for 12 to 15 minutes, pouring off fat twice, until the skin is thin, crisp and deep gold. Starting cold is what renders the fat instead of seizing it.",
+    "Turn and cook 3 minutes for pink, then rest on a board for 10 minutes. Roast the {600 g} potatoes in some of the poured-off duck fat.",
+    "For the gastrique, melt the {80 g} sugar in a heavy pan over medium heat, without stirring, to a deep amber. Off the heat, add the {80 ml} vinegar, standing back, and stir until it dissolves.",
+    "Add the juice of {2} of the oranges and the {400 ml} stock and reduce hard for 12 to 15 minutes until it coats a spoon.",
+    "Meanwhile soften the {1} shallot in the duck fat left in the frying pan, add the {2 tbsp} Grand Marnier, reduce, then pour the gastrique reduction in through a sieve and simmer together for 2 minutes.",
+    "Whisk in the {20 g} cold butter off the heat, add the pared zest of the third orange cut into fine strips and blanched, and any resting juices from the duck.",
+    "Slice the duck thickly and serve with the sauce, potatoes and the {400 g} chicory braised in the {1 tbsp} olive oil."
+  ],
+  "tip": "Cold pan, low heat, patience. Fifteen minutes of rendering is normal and the reward is glass-crisp skin over meat that is still rosy.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the shallot out of the sauce.",
+    "peanut": "free"
+  }
+}

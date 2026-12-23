@@ -1,0 +1,43 @@
+{
+  "title": "Cumin Lamb Skewers",
+  "blurb": "Xinjiang street food: lamb in big pieces with fat left on, hammered with cumin and chilli, cooked fast and hot.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 10,
+  "nutrition": { "kcal": 512, "protein": 42, "carbs": 32, "fat": 24, "fibre": 7 },
+  "ingredients": [
+    ["700 g", "lamb leg or shoulder, in 3cm pieces with some fat", "Meat & fish"],
+    ["3 tbsp", "cumin seeds", "Herbs & spices"],
+    ["2 tbsp", "chilli flakes", "Herbs & spices"],
+    ["1 tsp", "Sichuan peppercorns", "Herbs & spices"],
+    ["2 tbsp", "groundnut oil", "Cupboard"],
+    ["1 tbsp", "Shaoxing wine", "World foods"],
+    ["1 tbsp", "light soy sauce", "World foods"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["6", "spring onions, in lengths", "Fruit & veg"],
+    ["2", "red onions, in wedges", "Fruit & veg"],
+    ["4", "wholemeal flatbreads", "Bakery & baking"],
+    ["300 g", "cucumber and tomato salad", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Toss the {700 g} lamb with the {1 tbsp} Shaoxing wine, {1 tbsp} light soy, {4} garlic cloves, {1 tsp} sugar and a pinch of salt. Leave 30 minutes.",
+    "Toast the {3 tbsp} cumin seeds and {1 tsp} Sichuan peppercorns in a dry pan for 2 minutes, then crush coarsely in a mortar with the {2 tbsp} chilli flakes. Leave it rough; fine powder burns.",
+    "Thread the lamb onto skewers, alternating with the {2} red onion wedges, keeping a piece of fat next to every second piece of meat.",
+    "Get a griddle pan or grill as hot as it will go. Brush the skewers with the {2 tbsp} oil.",
+    "Cook for 3 minutes on the first side without touching them, then turn and cook 2 minutes more. The lamb should be charred outside and pink within.",
+    "In the last minute, press the skewers into the crushed spice mix on a plate so it sticks to the hot fat, then return to the heat for 30 seconds.",
+    "Scatter with the {6} spring onions and {30 g} coriander and serve in warm {4} flatbreads with the {300 g} salad."
+  ],
+  "tip": "Spice on at the end, not the start. Cumin on the grill for six minutes is bitter; cumin on for thirty seconds is the dish.",
+  "swaps": {
+    "gluten": "Use tamari and dry sherry, and serve with rice or gluten-free flatbreads.",
+    "onion": "Leave the spring onions out and skewer the lamb on its own, without the red onion.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

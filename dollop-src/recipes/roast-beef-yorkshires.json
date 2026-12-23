@@ -1,0 +1,46 @@
+{
+  "title": "Roast Rib of Beef with Yorkshire Puddings",
+  "blurb": "Rib on the bone, rested longer than it roasts, with batter made the night before and dripping smoking hot.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 30,
+  "cook": 120,
+  "ahead": "overnight resting",
+  "nutrition": { "kcal": 712, "protein": 58, "carbs": 42, "fat": 36, "fibre": 7 },
+  "ingredients": [
+    ["2.5 kg", "beef rib on the bone, 2 ribs", "Meat & fish"],
+    ["2 tbsp", "English mustard powder", "Cupboard"],
+    ["2 tbsp", "plain flour, for the beef", "Cupboard"],
+    ["2", "onions, halved", "Fruit & veg"],
+    ["3", "carrots, halved", "Fruit & veg"],
+    ["140 g", "plain flour, for the batter", "Cupboard"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["200 ml", "whole milk", "Dairy & eggs"],
+    ["4 tbsp", "beef dripping", "Cupboard"],
+    ["300 ml", "beef stock", "Cupboard"],
+    ["200 ml", "red wine", "Cupboard"],
+    ["1 tbsp", "redcurrant jelly", "Cupboard"],
+    ["1 kg", "roast potatoes", "Fruit & veg"],
+    ["600 g", "carrots and greens", "Fruit & veg"],
+    ["2 tbsp", "horseradish sauce", "Cupboard"]
+  ],
+  "method": [
+    "The night before, whisk the {140 g} batter flour, {4} eggs, {200 ml} milk, {100 ml} water and {1 tsp} salt to a smooth batter and refrigerate. Resting overnight relaxes the gluten and gives a far better rise.",
+    "Take the {2.5 kg} beef out of the fridge 2 hours before cooking. Rub with the {2 tbsp} mustard powder, {2 tbsp} flour and plenty of salt.",
+    "Sit it on the {2} onions and {3} carrots in a tin and roast at 240°C fan for 20 minutes, then drop to 160°C fan for 15 minutes per 500g for rare, 18 for medium-rare. Use a probe: 48°C for rare, 54°C for medium-rare.",
+    "Rest the beef, loosely covered, for at least 45 minutes. This is not optional and it will not go cold; a rib this size holds heat for an hour.",
+    "Raise the oven to 240°C fan. Put {1 tsp} of the {4 tbsp} dripping into each hole of a 12-hole tin and heat for 10 minutes until smoking.",
+    "Pour the cold batter into the smoking fat, filling each hole halfway, and bake for 20 to 25 minutes without opening the door.",
+    "For the gravy, pour off the fat from the beef tin, set it over a flame, add the {200 ml} wine and reduce by half, scraping the base. Add the {300 ml} stock and {1 tbsp} redcurrant jelly and simmer 10 minutes, then strain.",
+    "Carve the beef across the grain and serve with the puddings, {1 kg} roast potatoes, {600 g} vegetables, gravy and the {2 tbsp} horseradish."
+  ],
+  "tip": "Cold batter into smoking fat. Every failed Yorkshire comes down to one of those two being wrong.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Roast the beef on a bed of carrot and celery instead of onions.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Paella de Marisco",
+  "blurb": "A thin layer of rice, no stirring at all, and a socarrat you can hear. Built on a stock made from the prawn shells.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 30,
+  "cook": 35,
+  "nutrition": { "kcal": 562, "protein": 42, "carbs": 64, "fat": 14, "fibre": 5 },
+  "ingredients": [
+    ["400 g", "raw king prawns, shell on", "Meat & fish"],
+    ["400 g", "mussels or clams", "Meat & fish"],
+    ["300 g", "squid, cleaned and sliced into rings", "Meat & fish"],
+    ["300 g", "bomba or paella rice", "Cupboard"],
+    ["1.1 l", "fish stock", "Cupboard"],
+    ["1 large pinch", "saffron threads", "Herbs & spices"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["1", "onion, very finely chopped", "Fruit & veg"],
+    ["6", "garlic cloves, minced", "Fruit & veg"],
+    ["2", "tomatoes, grated", "Fruit & veg"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["150 g", "green beans, in short lengths", "Fruit & veg"],
+    ["1", "red pepper, in strips", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"]
+  ],
+  "method": [
+    "Shell the {400 g} prawns and fry the shells in {1 tbsp} of the oil for 3 minutes, pressing hard. Add the {1.1 l} fish stock, simmer 15 minutes, then strain and keep hot with the {1 large pinch} saffron steeping in it.",
+    "Heat the remaining {3 tbsp} oil in a 34cm paella pan or the widest shallow pan you own. Sear the {300 g} squid for 90 seconds and the prawns for 1 minute a side, then lift both out.",
+    "Lower the heat and cook the {1} onion for 8 minutes, then the {6} garlic and {1} red pepper for 3 minutes.",
+    "Add the {2} grated tomatoes and {2 tsp} smoked paprika and cook for 6 to 8 minutes until it is a dark, thick sofrito with no wateriness. Everything the paella tastes of comes from here.",
+    "Stir in the {300 g} rice and turn it in the sofrito for 2 minutes, then spread it in an even layer and pour in the hot saffron stock. Season the liquid well.",
+    "Boil hard for 8 minutes, then lower to a steady simmer for 10 minutes. Do not stir the rice again from this point, at all. Scatter the {150 g} green beans over at the halfway mark.",
+    "Push the {400 g} mussels in hinge-down and return the squid and prawns to the surface for the last 5 minutes.",
+    "When the liquid is gone, raise the heat for 60 to 90 seconds until you hear crackling and smell toast: that is the socarrat. Cover with a cloth and rest 5 minutes, then serve with the {2} lemons and {30 g} parsley."
+  ],
+  "tip": "Stirring makes risotto. Paella wants a thin, still layer and a crust on the bottom, so once the stock is in, hands off.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out – plenty of Valencian paellas have none. Build the sofrito on pepper and tomato.",
+    "peanut": "free"
+  }
+}

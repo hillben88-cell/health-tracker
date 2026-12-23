@@ -1,0 +1,43 @@
+{
+  "title": "Pork Schnitzel with Lemon and Capers",
+  "blurb": "Beaten thin, coated dry and fried in enough fat that the crumb puffs away from the meat.",
+  "cuisine": "German",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 15,
+  "nutrition": { "kcal": 642, "protein": 44, "carbs": 42, "fat": 34, "fibre": 3 },
+  "ingredients": [
+    ["4", "pork loin steaks, 150g each", "Meat & fish"],
+    ["100 g", "plain flour", "Cupboard"],
+    ["3", "eggs, beaten", "Dairy & eggs"],
+    ["200 g", "fine dried breadcrumbs", "Bakery & baking"],
+    ["200 ml", "groundnut oil", "Cupboard"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["2", "lemons", "Fruit & veg"],
+    ["3 tbsp", "capers", "Cupboard"],
+    ["30 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["600 g", "new potatoes", "Fruit & veg"],
+    ["300 g", "cucumber salad", "Fruit & veg"],
+    ["2 tbsp", "cider vinegar", "Cupboard"],
+    ["1 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Put each {4} pork steak between two sheets of cling film and beat it out with a rolling pin from the centre outwards until it is 4 to 5mm thick. Thin and even is the whole point.",
+    "Season with salt and the {1 tsp} black pepper and boil the {600 g} potatoes.",
+    "Set up the {100 g} flour, {3} beaten eggs and {200 g} breadcrumbs. Coat each schnitzel, but press the crumbs on very lightly – a loose coating is what allows it to puff away from the meat.",
+    "Cook them immediately. Coated schnitzel left to sit goes soggy and the crumb glues itself down.",
+    "Heat the {200 ml} oil in a wide pan to about 170°C – it should come at least 5mm up the side, more than you would use to shallow fry.",
+    "Fry one at a time for 90 seconds a side, spooning the hot oil over the top constantly so the coating lifts and blisters.",
+    "Drain on a rack and keep warm while you do the rest.",
+    "Wipe the pan, melt the {60 g} butter until it foams and browns, add the {3 tbsp} capers and the juice of {1} lemon, and pour over. Serve with the potatoes, {300 g} cucumber salad dressed with the {2 tbsp} vinegar, the {30 g} parsley and the second lemon."
+  ],
+  "tip": "Spoon the oil over as it fries. That constant basting is what makes the crumb balloon away from the pork instead of sitting flat on it.",
+  "swaps": {
+    "gluten": "Use gluten-free flour and gluten-free breadcrumbs.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

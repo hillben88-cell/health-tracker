@@ -1,0 +1,43 @@
+{
+  "title": "Smoked Mackerel, Beetroot and Horseradish Salad",
+  "blurb": "Beetroot roasted in salt, mackerel flaked over, and a horseradish dressing sharp enough to cut the oiliness.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 45,
+  "nutrition": { "kcal": 452, "protein": 32, "carbs": 28, "fat": 26, "fibre": 9 },
+  "ingredients": [
+    ["4", "smoked mackerel fillets", "Meat & fish"],
+    ["600 g", "raw beetroot", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["2 tbsp", "fresh horseradish, grated, or 1 tbsp horseradish sauce", "Fruit & veg"],
+    ["150 g", "crème fraîche", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tsp", "Dijon mustard", "Cupboard"],
+    ["2 tbsp", "cider vinegar", "Cupboard"],
+    ["200 g", "Puy lentils", "Cupboard"],
+    ["1", "red onion, finely sliced", "Fruit & veg"],
+    ["100 g", "watercress", "Fruit & veg"],
+    ["30 g", "dill", "Fruit & veg"],
+    ["60 g", "walnuts, toasted", "Cupboard"],
+    ["2", "apples, in matchsticks", "Fruit & veg"]
+  ],
+  "method": [
+    "Wrap the {600 g} beetroot in foil with {1 tbsp} of the oil and a good pinch of salt and roast at 200°C fan for 45 to 60 minutes, until a knife slides in with no resistance. Cool, then rub the skins off and cut into wedges.",
+    "Simmer the {200 g} Puy lentils in unsalted water for 20 minutes until tender with a bite, then drain and dress immediately with the {2 tbsp} cider vinegar and {1 tsp} Dijon while still warm. Warm lentils absorb dressing; cold ones do not.",
+    "Soak the {1} sliced red onion in cold water for 10 minutes, then drain.",
+    "Whisk the {150 g} crème fraîche with the {2 tbsp} horseradish, the juice of half the {1} lemon and the remaining {2 tbsp} oil. Season and loosen with a splash of water to a pourable dressing.",
+    "Flake the {4} mackerel fillets into large pieces, discarding the skin and checking for pin bones.",
+    "Toss the lentils with the beetroot, onion, {2} apples and half the {30 g} dill.",
+    "Plate with the {100 g} watercress, top with the mackerel, spoon the dressing over, and finish with the {60 g} walnuts and the rest of the dill."
+  ],
+  "tip": "Dress the lentils hot. It is the single easiest way to make a lentil salad taste seasoned all the way through.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the red onion out.",
+    "peanut": "free"
+  }
+}

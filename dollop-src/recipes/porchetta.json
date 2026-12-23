@@ -1,0 +1,44 @@
+{
+  "title": "Rolled Porchetta-Style Pork Belly",
+  "blurb": "Fennel seed, garlic and lemon rolled into scored belly, dried overnight for crackling that shatters.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 40,
+  "cook": 180,
+  "ahead": "overnight drying",
+  "nutrition": { "kcal": 648, "protein": 46, "carbs": 18, "fat": 44, "fibre": 4 },
+  "ingredients": [
+    ["1.5 kg", "pork belly, boneless, skin scored", "Meat & fish"],
+    ["2 tbsp", "fennel seeds", "Herbs & spices"],
+    ["1 tbsp", "black peppercorns", "Herbs & spices"],
+    ["6", "garlic cloves", "Fruit & veg"],
+    ["3", "rosemary sprigs, leaves picked", "Fruit & veg"],
+    ["10", "sage leaves", "Fruit & veg"],
+    ["2", "lemons, zest only", "Fruit & veg"],
+    ["2 tsp", "chilli flakes", "Herbs & spices"],
+    ["3 tbsp", "flaky sea salt", "Cupboard"],
+    ["1 tbsp", "olive oil", "Cupboard"],
+    ["800 g", "new potatoes", "Fruit & veg"],
+    ["400 g", "tenderstem broccoli", "Fruit & veg"],
+    ["200 ml", "dry white wine", "Cupboard"]
+  ],
+  "method": [
+    "The day before, pat the {1.5 kg} belly skin bone dry, rub {2 tbsp} of the flaky salt into the scores and leave it uncovered on a rack in the fridge overnight. Dry skin is the only route to crackling.",
+    "Toast the {2 tbsp} fennel seeds and {1 tbsp} peppercorns for 2 minutes, then pound with the {6} garlic cloves, {3} rosemary sprigs, {10} sage leaves, zest of {2} lemons, {2 tsp} chilli flakes and the remaining {1 tbsp} salt to a coarse paste.",
+    "Turn the belly skin-side down and spread the paste over the meat only, keeping it off the skin.",
+    "Roll it tightly along the long side and tie at 3cm intervals with butcher’s string. Pull each knot properly tight; a loose roll cooks unevenly.",
+    "Rub the skin with the {1 tbsp} olive oil and a little more salt. Roast at 220°C fan for 30 minutes.",
+    "Drop to 150°C fan, add the {200 ml} wine to the tray and roast for 2 hours 15 minutes, until a skewer slides in with no resistance.",
+    "Raise the heat back to 230°C fan for a final 20 minutes to blister the crackling, adding the {800 g} potatoes to the fat below for the last 40 minutes at whatever temperature.",
+    "Rest 20 minutes before carving into thick slices. Steam the {400 g} tenderstem and serve alongside."
+  ],
+  "tip": "Uncovered overnight in the fridge is the single most important step. Skin with any surface moisture will bubble but never shatter.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

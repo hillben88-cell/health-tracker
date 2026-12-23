@@ -1,0 +1,40 @@
+{
+  "title": "Crème Caramel",
+  "blurb": "A dark caramel, a custard strained twice, and a bain-marie held below a simmer so it never bubbles.",
+  "cuisine": "French",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 20,
+  "cook": 45,
+  "ahead": "6 hrs chilling",
+  "nutrition": { "kcal": 248, "protein": 8, "carbs": 34, "fat": 9, "fibre": 0 },
+  "ingredients": [
+    ["180 g", "caster sugar, for the caramel", "Cupboard"],
+    ["60 ml", "water", "Cupboard"],
+    ["500 ml", "whole milk", "Dairy & eggs"],
+    ["150 ml", "double cream", "Dairy & eggs"],
+    ["1", "vanilla pod, split", "Bakery & baking"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["3", "egg yolks", "Dairy & eggs"],
+    ["80 g", "caster sugar, for the custard", "Cupboard"],
+    ["1 pinch", "salt", "Cupboard"]
+  ],
+  "method": [
+    "Heat the {180 g} caramel sugar with the {60 ml} water in a heavy pan, without stirring, until it turns a deep amber, about 8 minutes. Swirl the pan rather than stirring it.",
+    "Pour immediately into six ramekins, tilting to coat the bases. Take the caramel darker than looks comfortable: it is diluted by the custard and pale caramel disappears entirely.",
+    "Warm the {500 ml} milk, {150 ml} cream and split {1} vanilla pod to just below a simmer, then take off the heat and infuse 15 minutes.",
+    "Whisk the {3} eggs, {3} egg yolks, {80 g} custard sugar and {1 pinch} salt together without beating in air.",
+    "Pour the warm milk over the eggs in a thin stream, whisking constantly, then strain the custard twice through a fine sieve. Skim off any foam; bubbles set as holes.",
+    "Divide between the ramekins, set them in a deep tray and pour hot water around them to come halfway up.",
+    "Bake at 140°C fan for 35 to 45 minutes until set with a slight wobble in the centre. If the water ever bubbles, add a splash of cold water: boiled custard curdles.",
+    "Cool, then chill for at least 6 hours. To serve, run a knife round the edge and invert onto a plate so the caramel runs down."
+  ],
+  "tip": "Low and slow with a water bath. The gap between a silky custard and a scrambled one is about five degrees.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

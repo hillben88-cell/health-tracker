@@ -1,0 +1,37 @@
+{
+  "title": "Flourless Chocolate and Almond Cookies",
+  "blurb": "No flour, no butter, one bowl. They come out with a meringue crust and a fudgy middle.",
+  "cuisine": "French",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 14,
+  "prep": 10,
+  "cook": 14,
+  "nutrition": { "kcal": 168, "protein": 4, "carbs": 22, "fat": 8, "fibre": 2 },
+  "ingredients": [
+    ["250 g", "icing sugar", "Cupboard"],
+    ["80 g", "cocoa powder", "Cupboard"],
+    ["120 g", "ground almonds", "Cupboard"],
+    ["3", "egg whites", "Dairy & eggs"],
+    ["1 tsp", "vanilla extract", "Bakery & baking"],
+    ["0.5 tsp", "flaky sea salt", "Cupboard"],
+    ["80 g", "dark chocolate, 70 percent, chopped", "Cupboard"],
+    ["40 g", "flaked almonds", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 170°C fan and line two trays with baking paper. These stick to anything else.",
+    "Sift the {250 g} icing sugar and {80 g} cocoa powder into a bowl and stir in the {120 g} ground almonds and {0.5 tsp} flaky salt.",
+    "Add the {3} egg whites and {1 tsp} vanilla and beat with a wooden spoon for a full minute, until it forms a thick, glossy batter that falls slowly from the spoon.",
+    "Fold in the {80 g} chopped chocolate. If the batter seems stiff, leave it 5 minutes; it loosens as the sugar dissolves.",
+    "Spoon 14 mounds onto the trays, leaving plenty of space, and press a few {40 g} flaked almonds onto each.",
+    "Bake for 12 to 14 minutes, until the tops have cracked and formed a crust but the middles are still soft when pressed.",
+    "Cool on the trays for 10 minutes before moving them, or they tear."
+  ],
+  "tip": "Do not be tempted to bake them until firm. The crackled crust over a soft centre only happens if you pull them early.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

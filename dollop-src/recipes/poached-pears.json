@@ -1,0 +1,42 @@
+{
+  "title": "Pears Poached in Spiced Red Wine",
+  "blurb": "Poached upright, cooled in the liquid, then the syrup reduced separately to a glaze.",
+  "cuisine": "French",
+  "course": "sweet",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 45,
+  "ahead": "overnight cooling",
+  "nutrition": { "kcal": 248, "protein": 2, "carbs": 48, "fat": 1, "fibre": 6 },
+  "ingredients": [
+    ["4", "firm Conference pears", "Fruit & veg"],
+    ["750 ml", "red wine", "Cupboard"],
+    ["150 g", "caster sugar", "Cupboard"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["3", "star anise", "Herbs & spices"],
+    ["4", "cloves", "Herbs & spices"],
+    ["1", "vanilla pod, split", "Bakery & baking"],
+    ["1", "orange, peeled in strips", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["1 tbsp", "black peppercorns", "Herbs & spices"],
+    ["100 g", "Greek yoghurt or coconut yoghurt", "Dairy & eggs"],
+    ["30 g", "pistachios, chopped", "Cupboard"]
+  ],
+  "method": [
+    "Peel the {4} pears, leaving the stalks on, and slice a thin disc off each base so they stand upright.",
+    "Bring the {750 ml} wine, {150 g} sugar, {1} cinnamon stick, {3} star anise, {4} cloves, split {1} vanilla pod, the strips of {1} orange peel, {2} bay leaves and {1 tbsp} peppercorns to a simmer in a pan just wide enough to hold the pears.",
+    "Stand the pears in the liquid and cover with a disc of baking paper pressed onto the surface, which keeps the exposed tops submerged and evenly coloured.",
+    "Poach at the barest simmer for 25 to 40 minutes depending on ripeness, until a skewer meets no resistance at the thickest part.",
+    "Take the pan off the heat and leave the pears to cool completely in the liquid, ideally overnight. This is when the colour penetrates to the core.",
+    "Lift the pears out and reduce the poaching liquid hard for 15 to 20 minutes until it is a syrup that coats a spoon. Strain it.",
+    "Serve the pears standing, with the syrup poured over, the {100 g} yoghurt and the {30 g} pistachios."
+  ],
+  "tip": "Cooling in the liquid overnight is what gets the colour all the way through. Pears lifted out hot stay pale at the centre.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

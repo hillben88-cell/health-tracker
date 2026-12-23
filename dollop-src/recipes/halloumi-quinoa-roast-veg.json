@@ -1,0 +1,44 @@
+{
+  "title": "Halloumi and Quinoa with Roast Vegetables",
+  "blurb": "Halloumi griddled properly so it has a crust, over quinoa with a lemon and oregano dressing.",
+  "cuisine": "Greek",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 35,
+  "nutrition": { "kcal": 542, "protein": 28, "carbs": 48, "fat": 28, "fibre": 11 },
+  "ingredients": [
+    ["450 g", "halloumi, in 1cm slices", "Dairy & eggs"],
+    ["250 g", "quinoa", "Cupboard"],
+    ["2", "red peppers, in chunks", "Fruit & veg"],
+    ["2", "courgettes, in half-moons", "Fruit & veg"],
+    ["300 g", "cherry tomatoes", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "dried oregano", "Herbs & spices"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "lemons", "Fruit & veg"],
+    ["1 tsp", "honey", "Cupboard"],
+    ["40 g", "flat-leaf parsley", "Fruit & veg"],
+    ["30 g", "mint", "Fruit & veg"],
+    ["60 g", "pine nuts", "Cupboard"],
+    ["100 g", "rocket", "Fruit & veg"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"]
+  ],
+  "method": [
+    "Heat the oven to 210°C fan. Toss the {2} red peppers, {2} courgettes and {300 g} cherry tomatoes with {2 tbsp} of the oil, {1 tsp} of the oregano and salt, and roast for 30 minutes.",
+    "Rinse the {250 g} quinoa in a sieve under cold water for a full minute. Unrinsed quinoa tastes soapy and no amount of dressing hides it.",
+    "Simmer it in {500 ml} salted water for 15 minutes, then take it off the heat, cover, and leave for 10 minutes before forking through.",
+    "Whisk the remaining {3 tbsp} oil with the juice of {2} lemons, the {4} crushed garlic, {1 tsp} honey, the last {1 tsp} oregano and the {1 tsp} chilli flakes.",
+    "Toast the {60 g} pine nuts in a dry pan for 3 minutes, watching them the whole time.",
+    "Pat the {450 g} halloumi dry and griddle it on a very hot dry pan for 2 minutes a side, without moving it, until deeply marked.",
+    "Fold the roast vegetables and two thirds of the dressing through the quinoa with the {40 g} parsley and {30 g} mint. Top with the halloumi, {100 g} rocket, pine nuts and the rest of the dressing."
+  ],
+  "tip": "Halloumi needs a dry pan and no fiddling. Move it before the crust forms and it sticks and tears.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

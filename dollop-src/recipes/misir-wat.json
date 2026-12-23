@@ -1,0 +1,43 @@
+{
+  "title": "Misir Wat",
+  "blurb": "Red lentils and berbere, cooked down until the spoon leaves a clean channel. Eighteen grams of fibre.",
+  "cuisine": "Ethiopian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 45,
+  "nutrition": { "kcal": 398, "protein": 20, "carbs": 58, "fat": 10, "fibre": 18 },
+  "ingredients": [
+    ["300 g", "red lentils", "Cupboard"],
+    ["2", "red onions, finely chopped", "Fruit & veg"],
+    ["3 tbsp", "rapeseed oil", "Cupboard"],
+    ["3 tbsp", "berbere spice mix", "Herbs & spices"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["900 ml", "vegetable stock", "Cupboard"],
+    ["1 tsp", "ground cardamom", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["4", "injera or flatbreads", "Bakery & baking"],
+    ["200 g", "spinach", "Fruit & veg"],
+    ["1 tsp", "flaky sea salt", "Cupboard"]
+  ],
+  "method": [
+    "Cook the {2} chopped red onions in a dry pan over medium heat for 10 minutes, stirring, until they have given up their water and started to stick.",
+    "Add the {3 tbsp} oil and cook 8 minutes more until deep golden.",
+    "Add the {30 g} ginger and {6} garlic for 2 minutes, then the {3 tbsp} berbere and {2 tbsp} tomato purée. Fry for 4 minutes, splashing in water whenever it catches, until it darkens.",
+    "Rinse the {300 g} red lentils until the water runs clear and add them with the {900 ml} stock.",
+    "Simmer for 25 to 30 minutes, stirring regularly and scraping the base, until the lentils have collapsed completely and the mixture is thick enough that a spoon dragged through leaves a clear channel.",
+    "Season with the {1 tsp} flaky salt and {1 tsp} cardamom, and stir the {200 g} spinach through until wilted.",
+    "Finish with the juice of the {1} lemon and the {25 g} coriander, and serve with the {4} injera."
+  ],
+  "tip": "Berbere varies enormously in heat between brands. Add two thirds, taste, and work up from there.",
+  "swaps": {
+    "gluten": "Use 100 percent teff injera, or serve with rice.",
+    "onion": "Leave the onions out and add 2 tbsp more tomato purée, though it loses some body.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Soupe au Pistou",
+  "blurb": "A Provençal summer vegetable soup finished with a raw basil pistou stirred in at the table. Very high fibre, very low effort.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 45,
+  "nutrition": { "kcal": 358, "protein": 16, "carbs": 52, "fat": 10, "fibre": 15 },
+  "ingredients": [
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["2", "onions, diced", "Fruit & veg"],
+    ["3", "carrots, diced", "Fruit & veg"],
+    ["2", "celery sticks, diced", "Fruit & veg"],
+    ["2", "courgettes, diced", "Fruit & veg"],
+    ["300 g", "green beans, in short lengths", "Fruit & veg"],
+    ["800 g", "cannellini and borlotti beans, drained", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["1.5 l", "vegetable stock", "Cupboard"],
+    ["150 g", "small pasta or broken spaghetti", "Cupboard"],
+    ["60 g", "basil", "Fruit & veg"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["80 ml", "extra virgin olive oil", "Cupboard"],
+    ["60 g", "Parmesan or 3 tbsp nutritional yeast", "Dairy & eggs"],
+    ["30 g", "pine nuts", "Cupboard"]
+  ],
+  "method": [
+    "Sweat the {2} onions, {3} carrots and {2} celery sticks in the {2 tbsp} olive oil for 15 minutes over low heat until soft.",
+    "Add the {400 g} tomatoes and cook 5 minutes, then the {1.5 l} stock and bring to a simmer.",
+    "Add the {800 g} beans and simmer 15 minutes, crushing a ladleful against the side of the pan to thicken the broth.",
+    "Add the {300 g} green beans and {150 g} pasta and cook 8 minutes, then the {2} diced courgettes for a final 4 minutes so they stay green.",
+    "For the pistou, pound the {4} garlic cloves with a pinch of salt to a cream, then the {30 g} pine nuts, then the {60 g} basil, working it round the mortar rather than hammering.",
+    "Stir in the {60 g} Parmesan and trickle in the {80 ml} extra virgin olive oil.",
+    "Season the soup properly and serve with a heaped spoonful of pistou stirred into each bowl at the table, never cooked into the pot."
+  ],
+  "tip": "Pistou is pesto without the cheese in Provence, though most cooks add it anyway. Either way it goes in raw, off the heat.",
+  "swaps": {
+    "gluten": "Use gluten-free pasta.",
+    "onion": "Leave the onions out and use two extra celery sticks.",
+    "peanut": "free"
+  }
+}

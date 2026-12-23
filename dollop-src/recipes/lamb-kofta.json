@@ -1,0 +1,47 @@
+{
+  "title": "Lamb Kofta with Tahini and Sumac Onions",
+  "blurb": "Mince worked to a paste so the kofta hold on the skewer, a loose tahini sauce and onions macerated in sumac.",
+  "cuisine": "Middle Eastern",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 20,
+  "ahead": "30 min chilling",
+  "nutrition": { "kcal": 562, "protein": 42, "carbs": 34, "fat": 28, "fibre": 9 },
+  "ingredients": [
+    ["600 g", "lamb mince, 10 percent fat", "Meat & fish"],
+    ["1", "onion, grated and squeezed dry", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["1 tsp", "Aleppo pepper or chilli flakes", "Herbs & spices"],
+    ["30 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["100 g", "tahini", "World foods"],
+    ["1", "lemon", "Fruit & veg"],
+    ["2", "garlic cloves, for the sauce", "Fruit & veg"],
+    ["2", "red onions, very finely sliced", "Fruit & veg"],
+    ["2 tsp", "sumac", "Herbs & spices"],
+    ["4", "wholemeal flatbreads", "Bakery & baking"],
+    ["200 g", "tomatoes, chopped", "Fruit & veg"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["1", "cucumber", "Fruit & veg"]
+  ],
+  "method": [
+    "Put the {600 g} lamb mince in a bowl with the grated {1} onion squeezed bone dry, {4} garlic cloves, {2 tsp} cumin, {2 tsp} coriander, {1 tsp} cinnamon, {1 tsp} Aleppo pepper, {30 g} parsley and {1.5 tsp} salt.",
+    "Knead it hard against the side of the bowl for 4 to 5 minutes until it changes texture and becomes tacky and paste-like. Under-worked mince falls off the skewer.",
+    "Chill for 30 minutes, then shape into 12 sausages around metal skewers, squeezing firmly.",
+    "Toss the {2} sliced red onions with the {2 tsp} sumac, a pinch of salt and the juice of half the {1} lemon. Leave 20 minutes to soften and go pink.",
+    "Whisk the {100 g} tahini with the {2} crushed garlic cloves, the rest of the lemon juice and {100 ml} cold water, adding the water a splash at a time. It will seize solid before it loosens: keep going and it comes back glossy.",
+    "Grill the kofta on the highest heat, or on a griddle, for 4 minutes a side until charred outside and just cooked through.",
+    "Warm the {4} flatbreads and serve with the tahini sauce, sumac onions, {200 g} tomatoes, {1} cucumber and the {150 g} yoghurt."
+  ],
+  "tip": "Tahini sauce always splits before it comes together. Add the water slowly and past the seizing point, and it turns pourable and pale.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbreads.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

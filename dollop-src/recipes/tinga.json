@@ -1,0 +1,46 @@
+{
+  "title": "Chicken Tinga Tostadas",
+  "blurb": "Poached and shredded chicken in a smoky chipotle and tomato sauce. Fast, lean and heavily flavoured.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 40,
+  "nutrition": { "kcal": 512, "protein": 46, "carbs": 44, "fat": 18, "fibre": 10 },
+  "ingredients": [
+    ["6", "chicken thighs, skinless boneless", "Meat & fish"],
+    ["1", "onion, halved", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["4", "tomatoes, halved", "Fruit & veg"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["4", "garlic cloves", "Fruit & veg"],
+    ["3", "chipotles in adobo, plus 1 tbsp of the sauce", "World foods"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["8", "corn tortillas", "Bakery & baking"],
+    ["400 g", "black beans, drained", "Cupboard"],
+    ["1", "avocado", "Fruit & veg"],
+    ["100 g", "feta or queso fresco", "Dairy & eggs"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["2", "limes", "Fruit & veg"],
+    ["200 g", "white cabbage, shredded", "Fruit & veg"]
+  ],
+  "method": [
+    "Poach the {6} chicken thighs with the halved {1} onion and {2} bay leaves in salted water for 18 minutes. Lift out, shred with two forks and keep {300 ml} of the poaching liquid.",
+    "Char the {4} tomatoes and {4} garlic cloves in a dry pan over high heat for 8 minutes until blackened in patches. This is what gives tinga its smokiness alongside the chipotle.",
+    "Blend the charred tomatoes and garlic with the {3} chipotles, {1 tbsp} adobo sauce, {1 tsp} oregano and {1 tsp} cumin.",
+    "Fry the {1} sliced onion in the {2 tbsp} oil for 10 minutes until soft and golden.",
+    "Pour in the blended sauce and fry hard for 8 minutes, stirring, until it darkens and thickens noticeably.",
+    "Add the shredded chicken and {200 ml} of the poaching liquid and simmer for 10 minutes until the chicken has drunk most of the sauce. Season well.",
+    "Crisp the {8} tortillas in a dry pan or in the oven at 200°C fan for 6 minutes. Top with warmed {400 g} black beans, the tinga, {200 g} cabbage, sliced {1} avocado, crumbled {100 g} feta, {30 g} coriander and the {2} limes."
+  ],
+  "tip": "Charring the tomatoes dry, with no oil, is the step people skip. It takes eight minutes and it is where the smoke comes from.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Poach the chicken without the onion, and leave the sliced onion out of the sauce.",
+    "peanut": "free"
+  }
+}

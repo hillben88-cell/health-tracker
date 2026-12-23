@@ -1,0 +1,42 @@
+{
+  "title": "Baked Feta with Tomatoes and Chickpeas",
+  "blurb": "The feta goes in whole and is crushed through at the end, which turns the tray juices into a sauce.",
+  "cuisine": "Greek",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 35,
+  "nutrition": { "kcal": 482, "protein": 24, "carbs": 38, "fat": 26, "fibre": 12 },
+  "ingredients": [
+    ["400 g", "feta, in two slabs", "Dairy & eggs"],
+    ["600 g", "cherry tomatoes", "Fruit & veg"],
+    ["800 g", "chickpeas, drained (2 tins)", "Cupboard"],
+    ["8", "garlic cloves, sliced", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "dried oregano", "Herbs & spices"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["1", "red pepper, sliced", "Fruit & veg"],
+    ["2 tbsp", "red wine vinegar", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["30 g", "basil", "Fruit & veg"],
+    ["200 g", "rocket", "Fruit & veg"],
+    ["1 tsp", "honey", "Cupboard"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan.",
+    "Toss the {600 g} cherry tomatoes, {800 g} chickpeas, {1} sliced red pepper, {8} garlic cloves, {2 tsp} oregano and {1 tsp} chilli flakes with {3 tbsp} of the olive oil in a baking dish. Season well.",
+    "Nestle the {400 g} feta into the middle in two slabs and drizzle the last {1 tbsp} oil and the {1 tsp} honey over them.",
+    "Bake for 35 minutes, until the tomatoes have burst and the feta is soft and browned at the edges.",
+    "Crush the feta into the tray with the back of a fork and stir until it melts into the tomato juices and coats the chickpeas.",
+    "Add the {2 tbsp} red wine vinegar and the juice of the {1} lemon, and crush a few chickpeas to thicken it further.",
+    "Tear the {30 g} basil over and serve with the {200 g} rocket."
+  ],
+  "tip": "Do not stir the feta in before it bakes. It needs to sit whole and brown, then break down into the juices at the end.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Beef Shin and Stout Stew with Horseradish",
+  "blurb": "Stout reduced hard so it sweetens instead of souring, and fresh horseradish folded in at the end.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 210,
+  "nutrition": { "kcal": 578, "protein": 50, "carbs": 38, "fat": 26, "fibre": 8 },
+  "ingredients": [
+    ["1.3 kg", "beef shin, in large pieces", "Meat & fish"],
+    ["3 tbsp", "plain flour", "Cupboard"],
+    ["3 tbsp", "beef dripping or oil", "Cupboard"],
+    ["2", "onions, chopped", "Fruit & veg"],
+    ["4", "carrots, in chunks", "Fruit & veg"],
+    ["3", "celery sticks, chopped", "Fruit & veg"],
+    ["500 ml", "stout", "Cupboard"],
+    ["600 ml", "beef stock", "Cupboard"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["1 tbsp", "black treacle", "Cupboard"],
+    ["3", "thyme sprigs", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["400 g", "swede, in chunks", "Fruit & veg"],
+    ["300 g", "pearl barley", "Cupboard"],
+    ["3 tbsp", "fresh horseradish, grated, or 2 tbsp horseradish sauce", "Fruit & veg"],
+    ["150 g", "crème fraîche", "Dairy & eggs"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["400 g", "kale", "Fruit & veg"]
+  ],
+  "method": [
+    "Season and flour the {1.3 kg} beef shin, then brown it in the {3 tbsp} dripping in three batches until darkly crusted. Set aside.",
+    "Cook the {2} onions, {4} carrots and {3} celery sticks in the same pot for 12 minutes, then add the {2 tbsp} tomato purée for 2 minutes.",
+    "Pour in the {500 ml} stout and reduce it by half over high heat, 8 minutes, scraping the base. Unreduced stout stays bitter through the whole braise.",
+    "Return the beef with the {600 ml} stock, {1 tbsp} treacle, {3} thyme sprigs and {2} bay leaves. Cover and cook at 150°C fan for 2 hours.",
+    "Add the {400 g} swede and {300 g} pearl barley and cook for a further 50 minutes, adding water if the barley drinks too much.",
+    "Skim the fat, check the seasoning and stir in the {400 g} kale for the last 5 minutes.",
+    "Mix the {3 tbsp} horseradish into the {150 g} crème fraîche and serve a spoonful on each bowl with the {30 g} parsley."
+  ],
+  "tip": "Reduce the stout before anything else goes back in. This is the step that turns it from bitter to malty.",
+  "swaps": {
+    "gluten": null,
+    "onion": null,
+    "peanut": "free"
+  }
+}

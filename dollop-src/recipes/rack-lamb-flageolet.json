@@ -1,0 +1,45 @@
+{
+  "title": "Herb-Crusted Rack of Lamb with Flageolet",
+  "blurb": "A crust that stays on because the mustard goes onto seared, rested meat rather than raw.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Expert",
+  "serves": 4,
+  "prep": 25,
+  "cook": 35,
+  "nutrition": { "kcal": 598, "protein": 50, "carbs": 32, "fat": 32, "fibre": 10 },
+  "ingredients": [
+    ["2", "racks of lamb, French trimmed", "Meat & fish"],
+    ["80 g", "panko or coarse breadcrumbs", "Bakery & baking"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["2 tbsp", "rosemary and thyme leaves", "Fruit & veg"],
+    ["3", "garlic cloves", "Fruit & veg"],
+    ["2 tbsp", "Dijon mustard", "Cupboard"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["800 g", "flageolet or cannellini beans, drained", "Cupboard"],
+    ["2", "shallots, diced", "Fruit & veg"],
+    ["150 ml", "white wine", "Cupboard"],
+    ["200 ml", "chicken stock", "Cupboard"],
+    ["100 g", "spinach", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["400 g", "tenderstem broccoli", "Fruit & veg"],
+    ["20 g", "butter", "Dairy & eggs"]
+  ],
+  "method": [
+    "Take the {2} lamb racks out of the fridge an hour ahead and season them heavily.",
+    "Blitz the {80 g} breadcrumbs with the {30 g} parsley, {2 tbsp} rosemary and thyme, {3} garlic cloves and {2 tbsp} of the oil to a green crumb. Season it.",
+    "Sear the racks fat-side down in the last {1 tbsp} oil in a hot pan for 4 minutes until the fat is golden, then 1 minute on each other side. Rest for 10 minutes.",
+    "Brush the fat side with the {2 tbsp} Dijon and press the herb crumb on firmly. Mustard on cooled, seared meat grips; on hot or raw meat the crust slides off in the oven.",
+    "Roast at 200°C fan for 18 to 20 minutes for pink, or to 54°C internal, then rest for 10 minutes before carving into cutlets.",
+    "Meanwhile soften the {2} shallots in the {20 g} butter, add the {150 ml} wine and reduce by half, then the {200 ml} stock and {800 g} beans. Simmer 8 minutes, crushing a third of them.",
+    "Wilt the {100 g} spinach through the beans, season and sharpen with the juice of half the {1} lemon.",
+    "Griddle the {400 g} tenderstem and serve the cutlets on the beans."
+  ],
+  "tip": "Rest before the crust goes on and rest again after roasting. Both rests are what keep the meat pink and the crust intact.",
+  "swaps": {
+    "gluten": "Use gluten-free breadcrumbs for the herb crust.",
+    "onion": "Leave the shallots out; add two more garlic cloves to the beans.",
+    "peanut": "free"
+  }
+}

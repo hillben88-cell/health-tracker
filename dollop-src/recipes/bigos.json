@@ -1,0 +1,47 @@
+{
+  "title": "Bigos",
+  "blurb": "Sauerkraut and fresh cabbage cooked with three kinds of pork and dried mushrooms, and better reheated.",
+  "cuisine": "Polish",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 25,
+  "cook": 180,
+  "nutrition": { "kcal": 598, "protein": 42, "carbs": 32, "fat": 36, "fibre": 11 },
+  "ingredients": [
+    ["400 g", "pork shoulder, in chunks", "Meat & fish"],
+    ["250 g", "smoked sausage (kielbasa), sliced", "Meat & fish"],
+    ["150 g", "smoked bacon lardons", "Meat & fish"],
+    ["600 g", "sauerkraut, drained and rinsed", "Chilled"],
+    ["500 g", "white cabbage, shredded", "Fruit & veg"],
+    ["2", "onions, sliced", "Fruit & veg"],
+    ["30 g", "dried porcini, soaked", "Cupboard"],
+    ["2 tbsp", "rapeseed oil", "Cupboard"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["200 ml", "red wine", "Cupboard"],
+    ["600 ml", "chicken stock", "Cupboard"],
+    ["6", "juniper berries, crushed", "Herbs & spices"],
+    ["3", "bay leaves", "Herbs & spices"],
+    ["1 tsp", "caraway seeds", "Herbs & spices"],
+    ["80 g", "prunes, chopped", "Cupboard"],
+    ["1 tbsp", "black treacle", "Cupboard"],
+    ["600 g", "potatoes or rye bread", "Fruit & veg"]
+  ],
+  "method": [
+    "Soak the {30 g} porcini in {300 ml} hot water for 20 minutes, then chop them and keep the strained liquid.",
+    "Render the {150 g} lardons in the {2 tbsp} oil, then brown the {400 g} pork shoulder and {250 g} sausage in batches. Set all the meat aside.",
+    "Cook the {2} onions in the fat for 12 minutes, then add the {2 tbsp} tomato purée for 2 minutes.",
+    "Add the {500 g} fresh cabbage and cook 8 minutes until it wilts down.",
+    "Return the meats with the {600 g} sauerkraut, the porcini and their liquid, {200 ml} wine, {600 ml} stock, {6} juniper berries, {3} bay leaves, {1 tsp} caraway and {80 g} prunes.",
+    "Simmer, part-covered, for 2 hours 30 minutes, stirring occasionally, until everything has collapsed together and the liquid has largely gone.",
+    "Stir in the {1 tbsp} treacle and season. Taste for the balance between sour and sweet; sauerkraut brands vary a lot.",
+    "Cool completely and reheat the next day – bigos is traditionally reheated several times and genuinely improves each time. Serve with {600 g} potatoes."
+  ],
+  "tip": "Rinse the sauerkraut but keep some of its sourness. Rinsed to blandness, the whole pot tastes of nothing but pork fat.",
+  "swaps": {
+    "gluten": "Serve with potatoes rather than rye bread.",
+    "onion": "Leave the onions out; the sauerkraut and mushrooms carry it.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Trofie al Pesto Genovese",
+  "blurb": "Pounded, never blitzed, so the basil bruises rather than heats. Potato and beans in the pot with the pasta, as in Liguria.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 20,
+  "nutrition": { "kcal": 622, "protein": 22, "carbs": 72, "fat": 28, "fibre": 8 },
+  "ingredients": [
+    ["60 g", "basil leaves, dry", "Fruit & veg"],
+    ["2", "garlic cloves", "Fruit & veg"],
+    ["30 g", "pine nuts", "Cupboard"],
+    ["40 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["20 g", "Pecorino or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["100 ml", "extra virgin olive oil", "Cupboard"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["400 g", "trofie or fusilli", "Cupboard"],
+    ["200 g", "green beans, halved", "Fruit & veg"],
+    ["250 g", "new potatoes, thinly sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Toast the {30 g} pine nuts in a dry pan for 3 minutes until patchy gold, then cool completely. Warm nuts will make the pesto taste cooked.",
+    "Pound the {2} garlic cloves with the {1 tsp} flaky salt in a mortar until they are a smooth cream, then work in the pine nuts to a paste.",
+    "Add the {60 g} basil a handful at a time, grinding it against the sides of the mortar in a circular motion rather than pounding down. The leaves must be dry or the pesto will be watery and dull.",
+    "Work in the {40 g} Parmesan and {20 g} Pecorino, then trickle in the {100 ml} olive oil, stirring rather than grinding, until it is a loose green sauce.",
+    "Boil a large pan of salted water. Add the {250 g} sliced potatoes and cook 5 minutes, then the {400 g} trofie, then the {200 g} green beans for the last 5 minutes so everything finishes together.",
+    "Drain, keeping a mugful of water, and return everything to the warm pan off the heat.",
+    "Loosen the pesto with {4 tbsp} of the cooking water, then fold it through. Never let pesto touch direct heat or it turns khaki and bitter."
+  ],
+  "tip": "A blender heats the basil with friction and turns the pesto grey within the hour. The mortar is genuinely the difference.",
+  "swaps": {
+    "gluten": "Use gluten-free pasta.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Char Siu Pork",
+  "blurb": "Marinated overnight, roasted over water so it never dries, and lacquered three times in the last fifteen minutes.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 60,
+  "ahead": "4 hrs marinating",
+  "nutrition": { "kcal": 562, "protein": 44, "carbs": 32, "fat": 28, "fibre": 4 },
+  "ingredients": [
+    ["900 g", "pork shoulder or neck, in long strips 5cm thick", "Meat & fish"],
+    ["3 tbsp", "hoisin sauce", "World foods"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "Shaoxing wine", "World foods"],
+    ["3 tbsp", "honey", "Cupboard"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["1 tbsp", "red fermented bean curd or 1 tsp miso", "World foods"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["1 tsp", "Chinese five spice", "Herbs & spices"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["400 g", "pak choi", "Fruit & veg"],
+    ["4", "spring onions", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil", "Cupboard"]
+  ],
+  "method": [
+    "Mix the {3 tbsp} hoisin, {2 tbsp} soy, {2 tbsp} Shaoxing, {2 tbsp} sugar, {1 tbsp} bean curd, {5} garlic, {25 g} ginger, {1 tsp} five spice and {1 tbsp} sesame oil.",
+    "Cut the {900 g} pork into strips no thicker than 5cm so the marinade reaches the middle, and turn them in it. Refrigerate overnight, or at least 4 hours.",
+    "Heat the oven to 200°C fan. Sit a rack over a roasting tin and pour 1cm of water into the tin. The steam is what keeps a lean cut from drying out over an hour.",
+    "Lay the pork on the rack and roast for 25 minutes, then turn and roast 20 minutes more.",
+    "Simmer the leftover marinade in a small pan for 5 minutes with the {3 tbsp} honey until syrupy. Never brush on raw marinade at the end.",
+    "Brush the pork with the glaze and roast 5 minutes. Repeat twice more, so it is glazed three times in the last 15 minutes and the edges char.",
+    "Rest for 10 minutes, then slice across the grain. Serve with the {300 g} rice, {400 g} pak choi stir-fried in the {1 tbsp} groundnut oil, and the {4} spring onions."
+  ],
+  "tip": "Glaze in thin layers near the end. Honey brushed on at the start burns black long before the pork is cooked.",
+  "swaps": {
+    "gluten": "Use tamari, a gluten-free hoisin, and dry sherry in place of the Shaoxing wine.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

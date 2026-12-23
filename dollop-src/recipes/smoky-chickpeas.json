@@ -1,0 +1,36 @@
+{
+  "title": "Smoky Roasted Chickpeas",
+  "blurb": "Dried thoroughly, roasted low then hot, and spiced only after they come out. Genuinely crunchy for hours.",
+  "cuisine": "Middle Eastern",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 45,
+  "nutrition": { "kcal": 212, "protein": 10, "carbs": 24, "fat": 8, "fibre": 8 },
+  "ingredients": [
+    ["800 g", "chickpeas, drained (2 tins)", "Cupboard"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "garlic granules", "Herbs & spices"],
+    ["0.5 tsp", "cayenne", "Herbs & spices"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["1 tsp", "sumac", "Herbs & spices"]
+  ],
+  "method": [
+    "Drain and rinse the {800 g} chickpeas, then roll them in a clean tea towel until the loose skins come off. Discard the skins and dry the chickpeas thoroughly. Any surface water steams them soft.",
+    "Spread them on a large tray with no oil at all and roast at 180°C fan for 25 minutes to drive off moisture.",
+    "Toss with the {2 tbsp} olive oil and return to the oven at 200°C fan for 15 to 20 minutes, shaking twice, until they rattle and are deep golden.",
+    "Mix the {2 tsp} smoked paprika, {1 tsp} cumin, {1 tsp} garlic granules, {0.5 tsp} cayenne, {1 tsp} flaky salt and {1 tsp} sumac in a bowl.",
+    "Tip the hot chickpeas straight into the spice mix and toss immediately, while the oil on them is still hot enough to make it stick.",
+    "Cool in a single layer on the tray, not in a bowl, where trapped steam would soften them again."
+  ],
+  "tip": "Spices go on after roasting. Paprika and garlic granules burn to bitterness over forty minutes in a hot oven.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

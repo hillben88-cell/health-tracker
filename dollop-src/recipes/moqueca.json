@@ -1,0 +1,45 @@
+{
+  "title": "Moqueca de Peixe",
+  "blurb": "Coconut milk, lime-marinated fish and dendê oil, layered in the pot and never stirred once.",
+  "cuisine": "Brazilian",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 30,
+  "nutrition": { "kcal": 512, "protein": 42, "carbs": 22, "fat": 30, "fibre": 5 },
+  "ingredients": [
+    ["700 g", "firm white fish (bream, cod or monkfish), in large pieces", "Meat & fish"],
+    ["3", "limes", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tbsp", "ground cumin", "Herbs & spices"],
+    ["2 tbsp", "palm (dendê) oil or 2 tbsp olive oil with 1 tsp paprika", "Cupboard"],
+    ["2", "onions, sliced in rounds", "Fruit & veg"],
+    ["2", "red peppers, sliced in rounds", "Fruit & veg"],
+    ["1", "yellow pepper, sliced in rounds", "Fruit & veg"],
+    ["4", "tomatoes, sliced in rounds", "Fruit & veg"],
+    ["400 ml", "coconut milk", "World foods"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["40 g", "coriander, chopped", "Fruit & veg"],
+    ["300 g", "white rice", "Cupboard"],
+    ["1", "red chilli, sliced", "Fruit & veg"],
+    ["200 g", "greens", "Fruit & veg"]
+  ],
+  "method": [
+    "Marinate the {700 g} fish with the juice of {2} limes, the {6} garlic, {1 tbsp} cumin and {1 tsp} salt for 20 minutes – no longer, or the lime starts to cure it.",
+    "Rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more.",
+    "Pour the {2 tbsp} palm oil into a wide, shallow casserole and build the dish in layers rather than stirring: half the {2} onions, half the {3} peppers, half the {4} tomatoes.",
+    "Lay the fish on top with its marinade, then cover with the remaining onion, peppers and tomatoes and half the {40 g} coriander.",
+    "Whisk the {400 ml} coconut milk with the {2 tbsp} tomato purée and pour it over. Season.",
+    "Bring to a bare simmer, cover, and cook for 15 to 18 minutes without stirring at any point. Shake the pan gently if you must; a spoon will break the fish up.",
+    "Take it off the heat and rest 5 minutes.",
+    "Finish with the rest of the coriander, the {1} sliced chilli and the third lime in wedges. Serve with the rice and {200 g} greens."
+  ],
+  "tip": "Layer and leave it alone. The point of a moqueca is large intact pieces of fish, and stirring gives you a coconut fish soup.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion layers out and use an extra pepper.",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Pork and Chive Dumplings",
+  "blurb": "Hot water dough, a filling beaten with stock until it is sticky, and a potsticker finish of fry, steam, fry.",
+  "cuisine": "Chinese",
+  "course": "snack",
+  "diet": ["pork"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 50,
+  "cook": 15,
+  "nutrition": { "kcal": 382, "protein": 20, "carbs": 38, "fat": 16, "fibre": 3 },
+  "ingredients": [
+    ["300 g", "plain flour", "Cupboard"],
+    ["180 ml", "just-boiled water", "Cupboard"],
+    ["400 g", "pork mince, 20 percent fat", "Meat & fish"],
+    ["150 g", "Chinese chives or spring onions, finely chopped", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["1 tbsp", "Shaoxing wine", "World foods"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["1 tsp", "white pepper", "Herbs & spices"],
+    ["100 ml", "chicken stock, cold", "Cupboard"],
+    ["200 g", "Chinese leaf, finely chopped and squeezed", "Fruit & veg"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["3 tbsp", "black vinegar", "World foods"],
+    ["1 tbsp", "chilli oil", "World foods"]
+  ],
+  "method": [
+    "Pour the {180 ml} just-boiled water into the {300 g} flour, stirring with chopsticks, then knead for 8 minutes to a smooth, soft dough. Hot water dough is tender and rolls thin without springing back. Rest it covered for 30 minutes.",
+    "Beat the {400 g} pork mince with the {2 tbsp} soy, {1 tbsp} Shaoxing, {25 g} ginger and {1 tsp} white pepper, then add the {100 ml} cold stock a splash at a time, beating in one direction until it is absorbed and the mixture is sticky and glossy.",
+    "Fold in the {150 g} chives, the squeezed {200 g} Chinese leaf and the {1 tbsp} sesame oil. Chill 20 minutes.",
+    "Roll the dough into two ropes, cut into 30 pieces and roll each into a 8cm circle, thinner at the edges than the centre.",
+    "Put a heaped teaspoon of filling in each, fold over and pleat one side only, pressing firmly to seal. Any gap will leak in the pan.",
+    "Heat {1 tbsp} of the oil in a lidded non-stick pan and sit a third of the dumplings flat-side down. Fry 2 minutes until golden.",
+    "Add 100ml water, clamp the lid on and steam 6 minutes, then uncover and cook until the water has gone and the bases crisp again, about 2 minutes.",
+    "Repeat with the rest. Serve with the {3 tbsp} black vinegar and {1 tbsp} chilli oil."
+  ],
+  "tip": "Beating the stock into the pork is what makes the filling juicy rather than a dry pellet. Always beat in one direction.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Use only garlic chives, or leave the chives out and double the cabbage.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

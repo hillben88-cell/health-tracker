@@ -1,0 +1,45 @@
+{
+  "title": "Gyoza",
+  "blurb": "Cabbage salted and wrung out, a pleated seal on one side only, and the fry-steam-fry that makes the lacy skirt.",
+  "cuisine": "Japanese",
+  "course": "snack",
+  "diet": ["pork"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 40,
+  "cook": 15,
+  "nutrition": { "kcal": 312, "protein": 17, "carbs": 30, "fat": 14, "fibre": 3 },
+  "ingredients": [
+    ["40", "gyoza wrappers", "Frozen"],
+    ["400 g", "pork mince, 20 percent fat", "Meat & fish"],
+    ["300 g", "white cabbage, very finely chopped", "Fruit & veg"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["4", "spring onions, finely chopped", "Fruit & veg"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["1 tbsp", "sake or dry sherry", "Cupboard"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["2 tsp", "plain flour", "Cupboard"],
+    ["3 tbsp", "rice vinegar", "World foods"],
+    ["2 tbsp", "light soy sauce, for dipping", "World foods"],
+    ["1 tsp", "chilli oil", "World foods"]
+  ],
+  "method": [
+    "Toss the {300 g} chopped cabbage with the {1 tsp} fine salt and leave 20 minutes, then wring it out hard in a cloth. You should get a surprising amount of water out, and that water is what would otherwise burst the wrappers.",
+    "Mix it with the {400 g} pork, {4} garlic, {25 g} ginger, {4} spring onions, {2 tbsp} soy, {1 tbsp} sesame oil and {1 tbsp} sake. Beat in one direction for a minute until sticky.",
+    "Put a teaspoon of filling on each of the {40} wrappers, wet the edge, fold over and pleat one side only, pressing onto the flat side to seal.",
+    "Sit them upright – the flat pleated seam gives them a base to stand on.",
+    "Heat {1 tbsp} of the {3 tbsp} oil in a lidded non-stick pan, sit a third of the gyoza flat-bottom down and fry 2 minutes until golden.",
+    "Mix the {2 tsp} flour into {150 ml} water and pour a third of it in, then clamp the lid on and steam 5 minutes.",
+    "Uncover and cook until the water has evaporated and a thin lacy crust has formed and crisped, about 3 minutes. Slide out crust-side up.",
+    "Repeat for the other batches. Serve with the {3 tbsp} rice vinegar, {2 tbsp} soy and {1 tsp} chilli oil mixed as a dip."
+  ],
+  "tip": "The flour in the steaming water is what makes the lacy wing. Plain water steams them fine but you lose the best part.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Leave the spring onions out and add another 50g of cabbage.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

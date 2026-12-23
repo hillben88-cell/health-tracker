@@ -1,0 +1,44 @@
+{
+  "title": "Sesame Tuna with Rice Noodles",
+  "blurb": "Tuna seared 40 seconds a side so it stays ruby in the middle, over cold noodles in a ginger dressing.",
+  "cuisine": "Japanese",
+  "course": "main",
+  "diet": ["fish"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 8,
+  "nutrition": { "kcal": 498, "protein": 44, "carbs": 48, "fat": 14, "fibre": 5 },
+  "ingredients": [
+    ["4", "tuna steaks, about 150g each", "Meat & fish"],
+    ["4 tbsp", "sesame seeds, black and white", "Cupboard"],
+    ["300 g", "flat rice noodles", "World foods"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "rice vinegar", "World foods"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["1 tsp", "honey", "Cupboard"],
+    ["2", "limes", "Fruit & veg"],
+    ["1", "cucumber, in ribbons", "Fruit & veg"],
+    ["200 g", "edamame beans", "Frozen"],
+    ["1", "red chilli, sliced", "Fruit & veg"],
+    ["30 g", "coriander", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["200 g", "tenderstem broccoli", "Fruit & veg"]
+  ],
+  "method": [
+    "Soak or boil the {300 g} rice noodles to the packet time, then rinse under cold water until completely cool and drain very well.",
+    "Whisk the {3 tbsp} soy sauce, {2 tbsp} rice vinegar, {1 tbsp} sesame oil, {25 g} grated ginger, {1 tsp} honey and the juice of {1} lime into a dressing.",
+    "Blanch the {200 g} edamame and {200 g} tenderstem for 3 minutes and refresh under cold water.",
+    "Pat the {4} tuna steaks completely dry, season, and press the {4 tbsp} sesame seeds onto all sides so they are fully coated.",
+    "Heat the {1 tbsp} groundnut oil in a heavy pan until it is genuinely smoking. Sear the tuna for 40 to 50 seconds on each side only. Any longer and you have an expensive tin of tuna.",
+    "Rest for 2 minutes, then slice thickly with a very sharp knife.",
+    "Toss the noodles, {1} cucumber, edamame and broccoli with most of the dressing, top with the tuna, then the {1} red chilli, {30 g} coriander, the rest of the dressing and the second lime."
+  ],
+  "tip": "A smoking pan and a dry crust. If the sesame seeds are damp they fall off, and if the pan is merely hot the tuna cooks through before it colours.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

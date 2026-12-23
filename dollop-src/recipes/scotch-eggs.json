@@ -1,0 +1,41 @@
+{
+  "title": "Scotch Eggs with Runny Yolks",
+  "blurb": "Six-minute eggs, chilled hard, wrapped thin and fried at a temperature that crisps the crumb before the yolk sets.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["pork"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 30,
+  "cook": 20,
+  "nutrition": { "kcal": 418, "protein": 24, "carbs": 22, "fat": 26, "fibre": 2 },
+  "ingredients": [
+    ["7", "eggs, 6 for boiling 1 for coating", "Dairy & eggs"],
+    ["500 g", "good pork sausages, skins removed", "Meat & fish"],
+    ["2 tsp", "fresh sage, chopped", "Fruit & veg"],
+    ["1 tsp", "fennel seeds, crushed", "Herbs & spices"],
+    ["1 tsp", "English mustard", "Cupboard"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["60 g", "plain flour", "Cupboard"],
+    ["120 g", "panko breadcrumbs", "Bakery & baking"],
+    ["1 l", "groundnut oil, for frying", "Cupboard"],
+    ["2 tbsp", "English mustard, to serve", "Cupboard"],
+    ["200 g", "watercress", "Fruit & veg"]
+  ],
+  "method": [
+    "Boil {6} of the eggs for exactly 6 minutes, then plunge into iced water for 10 minutes. Peel them very carefully under water and chill until cold. A warm egg will cook through while it fries.",
+    "Mix the {500 g} sausagemeat with the {2 tsp} sage, {1 tsp} fennel seeds, {1 tsp} mustard, {0.5 tsp} nutmeg and a good pinch of salt.",
+    "Divide into six and flatten each between sheets of cling film into a disc about 12cm across and 5mm thick.",
+    "Sit an egg on each disc and use the cling film to draw the meat up and around, sealing it with wet hands. Aim for an even, thin layer; thick patches stay raw.",
+    "Set up three bowls: the {60 g} flour, the last {1} egg beaten, and the {120 g} panko. Roll each ball through all three, then through the egg and panko a second time for a proper shell.",
+    "Chill for 30 minutes. Heat the {1 l} oil to 170°C.",
+    "Fry two or three at a time for 7 to 8 minutes, turning, until deep golden. Below 165°C they go greasy; above 180°C the crumb burns before the pork cooks.",
+    "Drain on paper, rest 5 minutes and cut in half to serve with the {2 tbsp} mustard and {200 g} watercress."
+  ],
+  "tip": "Six minutes and straight into iced water, then keep them cold right up to the fryer. That is the whole trick to a running yolk.",
+  "swaps": {
+    "gluten": "Use gluten-free flour and gluten-free breadcrumbs for the coating.",
+    "onion": "free",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

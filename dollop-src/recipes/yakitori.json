@@ -1,0 +1,41 @@
+{
+  "title": "Yakitori with Tare",
+  "blurb": "A tare reduced until it coats a spoon, brushed on in the last few minutes and built up in layers.",
+  "cuisine": "Japanese",
+  "course": "snack",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 20,
+  "nutrition": { "kcal": 318, "protein": 32, "carbs": 14, "fat": 14, "fibre": 1 },
+  "ingredients": [
+    ["800 g", "chicken thigh fillets, in 3cm pieces", "Meat & fish"],
+    ["8", "spring onions, in 3cm lengths", "Fruit & veg"],
+    ["150 ml", "light soy sauce", "World foods"],
+    ["150 ml", "mirin", "World foods"],
+    ["4 tbsp", "sake", "Cupboard"],
+    ["3 tbsp", "caster sugar", "Cupboard"],
+    ["25 g", "fresh ginger, sliced", "Fruit & veg"],
+    ["3", "garlic cloves, bashed", "Fruit & veg"],
+    ["1 tbsp", "groundnut oil", "Cupboard"],
+    ["1 tsp", "shichimi togarashi or chilli flakes", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tsp", "flaky sea salt", "Cupboard"]
+  ],
+  "method": [
+    "Soak bamboo skewers in water for 30 minutes, or use metal ones.",
+    "Simmer the {150 ml} soy, {150 ml} mirin, {4 tbsp} sake, {3 tbsp} sugar, {25 g} ginger and {3} garlic cloves for 15 to 20 minutes until reduced by about half and syrupy enough to coat a spoon. Strain.",
+    "Thread the {800 g} chicken and {8} spring onion lengths alternately onto skewers, packing them tightly so they cook evenly.",
+    "Brush with the {1 tbsp} groundnut oil and season with the {1 tsp} flaky salt only – no tare yet.",
+    "Grill on the highest heat, or on a griddle, for 3 minutes a side until cooked through and charred at the edges.",
+    "Now brush with tare and return to the heat for 45 seconds. Repeat twice more, so the glaze builds up in three thin layers rather than one thick one.",
+    "Serve with the {1 tsp} shichimi togarashi and the {1} lemon. Any leftover tare keeps for weeks in the fridge and gets better."
+  ],
+  "tip": "Salt first, glaze last. Tare on from the start burns to carbon before the chicken is anywhere near done.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Skewer the chicken on its own, without the spring onion.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

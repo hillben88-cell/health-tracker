@@ -1,0 +1,50 @@
+{
+  "title": "Butter Chicken",
+  "blurb": "Chicken charred hard under the grill first, then finished in a sieved tomato and cashew sauce.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 50,
+  "ahead": "2 hrs marinating",
+  "nutrition": { "kcal": 598, "protein": 48, "carbs": 32, "fat": 32, "fibre": 6 },
+  "ingredients": [
+    ["800 g", "chicken thigh fillets, in large pieces", "Meat & fish"],
+    ["200 g", "Greek yoghurt", "Dairy & eggs"],
+    ["30 g", "fresh ginger, grated", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["1 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "garam masala", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["60 g", "cashews", "Cupboard"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["1", "onion, chopped", "Fruit & veg"],
+    ["800 g", "tinned plum tomatoes", "Cupboard"],
+    ["4", "green cardamom pods", "Herbs & spices"],
+    ["1", "cinnamon stick", "Herbs & spices"],
+    ["1 tsp", "dried fenugreek leaves (kasoori methi)", "World foods"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["300 g", "brown basmati rice", "Cupboard"],
+    ["25 g", "coriander", "Fruit & veg"]
+  ],
+  "method": [
+    "Marinate the {800 g} chicken in the {200 g} yoghurt with half the {30 g} ginger and {6} garlic, the {2 tsp} Kashmiri chilli, {1 tsp} turmeric, {1 tsp} of the garam masala, the juice of the {1} lemon and {1.5 tsp} salt. Leave at least 2 hours.",
+    "Soak the {60 g} cashews in just-boiled water for 20 minutes.",
+    "Grill the chicken on the highest heat, spread out on a rack, for 6 minutes a side until charred at the edges and cooked through. That char is standing in for a tandoor and it is where the flavour comes from.",
+    "Melt {40 g} of the butter and cook the {1} onion with the {4} cardamom pods and {1} cinnamon stick for 12 minutes until soft, then add the rest of the ginger and garlic for 2 minutes.",
+    "Add the {800 g} tomatoes and simmer 25 minutes until thick and dark, crushing them against the pan.",
+    "Fish out the cinnamon stick, then blend the sauce with the drained cashews until smooth and pass it through a sieve. The sieve is the difference between this and an ordinary curry.",
+    "Return to the pan, add the {1 tsp} sugar and the {1 tsp} fenugreek crushed between your palms, then stir in the {100 ml} cream and remaining {20 g} butter off the heat.",
+    "Fold the grilled chicken through with any juices, warm gently without boiling, and serve with the {300 g} rice, remaining garam masala and {25 g} coriander."
+  ],
+  "tip": "Grill the chicken separately and hard. Chicken simmered raw in the sauce gives you a perfectly nice curry that is not butter chicken.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out; the cashews and tomato carry the sauce.",
+    "peanut": "free"
+  }
+}

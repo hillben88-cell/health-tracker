@@ -1,0 +1,42 @@
+{
+  "title": "Spiced Nut and Seed Mix",
+  "blurb": "Egg white makes the spices stick and gives a light shell. Keeps a fortnight in a tin.",
+  "cuisine": "Middle Eastern",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 8,
+  "prep": 5,
+  "cook": 20,
+  "nutrition": { "kcal": 248, "protein": 9, "carbs": 10, "fat": 20, "fibre": 4 },
+  "ingredients": [
+    ["200 g", "almonds", "Cupboard"],
+    ["150 g", "cashews", "Cupboard"],
+    ["100 g", "pumpkin seeds", "Cupboard"],
+    ["50 g", "sunflower seeds", "Cupboard"],
+    ["1", "egg white", "Dairy & eggs"],
+    ["2 tbsp", "runny honey", "Cupboard"],
+    ["2 tsp", "ground cumin", "Herbs & spices"],
+    ["2 tsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["2 tsp", "flaky sea salt", "Cupboard"],
+    ["1 tsp", "sumac", "Herbs & spices"],
+    ["2 tbsp", "za’atar", "World foods"]
+  ],
+  "method": [
+    "Heat the oven to 150°C fan and line a large tray.",
+    "Whisk the {1} egg white with the {2 tbsp} honey until frothy and slightly thickened, about 30 seconds.",
+    "Mix the {2 tsp} cumin, {2 tsp} smoked paprika, {1 tsp} ground coriander, {1 tsp} chilli flakes and {2 tsp} flaky salt in a small bowl.",
+    "Toss the {200 g} almonds, {150 g} cashews, {100 g} pumpkin seeds and {50 g} sunflower seeds through the egg white until evenly coated, then add the spice mix and toss again.",
+    "Spread in a single layer on the tray and bake for 20 minutes, stirring every 7 minutes so they colour evenly.",
+    "Take them out while they still feel slightly tacky; they crisp completely as they cool.",
+    "Break up any clumps, scatter the {1 tsp} sumac and {2 tbsp} za’atar over while warm, and cool fully on the tray before storing."
+  ],
+  "tip": "The low oven matters. At 180°C the honey burns before the nuts inside have toasted through.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Chicken Saltimbocca with Butter Beans",
+  "blurb": "Sage pinned under prosciutto against the meat, then a pan sauce lifted with Marsala. Twenty minutes of actual cooking.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 20,
+  "nutrition": { "kcal": 512, "protein": 58, "carbs": 26, "fat": 20, "fibre": 8 },
+  "ingredients": [
+    ["4", "chicken breasts, butterflied and flattened", "Meat & fish"],
+    ["8", "sage leaves", "Fruit & veg"],
+    ["8", "slices prosciutto", "Meat & fish"],
+    ["2 tbsp", "plain flour", "Cupboard"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["40 g", "unsalted butter", "Dairy & eggs"],
+    ["100 ml", "Marsala or dry sherry", "Cupboard"],
+    ["200 ml", "chicken stock", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["800 g", "butter beans, drained", "Cupboard"],
+    ["3", "garlic cloves, sliced", "Fruit & veg"],
+    ["200 g", "spinach", "Fruit & veg"],
+    ["1", "red chilli, sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Butterfly each of the {4} chicken breasts and flatten between sheets of baking paper to an even 1cm. Even thickness is what lets them cook in four minutes without drying.",
+    "Lay {2} sage leaves on each and wrap with {2} slices of prosciutto, pressing so it adheres. Dust the underside only with the {2 tbsp} flour.",
+    "Warm the {800 g} butter beans with the {3} sliced garlic, {1} chilli and {100 ml} water in a pan for 8 minutes, crushing a third of them, then wilt the {200 g} spinach through. Season and keep warm.",
+    "Heat the {2 tbsp} olive oil in a large frying pan. Cook the chicken prosciutto-side down first for 3 minutes until crisp, then turn and cook 3 minutes more. Work in two pans or two batches; crowding steams the ham.",
+    "Rest the chicken on a warm plate.",
+    "Pour the {100 ml} Marsala into the pan and reduce by two thirds, scraping the base, then add the {200 ml} stock and reduce by half.",
+    "Off the heat, whisk in the {40 g} cold butter a cube at a time until the sauce is glossy, then add a squeeze of the {1} lemon. Serve over the beans with the sauce spooned across."
+  ],
+  "tip": "Butter goes in off the heat, one cube at a time. Boiled butter splits and the sauce turns greasy instead of glossy.",
+  "swaps": {
+    "gluten": "Dust the chicken in cornflour instead of plain flour.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

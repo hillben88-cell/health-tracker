@@ -1,0 +1,45 @@
+{
+  "title": "Ribollita",
+  "blurb": "Reboiled, as the name says: bread stirred in and the whole thing cooked again until it is almost a pudding.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 20,
+  "cook": 75,
+  "ahead": "1 hr standing",
+  "nutrition": { "kcal": 422, "protein": 16, "carbs": 58, "fat": 14, "fibre": 16 },
+  "ingredients": [
+    ["400 g", "stale sourdough, torn", "Bakery & baking"],
+    ["800 g", "cannellini beans, drained", "Cupboard"],
+    ["2", "onions, diced", "Fruit & veg"],
+    ["3", "carrots, diced", "Fruit & veg"],
+    ["3", "celery sticks, diced", "Fruit & veg"],
+    ["6", "garlic cloves, sliced", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["400 g", "cavolo nero, shredded", "Fruit & veg"],
+    ["300 g", "savoy cabbage, shredded", "Fruit & veg"],
+    ["1.2 l", "vegetable stock", "Cupboard"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["2", "rosemary sprigs", "Fruit & veg"],
+    ["1 tsp", "chilli flakes", "Herbs & spices"],
+    ["4 tbsp", "extra virgin olive oil, to finish", "Cupboard"]
+  ],
+  "method": [
+    "Sweat the {2} onions, {3} carrots and {3} celery sticks in {3 tbsp} of the oil over low heat for 20 minutes until completely soft and sweet.",
+    "Add the {6} sliced garlic, {2} rosemary sprigs, {2} bay leaves and {1 tsp} chilli flakes for 2 minutes, then the {400 g} tomatoes and cook 10 minutes.",
+    "Blend half the {800 g} beans with a ladle of the {1.2 l} stock and add that purée with the whole beans and the rest of the stock.",
+    "Add the {400 g} cavolo nero and {300 g} cabbage and simmer for 40 minutes. Season firmly.",
+    "Stir the {400 g} torn bread in and cook for another 20 minutes, stirring often, until it has broken down and the soup is thick enough to stand a spoon in.",
+    "Take it off the heat and leave it for at least an hour, or overnight – the reboiling the next day is where the name comes from and it genuinely improves.",
+    "Reheat gently, loosening with water, and serve with the {4 tbsp} extra virgin olive oil poured generously over each bowl."
+  ],
+  "tip": "It should be closer to a wet stuffing than a soup. If a ladle of it runs off the spoon, it needs more bread and more time.",
+  "swaps": {
+    "gluten": "Use gluten-free bread.",
+    "onion": "Leave the onions out; the carrot, celery and beans carry the base.",
+    "peanut": "free"
+  }
+}

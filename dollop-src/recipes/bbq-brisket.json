@@ -1,0 +1,47 @@
+{
+  "title": "Oven Brisket with Burnt Ends",
+  "blurb": "A dry rub, seven to eight hours at 120°C, wrapped at the stall, and rested for an hour before it is touched.",
+  "cuisine": "American",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Expert",
+  "serves": 8,
+  "prep": 25,
+  "cook": 420,
+  "ahead": "overnight curing",
+  "nutrition": { "kcal": 678, "protein": 58, "carbs": 22, "fat": 42, "fibre": 3 },
+  "ingredients": [
+    ["3 kg", "beef brisket, point end, fat cap on", "Meat & fish"],
+    ["3 tbsp", "smoked paprika", "Herbs & spices"],
+    ["2 tbsp", "black pepper, coarsely ground", "Herbs & spices"],
+    ["2 tbsp", "flaky sea salt", "Cupboard"],
+    ["1 tbsp", "garlic granules", "Herbs & spices"],
+    ["1 tbsp", "onion granules", "Herbs & spices"],
+    ["1 tbsp", "light brown sugar", "Cupboard"],
+    ["1 tsp", "cayenne", "Herbs & spices"],
+    ["2 tbsp", "English mustard", "Cupboard"],
+    ["200 ml", "beef stock", "Cupboard"],
+    ["3 tbsp", "cider vinegar", "Cupboard"],
+    ["150 g", "tomato ketchup", "Cupboard"],
+    ["2 tbsp", "black treacle", "Cupboard"],
+    ["2 tbsp", "Worcestershire sauce", "Cupboard"],
+    ["600 g", "white cabbage slaw", "Fruit & veg"],
+    ["8", "brioche buns", "Bakery & baking"]
+  ],
+  "method": [
+    "Trim the fat cap on the {3 kg} brisket to about 8mm – enough to baste it, not so much that it never renders.",
+    "Rub it all over with the {2 tbsp} mustard, which is just glue, then pack on the {3 tbsp} smoked paprika, {2 tbsp} black pepper, {2 tbsp} flaky salt, {1 tbsp} garlic granules, {1 tbsp} onion granules, {1 tbsp} brown sugar and {1 tsp} cayenne. Leave overnight uncovered in the fridge.",
+    "Cook fat-side up at 120°C fan on a rack over a tray with the {200 ml} stock in it, for about 5 hours, until a probe reads 75°C.",
+    "At around 75°C the temperature will stop climbing for an hour or more. This is the stall and it is normal – the meat is losing heat to evaporation.",
+    "Wrap it tightly in two layers of foil with {3 tbsp} of the cider vinegar and return it to the oven until it reads 96°C and a probe slides in like soft butter, about another 2 to 3 hours.",
+    "Rest it wrapped, in a cool oven or a towel-lined box, for a full hour. Cutting early loses all the juice.",
+    "Simmer the {150 g} ketchup, {2 tbsp} treacle, {2 tbsp} Worcestershire sauce and the tray juices for 10 minutes to make the sauce.",
+    "Slice the flat against the grain, cube the fattier point, toss those cubes in sauce and grill 10 minutes for burnt ends. Serve in {8} buns with the {600 g} slaw."
+  ],
+  "tip": "Cook to feel and temperature, never to time. Probe tenderness at 96°C is the only reliable signal brisket gives you.",
+  "swaps": {
+    "gluten": "Use gluten-free buns and a gluten-free Worcestershire sauce.",
+    "onion": "Leave the onion granules out of the rub.",
+    "peanut": "free"
+  }
+}

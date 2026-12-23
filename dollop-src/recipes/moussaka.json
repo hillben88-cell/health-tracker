@@ -1,0 +1,49 @@
+{
+  "title": "Moussaka",
+  "blurb": "Aubergines grilled not fried, a cinnamon-scented lamb ragu, and a béchamel enriched with yolks so it sets like a custard.",
+  "cuisine": "Greek",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Expert",
+  "serves": 8,
+  "prep": 45,
+  "cook": 90,
+  "nutrition": { "kcal": 642, "protein": 38, "carbs": 42, "fat": 36, "fibre": 9 },
+  "ingredients": [
+    ["3", "large aubergines, sliced 1cm", "Fruit & veg"],
+    ["600 g", "potatoes, sliced 5mm", "Fruit & veg"],
+    ["5 tbsp", "olive oil", "Cupboard"],
+    ["800 g", "lamb mince", "Meat & fish"],
+    ["2", "onions, finely chopped", "Fruit & veg"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["3 tbsp", "tomato purée", "Cupboard"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["200 ml", "red wine", "Cupboard"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["0.5 tsp", "ground allspice", "Herbs & spices"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["80 g", "butter", "Dairy & eggs"],
+    ["80 g", "plain flour", "Cupboard"],
+    ["900 ml", "whole milk", "Dairy & eggs"],
+    ["3", "egg yolks", "Dairy & eggs"],
+    ["100 g", "Kefalotyri or Parmesan, grated", "Dairy & eggs"],
+    ["0.5 tsp", "grated nutmeg", "Herbs & spices"],
+    ["400 g", "green salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Salt the {3} sliced aubergines in a colander for 30 minutes, then press dry. Brush with {3 tbsp} of the oil and grill on high for 4 minutes a side until browned and floppy.",
+    "Parboil the {600 g} potato slices for 5 minutes, drain and toss with a little oil.",
+    "Brown the {800 g} lamb mince in the remaining {2 tbsp} oil in two batches, then cook the {2} onions in the fat for 12 minutes and add the {5} garlic.",
+    "Return the lamb with the {3 tbsp} tomato purée, {1 tsp} cinnamon, {0.5 tsp} allspice and {2} bay leaves, cook 3 minutes, then add the {200 ml} wine and reduce by half.",
+    "Add the {400 g} tomatoes and simmer for 40 minutes until very thick and almost dry. A wet ragu makes a moussaka that slumps on the plate.",
+    "For the béchamel, melt the {80 g} butter, whisk in the {80 g} flour, cook 2 minutes, then add the {900 ml} milk gradually. Simmer 10 minutes, season with the {0.5 tsp} nutmeg, then beat in the {3} egg yolks and half the {100 g} cheese off the heat.",
+    "Layer: potatoes, half the aubergine, all the ragu, the rest of the aubergine, then the béchamel. Scatter the remaining cheese.",
+    "Bake at 180°C fan for 45 minutes until deep golden. Rest for 30 minutes before cutting – this is what lets it hold a square."
+  ],
+  "tip": "Egg yolks in the béchamel are what make it set into a firm custard layer rather than a sauce that runs off the slice.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend for the béchamel.",
+    "onion": "Leave the onions out of the ragu and add an extra 100g of lamb.",
+    "peanut": "free"
+  }
+}

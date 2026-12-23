@@ -1,0 +1,46 @@
+{
+  "title": "Chana Masala with Charred Onion",
+  "blurb": "Chickpeas cooked down with amchur and black tea for colour and depth. One of the highest-fibre plates here.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 50,
+  "nutrition": { "kcal": 398, "protein": 18, "carbs": 58, "fat": 11, "fibre": 18 },
+  "ingredients": [
+    ["500 g", "cooked chickpeas, drained (2 tins)", "Cupboard"],
+    ["1", "black tea bag", "Cupboard"],
+    ["3 tbsp", "cold-pressed rapeseed oil", "Cupboard"],
+    ["2", "onions, one finely chopped and one cut into wedges", "Fruit & veg"],
+    ["25 g", "fresh ginger, grated", "Fruit & veg"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "green chillies, chopped", "Fruit & veg"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["2 tsp", "ground coriander", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["0.5 tsp", "ground turmeric", "Herbs & spices"],
+    ["2 tsp", "amchur (dried mango powder)", "World foods"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["20 g", "coriander", "Fruit & veg"],
+    ["100 g", "spinach", "Fruit & veg"]
+  ],
+  "method": [
+    "Simmer the {500 g} chickpeas with the {1} tea bag and enough water to cover for 15 minutes, then drain, keeping {200 ml} of the cooking liquid. The tea darkens them and takes the tinned edge off.",
+    "Meanwhile get a dry frying pan smoking hot and char the onion wedges on both cut faces until blackened in patches, about 4 minutes. Set aside.",
+    "Heat the {3 tbsp} oil and fry the finely chopped onion for 12 minutes until deep golden. Add the {25 g} ginger, {5} garlic and {2} green chillies for 2 minutes.",
+    "Add the {2 tsp} ground coriander, {1 tsp} cumin, {1 tsp} Kashmiri chilli and {0.5 tsp} turmeric. Fry for 45 seconds, then add the {400 g} tomatoes and cook hard for 10 minutes until the paste darkens and the oil separates.",
+    "Tip in the drained chickpeas and the reserved {200 ml} cooking liquid. Simmer for 15 minutes, crushing about a quarter of the chickpeas against the side of the pan to thicken the sauce.",
+    "Stir in the {2 tsp} amchur and {1 tsp} garam masala, then the {100 g} spinach until just wilted. Season generously with salt.",
+    "Fold through the charred onion wedges, the juice of the {1} lemon and the {20 g} coriander."
+  ],
+  "tip": "Crushing a quarter of the chickpeas is what gives the sauce body without flour or cream.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave both onions out; add an extra tomato and another 10g of ginger.",
+    "peanut": "free"
+  }
+}

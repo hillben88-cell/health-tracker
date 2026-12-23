@@ -1,0 +1,48 @@
+{
+  "title": "Prawn and Chicken Gumbo",
+  "blurb": "A roux cooked to the colour of milk chocolate, which takes forty minutes and cannot be hurried.",
+  "cuisine": "American",
+  "course": "main",
+  "diet": ["seafood", "chicken"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 30,
+  "cook": 120,
+  "nutrition": { "kcal": 642, "protein": 46, "carbs": 52, "fat": 28, "fibre": 7 },
+  "ingredients": [
+    ["400 g", "raw prawns, shell on", "Meat & fish"],
+    ["6", "chicken thighs, skinless boneless, chunked", "Meat & fish"],
+    ["200 g", "smoked sausage or chorizo, sliced", "Meat & fish"],
+    ["120 ml", "rapeseed oil", "Cupboard"],
+    ["120 g", "plain flour", "Cupboard"],
+    ["2", "onions, finely diced", "Fruit & veg"],
+    ["2", "green peppers, diced", "Fruit & veg"],
+    ["3", "celery sticks, diced", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["1.5 l", "chicken stock", "Cupboard"],
+    ["2 tsp", "smoked paprika", "Herbs & spices"],
+    ["1 tsp", "cayenne", "Herbs & spices"],
+    ["2 tsp", "dried thyme", "Herbs & spices"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["200 g", "okra, sliced", "Frozen"],
+    ["6", "spring onions", "Fruit & veg"],
+    ["300 g", "long-grain rice", "Cupboard"],
+    ["2 tbsp", "Worcestershire sauce", "Cupboard"]
+  ],
+  "method": [
+    "Shell the {400 g} prawns and simmer the shells in the {1.5 l} stock for 20 minutes, then strain. Keep it hot.",
+    "Heat the {120 ml} oil in a heavy pan and whisk in the {120 g} flour. Cook over medium-low heat, whisking almost constantly, for 35 to 45 minutes.",
+    "It goes blond, then peanut, then copper, then milk chocolate. Stop at milk chocolate. If you see black flecks it has burnt and you must start again – there is no rescuing a scorched roux.",
+    "Add the {2} onions, {2} green peppers and {3} celery sticks straight into the hot roux and stir for 8 minutes; they will stop the roux cooking further.",
+    "Add the {6} garlic, {2 tsp} smoked paprika, {1 tsp} cayenne, {2 tsp} thyme and {2} bay leaves for 2 minutes.",
+    "Whisk in the hot prawn stock a ladle at a time until smooth, then add the {200 g} sausage and {6} chicken thighs. Simmer, part-covered, for 1 hour.",
+    "Add the {200 g} okra and cook 15 minutes more, then the prawns for the last 4 minutes.",
+    "Season with the {2 tbsp} Worcestershire sauce and plenty of salt, and serve over the {300 g} rice with the {6} spring onions."
+  ],
+  "tip": "Forty minutes of whisking, with your full attention. Walk away for two minutes near the end and the roux is ruined.",
+  "swaps": {
+    "gluten": "Make the roux with a gluten-free flour blend – it browns noticeably faster, so watch it closely.",
+    "onion": "Leave the onions out and double the celery and green pepper.",
+    "peanut": "free"
+  }
+}

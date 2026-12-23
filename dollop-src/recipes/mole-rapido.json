@@ -1,0 +1,49 @@
+{
+  "title": "Chicken in Quick Mole Rojo",
+  "blurb": "Three dried chillies, nuts, seeds, spices and a little chocolate, toasted and ground. Not the 30-ingredient version, but honestly close.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Expert",
+  "serves": 6,
+  "prep": 35,
+  "cook": 60,
+  "nutrition": { "kcal": 578, "protein": 48, "carbs": 38, "fat": 26, "fibre": 9 },
+  "ingredients": [
+    ["8", "chicken thighs, skin on bone in", "Meat & fish"],
+    ["4", "dried ancho chillies", "World foods"],
+    ["3", "dried guajillo chillies", "World foods"],
+    ["2", "dried chipotle chillies", "World foods"],
+    ["40 g", "almonds", "Cupboard"],
+    ["30 g", "sesame seeds", "Cupboard"],
+    ["30 g", "raisins", "Cupboard"],
+    ["2", "tomatoes", "Fruit & veg"],
+    ["1", "onion, quartered", "Fruit & veg"],
+    ["5", "garlic cloves", "Fruit & veg"],
+    ["1", "corn tortilla, torn", "Bakery & baking"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["0.5 tsp", "ground cloves", "Herbs & spices"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["30 g", "dark chocolate, 70 percent", "Cupboard"],
+    ["900 ml", "chicken stock", "Cupboard"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["300 g", "brown rice", "Cupboard"],
+    ["400 g", "green beans", "Fruit & veg"]
+  ],
+  "method": [
+    "Stem and deseed the {4} anchos, {3} guajillos and {2} chipotles. Toast them in a dry pan for 30 seconds a side, until they smell fragrant but before they darken, then soak in just-boiled water for 20 minutes.",
+    "In the same dry pan toast the {40 g} almonds, {30 g} sesame seeds and torn {1} tortilla until golden, about 4 minutes. Keep {1 tbsp} of sesame seeds back for serving.",
+    "Char the {2} tomatoes, {1} onion and {5} garlic cloves in the dry pan for 8 minutes until blackened in patches.",
+    "Blend the drained chillies with the toasted nuts and seeds, the charred vegetables, the {30 g} raisins, {1 tsp} cinnamon, {0.5 tsp} cloves, {1 tsp} oregano and {400 ml} of the {900 ml} stock until very smooth. Pass it through a sieve; the skins will not break down and you will feel them if you skip this.",
+    "Brown the {8} chicken thighs skin-side down in the {3 tbsp} oil for 8 minutes and lift out.",
+    "Pour the mole into the same pot and fry it for 10 minutes, stirring constantly as it spits, until it darkens by two shades and thickens. This frying is what turns raw paste into mole.",
+    "Add the rest of the stock and the {30 g} chocolate, return the chicken skin-side up, and simmer gently for 35 minutes until the sauce coats a spoon. Season with salt and a pinch of sugar if it needs rounding.",
+    "Serve with the {300 g} brown rice, {400 g} green beans and the reserved sesame seeds."
+  ],
+  "tip": "Toasting the chillies is a 30 second job with a 10 second window. Past fragrant into smoking, and the whole pot turns acrid.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out of the paste; char an extra tomato in its place.",
+    "peanut": "free"
+  }
+}

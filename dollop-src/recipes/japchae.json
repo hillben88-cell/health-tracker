@@ -1,0 +1,44 @@
+{
+  "title": "Japchae",
+  "blurb": "Every vegetable cooked separately, and the noodles dressed while hot so they drink the sesame and soy.",
+  "cuisine": "Korean",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 20,
+  "nutrition": { "kcal": 512, "protein": 16, "carbs": 72, "fat": 18, "fibre": 7 },
+  "ingredients": [
+    ["250 g", "sweet potato noodles (dangmyeon)", "World foods"],
+    ["200 g", "shiitake mushrooms, sliced", "Fruit & veg"],
+    ["2", "carrots, julienned", "Fruit & veg"],
+    ["1", "red pepper, sliced", "Fruit & veg"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["200 g", "spinach", "Fruit & veg"],
+    ["4", "eggs", "Dairy & eggs"],
+    ["5 tbsp", "light soy sauce", "World foods"],
+    ["3 tbsp", "toasted sesame oil", "World foods"],
+    ["2 tbsp", "light brown sugar", "Cupboard"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["3 tbsp", "sesame seeds", "Cupboard"],
+    ["6", "spring onions", "Fruit & veg"],
+    ["1 tsp", "black pepper", "Herbs & spices"]
+  ],
+  "method": [
+    "Boil the {250 g} sweet potato noodles for 6 minutes until slippery and translucent, then drain and cut through them a few times with scissors so they are manageable.",
+    "Dress them immediately, while hot, with {3 tbsp} of the soy, {2 tbsp} of the sesame oil and the {2 tbsp} brown sugar. Hot noodles absorb the dressing; cold ones just sit in it.",
+    "Blanch the {200 g} spinach for 40 seconds, squeeze it bone dry and dress with a little sesame oil, one crushed garlic clove and salt.",
+    "Beat the {4} eggs and cook them as a thin flat omelette in a little oil, then roll and slice into ribbons.",
+    "Stir-fry each vegetable separately in a little of the {3 tbsp} groundnut oil, seasoning each as you go: {1} onion 3 minutes, {2} carrots 2 minutes, {1} red pepper 2 minutes, {200 g} shiitake 4 minutes with a splash of soy.",
+    "Combine everything in a large bowl with the remaining {2 tbsp} soy, {1 tbsp} sesame oil, the rest of the garlic and the {1 tsp} black pepper.",
+    "Toss with your hands for a full minute so the dressing coats everything evenly, then finish with the {3 tbsp} sesame seeds and {6} spring onions. Serve warm or at room temperature."
+  ],
+  "tip": "Cooking each vegetable separately is the whole method, exactly as with bibimbap. Together in one pan they steam into a single flavour.",
+  "swaps": {
+    "gluten": "Use tamari – sweet potato noodles are already gluten free.",
+    "onion": "Leave the onion and spring onions out; add another pepper.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

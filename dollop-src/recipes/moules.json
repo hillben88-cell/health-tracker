@@ -1,0 +1,40 @@
+{
+  "title": "Moules Marinière",
+  "blurb": "Shallots, white wine and a splash of cream. Four minutes under a lid, and a bowl of liquor worth more than the mussels.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 15,
+  "nutrition": { "kcal": 402, "protein": 38, "carbs": 18, "fat": 18, "fibre": 3 },
+  "ingredients": [
+    ["2 kg", "live mussels", "Meat & fish"],
+    ["3", "shallots, finely diced", "Fruit & veg"],
+    ["4", "garlic cloves, finely sliced", "Fruit & veg"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["300 ml", "dry white wine", "Cupboard"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["40 g", "flat-leaf parsley, chopped", "Fruit & veg"],
+    ["2", "celery sticks, finely diced", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["400 g", "sourdough, to serve", "Bakery & baking"],
+    ["400 g", "green salad", "Fruit & veg"]
+  ],
+  "method": [
+    "Scrub the {2 kg} mussels under cold running water and pull away the beards. Discard any with cracked shells or any open one that does not close when you tap it firmly.",
+    "Melt the {40 g} butter in a pan big enough to hold everything with room to shake. Sweat the {3} shallots and {2} celery sticks for 6 minutes until soft with no colour, then add the {4} garlic cloves for 1 minute.",
+    "Pour in the {300 ml} wine and boil hard for 2 minutes to burn off the alcohol.",
+    "Tip in the mussels, clamp the lid on and cook over high heat for 3 to 4 minutes, shaking the pan twice, until they have opened. Discard any that stayed shut.",
+    "Lift the mussels into warm bowls with a slotted spoon, leaving the liquor behind, and cover them.",
+    "Let the liquor settle for a moment, then pour it off into a clean pan, leaving the last grainy spoonful behind. Add the {100 ml} cream and bubble for 2 minutes.",
+    "Add the {40 g} parsley and a squeeze of the {1} lemon, taste for salt, and pour over the mussels. Serve with the {400 g} sourdough and the salad."
+  ],
+  "tip": "Do not season before tasting. Mussel liquor is salty and most of the time it needs nothing at all.",
+  "swaps": {
+    "gluten": "Serve with gluten-free bread.",
+    "onion": "Swap the shallots for two extra celery sticks and two more garlic cloves.",
+    "peanut": "free"
+  }
+}

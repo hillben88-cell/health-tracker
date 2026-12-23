@@ -1,0 +1,37 @@
+{
+  "title": "Za’atar and Seed Crackers",
+  "blurb": "Rolled paper-thin between sheets so they snap rather than bend. Keeps a fortnight in a tin.",
+  "cuisine": "Middle Eastern",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 8,
+  "prep": 20,
+  "cook": 20,
+  "nutrition": { "kcal": 186, "protein": 6, "carbs": 18, "fat": 10, "fibre": 4 },
+  "ingredients": [
+    ["150 g", "wholemeal spelt flour", "Bakery & baking"],
+    ["50 g", "plain flour", "Cupboard"],
+    ["40 g", "mixed seeds (sesame, pumpkin, sunflower)", "Cupboard"],
+    ["2 tbsp", "za’atar", "World foods"],
+    ["1 tsp", "flaky sea salt", "Cupboard"],
+    ["60 ml", "extra virgin olive oil", "Cupboard"],
+    ["90 ml", "cold water", "Cupboard"],
+    ["1 tsp", "nigella seeds", "Herbs & spices"]
+  ],
+  "method": [
+    "Mix the {150 g} spelt flour, {50 g} plain flour, {40 g} seeds, {1 tbsp} of the za’atar and {1 tsp} fine salt in a bowl.",
+    "Add the {60 ml} olive oil and {90 ml} cold water and bring together into a firm dough. Knead for 30 seconds only, then rest for 20 minutes so the gluten relaxes and it rolls thin without springing back.",
+    "Divide in two. Roll each piece directly between two sheets of baking paper until you can almost see the paper through it, about 2mm.",
+    "Peel off the top sheet, brush lightly with water and scatter with the remaining {1 tbsp} za’atar, the {1 tsp} nigella seeds and the {1 tsp} flaky salt. Press it in with the rolling pin.",
+    "Cut into rough shards with a pizza wheel and slide the paper onto a baking sheet.",
+    "Bake at 180°C fan for 16 to 20 minutes until evenly golden. Rotate the trays halfway; the edges brown faster than the middle.",
+    "Cool completely on a rack before storing. They crisp as they cool, so soft-seeming crackers are usually just warm ones."
+  ],
+  "tip": "Roll them thinner than you think is sensible. Two millimetres bends, one millimetre snaps.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Hummus with Whole Chickpeas",
+  "blurb": "Dried chickpeas cooked with bicarbonate of soda until they fall apart, and iced water whipped in at the end.",
+  "cuisine": "Middle Eastern",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 15,
+  "cook": 60,
+  "ahead": "overnight soaking",
+  "nutrition": { "kcal": 286, "protein": 11, "carbs": 28, "fat": 15, "fibre": 8 },
+  "ingredients": [
+    ["250 g", "dried chickpeas", "Cupboard"],
+    ["1 tsp", "bicarbonate of soda", "Bakery & baking"],
+    ["180 g", "tahini", "World foods"],
+    ["2", "lemons", "Fruit & veg"],
+    ["2", "garlic cloves", "Fruit & veg"],
+    ["100 ml", "iced water", "Cupboard"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["1 tsp", "fine salt", "Cupboard"],
+    ["4 tbsp", "extra virgin olive oil", "Cupboard"],
+    ["1 tsp", "sweet paprika", "Herbs & spices"],
+    ["25 g", "flat-leaf parsley", "Fruit & veg"],
+    ["4", "flatbreads, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Soak the {250 g} dried chickpeas overnight with half the {1 tsp} bicarbonate of soda.",
+    "Drain, then cook them in fresh water with the rest of the bicarb for 45 to 60 minutes, skimming the foam and loose skins, until they are so soft they collapse when pressed. Undercooked chickpeas are the number one cause of gritty hummus.",
+    "Crush the {2} garlic cloves with the {1 tsp} fine salt and the juice of {1} lemon and leave for 10 minutes, then strain out the solids. This takes the raw burn out of the garlic.",
+    "Blend the hot drained chickpeas – keeping a handful back – with that lemon garlic juice and the {1 tsp} cumin for 2 minutes.",
+    "Add the {180 g} tahini and blend again, then pour in the {100 ml} iced water in a slow stream with the motor running. It will loosen, then suddenly go pale and fluffy.",
+    "Blend for a further 3 minutes. It should look far too loose; it firms up considerably as it cools.",
+    "Season with the second lemon and more salt, then chill for an hour.",
+    "Spread on a plate with a spoon, making a well, and fill it with the reserved whole chickpeas, the {4 tbsp} olive oil, {1 tsp} paprika and {25 g} parsley. Serve with the {4} flatbreads."
+  ],
+  "tip": "Iced water, not room temperature, and add it slowly. The temperature shock is what makes tahini go pale and aerated.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbread or raw vegetables.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

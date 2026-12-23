@@ -1,0 +1,45 @@
+{
+  "title": "Jewelled Rice with Tahdig",
+  "blurb": "Parboiled rice steamed under a cloth so it stays separate, over a butter-and-yoghurt crust.",
+  "cuisine": "Persian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 60,
+  "ahead": "1 hr soaking",
+  "nutrition": { "kcal": 562, "protein": 12, "carbs": 88, "fat": 20, "fibre": 6 },
+  "ingredients": [
+    ["400 g", "basmati rice", "Cupboard"],
+    ["3 tbsp", "fine salt, for the water", "Cupboard"],
+    ["80 g", "butter", "Dairy & eggs"],
+    ["2 tbsp", "rapeseed oil", "Cupboard"],
+    ["3 tbsp", "Greek yoghurt", "Dairy & eggs"],
+    ["1 large pinch", "saffron threads", "Herbs & spices"],
+    ["80 g", "barberries or dried cranberries", "World foods"],
+    ["80 g", "pistachios, slivered", "Cupboard"],
+    ["80 g", "almonds, slivered", "Cupboard"],
+    ["2", "oranges, zest in fine strips", "Fruit & veg"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["1 tsp", "ground cardamom", "Herbs & spices"],
+    ["1 tsp", "ground cinnamon", "Herbs & spices"],
+    ["2", "carrots, julienned", "Fruit & veg"]
+  ],
+  "method": [
+    "Rinse the {400 g} rice in five changes of water, then soak it in warm water with the {3 tbsp} fine salt for at least an hour.",
+    "Steep the {1 large pinch} saffron in {4 tbsp} hot water.",
+    "Boil a large pan of water and cook the drained rice for 6 to 7 minutes only, until the grains are soft on the outside and still firm at the core. Drain and rinse briefly in lukewarm water.",
+    "Blanch the {2} orange zest strips twice in fresh water to remove bitterness, then simmer with the {2} carrots, {2 tbsp} sugar and {100 ml} water for 8 minutes. Add the {80 g} barberries for the last minute.",
+    "Mix {3 tbsp} of the parboiled rice with the {3 tbsp} yoghurt, half the saffron water and a little melted butter, and spread it over the base of a heavy non-stick pan with the {2 tbsp} oil. This is the tahdig.",
+    "Pile the remaining rice on top in a pyramid, layering the fruit through it with the {1 tsp} cardamom and {1 tsp} cinnamon. Make five holes down to the base with a spoon handle so steam can escape.",
+    "Dot the remaining {80 g} butter over, wrap the lid in a tea towel and clamp it on. Cook on medium for 8 minutes, then the lowest heat for 45 minutes.",
+    "Sit the base of the pan in cold water for a minute to release the crust, then invert onto a plate. Pour the rest of the saffron water over and scatter the {80 g} pistachios and {80 g} almonds."
+  ],
+  "tip": "The tea towel absorbs the condensation that would otherwise drip back and turn the rice sticky. It matters more than the recipe suggests.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

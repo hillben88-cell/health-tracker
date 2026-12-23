@@ -1,0 +1,47 @@
+{
+  "title": "Buttermilk Fried Chicken",
+  "blurb": "Brined in buttermilk overnight, dredged in seasoned flour spiked with some of the brine for craggy edges.",
+  "cuisine": "American",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 30,
+  "ahead": "overnight marinating",
+  "nutrition": { "kcal": 712, "protein": 48, "carbs": 52, "fat": 34, "fibre": 3 },
+  "ingredients": [
+    ["1.2 kg", "chicken thighs and drumsticks, bone in", "Meat & fish"],
+    ["600 ml", "buttermilk", "Dairy & eggs"],
+    ["2 tbsp", "fine salt", "Cupboard"],
+    ["2 tbsp", "hot sauce", "Cupboard"],
+    ["300 g", "plain flour", "Cupboard"],
+    ["3 tbsp", "cornflour", "Cupboard"],
+    ["2 tsp", "smoked paprika", "Herbs & spices"],
+    ["2 tsp", "garlic granules", "Herbs & spices"],
+    ["2 tsp", "onion granules", "Herbs & spices"],
+    ["1 tsp", "cayenne", "Herbs & spices"],
+    ["2 tsp", "black pepper", "Herbs & spices"],
+    ["1 tsp", "baking powder", "Bakery & baking"],
+    ["1.5 l", "groundnut oil, for frying", "Cupboard"],
+    ["400 g", "white cabbage, for slaw", "Fruit & veg"],
+    ["3 tbsp", "light mayonnaise", "Cupboard"],
+    ["1 tbsp", "cider vinegar", "Cupboard"]
+  ],
+  "method": [
+    "Mix the {600 ml} buttermilk with the {2 tbsp} fine salt and {2 tbsp} hot sauce, add the {1.2 kg} chicken and refrigerate overnight, or at least 4 hours. The acid and salt tenderise and season right through.",
+    "Mix the {300 g} flour, {3 tbsp} cornflour, {2 tsp} smoked paprika, {2 tsp} garlic granules, {2 tsp} onion granules, {1 tsp} cayenne, {2 tsp} black pepper and {1 tsp} baking powder.",
+    "Drizzle {3 tbsp} of the buttermilk brine into the flour and rub it through with your fingers until it looks like coarse, shaggy crumbs. Those lumps become the craggy bits.",
+    "Lift each piece from the brine, let the excess drip off, and press it firmly into the flour. Leave the coated pieces on a rack for 20 minutes so the coating hydrates and grips.",
+    "Heat the {1.5 l} oil to 165°C. Fry three or four pieces at a time for 14 to 16 minutes, turning halfway, until deep golden and 75°C at the bone.",
+    "Keep the oil between 160°C and 170°C. Hotter and the crust burns before the thigh cooks; cooler and it drinks oil.",
+    "Rest on a rack, not paper, and salt immediately.",
+    "Toss the {400 g} shredded cabbage with the {3 tbsp} mayonnaise and {1 tbsp} cider vinegar and serve alongside."
+  ],
+  "tip": "165°C and a probe. Bone-in chicken needs fifteen minutes, and guessing is how people end up with burnt crust and raw meat.",
+  "swaps": {
+    "gluten": "Use a gluten-free flour blend alongside the cornflour.",
+    "onion": "Leave the onion granules out of the dredge.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

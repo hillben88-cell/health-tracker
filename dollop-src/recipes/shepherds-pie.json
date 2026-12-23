@@ -1,0 +1,49 @@
+{
+  "title": "Shepherd’s Pie",
+  "blurb": "Lamb mince browned properly and braised for an hour and a half, under mash beaten with egg yolk so it crusts.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 30,
+  "cook": 120,
+  "nutrition": { "kcal": 642, "protein": 42, "carbs": 52, "fat": 30, "fibre": 9 },
+  "ingredients": [
+    ["900 g", "lamb mince, 15 percent fat", "Meat & fish"],
+    ["2", "onions, finely diced", "Fruit & veg"],
+    ["3", "carrots, finely diced", "Fruit & veg"],
+    ["3", "celery sticks, finely diced", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["3 tbsp", "tomato purée", "Cupboard"],
+    ["2 tbsp", "plain flour", "Cupboard"],
+    ["300 ml", "red wine", "Cupboard"],
+    ["500 ml", "lamb or beef stock", "Cupboard"],
+    ["2 tsp", "Worcestershire sauce", "Cupboard"],
+    ["3", "thyme sprigs", "Fruit & veg"],
+    ["2", "bay leaves", "Herbs & spices"],
+    ["200 g", "frozen peas", "Frozen"],
+    ["1.2 kg", "floury potatoes", "Fruit & veg"],
+    ["80 g", "butter", "Dairy & eggs"],
+    ["100 ml", "whole milk", "Dairy & eggs"],
+    ["1", "egg yolk", "Dairy & eggs"],
+    ["60 g", "mature Cheddar, grated", "Dairy & eggs"],
+    ["400 g", "greens", "Fruit & veg"]
+  ],
+  "method": [
+    "Brown the {900 g} lamb mince in the {3 tbsp} oil in two batches over high heat, pressing it flat and leaving it 4 minutes before breaking it up. Lift each batch out and pour off all but {2 tbsp} of the fat.",
+    "Cook the {2} onions, {3} carrots and {3} celery sticks in that fat for 15 minutes until soft and sweet.",
+    "Add the {3 tbsp} tomato purée and cook 3 minutes until it darkens, then stir in the {2 tbsp} flour and cook 2 minutes more.",
+    "Pour in the {300 ml} wine, reduce by half, then return the lamb with the {500 ml} stock, {2 tsp} Worcestershire sauce, {3} thyme sprigs and {2} bay leaves.",
+    "Simmer very gently, part-covered, for 1 hour 15 minutes until thick enough to hold a channel behind a spoon. Stir in the {200 g} peas and cool for 20 minutes; warm filling makes the mash sink.",
+    "Boil the {1.2 kg} potatoes, drain and steam-dry for 5 minutes, then mash with the {80 g} butter and {100 ml} hot milk. Beat in the {1} egg yolk off the heat and season hard.",
+    "Spread the mash over the filling, sealing to the edges, and rough the top up with a fork. Scatter the {60 g} Cheddar.",
+    "Bake at 190°C fan for 35 minutes until crusted and bubbling at the sides. Rest 10 minutes and serve with the {400 g} greens."
+  ],
+  "tip": "Steam-dry the potatoes in the empty pan for five minutes before mashing. Wet mash slides off the filling and never crisps.",
+  "swaps": {
+    "gluten": "Thicken with cornflour instead of plain flour, and use a gluten-free Worcestershire sauce.",
+    "onion": "Leave the onions out and use an extra carrot and celery stick.",
+    "peanut": "free"
+  }
+}

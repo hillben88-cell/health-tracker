@@ -1,0 +1,45 @@
+{
+  "title": "Prawn Summer Rolls",
+  "blurb": "Rice paper dipped for four seconds only, rolled tight, and a dipping sauce sharp enough to carry them.",
+  "cuisine": "Vietnamese",
+  "course": "snack",
+  "diet": ["seafood"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 30,
+  "cook": 10,
+  "nutrition": { "kcal": 248, "protein": 18, "carbs": 32, "fat": 5, "fibre": 3 },
+  "ingredients": [
+    ["24", "rice paper wrappers", "World foods"],
+    ["400 g", "cooked king prawns, halved lengthways", "Meat & fish"],
+    ["150 g", "rice vermicelli", "World foods"],
+    ["2", "carrots, julienned", "Fruit & veg"],
+    ["1", "cucumber, in matchsticks", "Fruit & veg"],
+    ["2", "baby gem lettuce, shredded", "Fruit & veg"],
+    ["40 g", "mint", "Fruit & veg"],
+    ["40 g", "coriander", "Fruit & veg"],
+    ["30 g", "Thai basil", "Fruit & veg"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["3", "limes", "Fruit & veg"],
+    ["2 tbsp", "caster sugar", "Cupboard"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["2", "red chillies, finely chopped", "Fruit & veg"],
+    ["1", "carrot, finely grated, for the sauce", "Fruit & veg"]
+  ],
+  "method": [
+    "Soak the {150 g} vermicelli in just-boiled water for 4 minutes, then rinse under cold water and drain very thoroughly. Wet noodles tear the wrappers.",
+    "Make the dipping sauce: dissolve the {2 tbsp} sugar in {100 ml} warm water, then add the {3 tbsp} fish sauce, the juice of the {3} limes, {2} crushed garlic, {2} chillies and the grated {1} carrot. Taste and balance until it is sour, salty and just sweet.",
+    "Lay everything out in a line: wrappers, a bowl of warm water, noodles, {400 g} prawns, {2} carrots, {1} cucumber, {2} baby gem and the {40 g} mint, {40 g} coriander and {30 g} Thai basil.",
+    "Dip one {24} rice paper wrapper in the warm water for 4 seconds only and lay it on a damp board. It will still feel stiff, and it softens as you work – soaked until floppy, it tears every time.",
+    "Lay 3 prawn halves cut-side down in a line just below the centre, so they show through the front of the finished roll.",
+    "Add a small pile of noodles, vegetables and herbs above them. Do not overfill: two tablespoons is plenty.",
+    "Fold the bottom edge up over the filling, fold the sides in, then roll tightly away from you, keeping the pressure even.",
+    "Sit them seam-side down and do not let them touch each other or they weld together. Serve with the dipping sauce."
+  ],
+  "tip": "Four seconds in the water and roll it while it still feels firm. The wrapper keeps hydrating in your hands.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

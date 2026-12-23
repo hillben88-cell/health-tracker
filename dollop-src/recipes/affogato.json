@@ -1,0 +1,37 @@
+{
+  "title": "Affogato with Amaretti",
+  "blurb": "Barely a recipe, so there are only two rules: the ice cream must be frozen hard and the coffee must be genuinely hot.",
+  "cuisine": "Italian",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 0,
+  "ahead": "30 min freezing",
+  "nutrition": { "kcal": 312, "protein": 6, "carbs": 32, "fat": 18, "fibre": 1 },
+  "ingredients": [
+    ["8", "scoops good vanilla ice cream", "Frozen"],
+    ["300 ml", "strong espresso, hot", "Cupboard"],
+    ["4 tbsp", "amaretto or dark rum (optional)", "Cupboard"],
+    ["80 g", "amaretti biscuits, crushed", "Cupboard"],
+    ["40 g", "dark chocolate, 70 percent, grated", "Cupboard"],
+    ["20 g", "toasted flaked almonds", "Cupboard"],
+    ["1 pinch", "flaky sea salt", "Cupboard"]
+  ],
+  "method": [
+    "Put four glasses or small bowls in the freezer for at least 30 minutes. Everything about this dish is a temperature contrast, so the vessel matters.",
+    "Make sure the {8} scoops of ice cream are frozen hard, not soft-scoop. Soft ice cream dissolves into coffee soup on contact.",
+    "Scoop two balls into each frozen glass and return them to the freezer while you make the coffee.",
+    "Pull the {300 ml} espresso and have it genuinely hot.",
+    "Add {1 tbsp} of the {4 tbsp} amaretto to each glass over the ice cream.",
+    "Pour the hot espresso over at the table, in front of whoever is eating it.",
+    "Scatter the {80 g} crushed amaretti, {40 g} grated chocolate, {20 g} almonds and the {1 pinch} flaky salt and eat immediately."
+  ],
+  "tip": "Pour at the table. Made in the kitchen and carried through, it arrives as a cold latte.",
+  "swaps": {
+    "gluten": "Use gluten-free amaretti, or toasted flaked almonds.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

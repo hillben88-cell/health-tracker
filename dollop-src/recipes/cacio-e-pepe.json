@@ -1,0 +1,34 @@
+{
+  "title": "Cacio e Pepe",
+  "blurb": "Pasta, pecorino, pepper and nowhere to hide. The pecorino cream is made off the heat with a slurry, which is how you stop it clumping.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Expert",
+  "serves": 2,
+  "prep": 5,
+  "cook": 15,
+  "nutrition": { "kcal": 598, "protein": 26, "carbs": 78, "fat": 20, "fibre": 4 },
+  "ingredients": [
+    ["200 g", "tonnarelli or spaghetti", "Cupboard"],
+    ["120 g", "Pecorino Romano or a vegetarian hard cheese, very finely grated", "Dairy & eggs"],
+    ["2 tsp", "black peppercorns", "Herbs & spices"],
+    ["10 g", "unsalted butter", "Dairy & eggs"],
+    ["1 pinch", "salt", "Cupboard"]
+  ],
+  "method": [
+    "Toast the {2 tsp} peppercorns whole in a dry frying pan for 90 seconds until fragrant, then crush them coarsely in a mortar. Pre-ground pepper will not do this dish.",
+    "Bring a small pan of water to the boil and salt it lightly. Less water than usual means starchier water, which is the emulsifier here.",
+    "Cook the {200 g} pasta 2 minutes short of the packet time.",
+    "Meanwhile put half the crushed pepper and the {10 g} butter in a wide pan with a ladle of pasta water and simmer for 1 minute to make a pepper infusion.",
+    "In a bowl, mix the {120 g} grated pecorino with {4 tbsp} of pasta water, added a spoonful at a time, to a thick, smooth paste like double cream. Any lumps here become lumps in the finished dish.",
+    "Drain the pasta, keeping the water, and toss it in the pepper pan for 1 minute to finish cooking.",
+    "Take the pan off the heat and wait 30 seconds so it drops below 70°C. Add the cheese paste and toss hard, adding pasta water a splash at a time, until it turns into a glossy sauce that coats each strand. Finish with the rest of the pepper."
+  ],
+  "tip": "Heat is the enemy. Pecorino added to a hot pan seizes into strings instantly, and once it has, nothing recovers it.",
+  "swaps": {
+    "gluten": "Use gluten-free spaghetti – and note it needs more pasta water, as it releases less starch.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

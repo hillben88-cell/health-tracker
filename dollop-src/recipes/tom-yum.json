@@ -1,0 +1,43 @@
+{
+  "title": "Tom Yum Goong",
+  "blurb": "Hot and sour prawn broth built on a real shell stock. Aromatics are bruised, not eaten.",
+  "cuisine": "Thai",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 20,
+  "nutrition": { "kcal": 286, "protein": 34, "carbs": 18, "fat": 9, "fibre": 4 },
+  "ingredients": [
+    ["600 g", "whole raw king prawns, shell on", "Meat & fish"],
+    ["1.2 l", "water", "Cupboard"],
+    ["3", "lemongrass stalks, bruised and cut into lengths", "Fruit & veg"],
+    ["40 g", "galangal, sliced", "Fruit & veg"],
+    ["8", "makrut lime leaves, torn", "Frozen"],
+    ["6", "red birds-eye chillies, bruised", "Fruit & veg"],
+    ["200 g", "chestnut mushrooms, halved", "Fruit & veg"],
+    ["3 tbsp", "fish sauce", "World foods"],
+    ["3", "limes", "Fruit & veg"],
+    ["2 tsp", "palm or light brown sugar", "Cupboard"],
+    ["2 tbsp", "Thai chilli jam (nam prik pao)", "World foods"],
+    ["2", "tomatoes, in wedges", "Fruit & veg"],
+    ["25 g", "coriander", "Fruit & veg"],
+    ["200 g", "rice noodles", "World foods"]
+  ],
+  "method": [
+    "Shell the {600 g} prawns, keeping heads and shells. Devein the tails and chill them.",
+    "Fry the shells and heads in a dry pan over high heat for 3 minutes, pressing the heads to release the orange fat, until they are deep pink and smell sweet.",
+    "Add the {1.2 l} water, bring to the boil and simmer for 15 minutes, then strain through a sieve, pressing hard. This stock is what separates real tom yum from hot lime water.",
+    "Return the stock to the pan with the {3} bruised lemongrass, {40 g} galangal, {8} lime leaves and {6} bruised chillies. Simmer 5 minutes.",
+    "Add the {200 g} mushrooms and {2} tomato wedges and simmer 3 minutes. Meanwhile soak the {200 g} rice noodles in just-boiled water.",
+    "Stir in the {2 tbsp} chilli jam until dissolved, then add the prawns and poach for 2 to 3 minutes until just opaque.",
+    "Off the heat, season with the {3 tbsp} fish sauce, juice of the {3} limes and {2 tsp} palm sugar. It should make you wince slightly. Divide the noodles between bowls, ladle over and finish with the {25 g} coriander."
+  ],
+  "tip": "Lime juice goes in off the heat. Boiled lime turns dull and bitter and you lose the sharp top note the soup is built around.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Adana Köfte with Ezme",
+  "blurb": "Hand-chopped rather than minced if you can face it, with a fiery raw ezme relish and charred peppers.",
+  "cuisine": "Turkish",
+  "course": "main",
+  "diet": ["lamb"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 30,
+  "cook": 15,
+  "nutrition": { "kcal": 542, "protein": 42, "carbs": 32, "fat": 28, "fibre": 8 },
+  "ingredients": [
+    ["600 g", "lamb mince, 15 percent fat", "Meat & fish"],
+    ["1", "red pepper, very finely chopped", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tsp", "Aleppo pepper (pul biber)", "Herbs & spices"],
+    ["1 tsp", "ground cumin", "Herbs & spices"],
+    ["30 g", "flat-leaf parsley, finely chopped", "Fruit & veg"],
+    ["4", "tomatoes, very finely diced", "Fruit & veg"],
+    ["1", "onion, very finely diced", "Fruit & veg"],
+    ["2", "green chillies, finely chopped", "Fruit & veg"],
+    ["2 tbsp", "pomegranate molasses", "World foods"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["1", "lemon", "Fruit & veg"],
+    ["4", "wholemeal flatbreads", "Bakery & baking"],
+    ["4", "long green peppers", "Fruit & veg"],
+    ["200 g", "Greek yoghurt", "Dairy & eggs"],
+    ["2 tsp", "sumac", "Herbs & spices"],
+    ["1", "red onion, sliced", "Fruit & veg"]
+  ],
+  "method": [
+    "Mix the {600 g} lamb mince with the finely chopped {1} red pepper, {4} garlic cloves, {2 tsp} Aleppo pepper, {1 tsp} cumin, half the {30 g} parsley and {1.5 tsp} salt.",
+    "Knead hard for 5 minutes until the mixture is smooth and sticky and leaves the side of the bowl clean, then chill 30 minutes.",
+    "For the ezme, mix the {4} finely diced tomatoes, {1} diced onion, {2} green chillies, {2 tbsp} pomegranate molasses, {2 tbsp} of the oil, the juice of half the {1} lemon and the rest of the parsley. Salt it and leave 20 minutes.",
+    "Shape the lamb onto four flat metal skewers in long, thin lengths about 2cm thick, pressing ridges in with your fingers. Thin means fast, and fast means juicy.",
+    "Get a griddle or grill as hot as it will go. Cook the kofte for 3 minutes a side, turning once only, until well charred.",
+    "Char the {4} long green peppers alongside in the last {1 tbsp} oil until blackened and soft.",
+    "Warm the {4} flatbreads under the kofte to catch the juices. Serve with the ezme, {200 g} yoghurt, {1} sliced red onion tossed with the {2 tsp} sumac, and the peppers."
+  ],
+  "tip": "Fifteen percent fat mince, not lean. Lean lamb on a screaming griddle gives you dry, crumbly kofte every time.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbreads.",
+    "onion": "Leave the onion out of the ezme and add another tomato.",
+    "peanut": "free"
+  }
+}

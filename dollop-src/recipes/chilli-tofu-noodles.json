@@ -1,0 +1,45 @@
+{
+  "title": "Sichuan Chilli Oil Noodles with Crisp Tofu",
+  "blurb": "A bloomed chilli oil poured over aromatics, tossed through wheat noodles. Cornflour-coated tofu stays crisp under the sauce.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 20,
+  "cook": 20,
+  "nutrition": { "kcal": 542, "protein": 28, "carbs": 62, "fat": 20, "fibre": 9 },
+  "ingredients": [
+    ["450 g", "extra-firm tofu, pressed, in 2cm cubes", "Chilled"],
+    ["3 tbsp", "cornflour", "Cupboard"],
+    ["4 tbsp", "groundnut oil", "Cupboard"],
+    ["3 tbsp", "chilli flakes, Sichuan or Korean", "Herbs & spices"],
+    ["1 tsp", "Sichuan peppercorns, ground", "Herbs & spices"],
+    ["6", "garlic cloves, minced", "Fruit & veg"],
+    ["25 g", "fresh ginger, minced", "Fruit & veg"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["2 tbsp", "black vinegar", "World foods"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["2 tsp", "caster sugar", "Cupboard"],
+    ["2 tbsp", "tahini or smooth peanut butter", "Cupboard"],
+    ["400 g", "wheat noodles", "World foods"],
+    ["300 g", "choi sum or spring greens", "Fruit & veg"],
+    ["6", "spring onions, sliced", "Fruit & veg"],
+    ["2 tbsp", "toasted sesame seeds", "Cupboard"]
+  ],
+  "method": [
+    "Press the {450 g} tofu for 15 minutes, then toss in the {3 tbsp} cornflour with a good pinch of salt until evenly dusted.",
+    "Fry the tofu in {2 tbsp} of the oil over medium-high heat, without moving it for the first 4 minutes, turning until crisp on most sides, about 10 minutes. Drain on paper.",
+    "Put the {3 tbsp} chilli flakes, {1 tsp} ground Sichuan peppercorns, {6} garlic and {25 g} ginger in a heatproof bowl with a pinch of salt.",
+    "Heat the remaining {2 tbsp} oil until it just begins to smoke and pour it over the aromatics. It should sizzle hard for 10 seconds and go a deep red. Any hotter and the chilli scorches bitter; any cooler and it tastes raw.",
+    "Whisk in the {3 tbsp} soy sauce, {2 tbsp} black vinegar, {1 tbsp} sesame oil, {2 tsp} sugar and {2 tbsp} tahini, loosening with {4 tbsp} of noodle water once you have it.",
+    "Boil the {400 g} noodles, adding the {300 g} choi sum for the last 90 seconds. Drain, keeping a mugful of water.",
+    "Toss the noodles and greens through the sauce, top with the crisp tofu, {6} spring onions and {2 tbsp} sesame seeds."
+  ],
+  "tip": "Judge the oil by sight: shimmering with the first wisp of smoke. Pour it straight onto the aromatics and listen for a hard, brief sizzle.",
+  "swaps": {
+    "gluten": "Use rice noodles and tamari.",
+    "onion": "Leave the spring onions out; the chilli oil carries it.",
+    "peanut": "Use sunflower oil, and choose the tahini rather than the peanut butter."
+  }
+}

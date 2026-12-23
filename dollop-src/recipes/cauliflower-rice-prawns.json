@@ -1,0 +1,43 @@
+{
+  "title": "Egg-Fried Cauliflower Rice with Prawns",
+  "blurb": "All the technique of egg-fried rice with a fraction of the carbs. The cauliflower must go in dry and hot.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["seafood"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 12,
+  "nutrition": { "kcal": 342, "protein": 36, "carbs": 18, "fat": 14, "fibre": 7 },
+  "ingredients": [
+    ["500 g", "raw king prawns, shelled", "Meat & fish"],
+    ["1", "large cauliflower, coarsely grated", "Fruit & veg"],
+    ["4", "eggs, beaten", "Dairy & eggs"],
+    ["3 tbsp", "groundnut oil", "Cupboard"],
+    ["5", "garlic cloves, minced", "Fruit & veg"],
+    ["25 g", "fresh ginger, minced", "Fruit & veg"],
+    ["3 tbsp", "light soy sauce", "World foods"],
+    ["1 tbsp", "toasted sesame oil", "World foods"],
+    ["1 tsp", "white pepper", "Herbs & spices"],
+    ["200 g", "frozen peas", "Frozen"],
+    ["200 g", "green beans, finely sliced", "Fruit & veg"],
+    ["4", "spring onions, sliced", "Fruit & veg"],
+    ["1", "lime", "Fruit & veg"],
+    ["2 tbsp", "sesame seeds", "Cupboard"]
+  ],
+  "method": [
+    "Grate the {1} cauliflower on the coarse side of a box grater, or pulse it in a processor, and spread it on a cloth to dry while you prep everything else.",
+    "Season the {500 g} prawns with salt and the {1 tsp} white pepper.",
+    "Heat a wok until smoking with {1 tbsp} of the oil. Cook the prawns for 90 seconds a side until just opaque, then tip them out.",
+    "Add another {1 tbsp} oil, pour in the {4} beaten eggs and scramble them hard for 30 seconds until barely set. Tip them out with the prawns.",
+    "Add the last {1 tbsp} oil, then the {5} garlic and {25 g} ginger for 15 seconds, then the cauliflower. Fry over the highest heat for 4 minutes without stirring more than twice, so it toasts rather than steams.",
+    "Add the {200 g} peas and {200 g} green beans and fry 2 minutes more.",
+    "Return the prawns and egg, add the {3 tbsp} soy sauce and {1 tbsp} sesame oil, toss for 30 seconds and finish off the heat with the {4} spring onions, {2 tbsp} sesame seeds and the juice of the {1} lime."
+  ],
+  "tip": "Cauliflower rice fails when it is wet and the pan is cool. Dry it on a cloth and get the wok properly smoking first.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": "Leave the spring onions off the top.",
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+  }
+}

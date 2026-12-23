@@ -1,0 +1,46 @@
+{
+  "title": "Chicken Blanquette",
+  "blurb": "Nothing browns at any stage. The sauce is built from the poaching liquid and finished with yolk and cream off the heat.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 75,
+  "nutrition": { "kcal": 598, "protein": 52, "carbs": 28, "fat": 32, "fibre": 5 },
+  "ingredients": [
+    ["8", "chicken thighs, skinless bone in", "Meat & fish"],
+    ["1", "onion, studded with 3 cloves", "Fruit & veg"],
+    ["3", "carrots, in thick rounds", "Fruit & veg"],
+    ["2", "leeks, in lengths", "Fruit & veg"],
+    ["1", "bouquet garni", "Fruit & veg"],
+    ["1 l", "chicken stock", "Cupboard"],
+    ["250 g", "button mushrooms", "Fruit & veg"],
+    ["200 g", "shallots, peeled whole", "Fruit & veg"],
+    ["60 g", "butter", "Dairy & eggs"],
+    ["50 g", "plain flour", "Cupboard"],
+    ["2", "egg yolks", "Dairy & eggs"],
+    ["150 ml", "double cream", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["30 g", "flat-leaf parsley", "Fruit & veg"],
+    ["300 g", "rice or new potatoes", "Cupboard"],
+    ["0.25 tsp", "grated nutmeg", "Herbs & spices"]
+  ],
+  "method": [
+    "Put the {8} chicken thighs in a pan with the {1} clove-studded onion, {3} carrots, {2} leeks, {1} bouquet garni and the {1 l} stock. Bring to a bare simmer and skim the grey foam off carefully.",
+    "Poach gently for 45 minutes. Never let it boil: a blanquette is defined by being pale, and boiling clouds it.",
+    "Lift out the chicken and vegetables and keep warm. Strain the broth and boil it down to about {700 ml}.",
+    "Simmer the {200 g} shallots and {250 g} mushrooms in a ladle of the broth with {20 g} of the butter for 10 minutes, without colouring them.",
+    "Melt the remaining {40 g} butter, whisk in the {50 g} flour and cook 2 minutes without letting it colour, then add the reduced broth a ladle at a time, whisking each smooth. Simmer 8 minutes.",
+    "Beat the {2} egg yolks with the {150 ml} cream. Whisk a ladle of the hot sauce into them, then pour that back into the pan off the heat, stirring constantly. It must not boil after this or it will scramble.",
+    "Season with the {0.25 tsp} nutmeg, salt and the juice of half the {1} lemon.",
+    "Return the chicken, vegetables, shallots and mushrooms, warm through gently, and serve with the {300 g} rice and {30 g} parsley."
+  ],
+  "tip": "No colour anywhere: not on the chicken, not in the roux, not in the sauce. That restraint is the entire dish.",
+  "swaps": {
+    "gluten": "Thicken with cornflour slaked in cold water instead of the flour roux.",
+    "onion": "Leave the onion, leeks and shallots out; use extra carrot and celery, and mushrooms for the garnish.",
+    "peanut": "free"
+  }
+}

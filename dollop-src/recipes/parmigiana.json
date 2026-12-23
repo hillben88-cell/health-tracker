@@ -1,0 +1,40 @@
+{
+  "title": "Melanzane alla Parmigiana",
+  "blurb": "Aubergines grilled rather than deep-fried, so it eats light. Sauce reduced hard so the layers set rather than slump.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 40,
+  "cook": 60,
+  "nutrition": { "kcal": 482, "protein": 26, "carbs": 32, "fat": 28, "fibre": 10 },
+  "ingredients": [
+    ["3", "large aubergines, sliced 8mm thick", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["800 g", "tinned plum tomatoes", "Cupboard"],
+    ["4", "garlic cloves, sliced", "Fruit & veg"],
+    ["30 g", "basil", "Fruit & veg"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["250 g", "mozzarella, torn and drained", "Dairy & eggs"],
+    ["100 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["250 g", "ricotta", "Dairy & eggs"],
+    ["1", "egg", "Dairy & eggs"],
+    ["200 g", "rocket, to serve", "Fruit & veg"]
+  ],
+  "method": [
+    "Salt the {3} sliced aubergines heavily in a colander and leave for 30 minutes, then press dry with a cloth. This draws out water that would otherwise flood the dish.",
+    "Heat the grill or a griddle pan to high. Brush the slices with the {4 tbsp} olive oil and grill in batches for 3 minutes a side until striped and floppy.",
+    "For the sauce, fry the {4} sliced garlic in a little oil for 1 minute, add the {800 g} plum tomatoes crushed by hand, the {1 tsp} sugar and a good pinch of salt, and simmer for 30 minutes until reduced by half and very thick. A loose sauce is the reason most versions collapse.",
+    "Stir half the {30 g} basil into the sauce.",
+    "Beat the {250 g} ricotta with the {1} egg and half the {100 g} Parmesan.",
+    "Layer in a 20 by 28cm dish: sauce, aubergine, spoonfuls of ricotta, torn {250 g} mozzarella, Parmesan. Repeat three times, finishing with sauce and Parmesan.",
+    "Bake at 180°C fan for 40 minutes until bubbling and browned. Rest for at least 20 minutes before cutting or it will not hold its shape. Serve with the {200 g} rocket."
+  ],
+  "tip": "The 20 minute rest is part of the recipe. Cut it straight from the oven and you get a puddle instead of a slice.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}
