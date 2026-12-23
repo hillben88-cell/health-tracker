@@ -4,6 +4,16 @@
       "source": "/",
       "destination": "/elevenses/",
       "permanent": false
+    },
+    {
+      "source": "/dollop",
+      "destination": "https://dollop-kitchen.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/dollop/:path*",
+      "destination": "https://dollop-kitchen.vercel.app/:path*",
+      "permanent": false
     }
   ],
   "headers": [
@@ -13,24 +23,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=600"
-        }
-      ]
-    },
-    {
-      "source": "/dollop/:dir(js|css|icons|data)/:file*",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=600"
-        }
-      ]
-    },
-    {
-      "source": "/dollop/:dir(img|fonts)/:file*",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
         }
       ]
     }

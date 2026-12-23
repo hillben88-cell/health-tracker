@@ -1,0 +1,36 @@
+{
+  "title": "Black Daal",
+  "blurb": "Whole black lentils simmered until they collapse, then cooked down again with butter, tomato and spice until thick and fudgy.",
+  "cuisine": "Indian",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 10,
+  "cook": 120,
+  "nutrition": { "kcal": 185, "protein": 8, "carbs": 14, "fat": 9, "fibre": 6 },
+  "ingredients": [
+    ["125 g", "whole black urad dal", "World foods"],
+    ["30 g", "butter", "Dairy & eggs"],
+    ["1.5 tsp", "grated fresh ginger", "Fruit & veg"],
+    ["1.5 tsp", "crushed garlic", "Fruit & veg"],
+    ["50 g", "tomato purée", "Cupboard"],
+    ["0.5 tsp", "deggi mirch or Kashmiri chilli powder", "Herbs & spices"],
+    ["0.5 tsp", "garam masala", "Herbs & spices"],
+    ["1 tbsp", "double cream", "Dairy & eggs"]
+  ],
+  "method": [
+    "Rinse the {125 g} urad dal until the water runs clear. If you have time, soak it for a few hours first and it will cook faster.",
+    "Cover the dal generously with fresh water and simmer, lid on, for 1 hour 30 minutes to 2 hours, topping up the water as it needs it, until completely soft. A pressure cooker does this in 25 to 30 minutes.",
+    "When the dal is nearly done, melt two thirds of the {30 g} butter in a small pan and fry the {1.5 tsp} ginger and {1.5 tsp} garlic for 1 to 2 minutes.",
+    "Stir in the {50 g} tomato purée, {0.5 tsp} deggi mirch and {0.5 tsp} garam masala and cook for 2 to 3 minutes, until the purée darkens.",
+    "Fold this into the dal and mash it lightly against the side of the pan. Simmer for 15 to 20 minutes, stirring often so it doesn’t catch, until thick.",
+    "Stir through the {1 tbsp} cream and the last of the butter. Season well with salt and finish with a swirl of extra cream if you like."
+  ],
+  "tip": "Don’t rush the second simmer. That slow cook after the butter and tomato go in is what turns it from lentil soup into proper black daal.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free"
+  }
+}
