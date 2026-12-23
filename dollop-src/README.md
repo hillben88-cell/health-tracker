@@ -1,8 +1,16 @@
 # Dollop
 
 A cooking app for the Home Screen: recipes, search and filters, a weekly plan, a shopping list and a
-step-by-step cook mode with timers. Plain HTML, CSS and JavaScript with no build tools and no server; everything
-a person saves stays on their own phone.
+step-by-step cook mode with timers. It also has a Skills section, "Use it up" (what can I make with this?), "All at
+once" (one running order for several dishes) and room for people's own recipes.
+
+Plain HTML, CSS and JavaScript with no build tools. What a person saves stays on their own phone unless they turn on
+syncing. There are two small server functions, both optional:
+
+- `public/dollop/api/sync.mjs` keeps a kitchen's devices in step. It needs a Redis database connected to the Vercel
+  project (Storage → Upstash for Redis), then a new deployment to pick it up. Without one the app says syncing isn't
+  switched on, and everything else works as usual.
+- `public/dollop/api/import.mjs` reads a recipe from a link, using the hidden description most recipe sites include.
 
 - `public/dollop/` is the app itself. It has its own Vercel project, whose Root Directory is `public/dollop`, so it
   sits at the top of its own address and shares nothing with Elevenses.
@@ -29,6 +37,21 @@ a person saves stays on their own phone.
 3. Give it a picture (below).
 4. Run `node dollop-src/scripts/build.mjs`. It checks every recipe, stops on anything that would look wrong in
    the app, and writes `public/dollop/data/recipes.json`.
+
+## Skills
+
+`skills.json` groups the notes in `whys.json` into the techniques on the Skills pages. Every note belongs to one skill,
+so when you add a note, add its name to a skill's `notes` as well. The build says if one's been missed.
+
+## How the cleverer bits work
+
+- `js/schedule.js` reads the times in each step and works out how long it needs you and how long it looks after itself,
+  then places everything backwards from when you want to eat, for one cook. It leans on methods being written plainly:
+  "simmer for 20 minutes", "Meanwhile, …", "The night before, …".
+- `js/fridge.js` matches what's typed against ingredient names, with short lists of words that change what a thing is
+  (a cherry tomato isn't a cherry).
+- `js/parse.js` turns pasted text into a recipe. Own recipes are saved as they were typed and read afresh each time.
+- `js/sync.js` sends only what changed, item by item, and the latest change to each item wins.
 
 ## Pictures
 
@@ -59,7 +82,7 @@ The icon is `icon.py`. `public/dollop/share.jpg` is the picture shown when someo
 ## Check it
 
 ```bash
-node dollop-src/tests/app.cjs    # needs Playwright; cooks, plans, shops and goes offline on a phone-sized screen
+node dollop-src/tests/app.cjs    # needs Playwright; cooks, plans, shops, syncs and goes offline on a phone-sized screen
 node dollop-src/scripts/stamp-sw.mjs --check
 ```
 

@@ -1,5 +1,6 @@
 // Pieces used on more than one screen: icons, cards, sheets, messages.
 import { html, raw, state, save, duration, plural } from './core.js';
+import { thumb, full } from './photos.js';
 
 const P = {
   home: '<path d="M4 10.6 12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2a3 3 0 0 0-6 0v5.2H5.5A1.5 1.5 0 0 1 4 19z"/>',
@@ -9,6 +10,8 @@ const P = {
   heart: '<path d="M12 20.3C5 15.8 3 12.3 3 9.1A4.9 4.9 0 0 1 12 6.5a4.9 4.9 0 0 1 9 2.6c0 3.2-2 6.7-9 11.2z"/>',
   back: '<path d="M14.5 5 7.5 12l7 7"/>', next: '<path d="m9.5 5 7 7-7 7"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', check: '<path d="m5 12.5 4.7 4.7L19 7.5"/>',
   share: '<path d="M12 15V3.5M7.8 7.5 12 3.3l4.2 4.2M5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-5.5"/>',
+  fridge: '<rect x="6" y="3" width="12" height="18" rx="2.6"/><path d="M6 10h12M9 6.3v1M9 13v2.2"/>', camera: '<path d="M4 8.8A1.8 1.8 0 0 1 5.8 7h2l1.5-2.3h5.4L16.2 7h2A1.8 1.8 0 0 1 20 8.8v8.7a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1-1"/>', sync: '<path d="M19.5 10A7.8 7.8 0 0 0 5.6 7.5L4 9.5M4.5 14a7.8 7.8 0 0 0 13.9 2.5l1.6-2M4 5v4.5h4.5M20 19v-4.5h-4.5"/>', dishes: '<circle cx="8.5" cy="9" r="5.2"/><circle cx="16" cy="15.5" r="4.8"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/>', timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.8h5M12 2.8V6"/>',
   filter: '<path d="M4 7h9M17.5 7H20M4 17h2.5M11 17h9"/><circle cx="15.2" cy="7" r="2.3"/><circle cx="8.8" cy="17" r="2.3"/>',
   shuffle: '<path d="M3.5 7h3c4.5 0 6 10 10.5 10h3M3.5 17h3c1.7 0 2.9-1.3 4-3M20 7h-3c-1.7 0-2.9 1.3-4 3M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/>',
@@ -16,8 +19,7 @@ const P = {
 };
 export const icon = (name, cls = '') => raw(`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[name]}</svg>`);
 
-export const thumb = (id) => `img/thumb/${id}.webp`;
-export const full = (id) => `img/full/${id}.webp`;
+export { thumb, full };
 
 export const heart = (r) => html`<button class="heart" data-save="${r.id}" aria-pressed="${state.saved[r.id] ? 'true' : 'false'}" aria-label="Save ${r.title}">${icon('heart')}</button>`;
 export function toggleSave(id) {
@@ -28,9 +30,11 @@ export function toggleSave(id) {
   return Boolean(state.saved[id]);
 }
 
+/** "Thai · 34g protein", or as much of that as is known. */
+export const about = (r) => [r.mine ? 'Your recipe' : r.cuisine, r.n ? `${r.protein}g protein` : ''].filter(Boolean).join(' · ');
 export const card = (r, { eager = false, meta } = {}) => html`<article class="card" data-id="${r.id}">
   <a href="#/r/${r.id}" class="card-link"><span class="pic" style="background:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" ${eager ? '' : raw('loading="lazy"')} decoding="async" /><span class="tag">${duration(r.time)}</span></span>
-  <h3>${r.title}</h3><p class="meta">${meta ?? html`${r.cuisine} · ${r.protein}g protein`}</p></a>${heart(r)}</article>`;
+  <h3>${r.title}</h3><p class="meta">${meta ?? about(r)}</p></a>${heart(r)}</article>`;
 export const grid = (list, opts) => html`<div class="grid">${list.map((r) => card(r, opts))}</div>`;
 export const rail = (title, list, href) => (list.length ? html`<section class="rail-wrap"><header class="row-head"><h2>${title}</h2>${href ? html`<a class="more" href="${href}">See all</a>` : ''}</header><div class="rail">${list.map((r) => card(r))}</div></section>` : '');
 
@@ -105,7 +109,7 @@ export const closeSheet = () => open?.close(true);
 
 export async function share({ title, text, url }) {
   if (navigator.share) {
-    try { await navigator.share({ title, text, url }); } catch { /* they changed their mind */ }
+    try { await navigator.share(url ? { title, text, url } : { title, text }); } catch { /* they changed their mind */ }
     return;
   }
   try { await navigator.clipboard.writeText([text, url].filter(Boolean).join('\n')); toast('Copied'); } catch { toast('Couldn’t copy that'); }

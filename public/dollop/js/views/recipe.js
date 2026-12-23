@@ -1,5 +1,6 @@
 import { html, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
-import { recipe, RECIPES, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
+import { asText } from '../mine.js';
+import { recipe, RECIPES, SKILLS, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration } from '../ui.js';
 import { awake } from '../awake.js';
 
@@ -17,7 +18,7 @@ export const ingredientRows = (r, serves, ticks) => {
 export const stepHtml = (step, f) => html`${stepPieces(step, f).map(([t, hot]) => (hot ? html`<b>${t}</b>` : t))}`;
 
 /** The short "why" under a step: just the question until it's tapped, so the method stays quick to read. */
-const whyHtml = (w, open) => (w ? html`<details class="why"${open ? ' open' : ''}><summary>${w[0]}</summary><p>${w[1]}</p></details>` : '');
+const whyHtml = (w, open) => (w ? html`<details class="why"${open ? ' open' : ''}><summary>${w[0]}</summary><p>${w[1]}${w[2] ? html` <a href="#/skills/${w[2]}">More on ${SKILLS[w[2]].short.toLowerCase().replace(", ", " and ").replace("choc", "chocolate")}</a>` : ''}</p></details>` : '');
 
 /** Choose a day (and how many are eating) to add a recipe to the plan. */
 export function planSheet(r, done) {
@@ -56,7 +57,8 @@ export default function view(params, id) {
   let serves = servesFor(r);
   const ticks = ticked.get(id) ?? ticked.set(id, new Set()).get(id);
   const cooked = state.cooked[id] ?? [];
-  const [kcal, protein, carbs, fat, fibre] = r.n;
+  const [kcal, protein, carbs, fat, fibre] = r.n ?? [];
+  const site = r.from && /^https:\/\/(?:www\.)?([^/]+)/.exec(r.from)?.[1];
 
   return {
     title: r.title,
@@ -64,20 +66,20 @@ export default function view(params, id) {
     tint: r.colour[0],
     tone: r.dark ? 'dark' : 'light',
     bare: true,
-    actions: html`<button class="round" data-share aria-label="Share">${icon('share')}</button>${heart(r)}`,
-    body: html`<article class="recipe" style="--bg:${r.colour[1]};--top:${r.colour[0]}" data-tone="${r.dark ? 'dark' : 'light'}" data-id="${id}">
-      <div class="lead"><span class="pic hero"><img src="${thumb(id)}" data-full="${full(id)}" alt="Illustration of ${r.title}" width="800" height="1000" /></span>
-        <header class="title"><p class="kicker">${r.cuisine} · ${SKILL[r.skill]}</p><h1>${r.title}</h1><p class="blurb">${r.blurb}</p>
+    actions: html`${r.mine ? html`<a class="round" href="#/edit/${id}" aria-label="Edit this recipe">${icon('pen')}</a>` : ''}<button class="round" data-share aria-label="Share">${icon('share')}</button>${heart(r)}`,
+    body: html`<article class="recipe ${r.mine ? 'own' : ''}" style="--bg:${r.colour[1]};--top:${r.colour[0]}" data-tone="${r.dark ? 'dark' : 'light'}" data-id="${id}">
+      <div class="lead"><span class="pic hero"><img src="${thumb(id)}" data-full="${full(id)}" alt="${r.mine ? '' : `Illustration of ${r.title}`}" width="800" height="1000" /></span>
+        <header class="title"><p class="kicker">${r.mine ? 'Your recipe' : `${r.cuisine} · ${SKILL[r.skill]}`}</p><h1>${r.title}</h1>${r.blurb ? html`<p class="blurb">${r.blurb}</p>` : ''}${site ? html`<p class="source">From <a href="${r.from}" target="_blank" rel="noopener">${site}</a></p>` : ''}
           <ul class="facts"><li>${icon('clock')}<span><b>${duration(r.time)}</b>${r.cook ? html`${duration(r.prep)} prep, ${duration(r.cook)} cook` : 'No cooking'}</span></li>${r.ahead ? html`<li class="ahead">${icon('plan')}<span><b>Start ahead</b>Plus ${r.ahead}</span></li>` : ''}</ul></header></div>
       <div class="paper">
-        <dl class="macros" aria-label="Per serving"><div><dt>kcal</dt><dd>${kcal}</dd></div><div><dt>protein</dt><dd>${protein}g</dd></div><div><dt>carbs</dt><dd>${carbs}g</dd></div><div><dt>fat</dt><dd>${fat}g</dd></div><div><dt>fibre</dt><dd>${fibre}g</dd></div></dl>
+        ${r.n ? html`<dl class="macros" aria-label="Per serving"><div><dt>kcal</dt><dd>${kcal}</dd></div><div><dt>protein</dt><dd>${protein}g</dd></div><div><dt>carbs</dt><dd>${carbs}g</dd></div><div><dt>fat</dt><dd>${fat}g</dd></div><div><dt>fibre</dt><dd>${fibre}g</dd></div></dl>` : ''}
         <div class="two"><button class="btn line" data-plan>${icon('plan')} Plan it</button><button class="btn line" data-shop>${icon('shop')} Add to shop</button></div>
         <div class="seg" role="tablist" aria-label="Recipe"><button role="tab" id="tab-i" aria-controls="pane-i" aria-selected="true">Ingredients</button><button role="tab" id="tab-m" aria-controls="pane-m" aria-selected="false" tabindex="-1">Method</button></div>
         <div class="panes">
           <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul></section>
-          <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}</section>
+          <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}<button class="with" data-with>${icon('dishes')}<span><b>Cooking something with it?</b>Get one running order for the lot</span>${icon('next')}</button></section>
         </div>
-        <section class="swaps"><h2>Can it be made…</h2><dl>${SWAPS.map(([name, yes, no], i) => html`<div class="${r.swaps[i] === 'free' ? 'yes' : r.swaps[i] ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${r.swaps[i] === 'free' ? yes : r.swaps[i] ? r.swaps[i] : no}</dd></div>`)}</dl><p class="note">Cooking for an allergy? Check the labels on everything you use.</p></section>
+        ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${SWAPS.map(([name, yes, no], i) => html`<div class="${r.swaps[i] === 'free' ? 'yes' : r.swaps[i] ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${r.swaps[i] === 'free' ? yes : r.swaps[i] ? r.swaps[i] : no}</dd></div>`)}</dl><p class="note">Cooking for an allergy? Check the labels on everything you use.</p></section>`}
         <section class="notes"><h2>Your notes</h2>${cooked.length ? html`<p class="note">You’ve cooked this ${cooked.length === 1 ? 'once' : cooked.length === 2 ? 'twice' : plural(cooked.length, 'time')}, last on ${shortDate(cooked.at(-1))}.</p>` : ''}<textarea rows="3" placeholder="More chilli next time, 5 minutes less in our oven…" aria-label="Your notes on ${r.title}">${state.notes[id] ?? ''}</textarea></section>
         ${rail('More like this', similar(r))}
       </div>
@@ -115,6 +117,15 @@ export default function view(params, id) {
           const i = Number(b.dataset.ing);
           if (ticks.has(i)) ticks.delete(i); else ticks.add(i);
           b.setAttribute('aria-pressed', String(ticks.has(i)));
+        } else if ('with' in b.dataset) {
+          const t = state.together;
+          if (!t.dishes.some((d) => d.id === id)) {
+            // Yesterday's finished menu isn't what they mean, but one they're putting together now is.
+            const live = t.dishes.length && t.day >= iso() && !Object.keys(t.done).length;
+            state.together = { ...t, dishes: [...(live ? t.dishes : []), { id, serves }], day: live ? t.day : '', done: {}, late: 0 };
+            save();
+          }
+          go.to('#/together');
         } else if ('plan' in b.dataset) planSheet(r);
         else if ('shop' in b.dataset) {
           const before = JSON.stringify(state.shop);
@@ -137,7 +148,7 @@ export default function view(params, id) {
       behind();
       addEventListener('scroll', behind, { passive: true });
       addEventListener('resize', behind);
-      go.share = () => ({ title: r.title, text: `${r.title}. ${r.blurb}`, url: location.href });
+      go.share = () => r.mine ? { title: r.title, text: asText(id) } : ({ title: r.title, text: `${r.title}. ${r.blurb}`, url: location.href });
       return () => { removeEventListener('scroll', behind); removeEventListener('resize', behind); reading.disconnect(); awake(false); };
     },
   };

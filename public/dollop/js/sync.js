@@ -1,0 +1,169 @@
+// Keeps your devices in step. Every save is compared with what was there before, and just the differences are
+// sent; whatever the others changed comes back. With no signal the changes wait here until there is one.
+import { state, save, onSave } from './core.js';
+import { refreshMine } from './mine.js';
+import { getPhoto, setPhoto, dropPhoto } from './photos.js';
+
+const KEY = 'dollop:sync';
+let me = null; // { code, rev, wait: { item: when it changed }, sent: { photo id: version } }
+try { me = JSON.parse(localStorage.getItem(KEY)); } catch { /* start again */ }
+const keepMe = () => { try { if (me) localStorage.setItem(KEY, JSON.stringify(me)); else localStorage.removeItem(KEY); } catch { /* full or private */ } };
+
+// ------------------------------------------------------------------ what's shared, as a flat list of small items
+const MAPS = ['saved', 'cooked', 'notes', 'serves', 'plan', 'mine'];
+function flat() {
+  const out = new Map();
+  for (const m of MAPS) for (const [k, v] of Object.entries(state[m])) out.set(`${m}/${k}`, v);
+  for (const r of state.shop.recipes) out.set(`shop/r/${r.id}`, r.serves);
+  for (const x of state.shop.extra) out.set(`shop/x/${x.id}`, { name: x.name, done: Boolean(x.done) });
+  for (const k of Object.keys(state.shop.done)) out.set(`shop/d/${k}`, 1);
+  if (state.fridge.length) out.set('fridge', state.fridge);
+  if (state.together.dishes.length) out.set('together', state.together);
+  return out;
+}
+/** Put one item from another device into what's saved here. Lists are changed in place: screens hold on to them. */
+function put(key, v) {
+  const [a, b, ...rest] = key.split('/');
+  if (b === '__proto__' || rest.includes('__proto__')) return;
+  if (MAPS.includes(a)) { const k = [b, ...rest].join('/'); if (v == null) delete state[a][k]; else state[a][k] = v; return; }
+  if (a === 'fridge') { state.fridge.splice(0, Infinity, ...(v ?? [])); return; }
+  if (a === 'together') { Object.assign(state.together, v ?? { dishes: [], done: {}, late: 0 }); return; }
+  const k = rest.join('/');
+  const s = state.shop;
+  if (b === 'd') { if (v) s.done[k] = 1; else delete s.done[k]; return; }
+  const list = b === 'r' ? s.recipes : s.extra;
+  const at = list.findIndex((x) => String(x.id) === k);
+  const item = v == null ? null : b === 'r' ? { id: k, serves: v } : { id: Number(k) || k, ...v };
+  if (!item) { if (at >= 0) list.splice(at, 1); } else if (at >= 0) Object.assign(list[at], item); else list.push(item);
+}
+const same = JSON.stringify;
+let seen = new Map(); // each item as it was at the last look
+const look = () => { seen = new Map([...flat()].map(([k, v]) => [k, same(v)])); };
+/** Note what's changed since the last look. */
+function notice() {
+  const now = flat();
+  let changed = false;
+  const mark = (k) => { me.wait[k] = Date.now(); changed = true; };
+  for (const [k, v] of now) { const s = same(v); if (seen.get(k) !== s) { mark(k); seen.set(k, s); } }
+  for (const k of seen.keys()) if (!now.has(k)) { mark(k); seen.delete(k); }
+  if (changed) keepMe();
+  return changed;
+}
+
+// ------------------------------------------------------------------ talking to the server
+export const status = { on: Boolean(me), busy: false, at: 0, trouble: '' };
+export const code = () => me?.code ?? '';
+export const pretty = (c) => c.replace(/(.{4})(?=.)/g, '$1-');
+const tell = () => { status.on = Boolean(me); document.dispatchEvent(new CustomEvent('dollop:sync')); };
+async function ask(body) {
+  let res;
+  try { res = await fetch('api/sync', { method: 'POST', headers: { 'content-type': 'application/json' }, body: same(body) }); } catch { throw Object.assign(new Error('signal'), { why: 'signal' }); }
+  const got = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(got.why), { why: got.why ?? 'trouble' });
+  return got;
+}
+let again = false;
+/** Send what's waiting, fetch what's new. */
+export async function syncNow() {
+  if (!me || !me.code) return;
+  if (status.busy) { again = true; return; }
+  status.busy = true;
+  const kitchen = me.code;
+  try {
+    let more = true;
+    while (more && me?.code === kitchen) {
+      notice();
+      const now = flat();
+      const batch = Object.entries(me.wait).slice(0, 200);
+      const changes = Object.fromEntries(batch.map(([k, t]) => [k, [t, now.get(k) ?? null]]));
+      const got = await ask({ op: 'sync', code: kitchen, rev: me.rev, changes });
+      if (me?.code !== kitchen) return;
+      notice(); // anything tapped while that was on its way
+      for (const [k, t] of batch) if (me.wait[k] === t) delete me.wait[k];
+      let fresh = false;
+      let mine = false;
+      const here = flat();
+      for (const [k, [t, v]] of Object.entries(got.items)) {
+        if (me.wait[k] > t || same(here.get(k) ?? null) === same(v)) continue;
+        put(k, v);
+        delete me.wait[k];
+        if (v == null) seen.delete(k); else seen.set(k, same(flat().get(k)));
+        fresh = true;
+        mine ||= k.startsWith('mine/');
+      }
+      me.rev = got.rev;
+      status.trouble = got.full ? 'full' : '';
+      keepMe();
+      if (mine) refreshMine();
+      if (fresh) { save(); document.dispatchEvent(new CustomEvent('dollop:fresh')); }
+      more = Object.keys(me.wait).length > 0 && !got.full;
+    }
+    status.at = Date.now();
+    await photos(kitchen);
+  } catch (e) {
+    status.trouble = e.why ?? 'trouble';
+    if (e.why === 'none' && me?.code === kitchen) { me = null; keepMe(); document.dispatchEvent(new CustomEvent('dollop:toast', { detail: 'The shared copy has been deleted. Everything’s still on this device.' })); }
+  } finally {
+    status.busy = false;
+    tell();
+    if (again) { again = false; soon(); }
+  }
+}
+/** Photos go separately, one at a time: the recipe says which version it wants. */
+async function photos(kitchen) {
+  for (const [id, m] of Object.entries(state.mine)) {
+    if (me?.code !== kitchen) return;
+    const have = state.photoAt[id] ?? 0;
+    const want = m.photo ?? 0;
+    if (want && have === want && me.sent[id] !== want) {
+      const data = await getPhoto(id).catch(() => null);
+      if (data) await ask({ op: 'photo-put', code: kitchen, id, at: want, data });
+      me.sent[id] = want;
+      keepMe();
+    } else if (want && have !== want) {
+      const got = await ask({ op: 'photo-get', code: kitchen, id });
+      if (!got.data || got.at < want) continue; // the other device is still sending it
+      try { await setPhoto(id, got.data, want); } catch { continue; }
+      me.sent[id] = want;
+      keepMe();
+      document.dispatchEvent(new CustomEvent('dollop:fresh'));
+    } else if (!want && have) await dropPhoto(id);
+  }
+}
+
+let timer;
+const soon = (ms = 700) => { clearTimeout(timer); timer = setTimeout(syncNow, ms); };
+const pace = () => (/^#\/shop/.test(location.hash) ? 5000 : 30000); // two people in different aisles need to see each other's ticks
+
+const begin = (c, rev, when) => { me = { code: c, rev, wait: {}, sent: {} }; look(); for (const k of seen.keys()) me.wait[k] = when; keepMe(); tell(); };
+/** Start a kitchen with what's on this device. */
+export async function start() { const got = await ask({ op: 'create' }); begin(got.code, 0, Date.now()); await syncNow(); }
+/** Join one. What's already in it wins; anything only on this device is added. */
+export async function join(typed) {
+  const c = typed.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  await ask({ op: 'sync', code: c, rev: 0, changes: {} });
+  begin(c, 0, 1);
+  await syncNow();
+  if (status.trouble) throw Object.assign(new Error(status.trouble), { why: status.trouble });
+}
+export function stop() { me = null; keepMe(); clearTimeout(timer); tell(); }
+export async function wipe() { await ask({ op: 'delete', code: me.code }); stop(); }
+
+export function initSync() {
+  look();
+  onSave(() => { if (me && notice()) soon(); });
+  document.addEventListener('visibilitychange', () => { if (me && document.visibilityState === 'visible') syncNow(); else if (me && Object.keys(me.wait).length) syncNow(); });
+  addEventListener('online', () => me && syncNow());
+  let last = Date.now();
+  let at = location.hash;
+  // Every so often while the app is open, and sooner when they move to another screen.
+  setInterval(() => {
+    if (!me || document.visibilityState !== 'visible') return;
+    const gone = Date.now() - last;
+    if (gone < (at === location.hash ? pace() : 3000)) return;
+    last = Date.now();
+    at = location.hash;
+    syncNow();
+  }, 1000);
+  if (me) syncNow();
+}

@@ -1,13 +1,14 @@
 import { html, state, save, iso } from '../core.js';
-import { RECIPES, recipe, toBuy } from '../data.js';
+import { RECIPES, SKILLS, recipe, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
-import { card, rail, icon, heart, thumb, full, duration } from '../ui.js';
+import { skillTiles } from './skills.js';
+import { rail, icon, heart, thumb, full, duration, about } from '../ui.js';
 
 const greeting = (h) => (h < 5 ? 'Late one? Plan tomorrow.' : h < 11 ? 'Morning. What’s for dinner?' : h < 16 ? 'What are we cooking tonight?' : h < 21 ? 'Right, dinner.' : 'Still hungry?');
 
 const feature = (r, kicker, shuffle) => html`<article class="feature" data-id="${r.id}" style="--bg:${r.colour[1]};--top:${r.colour[0]}" data-tone="${r.dark ? 'dark' : 'light'}">
   <a href="#/r/${r.id}" class="card-link"><span class="pic"><img src="${thumb(r.id)}" data-full="${full(r.id)}" alt="" width="800" height="1000" fetchpriority="high" /></span>
-  <div class="feature-text"><p class="kicker">${kicker}</p><h2>${r.title}</h2><p class="meta">${duration(r.time)} · ${r.protein}g protein · ${r.cuisine}</p></div></a>
+  <div class="feature-text"><p class="kicker">${kicker}</p><h2>${r.title}</h2><p class="meta">${duration(r.time)} · ${about(r)}</p></div></a>
   ${heart(r)}${shuffle ? html`<button class="round shuffle" data-shuffle aria-label="Show me a different dish">${icon('shuffle')}</button>` : ''}</article>`;
 
 const tile = (key) => { const c = COLLECTIONS[key]; const r = recipe(c.cover); return html`<a class="tile" href="#/c/${key}" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.short ?? c.name}</h3><img src="${thumb(r.id)}" alt="" loading="lazy" width="400" height="500" /></a>`; };
@@ -15,7 +16,7 @@ export const tiles = (keys) => html`<div class="tiles">${keys.map(tile)}</div>`;
 
 export const cuisines = (min = 3) => {
   const n = new Map();
-  for (const r of RECIPES) if (r.course === 'main') n.set(r.cuisine, [...(n.get(r.cuisine) ?? []), r]);
+  for (const r of RECIPES) if (r.course === 'main' && !r.mine) n.set(r.cuisine, [...(n.get(r.cuisine) ?? []), r]);
   const FACE = { British: 'steak-ale-pie', Italian: 'puttanesca', French: 'moules', Indian: 'rogan-josh', Spanish: 'paella-marisco', 'Middle Eastern': 'musakhan', Thai: 'tom-yum', Chinese: 'mapo-tofu', Japanese: 'teriyaki-donburi', Greek: 'moussaka', Korean: 'bibimbap', Mexican: 'tinga', American: 'gumbo', Turkish: 'adana', Vietnamese: 'pho-bo', 'North African': 'harira', Caribbean: 'jerk-chicken', Persian: 'fesenjan', 'West African': 'jollof-rice', Ethiopian: 'doro-wat' };
   return html`<div class="rail plates">${[...n].filter(([, l]) => l.length >= min).sort((a, b) => b[1].length - a[1].length).map(([c, l]) => { const r = recipe(FACE[c]) ?? l[0]; return html`<a class="plate" href="#/search?cuisine=${encodeURIComponent(c)}"><span style="background:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" loading="lazy" width="400" height="500" /></span>${c}</a>`; })}</div>`;
 };
@@ -27,6 +28,11 @@ function install() {
   if (!ios && !window.dollopInstall) return '';
   return html`<aside class="install"><img src="icons/icon-192.png" alt="" width="56" height="56" /><div><h2>Put Dollop on your Home Screen</h2>${ios ? html`<p>Tap ${icon('share', 'inline')} <b>Share</b>, then <b>Add to Home Screen</b>.</p>` : html`<p>Opens like an app and works offline.</p>`}</div>${ios ? '' : html`<button class="btn small" data-install>Add it</button>`}<button class="x" data-hide-install aria-label="Hide this">${icon('close')}</button></aside>`;
 }
+
+const ways = () => html`<nav class="ways" aria-label="More to do">${[['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
+
+/** Four skills, moving on each week. */
+const learn = (day) => { const k = Object.keys(SKILLS); const at = Math.floor(Date.parse(day) / 6048e5) * 4; return [0, 1, 2, 3].map((i) => k[(at + i) % k.length]); };
 
 export default function home() {
   const today = iso();
@@ -49,6 +55,7 @@ export default function home() {
       <header class="top"><h1 class="wordmark">dollop</h1>${left ? html`<a class="chip" href="#/shop">${icon('shop')} ${left} to buy</a>` : ''}</header>
       <p class="hello">${greeting(new Date().getHours())}</p>
       ${feature(pick, planned.length ? 'On tonight’s plan' : 'Tonight’s pick', !planned.length)}
+      ${ways()}
       ${install()}
       ${recent.length > 2 ? rail('Back to these', recent) : ''}
       ${rail('Ready in 30', deal('quick'), '#/c/quick')}
@@ -57,6 +64,7 @@ export default function home() {
       <section class="rail-wrap"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>
       ${rail('Meat-free mains', deal('veg'), '#/c/veg')}
       ${feature(big, 'Got the whole afternoon?')}
+      <section><header class="row-head"><h2>Get better at it</h2><a class="more" href="#/skills">All ${Object.keys(SKILLS).length} skills</a></header>${skillTiles(learn(today))}</section>
       <section><header class="row-head"><h2>And then there’s</h2></header>${tiles(['light', 'fish', 'guests', 'weekend', 'bake', 'bites'])}</section>
       ${rail('Something sweet', deal('sweet'), '#/c/sweet')}
       <a class="btn wide" href="#/search?all=1">See all ${RECIPES.length} recipes</a>

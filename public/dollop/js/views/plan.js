@@ -1,7 +1,8 @@
 import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural } from '../core.js';
 import { recipe, RECIPES, find, addToShop } from '../data.js';
-import { icon, sheet, stepper, thumb, toast, duration } from '../ui.js';
+import { icon, sheet, stepper, thumb, toast, duration, about } from '../ui.js';
 import { servesFor } from './recipe.js';
+import { setTogether } from './together.js';
 
 const meals = (d) => (state.plan[d] ?? []).filter((p) => recipe(p.id));
 
@@ -27,7 +28,7 @@ function fill(days) {
 function pickSheet(day, done) {
   const saved = Object.keys(state.saved).sort((a, b) => state.saved[b] - state.saved[a]).map(recipe).filter(Boolean);
   const start = saved.length ? saved : RECIPES.filter((r) => r.course === 'main').slice(0, 30);
-  const rows = (l) => l.slice(0, 60).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${duration(r.time)} · ${r.protein}g protein</small></span></button></li>`);
+  const rows = (l) => l.slice(0, 60).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${duration(r.time)} · ${about(r)}</small></span></button></li>`);
   sheet(html`<h2>${dayName(day)}</h2><label class="field">${icon('search')}<input type="search" placeholder="Find a recipe" aria-label="Find a recipe" autocomplete="off" /></label><p class="note" data-what>${saved.length ? 'Your saved recipes' : 'A few ideas'}</p><ul class="pick" data-rows>${rows(start)}</ul>`, (el, close) => {
     const input = el.querySelector('input');
     input.addEventListener('input', () => {
@@ -57,18 +58,20 @@ export default function plan(params) {
 
   const day = (d) => {
     const list = meals(d);
-    const sum = (k) => list.reduce((n, p) => n + recipe(p.id)[k], 0);
+    const known = list.map((p) => recipe(p.id)).filter((r) => r.n);
+    const sum = (k) => known.reduce((n, r) => n + r[k], 0);
     const past = d < today;
     return html`<section class="day ${d === today ? 'today' : ''} ${past ? 'past' : ''}" data-day="${d}"><header><h2><span>${DAYS[fromIso(d).getDay()].slice(0, 3)}</span>${fromIso(d).getDate()}</h2></header><div class="day-body">
       ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span><b>${r.title}</b><small>${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}</small></span></a><div class="meal-row"><span data-i="${i}">${stepper(p.serves, 'servings')}</span><button class="round quiet" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
-      ${list.length ? html`<p class="sum"><b>${sum('kcal')} kcal</b> · ${sum('protein')}g protein · ${sum('carbs')}g carbs each</p>` : ''}
-      ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>`}</div></section>`;
+      ${known.length ? html`<p class="sum"><b>${sum('kcal')} kcal</b> · ${sum('protein')}g protein · ${sum('carbs')}g carbs each${known.length < list.length ? ', not counting your own' : ''}</p>` : ''}
+      ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>${list.length > 1 && !past ? html`<button class="add" data-together>${icon('dishes')} Cook them all at once</button>` : ''}`}</div></section>`;
   };
   const planned = () => days.flatMap(meals);
 
   return {
     tab: 'plan',
     title: 'Plan',
+    live: true,
     body: html`<div class="plan"><header class="week"><h1 class="page-title">${title}</h1><nav><a class="round quiet" href="${link(-1)}" data-swap aria-label="Week before">${icon('back')}</a><a class="round quiet" href="${link(1)}" data-swap aria-label="Week after">${icon('next')}</a></nav></header>
       <div class="two"><button class="btn line" data-fill ${days[6] < today ? 'hidden' : ''}>${icon('shuffle')} Fill the gaps</button><button class="btn line" data-shop>${icon('shop')} Shop for it</button></div>
       <div data-days>${days.map(day)}</div></div>`,
@@ -80,6 +83,7 @@ export default function plan(params) {
         if (!b) return;
         const d = b.closest('[data-day]')?.dataset.day;
         if ('add' in b.dataset) pickSheet(d, draw);
+        else if ('together' in b.dataset) { setTogether(meals(d), d); go.to('#/together'); }
         else if (b.dataset.remove) {
           const i = Number(b.dataset.remove);
           const [gone] = state.plan[d].splice(state.plan[d].indexOf(meals(d)[i]), 1);
