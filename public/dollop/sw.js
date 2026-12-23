@@ -4,7 +4,7 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-b1a429fcf0';
+const VERSION = 'dollop-21585ebdf8';
 const FILES = {
   'css/app.css': '997413c28d',
   'data/recipes.json': 'd15b8e6a8a',
@@ -570,7 +570,7 @@ const FILES = {
   'js/data.js': 'f5968145df',
   'js/fridge.js': '75ab5a1826',
   'js/mine.js': '8925e6b93a',
-  'js/parse.js': '9b9987350d',
+  'js/parse.js': '4b84eaa959',
   'js/photos.js': 'a4c53eecd4',
   'js/schedule.js': '6f3687eef8',
   'js/sync.js': 'e7c04e71c8',

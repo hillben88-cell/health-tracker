@@ -30,7 +30,7 @@ const server = http.createServer(async (q, s) => {
 });
 
 // What a recipe website looks like underneath.
-const PAGE = `<html><script type="application/ld+json">${JSON.stringify({ '@graph': [{ '@type': 'WebPage' }, { '@type': 'Recipe', name: 'Pea &amp; Ham Soup', recipeYield: '6 servings', prepTime: 'PT15M', cookTime: 'PT1H30M', recipeIngredient: ['500g/1lb 2oz split peas', '1 ham hock'], recipeInstructions: [{ '@type': 'HowToStep', text: 'Simmer it all.' }], nutrition: { calories: '410 calories', proteinContent: '32g' } }] })}</script></html>`;
+const PAGE = `<html><script type="application/ld+json">${JSON.stringify({ '@graph': [{ '@type': 'WebPage' }, { '@type': 'Recipe', name: 'Pea &amp; Ham Soup', recipeYield: '6 servings', prepTime: 'PT15M', cookTime: 'PT1H30M', recipeIngredient: ['500g/1lb 2oz split peas', '1 ham hock', '2 onions finely chopped'], recipeInstructions: [{ '@type': 'HowToStep', text: 'Simmer it all.' }], nutrition: { calories: '410 calories', proteinContent: '32g' } }] })}</script></html>`;
 const PASTE = `Nan's Chicken Stew
 A proper Sunday stew that gets better the next day.
 Serves 6
@@ -348,6 +348,10 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('.paste button');
       await page.waitForSelector('.write');
       check('a link fills the form', (await v('title')) === 'Pea & Ham Soup' && (await v('cook')) === '90' && (await v('n0')) === '410' && (await v('ingredients')).startsWith('500g'), await v('title'));
+      await page.click('.write .btn.butter');
+      await page.waitForSelector('.recipe.own');
+      const last = await page.$eval('.ings li:last-child .name', (x) => [x.querySelector('b').textContent, x.querySelector('small')?.textContent]);
+      check('the food is told apart from what’s done to it', last.join('|').toLowerCase() === 'onions|finely chopped', last);
     }),
 
     group('sync', {}, async ({ page: a, ctx, open }) => {
