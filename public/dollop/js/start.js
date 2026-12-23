@@ -1,0 +1,31 @@
+// The pink start screen: shown when the app is opened on Home, then the logo glides to its place at the top.
+// Its markup and styles are in index.html, so it's there before anything else has loaded.
+const root = document.documentElement;
+const HOLD = 1700; // ms on screen, unless someone taps to skip it
+export const starting = () => root.classList.contains('starting');
+
+/** The screen underneath is ready: lift the pink off it. `now` skips the wait. */
+export async function curtainUp(theme, now = false) {
+  if (!starting()) return;
+  const start = document.getElementById('start');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!now) await new Promise((done) => { setTimeout(done, Math.max(0, HOLD - (performance.now() - (window.dollopStart ?? 0)))); start.addEventListener('pointerdown', done, { once: true }); });
+  theme.content = '#ffffff';
+  root.classList.replace('starting', 'started');
+  const ease = 'cubic-bezier(.6, 0, .1, 1)';
+  const move = (el, frames, duration, delay = 0) => el.animate(frames, { duration: calm ? 180 : duration, delay: calm ? 0 : delay, easing: ease, fill: 'both' }).finished;
+  const logo = start.querySelector('svg');
+  const home = document.querySelector('.home .wordmark svg');
+  const all = [move(start.querySelector('.pink'), [{ opacity: 1 }, { opacity: 0 }], 420, 130), move(start.querySelector('p'), [{ opacity: 1 }, { opacity: 0 }], 160)];
+  if (calm || !home) all.push(move(start, [{ opacity: 1 }, { opacity: 0 }], 200));
+  else {
+    const a = logo.getBoundingClientRect(), b = home.getBoundingClientRect();
+    home.style.visibility = 'hidden';
+    all.push(move(logo, [{ transform: 'none' }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})` }], 620));
+    start.querySelectorAll('img').forEach((img, i) => all.push(move(img, [{ translate: '0 0', opacity: 1 }, { translate: '0 70vh', opacity: 1, offset: 0.98 }, { translate: '0 70vh', opacity: 0 }], 520, i * 40)));
+  }
+  await Promise.all(all).catch(() => {});
+  if (home) home.style.visibility = '';
+  start.remove();
+  root.classList.remove('started');
+}

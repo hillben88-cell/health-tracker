@@ -1,6 +1,7 @@
 // Photos of your own recipes, kept on this device. They're too big for the ordinary saved list.
 import { state, save } from './core.js';
 import { recipe } from './data.js';
+import { MARK, RED } from './logo.js';
 
 const urls = new Map(); // id → something an <img> can show
 const db = () => new Promise((yes, no) => {
@@ -48,6 +49,6 @@ export async function shrink(file) {
 }
 
 /** No photo yet: a clean plate with a dollop on it. */
-const PLATE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><ellipse cx="206" cy="262" rx="150" ry="146" fill="#000" opacity=".12"/><circle cx="200" cy="246" r="146" fill="#fff"/><circle cx="200" cy="246" r="108" fill="#f3f3f5"/><path d="M200 176c10 26 62 44 62 84a62 50 0 0 1-124 0c0-26 22-36 36-50 10-10 12-24 26-34z" fill="#ffd63c"/><path d="M166 262c0-14 12-22 22-28" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".85"/></svg>');
+const PLATE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><ellipse cx="206" cy="262" rx="150" ry="146" fill="#000" opacity=".12"/><circle cx="200" cy="246" r="146" fill="#fff"/><circle cx="200" cy="246" r="108" fill="#f3f3f5"/><path fill="' + RED + '" fill-rule="evenodd" transform="translate(121 166) scale(.32)" d="' + MARK + '"/></svg>');
 export const thumb = (id) => (recipe(id)?.mine ? urls.get(id) ?? PLATE : `img/thumb/${id}.webp`);
 export const full = (id) => (recipe(id)?.mine ? urls.get(id) ?? PLATE : `img/full/${id}.webp`);

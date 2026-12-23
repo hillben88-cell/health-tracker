@@ -4,7 +4,7 @@ import { recipe, COURSE } from '../data.js';
 import { parseRecipe, parseIngredients, parseMethod } from '../parse.js';
 import { keep, bin, newId } from '../mine.js';
 import { setPhoto, dropPhoto, hasPhoto, shrink } from '../photos.js';
-import { icon, stepper, toast, thumb } from '../ui.js';
+import { icon, stepper, toast, thumb, greenHead, GREEN_PAGE } from '../ui.js';
 
 const FACTS = ['kcal', 'Protein', 'Carbs', 'Fat', 'Fibre'];
 const BLANK = { title: '', about: '', serves: 4, prep: 0, cook: 0, course: 'main', ingredients: '', method: '', tip: '', n: null, from: '' };
@@ -43,8 +43,8 @@ export default function edit(params, id) {
   return {
     tab: 'saved',
     title: id ? 'Edit recipe' : 'Add a recipe',
-    back: true,
-    body: html`<div class="edit under-nav"><h1 class="page-title">${id ? 'Edit recipe' : 'Add a recipe'}</h1><div data-body>${filled ? form() : start()}</div></div>`,
+    ...GREEN_PAGE,
+    body: html`${greenHead(id ? 'Edit recipe' : 'Add a recipe', id ? '' : 'Paste it, link to it or type it in. It’ll scale, plan, shop and cook like all the rest.')}<div class="edit"><div data-body>${filled ? form() : start()}</div></div>`,
     mount(el, go) {
       const box = el.querySelector('[data-body]');
       const err = (t) => { const e = box.querySelector('[data-err]'); e.textContent = t; if (t) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); };

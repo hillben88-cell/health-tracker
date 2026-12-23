@@ -1,7 +1,7 @@
 // Cook mode: one step at a time, big enough to read from across the kitchen.
 import { html, state, save, iso } from '../core.js';
 import { recipe, timers } from '../data.js';
-import { icon, heart, thumb, sheet, toast } from '../ui.js';
+import { icon, heart, thumb, sheet, toast, badgeOnly } from '../ui.js';
 import { awake } from '../awake.js';
 import { startTimer, clearTimers } from '../timers.js';
 import { servesFor, ingredientRows, stepHtml } from './recipe.js';
@@ -18,14 +18,14 @@ export default function cook(params, id) {
   let step = Math.min(n + 1, Number(params.get('step')) || (resume ? state.cooking.step : 0));
   const ticks = new Set();
 
-  const ready = () => html`<div class="slide ready"><h1>Get everything out</h1><p>For ${serves}. Tick things off as they land on the side.</p><ul class="ings">${ingredientRows(r, serves, ticks)}</ul>${r.ahead ? html`<p class="heads-up"><b>Before you start:</b> this one needs ${r.ahead}.</p>` : ''}</div>`;
+  const ready = () => html`<div class="slide ready">${badgeOnly()}<h1>Get everything out</h1><p>For ${serves}. Tick things off as they land on the side.</p><ul class="ings">${ingredientRows(r, serves, ticks)}</ul>${r.ahead ? html`<p class="heads-up"><b>Before you start:</b> this one needs ${r.ahead}.</p>` : ''}</div>`;
   const one = (i) => {
     const s = r.method[i];
     const ts = timers(s);
     const why = r.why?.[i + 1];
     return html`<div class="slide ${s.length > 300 ? 'tiny' : s.length > 190 ? 'small' : ''}"><p class="num">${i + 1}<span>of ${n}</span></p><p class="say">${stepHtml(s, f)}</p>${ts.length ? html`<div class="times">${ts.map((t, k) => html`<button class="btn time-btn" data-time="${k}">${icon('timer')} ${t.label}</button>`)}</div>` : ''}${why ? html`<p class="heads-up"><b>${why[0]}</b> ${why[1]}</p>` : ''}${i === n - 1 && r.tip ? html`<p class="heads-up">${r.tip}</p>` : ''}</div>`;
   };
-  const end = () => html`<div class="slide end"><span class="pic"><img src="${thumb(id)}" alt="" width="400" height="500" /></span><h1>${DONE[r.course]}</h1><p>${r.title}, for ${serves}.</p><div class="end-row"><button class="btn big" data-cooked>${icon('check')} I made this</button>${heart(r)}</div><textarea rows="2" placeholder="Anything to change next time?" aria-label="Your notes">${state.notes[id] ?? ''}</textarea></div>`;
+  const end = () => html`<div class="slide end"><div class="end-pic"><span class="pic"><img src="${thumb(id)}" alt="" width="400" height="500" /></span>${badgeOnly()}</div><h1>${DONE[r.course]}</h1><p>${r.title}, for ${serves}.</p><div class="end-row"><button class="btn big" data-cooked>${icon('check')} I made this</button>${heart(r)}</div><textarea rows="2" placeholder="Anything to change next time?" aria-label="Your notes">${state.notes[id] ?? ''}</textarea></div>`;
 
   return {
     title: `Cooking ${r.title}`,

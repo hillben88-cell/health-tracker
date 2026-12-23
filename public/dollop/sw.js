@@ -4,9 +4,9 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-9bb9c2e3e9';
+const VERSION = 'dollop-16c45d4316';
 const FILES = {
-  'css/app.css': 'b41f2cf8c8',
+  'css/app.css': '74f3b43d49',
   'data/recipes.json': 'd15b8e6a8a',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
@@ -288,6 +288,9 @@ const FILES = {
   'img/full/whipped-ricotta-tomatoes.webp': '46b9ebb985',
   'img/full/yakitori.webp': '4aaef44044',
   'img/full/zaatar-crackers.webp': '68772e3a67',
+  'img/start/1.webp': 'c18e44fc1a',
+  'img/start/2.webp': '47003b18ca',
+  'img/start/3.webp': 'bac4831782',
   'img/thumb/adana.webp': '86ff1571fb',
   'img/thumb/affogato.webp': 'e650afd2f5',
   'img/thumb/albondigas.webp': '1cb8d98f76',
@@ -562,38 +565,39 @@ const FILES = {
   'img/thumb/whipped-ricotta-tomatoes.webp': 'a3f00ea59d',
   'img/thumb/yakitori.webp': 'ee6f13a2b6',
   'img/thumb/zaatar-crackers.webp': 'c97d8580c5',
-  'index.html': '255e5247f4',
-  'js/app.js': 'bd4d9fa683',
+  'index.html': 'af8ce7add3',
+  'js/app.js': '657a6a2c8b',
   'js/awake.js': '608b682cd4',
   'js/collections.js': '11be60d0c7',
   'js/core.js': '1085f056b6',
   'js/data.js': 'f5968145df',
   'js/fridge.js': '75ab5a1826',
-  'js/logo.js': 'f44d31a8e6',
+  'js/logo.js': '0ea1e88880',
   'js/mine.js': '8925e6b93a',
   'js/parse.js': '4b84eaa959',
-  'js/photos.js': 'a4c53eecd4',
+  'js/photos.js': '47b844963c',
   'js/schedule.js': '6f3687eef8',
+  'js/start.js': '1d6eae2c48',
   'js/sync.js': 'e7c04e71c8',
   'js/timers.js': '16e515408e',
-  'js/ui.js': '91d32caa17',
-  'js/views/cook.js': '2f24f89017',
-  'js/views/edit.js': '77776682bd',
-  'js/views/fridge.js': '45ec5c2594',
+  'js/ui.js': 'ddd8f895e0',
+  'js/views/cook.js': '5ea9276983',
+  'js/views/edit.js': 'bb26a6b745',
+  'js/views/fridge.js': 'ec68c3fcdb',
   'js/views/home.js': '1823764967',
-  'js/views/plan.js': 'a67796f2d7',
-  'js/views/recipe.js': '28b4e58481',
-  'js/views/saved.js': '49b2089ed3',
-  'js/views/search.js': 'db1871634d',
-  'js/views/shop.js': 'e965a1eb67',
-  'js/views/skills.js': 'e8c94407cb',
-  'js/views/sync.js': '4b23c44fbe',
-  'js/views/together.js': '6caa41185e',
-  'manifest.webmanifest': '471bac818c',
+  'js/views/plan.js': 'a1eb782eab',
+  'js/views/recipe.js': 'c788d397f8',
+  'js/views/saved.js': '7c8c1b2eb8',
+  'js/views/search.js': 'dd7002b142',
+  'js/views/shop.js': '50e98adea9',
+  'js/views/skills.js': '400f74c5a9',
+  'js/views/sync.js': 'bf669a1c24',
+  'js/views/together.js': '6f9ea03c38',
+  'manifest.webmanifest': '023e3ef63c',
 };
 // FILES:END
 
-const isPicture = (p) => p.startsWith('img/');
+const isPicture = (p) => p.startsWith('img/') && !p.startsWith('img/start/'); // the start screen's are needed straight away
 const CORE = Object.keys(FILES).filter((p) => !isPicture(p)); // everything but the food pictures: saved on install
 const BASE = new URL('./', self.location).pathname;
 const LIST = '__files__'; // the FILES a cache was filled from

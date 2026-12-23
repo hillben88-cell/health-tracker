@@ -1,6 +1,7 @@
 // Pieces used on more than one screen: icons, cards, sheets, messages.
 import { html, raw, state, save, duration, plural } from './core.js';
 import { thumb, full } from './photos.js';
+import { WORDMARK, LETTER, GREEN } from './logo.js';
 
 const P = {
   home: '<path d="M4 10.6 12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2a3 3 0 0 0-6 0v5.2H5.5A1.5 1.5 0 0 1 4 19z"/>',
@@ -21,6 +22,15 @@ export const icon = (name, cls = '') => raw(`<svg class="i ${cls}" viewBox="0 0 
 
 export { thumb, full };
 
+/** The logo at the top of each tab. Home has its own, as its heading. */
+export const letterhead = () => html`<header class="top"><a class="wordmark" href="#/" aria-label="Dollop, home">${raw(WORDMARK)}</a></header>`;
+/** The round pink d. On the inner pages it goes to Home. */
+export const badge = () => html`<a class="d-badge" href="#/" aria-label="Dollop, home">${raw(LETTER(.72))}</a>`;
+/** The secondary pages (Skills, Use it up and so on) open on the logo's other colours. Spread GREEN_PAGE into the view as well. */
+export const GREEN_PAGE = { back: true, tint: GREEN, look: 'green' };
+export const greenHead = (title, line) => html`<header class="green-head"><h1 class="page-title">${title}</h1>${line ? html`<p class="intro">${line}</p>` : ''}</header>`;
+export const badgeOnly = () => html`<span class="d-badge">${raw(LETTER(.72))}</span>`;
+
 export const heart = (r) => html`<button class="heart" data-save="${r.id}" aria-pressed="${state.saved[r.id] ? 'true' : 'false'}" aria-label="Save ${r.title}">${icon('heart')}</button>`;
 export function toggleSave(id) {
   if (state.saved[id]) delete state.saved[id];
@@ -40,7 +50,8 @@ export const rail = (title, list, href) => (list.length ? html`<section class="r
 
 export const stepper = (n, label, name = 'serves') => html`<div class="stepper" data-stepper="${name}"><button data-step="-1" aria-label="Fewer ${label}" ${n <= 1 ? raw('disabled') : ''}>${icon('minus')}</button><output aria-live="polite">${n}</output><button data-step="1" aria-label="More ${label}" ${n >= 24 ? raw('disabled') : ''}>${icon('plus')}</button></div>`;
 
-export const empty = (title, text, href, label) => html`<div class="empty"><span class="blob" aria-hidden="true"></span><h2>${title}</h2><p>${text}</p>${href ? html`<a class="btn butter" href="${href}">${label}</a>` : ''}</div>`;
+export const blob = () => html`<span class="blob" aria-hidden="true">${raw(LETTER(.74))}</span>`;
+export const empty = (title, text, href, label) => html`<div class="empty">${blob()}<h2>${title}</h2><p>${text}</p>${href ? html`<a class="btn butter" href="${href}">${label}</a>` : ''}</div>`;
 
 // ------------------------------------------------------------------ messages
 let toastTimer;
