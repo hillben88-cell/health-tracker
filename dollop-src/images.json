@@ -4,8 +4,8 @@
 "#bbf1d5"
 ],
 "affogato": [
-"#f99d86",
-"#f48c6e"
+"#f99e87",
+"#f58d70"
 ],
 "albondigas": [
 "#b7e0f7",
@@ -20,8 +20,8 @@
 "#d0bcf4"
 ],
 "apple-crumble": [
-"#5976f4",
-"#4166eb"
+"#5a77f4",
+"#4066ec"
 ],
 "arancini": [
 "#48acab",
@@ -48,12 +48,12 @@
 "#2f9695"
 ],
 "baked-ricotta-honey": [
-"#965378",
-"#833e63"
+"#975478",
+"#823e63"
 ],
 "bakewell-tart": [
-"#47abab",
-"#309796"
+"#48acab",
+"#319796"
 ],
 "baklava": [
 "#488263",
@@ -272,8 +272,8 @@
 "#f69074"
 ],
 "coconut-lime-rice-pudding": [
-"#5976f4",
-"#3a60e3"
+"#5a77f4",
+"#3b61e5"
 ],
 "cod-white-beans-chorizo": [
 "#f9cd70",
@@ -348,8 +348,8 @@
 "#316f4f"
 ],
 "eton-mess": [
-"#b6dff7",
-"#a8d5ee"
+"#b6e0f8",
+"#aad6ee"
 ],
 "fabada-butterbean": [
 "#488263",
@@ -385,7 +385,7 @@
 ],
 "frozen-choc-banana": [
 "#f9cd70",
-"#f7c85e"
+"#f7c75e"
 ],
 "galbi-jjim": [
 "#ddf5b4",
@@ -613,7 +613,7 @@
 ],
 "mint-raita": [
 "#975478",
-"#7e385f"
+"#7e385e"
 ],
 "misir-wat": [
 "#d4c3f8",
@@ -720,8 +720,8 @@
 "#b7eed0"
 ],
 "panna-cotta": [
-"#488262",
-"#326f4f"
+"#488263",
+"#316f4f"
 ],
 "panzanella": [
 "#5a77f4",
@@ -732,8 +732,8 @@
 "#baf1d4"
 ],
 "passionfruit-pavlova": [
-"#47acab",
-"#319896"
+"#48acac",
+"#319796"
 ],
 "pasta-e-fagioli": [
 "#f9cd70",
@@ -912,7 +912,7 @@
 "#b0dcf3"
 ],
 "scones-cream-tea": [
-"#5977f4",
+"#5a77f4",
 "#4166eb"
 ],
 "scotch-eggs": [
@@ -984,7 +984,7 @@
 "#4266ec"
 ],
 "sticky-toffee": [
-"#f8ead0",
+"#f8ead1",
 "#f5e6ca"
 ],
 "summer-rolls": [
@@ -1033,7 +1033,7 @@
 ],
 "tiramisu": [
 "#f9b7be",
-"#f6afb5"
+"#f6afb6"
 ],
 "toad-in-the-hole": [
 "#b7e0f7",
@@ -1056,7 +1056,7 @@
 "#f45b46"
 ],
 "treacle-tart": [
-"#c2f6db",
+"#c2f6dc",
 "#bbf1d4"
 ],
 "turkish-eggs": [
