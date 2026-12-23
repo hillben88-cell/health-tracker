@@ -1,6 +1,6 @@
 import { html, raw, state, plural, shortDate } from '../core.js';
 import { recipe, RECIPES } from '../data.js';
-import { card, grid, empty, icon, letterhead } from '../ui.js';
+import { card, grid, empty, icon, letterhead, PINK_PAGE } from '../ui.js';
 import { status } from '../sync.js';
 
 const TABS = [['saved', 'Saved'], ['cooked', 'Cooked'], ['mine', 'Mine']];
@@ -21,6 +21,7 @@ export default function saved(params) {
   return {
     tab: 'saved',
     title: 'Yours',
+    ...PINK_PAGE,
     live: true,
     body: html`${letterhead()}<div class="saved"><header class="week"><h1 class="page-title">Yours</h1><a class="round quiet ${status.on ? 'on' : ''}" href="#/sync" aria-label="Keep in sync with other devices">${icon('sync')}</a></header><nav class="seg links">${TABS.map(link)}</nav>${show[tab]()}</div>`,
   };

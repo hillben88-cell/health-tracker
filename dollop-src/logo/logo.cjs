@@ -58,14 +58,17 @@ const STRIPS = [['pad-krapow', 'rogan-josh', 'momos'], ['korean-fried-chicken', 
 #start p{margin:4vw 0 0;font:600 5.7vw/1.28 Figtree,system-ui,sans-serif;letter-spacing:-.01em;width:74vw;text-wrap:balance}
 #start .dishes{position:absolute;left:-7vw;top:calc(100% - 87vw);display:flex;gap:3.4vw;transform:rotate(-6deg);transform-origin:0 0}
 #start img{width:37vw;height:auto;max-width:none;translate:0 90vh}#start img.in{animation:deal .8s cubic-bezier(.16,.9,.24,1) both}#start img:nth-child(2){margin-top:-15vw;animation-delay:.07s}#start img:nth-child(3){margin-top:-6vw;animation-delay:.14s}
-#start .fade{position:absolute;z-index:1;inset:auto 0 0;height:calc(168px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgb(255 179 212 / 0),${PINK} 64%)}
-#start .go{position:absolute;z-index:2;left:20px;right:20px;bottom:max(calc(env(safe-area-inset-bottom,0px) + 12px),24px);max-width:420px;min-height:62px;margin:0 auto;border:0;border-radius:31px;background:#141416;color:#fff;font:700 20px/1 Figtree,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;animation:go .5s .5s cubic-bezier(.16,.9,.24,1) both}
-#start .go:active{background:#38383c}@keyframes go{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+#start .fade{position:absolute;z-index:1;inset:auto 0 0;height:calc(252px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgb(255 179 212 / 0),${PINK} 62%)}
+#start .choices{position:absolute;z-index:2;left:20px;right:20px;bottom:max(calc(env(safe-area-inset-bottom,0px) + 12px),24px);max-width:420px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;animation:go .5s .5s cubic-bezier(.16,.9,.24,1) both}
+#start button{min-height:70px;padding:0 9px;border:0;border-radius:26px;background:#fff;color:#141416;font:700 17px/1.2 Figtree,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}#start button:active,#start .on{opacity:.75}
+#start small{display:block;height:1.35em;margin-top:3px;font-size:14px;font-weight:500;line-height:1.35;color:#5e2843;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#start .go{grid-column:1/-1;min-height:62px;border-radius:31px;background:#141416;color:#fff;font-size:20px}
+@keyframes go{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes deal{from{translate:0 90vh}to{translate:0 0}}
-@media(min-width:700px){#start .name{bottom:94vw;width:44vw}#start p{font-size:3.6vw;margin-top:2.6vw;width:48vw}#start .dishes{top:calc(100% - 68vw)}#start img{width:34vw}#start .go{max-width:500px;min-height:76px;border-radius:38px;font-size:25px;bottom:max(calc(env(safe-area-inset-bottom,0px) + 16px),38px)}#start .fade{height:230px}}
-@media(max-height:500px){#start .go{min-height:56px;font-size:20px}}
-@media(min-aspect-ratio:1/1){#start .name{left:6vw;bottom:50%;transform:translateY(50%);width:34vw}#start p{font-size:2.7vw;margin-top:1.8vw;width:37vw}#start .dishes{left:48vw;top:-6vw;gap:1.8vw}#start img{width:19.6vw}#start img:nth-child(2){margin-top:-10vw}#start img:nth-child(3){margin-top:-3.4vw}#start .fade{display:none}#start .go{left:6vw;right:auto;top:calc(50% + 14.5vw);bottom:auto;width:34vw;max-width:340px;margin:0}}
-@media(prefers-reduced-motion:reduce){#start img.in,#start .go{animation:none;translate:0 0}}`;
+@media(min-width:700px){#start .name{bottom:94vw;width:44vw}#start p{font-size:3.6vw;margin-top:2.6vw;width:48vw}#start .dishes{top:calc(100% - 68vw)}#start img{width:34vw}#start .choices{max-width:560px;gap:12px;bottom:max(calc(env(safe-area-inset-bottom,0px) + 16px),38px)}#start button{min-height:86px;font-size:21px}#start small{font-size:16px}#start .go{min-height:76px;border-radius:38px;font-size:25px}#start .fade{height:330px}}
+@media(min-aspect-ratio:1/1){#start .name{left:6vw;bottom:calc(50% + 6.4vw);transform:translateY(50%);width:34vw}#start p{font-size:2.7vw;margin-top:1.8vw;width:37vw}#start .dishes{left:48vw;top:-6vw;gap:1.8vw}#start img{width:19.6vw}#start img:nth-child(2){margin-top:-10vw}#start img:nth-child(3){margin-top:-3.4vw}#start .fade{display:none}#start .choices{left:6vw;right:auto;top:calc(50% + 8.6vw);bottom:auto;width:36vw;max-width:480px;margin:0}}
+@media(max-height:500px){#start .choices{grid-template-columns:repeat(3,auto);gap:8px;width:auto;max-width:none}#start button,#start .go{grid-column:auto;min-height:52px;padding:0 16px;border-radius:26px;font-size:16px;white-space:nowrap}#start small{display:none}}
+@media(prefers-reduced-motion:reduce){#start img.in,#start .choices{animation:none;translate:0 0}}`;
   const words = `<div class="pink"></div><div class="name">${WORDMARK}<p>Find a recipe, plan the week, shop once and cook it step by step.</p></div>`;
   const shots = SCREENS.flatMap(([w, h, x]) => (w < 700 ? [[w, h, x, w, h]] : [[w, h, x, w, h], [h, w, x, w, h]]));
   fs.rmSync(path.join(APP, 'launch'), { recursive: true, force: true });
@@ -89,7 +92,7 @@ const STRIPS = [['pad-krapow', 'rogan-josh', 'momos'], ['korean-fried-chicken', 
       // Only when the app is opened on Home, once each time it's opened, and not while a kitchen timer is going. js/start.js takes it away.
       if (/^(#\\/?)?$/.test(location.hash)) try { if (!sessionStorage.dollopStarted && !JSON.parse(localStorage['dollop:v1'] || '{}').timers?.length) { sessionStorage.dollopStarted = 1; document.documentElement.classList.add('starting'); document.querySelector('meta[name="theme-color"]').content = '${PINK}'; } } catch {}
     </script>\n${links}`);
-  page = put(page, 'body', `    <div id="start" role="dialog" aria-label="Dollop">${words}<div class="dishes">${STRIPS.map((_, i) => `<img src="img/start/${i + 1}.webp" alt="" width="472" height="1858" onload="this.className='in'" />`).join('')}</div><div class="fade"></div><button class="go" onclick="window.dollopGo = 1">Let’s cook</button></div>`);
+  page = put(page, 'body', `    <div id="start" role="dialog" aria-label="Dollop">${words}<div class="dishes">${STRIPS.map((_, i) => `<img src="img/start/${i + 1}.webp" alt="" width="472" height="1858" onload="this.className='in'" />`).join('')}</div><div class="fade"></div><div class="choices">${[['/', 'Let’s cook'], ['/plan', 'Weekly plan'], ['/shop', 'Shopping list']].map(([to, name], i) => `<button ${i ? '' : 'class="go" '}onclick="window.dollopGo = '${to}'; this.classList.add('on')">${name}${i ? `<small data-line="${to}"></small>` : ''}</button>`).join('')}</div></div>`);
   fs.writeFileSync(file, page);
   await browser.close();
 })();

@@ -166,13 +166,13 @@ try {
   if (!history.state) history.replaceState({ depth: 0, key: 'first' }, '');
   depth = history.state.depth ?? 0;
   render();
-  curtainUp(theme);
+  curtainUp({ open(path) { depth = 1; history.pushState({ depth, key: `${Date.now()}` }, '', `#${path}`); render(); } });
   initTimers();
   initSync();
   navigator.storage?.persist?.().catch(() => {});
 } catch (err) {
   console.error(err);
-  curtainUp(theme, true);
+  curtainUp({ now: true });
   app.innerHTML = String(html`<div class="empty">${blob()}<h2>The recipes didn’t load</h2><p>Check your signal, then try again.</p><button class="btn butter" onclick="location.reload()">Try again</button></div>`);
 }
 
