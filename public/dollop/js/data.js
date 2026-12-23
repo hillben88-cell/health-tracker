@@ -174,7 +174,6 @@ export function find({ q = '', picks = {}, sort = 'best', only } = {}) {
 
 // ------------------------------------------------------------------ the shopping list
 const AISLES = ['Fruit & veg', 'Meat & fish', 'Chilled', 'Dairy & eggs', 'Bakery & baking', 'Cupboard', 'World foods', 'Herbs & spices', 'Frozen'];
-export const LIKELY = 'You may have these already';
 const itemKey = (name) => {
   let k = fold(name.replace(/\(.*?\)/g, ' ').split(',')[0]).replace(/\b(fresh|large|medium|small|ripe|very|good|cold|ripe)\b/g, ' ').replace(/\s+/g, ' ').trim();
   k = k.split(' ').map((w) => ONE.get(w) ?? w).join(' ');
@@ -195,24 +194,23 @@ export function shopping(shop = state.shop) {
       const egg = EGG.exec(key);
       if (egg && !unit) { eggs[egg[1]] += n; continue; }
       if (/(^| )water$/.test(key)) continue;
-      const it = items.get(key) ?? items.set(key, { key, name: name.replace(/\s*\(.*?\)/g, '').split(',')[0].replace(/ or a vegetarian hard cheese/, ''), aisle, total: {}, from: new Set(), spoon: true }).get(key);
+      const it = items.get(key) ?? items.set(key, { key, name: name.replace(/\s*\(.*?\)/g, '').split(',')[0].replace(/ or a vegetarian hard cheese/, ''), aisle, total: {}, from: new Set() }).get(key);
       it.total[kind(unit)] = (it.total[kind(unit)] ?? 0) + inBase(n, unit) * (serves / r.serves);
       it.from.add(r.title);
-      if (!/^(tsp|tbsp|pinch|large pinch)$/.test(unit) || !['Cupboard', 'Herbs & spices', 'World foods'].includes(aisle)) it.spoon = false;
     }
     const n = (eggs.egg + Math.max(eggs.yolk, eggs.white)) * (serves / r.serves);
     if (n) {
-      const it = items.get('egg') ?? items.set('egg', { key: 'egg', name: 'eggs', aisle: 'Dairy & eggs', total: { '': 0 }, from: new Set(), spoon: false }).get('egg');
+      const it = items.get('egg') ?? items.set('egg', { key: 'egg', name: 'eggs', aisle: 'Dairy & eggs', total: { '': 0 }, from: new Set() }).get('egg');
       it.total[''] += n;
       it.from.add(r.title);
     }
   }
-  const groups = new Map([...AISLES, LIKELY].map((a) => [a, []]));
+  const groups = new Map(AISLES.map((a) => [a, []]));
   for (const it of items.values()) {
     it.amount = Object.entries(it.total).map(([k, n]) => (k === 'tsp' ? amount(n >= 3 ? n / 3 : n, n >= 3 ? 'tbsp' : 'tsp', 1.0001) : k === '' ? (n ? String(Math.ceil(n - 0.01)) : '') : amount(n, k, 1.0001))).filter(Boolean).join(' + ');
     const count = it.total[''] && Object.keys(it.total).length === 1 ? Math.ceil(it.total[''] - 0.01) : 0;
     if (count) it.name = agree(it.name, count);
-    groups.get(it.spoon ? LIKELY : it.aisle).push(it);
+    groups.get(it.aisle).push(it);
   }
   for (const [a, list] of groups) list.length ? list.sort((x, y) => x.name.localeCompare(y.name)) : groups.delete(a);
   return groups;

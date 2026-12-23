@@ -4,7 +4,7 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-2a148dd59e';
+const VERSION = 'dollop-1db532eb14';
 const FILES = {
   'css/app.css': '85139d78da',
   'data/recipes.json': '8afa891c0d',
@@ -564,15 +564,16 @@ const FILES = {
   'img/thumb/zaatar-crackers.webp': 'c97d8580c5',
   'index.html': '1abd4c02ab',
   'js/app.js': '3ab0ca381f',
+  'js/awake.js': '608b682cd4',
   'js/collections.js': 'af394d7bd1',
   'js/core.js': 'e71e446c07',
-  'js/data.js': '6ee46894af',
+  'js/data.js': '2c5f42026e',
   'js/timers.js': '16e515408e',
   'js/ui.js': 'ee8aa2f913',
-  'js/views/cook.js': '8f12c424df',
+  'js/views/cook.js': '2f24f89017',
   'js/views/home.js': '2892504152',
   'js/views/plan.js': '5aa99a1c13',
-  'js/views/recipe.js': '024ff1b020',
+  'js/views/recipe.js': 'a07e8f68e3',
   'js/views/saved.js': '51ba83812b',
   'js/views/search.js': 'bb3b169ef1',
   'js/views/shop.js': 'ba24a49085',

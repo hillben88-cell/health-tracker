@@ -2,6 +2,7 @@
 import { html, state, save, iso } from '../core.js';
 import { recipe, timers } from '../data.js';
 import { icon, heart, thumb, sheet, toast } from '../ui.js';
+import { awake } from '../awake.js';
 import { startTimer, clearTimers } from '../timers.js';
 import { servesFor, ingredientRows, stepHtml } from './recipe.js';
 
@@ -49,6 +50,7 @@ export default function cook(params, id) {
         el.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i <= step));
         state.cooking = step > n ? null : { id, step, at: Date.now() };
         save();
+        awake(step <= n); // once dinner's done the phone can sleep
       };
       const leave = () => go.back(`#/r/${id}`);
       const move = (d) => { if (d > 0 && step > n) return finish(); if (step + d < 0) return; step += d; draw(d); };
@@ -84,13 +86,8 @@ export default function cook(params, id) {
       stage.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; const dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8 && !(dx < 0 && step > n)) move(dx < 0 ? 1 : -1); }, { passive: true });
       const onKey = (e) => { if (e.target.tagName === 'TEXTAREA' || document.querySelector('.sheet-wrap')) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); if (e.key === 'Escape') leave(); };
       addEventListener('keydown', onKey);
-      // Keep the screen on while cooking. The phone drops this whenever the app is hidden, so ask again on return.
-      let lock;
-      const stay = async () => { if (document.visibilityState !== 'visible') return; try { lock = await navigator.wakeLock?.request('screen'); } catch { /* low battery mode says no */ } };
-      stay();
-      document.addEventListener('visibilitychange', stay);
       draw();
-      return () => { removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', stay); lock?.release?.(); };
+      return () => { removeEventListener('keydown', onKey); awake(false); };
     },
   };
 }

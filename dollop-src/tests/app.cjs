@@ -185,6 +185,8 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('[data-tab=shop]');
       await page.waitForSelector('.shop');
       const rows = (await page.$$('.shop [data-key]')).length;
+      const aisles = await page.$$eval('.shop .aisle h2', (l) => l.map((x) => x.textContent));
+      check('everything sits in its own aisle', aisles.includes('Herbs & spices') && !aisles.some((a) => /already/i.test(a)), aisles);
       await page.click('.shop .aisle li:first-child button');
       check('ticking brings the count down', (await page.textContent('.progress b')) === String(rows - 1), await page.textContent('.progress b'));
       await page.fill('.adder input', 'Kitchen roll');
@@ -196,6 +198,46 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('empties', (await page.textContent('.shop')).includes('Nothing to buy'));
       await page.click('#toast button');
       check('and brings it back', (await page.$$('.shop [data-key]')).length === rows + 1);
+    }),
+
+    group('awake', {}, async ({ page, open }) => {
+      // Stands in for an iPhone: refuses to stay on until the screen has been touched, and lets go when the app is hidden.
+      await page.addInitScript(() => {
+        const held = new Set();
+        let touched = false;
+        window.lit = () => held.size;
+        addEventListener('touchend', () => { touched = true; }, true);
+        const lock = () => { const l = { released: false, release: async () => { l.released = true; held.delete(l); } }; held.add(l); return l; };
+        Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { await new Promise((ok) => setTimeout(ok, 20)); if (!touched) throw new DOMException('Permission was denied', 'NotAllowedError'); return lock(); } } });
+        window.hide = (on) => { Object.defineProperty(document, 'visibilityState', { value: on ? 'hidden' : 'visible', configurable: true }); if (on) for (const l of [...held]) l.release(); document.dispatchEvent(new Event('visibilitychange')); };
+      });
+      const lit = async () => { await page.waitForTimeout(250); return page.evaluate(() => window.lit()); };
+      await open('/r/rogan-josh');
+      await page.tap('[data-ing]');
+      check('the screen can sleep on the ingredients', (await lit()) === 0, await lit());
+      await page.tap('#tab-m');
+      check('the method keeps it on', (await lit()) === 1, await lit());
+      await page.tap('#tab-i');
+      check('checking an amount doesn’t undo that', (await lit()) === 1, await lit());
+      await page.evaluate(() => window.hide(true));
+      check('let go when the app is hidden', (await lit()) === 0, await lit());
+      await page.evaluate(() => window.hide(false));
+      check('and back on when it returns', (await lit()) === 1, await lit());
+      await page.tap('.cta a');
+      await page.waitForSelector('.cook');
+      check('cook mode keeps it on, once', (await lit()) === 1, await lit());
+      await page.reload();
+      await page.waitForSelector('.cook');
+      check('refused before a touch', (await lit()) === 0, await lit());
+      await page.tap('.slide');
+      check('so the first touch turns it on', (await lit()) === 1, await lit());
+      while ((await page.textContent('footer .grow')) !== 'Finish') await page.tap('footer .grow');
+      check('it can sleep once dinner’s done', (await lit()) === 0, await lit());
+      await page.tap('.back');
+      check('and stays on again going back a step', (await lit()) === 1, await lit());
+      await page.tap('[data-leave]');
+      await page.waitForSelector('.recipe');
+      check('leaving lets it sleep', (await lit()) === 0, await lit());
     }),
 
     group('offline', { serviceWorkers: 'allow' }, async ({ page, ctx, open }) => {

@@ -1,6 +1,7 @@
 import { html, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
 import { recipe, RECIPES, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration } from '../ui.js';
+import { awake } from '../awake.js';
 
 const ticked = new Map(); // ingredients ticked off, for as long as the app is open
 export const servesFor = (r) => state.serves[r.id] ?? r.serves;
@@ -90,6 +91,8 @@ export default function view(params, id) {
       method();
       el.querySelector('[data-method]').addEventListener('toggle', (e) => { const i = [...e.currentTarget.children].indexOf(e.target.closest('li')); if (e.target.open) opened.add(i); else opened.delete(i); }, true);
       const show = (name) => { for (const t of ['i', 'm']) { const on = t === name; const b = el.querySelector(`#tab-${t}`); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; el.querySelector(`#pane-${t}`).classList.toggle('on', on); } };
+      const reading = new IntersectionObserver((seen) => { if (seen.some((x) => x.isIntersecting)) awake(true); }); // from first sight of the method until they leave, so checking an amount doesn't undo it
+      reading.observe(el.querySelector('#pane-m'));
       const seg = el.querySelector('.seg');
       seg.addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; const n = el.querySelector('#tab-i').getAttribute('aria-selected') === 'true' ? 'm' : 'i'; show(n); el.querySelector(`#tab-${n}`).focus(); });
       el.addEventListener('click', (e) => {
@@ -135,7 +138,7 @@ export default function view(params, id) {
       addEventListener('scroll', behind, { passive: true });
       addEventListener('resize', behind);
       go.share = () => ({ title: r.title, text: `${r.title}. ${r.blurb}`, url: location.href });
-      return () => { removeEventListener('scroll', behind); removeEventListener('resize', behind); };
+      return () => { removeEventListener('scroll', behind); removeEventListener('resize', behind); reading.disconnect(); awake(false); };
     },
   };
 }
