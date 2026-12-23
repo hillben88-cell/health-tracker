@@ -7,9 +7,10 @@ once" (one running order for several dishes) and room for people's own recipes.
 Plain HTML, CSS and JavaScript with no build tools. What a person saves stays on their own phone unless they turn on
 syncing. There are two small server functions, both optional:
 
-- `public/dollop/api/sync.mjs` keeps a kitchen's devices in step. It needs a Redis database connected to the Vercel
-  project (Storage → Upstash for Redis), then a new deployment to pick it up. Without one the app says syncing isn't
-  switched on, and everything else works as usual.
+- `public/api/dollop-sync.mjs` keeps a kitchen's devices in step. It sits in the Elevenses project, because that one already
+  has a Redis database connected; Dollop's own address passes `/api/sync` on to it (`public/dollop/vercel.json`), so nobody
+  using Dollop sees the other name. Everything it stores starts with `dollop:`. A change to it goes live with Elevenses,
+  so both projects need to build. If the Elevenses address ever changes, change it in that file too.
 - `public/dollop/api/import.mjs` reads a recipe from a link, using the hidden description most recipe sites include.
 
 - `public/dollop/` is the app itself. It has its own Vercel project, whose Root Directory is `public/dollop`, so it

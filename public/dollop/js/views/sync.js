@@ -4,10 +4,11 @@ import { icon, share, toast, sheet, greenHead, GREEN_PAGE } from '../ui.js';
 import { status, code, pretty, start, join, stop, wipe, syncNow } from '../sync.js';
 
 const WHY = {
-  off: 'Syncing hasn’t been switched on for Dollop yet. Everything still works and saves on this device.',
+  off: 'Syncing isn’t working just now. Everything still works and saves on this device.',
   signal: 'No signal just now. Try again when you’re back online.',
   none: 'No kitchen has that code. Check it against the other device.',
   busy: 'Too many new codes today. Try again tomorrow.',
+  later: 'Lots of sharing today, so the rest will go tomorrow. It’s all safe on this device.',
   full: 'Your kitchen is full, so new things aren’t being shared. Deleting a few of your own recipes will make room.',
   trouble: 'Something went wrong at our end. Try again in a minute.',
 };

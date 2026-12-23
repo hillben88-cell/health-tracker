@@ -1,15 +1,18 @@
 // Keeps a kitchen's devices in step: saved recipes, plan, shopping list and own recipes.
 // A kitchen is a random code. Only a scrambled version of the code is stored, with what those devices share.
-// Storage is an Upstash Redis database connected to the Vercel project. Vercel adds its address and token
-// as environment variables. Without one, every request gets "off" and Dollop works as it does on one device.
+// This is Dollop's, not Elevenses'. It lives here because this project already has a database connected, so nobody has
+// to set up another. Dollop's own address passes /api/sync on to it (see public/dollop/vercel.json), and everything it
+// stores starts with "dollop:", apart from the puzzle counts. Vercel adds the database's address and token as
+// environment variables. Without them, every request gets "off" and Dollop works as it does on one device.
 //
 //   dollop:k:<code, hashed>   hash: item → "time|revision|json", plus _rev (goes up with each change) and _size
 //   dollop:ph:<code, hashed>  hash: recipe id → photo
+//   dollop:b:<day>            how much has been sent today, so nobody can fill the database the puzzles share
 import { createHash, randomInt } from 'node:crypto';
 
 const KEEP = 400 * 86400; // seconds: a kitchen nobody opens for over a year is cleared away
 const LETTERS = 'ABCDEFGHJKMNPQRSTVWXYZ23456789'; // nothing that looks like something else
-const MAX = { items: 300, value: 24_000, kitchen: 3_000_000, photo: 420_000, photos: 120, body: 1_500_000, perPerson: 12, perDay: 400 };
+const MAX = { items: 300, value: 24_000, kitchen: 3_000_000, photo: 420_000, photos: 60, body: 1_500_000, perPerson: 40, perDay: 200, sent: 25_000_000 };
 const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const hash = (s) => createHash('sha256').update(`dollop ${s}`).digest('hex').slice(0, 40);
 export const tidyCode = (c) => { const t = String(c ?? '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return t.length === 12 && [...t].every((x) => LETTERS.includes(x)) ? t : null; };
@@ -31,6 +34,13 @@ async function run(db, ...commands) {
   const bad = out.find((x) => x.error);
   if (bad) throw new Error(bad.error);
   return out.map((x) => x.result);
+}
+
+/** Is there room today for this much more? */
+async function room(db, size, now) {
+  const k = `dollop:b:${new Date(now).toISOString().slice(0, 10)}`;
+  const [used] = await run(db, ['INCRBY', k, size], ['EXPIRE', k, 90000]);
+  return used <= MAX.sent;
 }
 
 // All or nothing, so nobody can read the new revision number before the change it stands for is there.
@@ -104,6 +114,7 @@ export async function POST(request) {
     if (q.op === 'sync') {
       const args = tidy(q.changes, now);
       if (!args) return reply(400, { why: 'bad' });
+      if (args.length && !(await room(db, args.join('').length, now))) return reply(429, { why: 'later' });
       const since = Number(q.rev) || 0;
       let rev;
       let full = false;
@@ -128,6 +139,7 @@ export async function POST(request) {
       const [there, n, had] = await run(db, ['EXISTS', k], ['HLEN', ph], ['HEXISTS', ph, q.id]);
       if (!there) return reply(404, { why: 'none' });
       if (n >= MAX.photos && !had) return reply(200, { full: true });
+      if (!(await room(db, q.data.length, now))) return reply(429, { why: 'later' });
       await run(db, ['HSET', ph, q.id, `${Number(q.at) || 0}|${q.data}`], ['EXPIRE', ph, KEEP]);
       return reply(200, {});
     }
