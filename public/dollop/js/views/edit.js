@@ -32,7 +32,7 @@ export default function edit(params, id) {
       <label class="line-in"><span>Ingredients <i>one on each line</i></span><textarea name="ingredients" rows="8" placeholder="400g chicken thighs, sliced&#10;2 onions, chopped&#10;1 tbsp olive oil" autocapitalize="off">${f.ingredients}</textarea></label>
       <label class="line-in"><span>Method <i>a new line for each step</i></span><textarea name="method" rows="10" placeholder="Brown the chicken for 8 minutes.&#10;Add the onions and cook until soft.">${f.method}</textarea></label>
       <label class="line-in"><span>Tips <i>optional</i></span><textarea name="tip" rows="2">${f.tip}</textarea></label>
-      <details class="more-facts" ${f.n ? raw('open') : ''}><summary>Nutrition for one serving <i>optional</i></summary><div class="facts-in">${[1, 2, 3, 4, 0].map((i) => num(`n${i}`, FACTS[i], i ? 'g' : 'kcal', f.n?.[i]))}</div></details>
+      <details class="more-facts" ${f.n ? raw('open') : ''}><summary>Nutrition for one serving <i>optional</i></summary><div class="facts-in">${[1, 2, 3, 4, 0].map((i) => (!i && state.settings.hideCalories ? html`<input type="hidden" name="n0" value="${f.n?.[0] || ''}" />` : num(`n${i}`, FACTS[i], i ? 'g' : 'kcal', f.n?.[i])))}</div></details>
       <p class="err" role="alert" data-err></p>
       <button class="btn butter big wide-btn">Save recipe</button>
       ${id ? html`<button type="button" class="btn line wide-btn" data-delete>${icon('bin')} Delete this recipe</button>` : html`<button type="button" class="btn line wide-btn" data-clear>Start again</button>`}</form>`;

@@ -227,6 +227,45 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('every recipe’s figures add up', !odd.length, odd);
     }),
 
+    group('hide calories', {}, async ({ page, open, shot, saved }) => {
+      const mine = { title: 'My Stew', about: '', serves: 2, prep: 5, cook: 20, course: 'main', ingredients: '400g beef', method: 'Cook it for 20 minutes.', tip: '', n: [500, 40, 10, 20, 5], from: '', photo: 0 };
+      const energy = async (h) => { await open(h); await page.click('.nutrition summary'); return /kcal|calorie|energy/i.test(await page.innerText('.nutrition')); };
+      await open('/');
+      await page.evaluate((r) => {
+        const two = (n) => String(n).padStart(2, '0');
+        const d = new Date();
+        localStorage.setItem('dollop:v1', JSON.stringify({ mine: { 'my-test1': r }, plan: { [`${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`]: [{ id: 'pad-thai', serves: 2 }] } }));
+      }, mine);
+      await page.reload();
+      check('calories are in the small print to begin with', (await energy('/r/pad-thai')) && (await energy('/r/my-test1')));
+      await open('/saved');
+      await page.click('[href="#/settings"]');
+      await page.waitForSelector('.settings');
+      check('hiding them starts switched off', !(await page.isChecked('[data-set=hideCalories]')));
+      await page.click('[data-set=hideCalories]');
+      check('the switch is remembered', (await saved()).settings.hideCalories === true);
+      await shot('settings');
+      await page.reload();
+      check('and still on after closing the app', await page.isChecked('[data-set=hideCalories]'));
+      check('every recipe loses its calories, your own too', !(await energy('/r/pad-thai')) && !(await energy('/r/paneer-ruby--tofu')) && !(await energy('/r/my-test1')));
+      await open('/r/pad-thai');
+      check('and keeps everything else', (await page.$$('.macros dt')).length === 4 && (await page.$$('.nutrition tr')).length > 14);
+      await open('/plan');
+      await page.click('[data-send]');
+      await page.click('[data-side=claude]');
+      const c = await page.textContent('.letter');
+      check('sharing with Claude doesn’t offer them', !(await page.$('[data-flip]')) && !/kcal/.test(c) && c.includes('Macros: protein'), c);
+      await open('/edit/my-test1');
+      check('nor does the form for your own recipes', !/energy|kcal/i.test(await page.innerText('.write')) && !(await page.locator('[name=n0]').isVisible()));
+      await page.fill('[name=n1]', '45');
+      await page.click('.write .butter');
+      await page.waitForSelector('.recipe');
+      check('but the figure you typed in isn’t lost', (await saved()).mine['my-test1'].n.join() === '500,45,10,20,5', (await saved()).mine);
+      await open('/settings');
+      await page.click('[data-set=hideCalories]');
+      check('switching it off brings them back', (await energy('/r/pad-thai')) && (await energy('/r/my-test1')));
+    }),
+
     group('share the week', { permissions: ['clipboard-read', 'clipboard-write'] }, async ({ page, open, shot }) => {
       await open('/plan');
       await page.click('[data-send]');
@@ -330,7 +369,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await appears('.recipe');
       check('a recipe is still on white, in its dish’s colour', (await page_()) === 'rgb(255, 255, 255)' && (await tint()) !== '#ffb3d4', [await page_(), await tint()]);
       const green = [];
-      for (const hash of ['/skills', '/fridge', '/together', '/add', '/sync']) { await open(hash); await appears(`.screen > .${{ '/add': 'edit' }[hash] ?? hash.slice(1)}`); green.push(await page.$eval('.green-head', (h) => getComputedStyle(h).backgroundColor + getComputedStyle(document.querySelector('.nav .d-badge path')).fill).catch(() => hash)); }
+      for (const hash of ['/skills', '/fridge', '/together', '/add', '/sync', '/settings']) { await open(hash); await appears(`.screen > .${{ '/add': 'edit' }[hash] ?? hash.slice(1)}`); green.push(await page.$eval('.green-head', (h) => getComputedStyle(h).backgroundColor + getComputedStyle(document.querySelector('.nav .d-badge path')).fill).catch(() => hash)); }
       check('the secondary pages are green with a yellow d', green.every((g) => g === 'rgb(18, 105, 74)rgb(255, 214, 64)'), green);
       await open('/r/pad-thai');
       await appears('.recipe');
@@ -669,7 +708,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
 
     ...[[320, 'small phone'], [768, 'tablet'], [1280, 'laptop']].map(([width, name]) =>
       group(name, { viewport: { width, height: 800 }, isMobile: width < 700 }, async ({ page, open, shot }) => {
-        for (const h of ['/', '/search', '/c/curry', '/r/paneer-ruby--tofu', '/r/lamb-shoulder-anchovy', '/cook/lamb-shoulder-anchovy?step=2', '/plan', '/shop', '/saved', '/saved?show=mine', '/skills', '/skills/sear', '/fridge', '/together', '/add', '/sync']) {
+        for (const h of ['/', '/search', '/c/curry', '/r/paneer-ruby--tofu', '/r/lamb-shoulder-anchovy', '/cook/lamb-shoulder-anchovy?step=2', '/plan', '/shop', '/saved', '/saved?show=mine', '/skills', '/skills/sear', '/fridge', '/together', '/add', '/sync', '/settings']) {
           await open(h);
           const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
           check(`${name} ${h} fits`, wide <= 0, wide);

@@ -532,6 +532,10 @@ img.missing { visibility: hidden; }
 .flip { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-weight: 600; cursor: pointer; }
 .flip input { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: #c4c4ca; cursor: pointer; transition: background .2s; }
 .flip input::before { content: ''; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .25); transition: transform .2s; }
+.settings { max-width: 640px; margin: 0 auto; padding-bottom: 40px; }
+.settings .flip { gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+.settings .flip small { display: block; margin-top: 3px; font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+.settings .flip .i { flex: none; margin-right: 14px; }
 .flip input:checked { background: var(--leaf); } .flip input:checked::before { transform: translateX(20px); }
 .sends { display: grid; gap: 10px; padding-top: 6px; } .sends .btn { width: 100%; }
 .pick button { display: flex; align-items: center; gap: 13px; width: 100%; padding: 8px 0; text-align: left; }
