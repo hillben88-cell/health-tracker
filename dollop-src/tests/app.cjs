@@ -158,13 +158,15 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await other.close();
       await again.close();
       await page.bringToFront();
-      for (const [hash, sel] of [['/search', '.top .wordmark svg'], ['/plan', '.top .wordmark svg'], ['/shop', '.top .wordmark svg'], ['/saved', '.top .wordmark svg'], ['/r/pad-thai', '.nav .d-badge svg'], ['/skills', '.nav .d-badge svg'], ['/cook/pad-thai', '.ready .d-badge svg']]) { await open(hash); check(`the logo is on ${hash}`, await page.isVisible(sel)); }
+      const appears = (sel) => page.waitForSelector(sel, { timeout: 3000 }).then(() => true, () => false); // screens change with an animation here, so give each one a moment
+      for (const [hash, sel] of [['/search', '.top .wordmark svg'], ['/plan', '.top .wordmark svg'], ['/shop', '.top .wordmark svg'], ['/saved', '.top .wordmark svg'], ['/r/pad-thai', '.nav .d-badge svg'], ['/skills', '.nav .d-badge svg'], ['/cook/pad-thai', '.ready .d-badge svg']]) { await open(hash); await page.waitForFunction((h) => document.querySelector(h), { '/search': '.search', '/plan': '.plan', '/shop': '.shop', '/saved': '.saved', '/r/pad-thai': '.recipe', '/skills': '.skills', '/cook/pad-thai': '.cook' }[hash]); check(`the logo is on ${hash}`, await appears(sel)); }
       const green = [];
-      for (const hash of ['/skills', '/fridge', '/together', '/add', '/sync']) { await open(hash); green.push(await page.$eval('.green-head', (h) => getComputedStyle(h).backgroundColor + getComputedStyle(document.querySelector('.nav .d-badge path')).fill).catch(() => hash)); }
+      for (const hash of ['/skills', '/fridge', '/together', '/add', '/sync']) { await open(hash); await appears(`.screen > .${{ '/add': 'edit' }[hash] ?? hash.slice(1)}`); green.push(await page.$eval('.green-head', (h) => getComputedStyle(h).backgroundColor + getComputedStyle(document.querySelector('.nav .d-badge path')).fill).catch(() => hash)); }
       check('the secondary pages are green with a yellow d', green.every((g) => g === 'rgb(18, 105, 74)rgb(255, 214, 64)'), green);
       await open('/r/pad-thai');
+      await appears('.recipe');
       await page.click('.nav .d-badge');
-      check('the round d goes to Home', await page.isVisible('.home'));
+      check('the round d goes to Home', await appears('.home'));
     }),
     group('recipe', {}, async ({ page, open, saved, shot }) => {
       await open('/r/boeuf-bourguignon');
