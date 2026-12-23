@@ -11,6 +11,11 @@
       "permanent": false
     },
     {
+      "source": "/dollop/",
+      "destination": "https://dollop-kitchen.vercel.app/",
+      "permanent": false
+    },
+    {
       "source": "/dollop/:path*",
       "destination": "https://dollop-kitchen.vercel.app/:path*",
       "permanent": false
