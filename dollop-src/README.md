@@ -92,6 +92,7 @@ so when you add a note, add its name to a skill's `notes` as well. The build say
   (a cherry tomato isn't a cherry).
 - `js/views/send.js` writes out a week's plan, as a plain list for a person or with the figures for Claude.
 - `js/parse.js` turns pasted text into a recipe. Own recipes are saved as they were typed and read afresh each time.
+- `js/views/settings.js` lists the settings. They stay on the device and are never synced. Hide calories covers the recipe page, sharing and the form for your own recipes, so anything new that shows calories should check it too.
 - `js/sync.js` sends only what changed, item by item, and the latest change to each item wins.
 
 ## Pictures

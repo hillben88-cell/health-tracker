@@ -66,13 +66,12 @@ export function sendSheet(days, when) {
   const on = { links: false, energy: false };
   const SIDES = {
     someone: { line: 'A simple list of what’s for dinner.', flip: ['links', 'Add links to the recipes'], text: (o) => forSomeone(days, { links: on.links, ...o }) },
-    claude: { line: 'The same week with the macros, vitamins and minerals in a portion of each meal. Copy it, then paste it into a chat with Claude.', flip: ['energy', 'Include calories'], text: () => forClaude(days, { energy: on.energy }) },
+    claude: { line: 'The same week with the macros, vitamins and minerals in a portion of each meal. Copy it, then paste it into a chat with Claude.', flip: !state.settings.hideCalories && ['energy', 'Include calories'], text: () => forClaude(days, { energy: on.energy }) },
   };
   const body = () => {
     const s = SIDES[last];
-    const [key, label] = s.flip;
     return html`<p class="note">${s.line}</p><pre class="letter" tabindex="0" aria-label="What will be sent">${s.text()}</pre>
-      <label class="flip"><span>${label}</span><input type="checkbox" role="switch" data-flip="${key}" ${on[key] ? raw('checked') : ''} /></label>
+      ${s.flip ? html`<label class="flip"><span>${s.flip[1]}</span><input type="checkbox" role="switch" data-flip="${s.flip[0]}" ${on[s.flip[0]] ? raw('checked') : ''} /></label>` : ''}
       <div class="sends">${last === 'someone' ? html`<a class="btn butter big" data-whatsapp target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(s.text({ bold: true }))}">Send on WhatsApp</a><div class="two"><button class="btn line" data-copy>Copy it</button><button class="btn line" data-other>${icon('share')} Another app</button></div>` : html`<button class="btn butter big" data-copy>Copy for Claude</button><button class="btn line" data-other>${icon('share')} Share it instead</button>`}</div>`;
   };
   const tab = (k, name) => html`<button role="tab" data-side="${k}" aria-selected="${k === last ? 'true' : 'false'}">${name}</button>`;

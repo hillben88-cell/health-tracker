@@ -23,6 +23,6 @@ export default function saved(params) {
     title: 'Yours',
     ...PINK_PAGE,
     live: true,
-    body: html`${letterhead()}<div class="saved"><header class="week"><h1 class="page-title">Yours</h1><a class="round quiet ${status.on ? 'on' : ''}" href="#/sync" aria-label="Keep in sync with other devices">${icon('sync')}</a></header><nav class="seg links">${TABS.map(link)}</nav>${show[tab]()}</div>`,
+    body: html`${letterhead()}<div class="saved"><header class="week"><h1 class="page-title">Yours</h1><nav><a class="round quiet ${status.on ? 'on' : ''}" href="#/sync" aria-label="Keep in sync with other devices">${icon('sync')}</a><a class="round quiet" href="#/settings" aria-label="Settings">${icon('cog')}</a></nav></header><nav class="seg links">${TABS.map(link)}</nav>${show[tab]()}</div>`,
   };
 }
