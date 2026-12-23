@@ -4,12 +4,12 @@
   "cuisine": "Greek",
   "course": "main",
   "diet": ["lamb"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 6,
   "prep": 25,
   "cook": 240,
   "ahead": "1 hr marinating",
-  "nutrition": { "kcal": 598, "protein": 48, "carbs": 38, "fat": 30, "fibre": 8 },
   "ingredients": [
     ["1.6 kg", "lamb shoulder, bone in", "Meat & fish"],
     ["8", "garlic cloves, halved", "Fruit & veg"],

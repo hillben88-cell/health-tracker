@@ -4,11 +4,11 @@
   "cuisine": "Spanish",
   "course": "main",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,
   "cook": 40,
-  "nutrition": { "kcal": 482, "protein": 16, "carbs": 38, "fat": 32, "fibre": 12 },
   "ingredients": [
     ["2", "large cauliflowers", "Fruit & veg"],
     ["6 tbsp", "olive oil", "Cupboard"],

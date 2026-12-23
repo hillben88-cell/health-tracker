@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 40,
-  "nutrition": { "kcal": 368, "protein": 14, "carbs": 48, "fat": 15, "fibre": 13 },
   "ingredients": [
     ["1", "large cauliflower, in florets", "Fruit & veg"],
     ["600 g", "new potatoes, halved", "Fruit & veg"],

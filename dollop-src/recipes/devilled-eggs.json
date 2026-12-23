@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 168, "protein": 11, "carbs": 2, "fat": 13, "fibre": 0 },
   "ingredients": [
     ["8", "eggs", "Dairy & eggs"],
     ["3 tbsp", "light mayonnaise", "Cupboard"],
@@ -36,7 +35,7 @@
   },
   "tip": "Nine minutes, then straight into iced water. The green ring around the yolk is overcooking, and it tastes as sulphurous as it looks.",
   "swaps": {
-    "gluten": "free",
+    "gluten": "Use a gluten-free English mustard, as many are thickened with wheat flour.",
     "onion": "Leave the chives out and use extra smoked paprika.",
     "peanut": "free"
   }

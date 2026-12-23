@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 50,
-  "nutrition": { "kcal": 398, "protein": 18, "carbs": 58, "fat": 11, "fibre": 18 },
   "ingredients": [
     ["500 g", "cooked chickpeas, drained (2 tins)", "Cupboard"],
     ["1", "black tea bag", "Cupboard"],

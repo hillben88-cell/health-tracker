@@ -9,7 +9,7 @@
   "prep": 40,
   "cook": 180,
   "ahead": "overnight drying",
-  "nutrition": { "kcal": 648, "protein": 46, "carbs": 18, "fat": 44, "fibre": 4 },
+  "eaten": {"flaky sea salt": 0.4},
   "ingredients": [
     ["1.5 kg", "pork belly, boneless, skin scored", "Meat & fish"],
     ["2 tbsp", "fennel seeds", "Herbs & spices"],

@@ -4,11 +4,11 @@
   "cuisine": "North African",
   "course": "main",
   "diet": ["chicken"],
+  "tomato": "cooked",
   "skill": "Practised",
   "serves": 4,
   "prep": 15,
   "cook": 45,
-  "nutrition": { "kcal": 558, "protein": 50, "carbs": 38, "fat": 24, "fibre": 11 },
   "ingredients": [
     ["8", "chicken thighs, skin on bone in", "Meat & fish"],
     ["3 tbsp", "rose harissa", "World foods"],

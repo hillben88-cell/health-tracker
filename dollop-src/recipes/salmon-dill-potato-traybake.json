@@ -4,11 +4,11 @@
   "cuisine": "British",
   "course": "main",
   "diet": ["fish"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 10,
   "cook": 40,
-  "nutrition": { "kcal": 562, "protein": 44, "carbs": 42, "fat": 26, "fibre": 7 },
   "ingredients": [
     ["4", "salmon fillets, about 150g each", "Meat & fish"],
     ["800 g", "new potatoes, halved", "Fruit & veg"],

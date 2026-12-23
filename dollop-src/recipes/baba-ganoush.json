@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 15,
   "cook": 25,
-  "nutrition": { "kcal": 186, "protein": 5, "carbs": 12, "fat": 14, "fibre": 6 },
   "ingredients": [
     ["3", "large aubergines", "Fruit & veg"],
     ["80 g", "tahini", "World foods"],

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 35,
-  "nutrition": { "kcal": 382, "protein": 22, "carbs": 26, "fat": 22, "fibre": 8 },
   "ingredients": [
     ["2", "red peppers, sliced", "Fruit & veg"],
     ["1", "onion, sliced", "Fruit & veg"],

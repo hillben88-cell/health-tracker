@@ -4,12 +4,12 @@
   "cuisine": "Middle Eastern",
   "course": "main",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "raw",
   "skill": "Expert",
   "serves": 4,
   "prep": 30,
   "cook": 20,
   "ahead": "18 hrs soaking",
-  "nutrition": { "kcal": 512, "protein": 22, "carbs": 52, "fat": 24, "fibre": 16 },
   "ingredients": [
     ["250 g", "dried chickpeas", "Cupboard"],
     ["1", "onion, quartered", "Fruit & veg"],

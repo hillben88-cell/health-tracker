@@ -8,7 +8,6 @@
   "serves": 14,
   "prep": 10,
   "cook": 14,
-  "nutrition": { "kcal": 168, "protein": 4, "carbs": 22, "fat": 8, "fibre": 2 },
   "ingredients": [
     ["250 g", "icing sugar", "Cupboard"],
     ["80 g", "cocoa powder", "Cupboard"],

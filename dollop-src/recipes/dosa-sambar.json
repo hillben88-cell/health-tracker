@@ -4,12 +4,12 @@
   "cuisine": "Indian",
   "course": "main",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "cooked",
   "skill": "Expert",
   "serves": 4,
   "prep": 30,
   "cook": 40,
   "ahead": "2 days fermenting",
-  "nutrition": { "kcal": 562, "protein": 18, "carbs": 88, "fat": 16, "fibre": 14 },
   "ingredients": [
     ["200 g", "idli or basmati rice", "Cupboard"],
     ["70 g", "urad dal", "World foods"],
@@ -45,7 +45,7 @@
   },
   "tip": "The pan temperature is everything. Too cool and the batter sticks, too hot and it sets before you have finished spreading it.",
   "swaps": {
-    "gluten": "free",
+    "gluten": "Use a gluten-free sambar powder. Many contain asafoetida, which is often mixed with wheat flour.",
     "onion": "Leave the onion out of the potato filling; the mustard seed and curry leaf tarka carry it.",
     "peanut": "free"
   }

@@ -4,11 +4,11 @@
   "cuisine": "Greek",
   "course": "main",
   "diet": ["vegetarian"],
+  "tomato": "cooked",
   "skill": "Practised",
   "serves": 4,
   "prep": 15,
   "cook": 35,
-  "nutrition": { "kcal": 542, "protein": 28, "carbs": 48, "fat": 28, "fibre": 11 },
   "ingredients": [
     ["450 g", "halloumi, in 1cm slices", "Dairy & eggs"],
     ["250 g", "quinoa", "Cupboard"],

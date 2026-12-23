@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 25,
-  "nutrition": { "kcal": 512, "protein": 46, "carbs": 32, "fat": 24, "fibre": 6 },
   "ingredients": [
     ["6", "chicken breasts or 8 thighs, skinless", "Meat & fish"],
     ["25 g", "fresh ginger, sliced", "Fruit & veg"],
@@ -42,7 +41,7 @@
   },
   "tip": "Off the heat the moment it simmers. Chicken breast boiled for twenty minutes is dry, and this method gives you the opposite.",
   "swaps": {
-    "gluten": "Use tamari, and check the chilli oil and sesame paste are wheat free.",
+    "gluten": "Use tamari, and rice vinegar in place of the black vinegar. Check the chilli oil and sesame paste are gluten free.",
     "onion": "Leave the spring onions off the top.",
     "peanut": "Leave the crushed peanuts out and choose tahini or Chinese sesame paste. Check the chilli oil is peanut free."
   }

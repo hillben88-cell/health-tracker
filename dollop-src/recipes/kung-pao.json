@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 512, "protein": 44, "carbs": 42, "fat": 20, "fibre": 5 },
   "ingredients": [
     ["600 g", "chicken thigh fillets, in 2cm dice", "Meat & fish"],
     ["1", "egg white", "Dairy & eggs"],
@@ -44,7 +43,7 @@
   },
   "tip": "Everything chopped and the sauce mixed before the wok goes on. The cook is 90 seconds from chilli to plate.",
   "swaps": {
-    "gluten": "Use tamari, and dry sherry in place of the Shaoxing wine.",
+    "gluten": "Use tamari, dry sherry in place of the Shaoxing wine, and rice vinegar in place of the black vinegar.",
     "onion": "Leave the spring onions out; the peanuts and chilli carry it.",
     "peanut": "Use sunflower oil, and swap the peanuts for roasted cashews."
   }

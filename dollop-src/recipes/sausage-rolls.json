@@ -8,7 +8,6 @@
   "serves": 12,
   "prep": 30,
   "cook": 35,
-  "nutrition": { "kcal": 286, "protein": 11, "carbs": 20, "fat": 18, "fibre": 2 },
   "ingredients": [
     ["600 g", "good pork sausages, skins removed, or sausagemeat", "Meat & fish"],
     ["1", "apple, coarsely grated and squeezed", "Fruit & veg"],
@@ -37,7 +36,7 @@
   },
   "tip": "Chill the assembled logs before cutting and baking. Warm pastry slumps, the seam bursts and the filling boils out.",
   "swaps": {
-    "gluten": "Use gluten-free puff pastry and gluten-free breadcrumbs.",
+    "gluten": "Use gluten-free puff pastry, sausages, breadcrumbs and English mustard.",
     "onion": "Leave the shallots out; the fennel seed and apple carry the filling.",
     "peanut": "free"
   }

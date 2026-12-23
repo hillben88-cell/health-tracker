@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 20,
   "cook": 35,
-  "nutrition": { "kcal": 712, "protein": 32, "carbs": 62, "fat": 38, "fibre": 4 },
   "ingredients": [
     ["400 g", "macaroni", "Cupboard"],
     ["60 g", "butter", "Dairy & eggs"],
@@ -42,7 +41,7 @@
   },
   "tip": "Cheese off the heat, always. A split mac and cheese has grainy sauce and a slick of orange oil, and there is no way back.",
   "swaps": {
-    "gluten": "Use gluten-free macaroni, a gluten-free flour blend and gluten-free panko.",
+    "gluten": "Use gluten-free macaroni, flour blend, panko and English mustard.",
     "onion": "free",
     "peanut": "free"
   }

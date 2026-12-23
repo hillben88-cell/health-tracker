@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 45,
-  "nutrition": { "kcal": 512, "protein": 18, "carbs": 52, "fat": 26, "fibre": 13 },
   "ingredients": [
     ["150 g", "smooth peanut butter, unsweetened", "Cupboard"],
     ["600 g", "sweet potatoes, in 3cm chunks", "Fruit & veg"],

@@ -4,11 +4,11 @@
   "cuisine": "Thai",
   "course": "main",
   "diet": ["seafood"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 4,
   "prep": 25,
   "cook": 10,
-  "nutrition": { "kcal": 318, "protein": 32, "carbs": 26, "fat": 10, "fibre": 7 },
   "ingredients": [
     ["500 g", "raw king prawns, shelled", "Meat & fish"],
     ["1", "green papaya or 500g kohlrabi, julienned", "Fruit & veg"],

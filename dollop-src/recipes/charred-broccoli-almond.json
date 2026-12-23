@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 15,
-  "nutrition": { "kcal": 218, "protein": 9, "carbs": 14, "fat": 15, "fibre": 7 },
   "ingredients": [
     ["500 g", "tenderstem or long-stem broccoli", "Fruit & veg"],
     ["3 tbsp", "olive oil", "Cupboard"],

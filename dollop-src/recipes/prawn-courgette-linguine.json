@@ -4,11 +4,11 @@
   "cuisine": "Italian",
   "course": "main",
   "diet": ["seafood"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 10,
   "cook": 20,
-  "nutrition": { "kcal": 562, "protein": 38, "carbs": 68, "fat": 16, "fibre": 7 },
   "ingredients": [
     ["400 g", "raw king prawns, shelled", "Meat & fish"],
     ["400 g", "linguine", "Cupboard"],

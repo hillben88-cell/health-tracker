@@ -1,0 +1,48 @@
+{
+  "title": "Crispy Chilli Beef",
+  "blurb": "Better than the takeaway: thin strips of rump fried until they crackle, in a sweet, sharp, sticky sauce.",
+  "cuisine": "Chinese",
+  "course": "main",
+  "diet": ["beef"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 20,
+  "ingredients": [
+    ["500 g", "rump steak, very finely sliced", "Meat & fish"],
+    ["1", "egg, beaten", "Dairy & eggs"],
+    ["75 g", "cornflour", "Bakery & baking"],
+    ["0.5 tsp", "ground white pepper", "Herbs & spices"],
+    ["200 ml", "rapeseed oil, for frying", "Cupboard"],
+    ["1", "onion, sliced", "Fruit & veg"],
+    ["4", "spring onions, in 3cm lengths", "Fruit & veg"],
+    ["2", "red chillies, sliced", "Fruit & veg"],
+    ["15 g", "fresh ginger, grated", "Fruit & veg"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["2.5 tbsp", "sriracha", "World foods"],
+    ["2 tbsp", "tomato ketchup", "Cupboard"],
+    ["2 tbsp", "rice vinegar", "World foods"],
+    ["3 tbsp", "caster sugar", "Bakery & baking"],
+    ["2 tbsp", "light soy sauce", "World foods"],
+    ["250 g", "basmati rice", "Cupboard"]
+  ],
+  "method": [
+    "Put the {250 g} rice on to cook. Mix the {2.5 tbsp} sriracha, {2 tbsp} ketchup, {2 tbsp} vinegar, {3 tbsp} sugar and {2 tbsp} soy sauce in a small bowl.",
+    "Toss the {500 g} steak in the {1} egg, then add the {75 g} cornflour, {0.5 tsp} white pepper and a good pinch of salt. Mix until every strip is coated and separate.",
+    "Heat the {200 ml} oil in a wok until a strip of beef sizzles hard. Fry the beef in three batches for 3 to 4 minutes each, until dark gold and crisp. Drain on kitchen paper.",
+    "Pour away all but a tablespoon of the oil. Stir-fry the {1} onion for 3 minutes, then the {4} spring onions, {2} chillies, {15 g} ginger and {2} garlic for 2 minutes.",
+    "Pour in the sauce and bubble for 2 minutes, until it’s thick and glossy.",
+    "Toss the beef through for 30 seconds, only to coat it, and serve straight away with the rice."
+  ],
+  "why": {
+    "2": "starch-coat",
+    "3": "fry-temp",
+    "6": ["Why so quick at the end?", "The crust is dry starch, so it drinks up sauce. Half a minute coats it. Any longer and it goes soft."]
+  },
+  "tip": "Put the steak in the freezer for 30 minutes first. Firm meat is much easier to slice thinly.",
+  "swaps": {
+    "gluten": "Use tamari in place of the light soy sauce.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

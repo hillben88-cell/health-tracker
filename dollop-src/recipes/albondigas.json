@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 40,
-  "nutrition": { "kcal": 598, "protein": 42, "carbs": 32, "fat": 34, "fibre": 6 },
   "ingredients": [
     ["400 g", "pork mince", "Meat & fish"],
     ["300 g", "beef mince", "Meat & fish"],

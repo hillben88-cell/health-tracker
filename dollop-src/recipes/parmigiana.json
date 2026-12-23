@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 40,
   "cook": 60,
-  "nutrition": { "kcal": 482, "protein": 26, "carbs": 32, "fat": 28, "fibre": 10 },
   "ingredients": [
     ["3", "large aubergines, sliced 8mm thick", "Fruit & veg"],
     ["4 tbsp", "olive oil", "Cupboard"],

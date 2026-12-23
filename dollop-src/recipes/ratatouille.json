@@ -4,11 +4,11 @@
   "cuisine": "French",
   "course": "main",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 4,
   "prep": 30,
   "cook": 60,
-  "nutrition": { "kcal": 298, "protein": 9, "carbs": 34, "fat": 15, "fibre": 12 },
   "ingredients": [
     ["2", "aubergines, in 2cm dice", "Fruit & veg"],
     ["3", "courgettes, in 2cm dice", "Fruit & veg"],

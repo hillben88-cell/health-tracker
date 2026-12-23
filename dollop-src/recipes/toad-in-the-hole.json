@@ -9,7 +9,6 @@
   "prep": 20,
   "cook": 45,
   "ahead": "1 hr resting",
-  "nutrition": { "kcal": 678, "protein": 32, "carbs": 58, "fat": 36, "fibre": 6 },
   "ingredients": [
     ["8", "good pork sausages", "Meat & fish"],
     ["140 g", "plain flour", "Cupboard"],

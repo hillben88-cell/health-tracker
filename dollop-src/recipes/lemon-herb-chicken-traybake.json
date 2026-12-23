@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 50,
-  "nutrition": { "kcal": 562, "protein": 52, "carbs": 42, "fat": 22, "fibre": 8 },
   "ingredients": [
     ["8", "chicken thighs, skin on bone in", "Meat & fish"],
     ["800 g", "new potatoes, halved", "Fruit & veg"],

@@ -1,0 +1,102 @@
+// Send a week's plan to someone, or to Claude. One is a friendly list; the other has the figures to go with it.
+import { html, raw, state, fromIso, DAYS, MONTHS } from '../core.js';
+import { recipe } from '../data.js';
+import { facts } from '../nutrition.js';
+import { icon, sheet, share, toast } from '../ui.js';
+
+const meals = (d) => (state.plan[d] ?? []).map((p) => ({ ...p, r: recipe(p.id) })).filter((p) => p.r);
+const full = (d) => { const x = fromIso(d); return `${DAYS[x.getDay()]} ${x.getDate()} ${MONTHS[x.getMonth()]}`; };
+const span = (days) => { const [a, b] = [fromIso(days[0]), fromIso(days.at(-1))]; return `${a.getDate()}${a.getMonth() === b.getMonth() ? '' : ` ${MONTHS[a.getMonth()]}`} to ${b.getDate()} ${MONTHS[b.getMonth()]}`; };
+const address = (r) => `${location.origin}${location.pathname}#/r/${r.id}`;
+
+/** The week as a message. bold: WhatsApp turns *this* into bold. */
+export function forSomeone(days, { links = false, bold = false } = {}) {
+  const strong = (s) => (bold ? `*${s}*` : s);
+  const lines = [strong(`What we’re eating, ${span(days)}`), ''];
+  for (const d of days) {
+    const list = meals(d);
+    if (!list.length) continue;
+    const day = strong(DAYS[fromIso(d).getDay()]);
+    if (links) lines.push(day, ...list.flatMap(({ r }) => (r.mine ? [r.title] : [r.title, address(r)])), '');
+    else lines.push(`${day}: ${list.map(({ r }) => r.title).join(', ')}`);
+  }
+  return lines.join('\n').trim();
+}
+
+/** The week with what's in a portion of everything, laid out so Claude can follow and add up. */
+export function forClaude(days, { energy = false } = {}) {
+  const year = fromIso(days[0]).getFullYear();
+  const lines = [
+    `My meal plan for ${full(days[0])} to ${full(days.at(-1))} ${year}, from Dollop, my recipe app.`, '',
+    'Please keep this in mind when we talk about what I’m eating this week, and use it to keep track of my macros and nutrients.', '',
+    '- The figures are for one portion, and I’ll have one portion of each meal unless I tell you otherwise.',
+    '- They’re estimates worked out from the ingredients. Salt added to taste isn’t counted.',
+    '- Only the meals I’ve planned are here. Anything else I eat or drink isn’t, so ask me if it matters.',
+    ...(energy ? [] : ['- I’d rather not focus on calories, so please leave them out unless I ask.']), '',
+  ];
+  const week = [0, 0, 0, 0, 0];
+  let counted = 0;
+  for (const d of days) {
+    const list = meals(d);
+    if (!list.length) continue;
+    lines.push(full(d).toUpperCase());
+    const day = [0, 0, 0, 0, 0];
+    let known = 0;
+    for (const { r } of list) {
+      lines.push(r.title);
+      if (!r.n) { lines.push('  No nutrition figures for this one. It’s made with: ' + r.ingredients.map((i) => i[2].split(',')[0]).slice(0, 12).join(', ')); continue; }
+      const { main, micro } = facts(r);
+      const say = ([name, v]) => `${name.replace('of which ', '').toLowerCase()} ${v}`;
+      lines.push(`  Macros: ${main.map(say).join(', ')}${energy && r.n[0] ? `, energy ${r.n[0]} kcal` : ''}`);
+      if (micro.length) lines.push(`  Micros: ${micro.map(([name, v]) => `${name.replace(/^Vitamin/, 'vitamin').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} ${v}`).join(', ')}`);
+      r.n.forEach((v, i) => { day[i] += v; week[i] += v; });
+      known += 1;
+    }
+    const total = (t) => `protein ${t[1]}g, carbohydrate ${t[2]}g, fat ${t[3]}g, fibre ${t[4]}g${energy ? `, energy ${t[0]} kcal` : ''}`;
+    if (known) counted += 1;
+    if (known > 1) lines.push(`Total: ${total(day)}`);
+    lines.push('');
+  }
+  if (counted > 1) lines.push(`AVERAGE FOR A PLANNED DAY (${counted} days)`, `Protein ${Math.round(week[1] / counted)}g, carbohydrate ${Math.round(week[2] / counted)}g, fat ${Math.round(week[3] / counted)}g, fibre ${Math.round(week[4] / counted)}g${energy ? `, energy ${Math.round(week[0] / counted)} kcal` : ''}`);
+  return lines.join('\n').trim();
+}
+
+let last = 'someone'; // the side they used last, while the app is open
+export function sendSheet(days, when) {
+  const on = { links: false, energy: false };
+  const SIDES = {
+    someone: { line: 'A simple list of what’s for dinner.', flip: ['links', 'Add links to the recipes'], text: (o) => forSomeone(days, { links: on.links, ...o }) },
+    claude: { line: 'The same week with the macros, vitamins and minerals in a portion of each meal. Copy it, then paste it into a chat with Claude.', flip: ['energy', 'Include calories'], text: () => forClaude(days, { energy: on.energy }) },
+  };
+  const body = () => {
+    const s = SIDES[last];
+    const [key, label] = s.flip;
+    return html`<p class="note">${s.line}</p><pre class="letter" tabindex="0" aria-label="What will be sent">${s.text()}</pre>
+      <label class="flip"><span>${label}</span><input type="checkbox" role="switch" data-flip="${key}" ${on[key] ? raw('checked') : ''} /></label>
+      <div class="sends">${last === 'someone' ? html`<a class="btn butter big" data-whatsapp target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(s.text({ bold: true }))}">Send on WhatsApp</a><div class="two"><button class="btn line" data-copy>Copy it</button><button class="btn line" data-other>${icon('share')} Another app</button></div>` : html`<button class="btn butter big" data-copy>Copy for Claude</button><button class="btn line" data-other>${icon('share')} Share it instead</button>`}</div>`;
+  };
+  const tab = (k, name) => html`<button role="tab" data-side="${k}" aria-selected="${k === last ? 'true' : 'false'}">${name}</button>`;
+  sheet(html`<h2>Share ${when}</h2><div class="seg links" role="tablist" aria-label="Who’s it for?">${tab('someone', 'With someone')}${tab('claude', 'With Claude')}</div><div class="send" data-body>${body()}</div>`, (el, close) => {
+    const draw = () => { el.querySelector('[data-body]').innerHTML = String(body()); };
+    el.addEventListener('change', (e) => {
+      const k = e.target.dataset.flip;
+      if (!k) return;
+      on[k] = e.target.checked;
+      const s = SIDES[last];
+      el.querySelector('.letter').textContent = s.text();
+      el.querySelector('[data-whatsapp]')?.setAttribute('href', `https://wa.me/?text=${encodeURIComponent(s.text({ bold: true }))}`);
+    });
+    el.addEventListener('click', async (e) => {
+      const b = e.target.closest('button, a');
+      if (!b) return;
+      if (b.dataset.side) {
+        last = b.dataset.side;
+        el.querySelectorAll('[data-side]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.side === last)));
+        draw();
+      } else if ('copy' in b.dataset) {
+        try { await navigator.clipboard.writeText(SIDES[last].text()); close(); toast(last === 'claude' ? 'Copied. Now paste it into a chat with Claude.' : 'Copied'); } catch { toast('Couldn’t copy that. Try sharing it instead.'); }
+      } else if ('other' in b.dataset) share({ title: 'Meal plan', text: SIDES[last].text() });
+      else if ('whatsapp' in b.dataset) close();
+    });
+  }, { label: `Share ${when}`, tall: true });
+}

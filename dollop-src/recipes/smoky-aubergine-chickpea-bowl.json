@@ -4,11 +4,11 @@
   "cuisine": "Middle Eastern",
   "course": "main",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 15,
   "cook": 35,
-  "nutrition": { "kcal": 482, "protein": 20, "carbs": 52, "fat": 22, "fibre": 17 },
   "ingredients": [
     ["3", "aubergines, in 3cm chunks", "Fruit & veg"],
     ["800 g", "chickpeas, drained", "Cupboard"],

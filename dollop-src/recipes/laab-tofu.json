@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 15,
-  "nutrition": { "kcal": 398, "protein": 26, "carbs": 34, "fat": 18, "fibre": 9 },
   "ingredients": [
     ["450 g", "extra-firm tofu, pressed and crumbled", "Chilled"],
     ["3 tbsp", "glutinous or jasmine rice", "Cupboard"],

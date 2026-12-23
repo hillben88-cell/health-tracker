@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 25,
-  "nutrition": { "kcal": 562, "protein": 46, "carbs": 52, "fat": 18, "fibre": 9 },
   "ingredients": [
     ["700 g", "chicken thigh fillets, in large pieces", "Meat & fish"],
     ["4 tbsp", "gochujang", "World foods"],

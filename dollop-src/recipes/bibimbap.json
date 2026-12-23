@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 35,
   "cook": 25,
-  "nutrition": { "kcal": 542, "protein": 24, "carbs": 68, "fat": 20, "fibre": 11 },
   "ingredients": [
     ["300 g", "short-grain brown rice", "Cupboard"],
     ["200 g", "spinach", "Fruit & veg"],
@@ -26,7 +25,7 @@
     ["1 tbsp", "light brown sugar", "Cupboard"],
     ["3 tbsp", "sesame seeds", "Cupboard"],
     ["3 tbsp", "groundnut oil", "Cupboard"],
-    ["150 g", "kimchi", "Chilled"]
+    ["150 g", "kimchi, fish-free if you’re vegetarian", "Chilled"]
   ],
   "method": [
     "Boil the {300 g} brown rice in plenty of salted water for 25 minutes, until tender but not soft. Drain, put it back in the pan and keep it covered. Mix the sauce: {3 tbsp} gochujang, {1 tbsp} rice vinegar, {1 tbsp} brown sugar, {1 tbsp} of the sesame oil and {2 tbsp} water.",

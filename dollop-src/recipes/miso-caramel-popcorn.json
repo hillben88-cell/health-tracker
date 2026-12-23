@@ -8,7 +8,6 @@
   "serves": 8,
   "prep": 10,
   "cook": 25,
-  "nutrition": { "kcal": 228, "protein": 3, "carbs": 32, "fat": 10, "fibre": 2 },
   "ingredients": [
     ["100 g", "popcorn kernels", "Cupboard"],
     ["2 tbsp", "groundnut oil", "Cupboard"],

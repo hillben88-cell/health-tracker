@@ -8,7 +8,6 @@
   "serves": 2,
   "prep": 10,
   "cook": 15,
-  "nutrition": { "kcal": 452, "protein": 26, "carbs": 24, "fat": 28, "fibre": 4 },
   "ingredients": [
     ["4", "eggs", "Dairy & eggs"],
     ["300 g", "thick Greek yoghurt", "Dairy & eggs"],

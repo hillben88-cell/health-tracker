@@ -1,0 +1,39 @@
+{
+  "title": "Crispy Cauliflower with Maple Tahini",
+  "blurb": "A dusting of cornflour makes it crisp in the oven. The dressing is sharp, sweet and nutty all at once.",
+  "cuisine": "Middle Eastern",
+  "course": "snack",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 10,
+  "cook": 25,
+  "ingredients": [
+    ["1", "cauliflower, in small florets", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["3 tbsp", "cornflour", "Bakery & baking"],
+    ["3 tbsp", "tahini", "World foods"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1 tsp", "Dijon mustard", "Cupboard"],
+    ["2 tbsp", "maple syrup", "Cupboard"],
+    ["1 tbsp", "sesame seeds", "Cupboard"],
+    ["15 g", "chives, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 210°C fan. Toss the {1} cauliflower with {2 tbsp} of the oil, then with the {3 tbsp} cornflour and plenty of salt and pepper, until every piece is coated.",
+    "Spread out on a tray and roast for 25 minutes, turning once, until crisp and brown.",
+    "Whisk the {3 tbsp} tahini with the juice of the {1} lemon, {1 tsp} mustard, {2 tbsp} maple syrup and the rest of the oil. Add cold water a spoonful at a time until it pours.",
+    "Toss the hot cauliflower with half the dressing. Finish with the rest, the {1 tbsp} sesame seeds and {15 g} chives."
+  ],
+  "why": {
+    "1": "starch-coat",
+    "2": "roast-space",
+    "3": "tahini"
+  },
+  "tip": "Dry the florets well after washing. Wet cauliflower turns the cornflour to paste.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the chives out and use chopped parsley.",
+    "peanut": "free"
+  }
+}

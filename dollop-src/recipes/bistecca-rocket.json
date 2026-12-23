@@ -9,7 +9,7 @@
   "prep": 10,
   "cook": 15,
   "ahead": "1 hr salting",
-  "nutrition": { "kcal": 598, "protein": 52, "carbs": 8, "fat": 40, "fibre": 3 },
+  "eaten": {"flaky sea salt": 0.4},
   "ingredients": [
     ["1", "T-bone or sirloin steak, 600g, 4cm thick", "Meat & fish"],
     ["2 tsp", "flaky sea salt", "Cupboard"],

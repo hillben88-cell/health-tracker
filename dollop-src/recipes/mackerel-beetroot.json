@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 45,
-  "nutrition": { "kcal": 452, "protein": 32, "carbs": 28, "fat": 26, "fibre": 9 },
   "ingredients": [
     ["4", "smoked mackerel fillets", "Meat & fish"],
     ["600 g", "raw beetroot", "Fruit & veg"],

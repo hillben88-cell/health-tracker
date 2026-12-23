@@ -1,0 +1,36 @@
+{
+  "title": "Blender Pesto Pasta",
+  "blurb": "Everything for the sauce goes in the blender while the pasta boils. Dinner in the time it takes to lay the table.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 5,
+  "cook": 12,
+  "ingredients": [
+    ["200 g", "dried pasta", "Cupboard"],
+    ["40 g", "pine nuts", "Cupboard"],
+    ["60 g", "basil", "Fruit & veg"],
+    ["40 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"],
+    ["1", "garlic clove", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["4 tbsp", "extra virgin olive oil", "Cupboard"]
+  ],
+  "method": [
+    "Boil the {200 g} pasta in salted water until just tender. Save a mugful of the water before you drain it.",
+    "Meanwhile, toast the {40 g} pine nuts in a dry pan for 3 minutes, until golden.",
+    "Blitz the pine nuts, {60 g} basil, {40 g} Parmesan, {1} garlic clove, a squeeze of the {1} lemon and the {4 tbsp} oil in short bursts, until it’s nearly smooth.",
+    "Off the heat, toss the pasta with the pesto and a good splash of its water, until glossy. Taste for salt and lemon."
+  ],
+  "why": {
+    "2": "toast-nuts",
+    "4": "pasta-water"
+  },
+  "tip": "Blitz in short bursts and keep the pesto off the heat. Warm blades and hot pans both turn basil brown.",
+  "swaps": {
+    "gluten": "Use gluten-free pasta.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

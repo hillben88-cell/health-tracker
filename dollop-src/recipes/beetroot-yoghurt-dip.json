@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 10,
   "cook": 45,
-  "nutrition": { "kcal": 198, "protein": 8, "carbs": 14, "fat": 12, "fibre": 4 },
   "ingredients": [
     ["600 g", "raw beetroot", "Fruit & veg"],
     ["400 g", "Greek yoghurt", "Dairy & eggs"],

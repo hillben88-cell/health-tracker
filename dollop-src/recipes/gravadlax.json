@@ -9,7 +9,7 @@
   "prep": 20,
   "cook": 0,
   "ahead": "48 hrs curing",
-  "nutrition": { "kcal": 248, "protein": 22, "carbs": 12, "fat": 13, "fibre": 2 },
+  "eaten": {"coarse sea salt": 0.12, "caster sugar": 0.3},
   "ingredients": [
     ["800 g", "salmon fillet, skin on, centre cut", "Meat & fish"],
     ["100 g", "coarse sea salt", "Cupboard"],
@@ -40,7 +40,7 @@
   },
   "tip": "Buy salmon that has been frozen, or freeze it for 24 hours first, since it is not being cooked. Most supermarket salmon has already been frozen at sea; ask at the counter.",
   "swaps": {
-    "gluten": "Serve on gluten-free rye bread or oatcakes.",
+    "gluten": "Serve on gluten-free bread or gluten-free oatcakes.",
     "onion": "free",
     "peanut": "free"
   }

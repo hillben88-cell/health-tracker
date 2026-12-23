@@ -8,7 +8,6 @@
   "serves": 8,
   "prep": 20,
   "cook": 25,
-  "nutrition": { "kcal": 186, "protein": 8, "carbs": 12, "fat": 12, "fibre": 1 },
   "ingredients": [
     ["125 ml", "water", "Cupboard"],
     ["125 ml", "whole milk", "Dairy & eggs"],

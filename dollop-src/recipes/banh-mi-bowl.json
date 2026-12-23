@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 20,
-  "nutrition": { "kcal": 598, "protein": 42, "carbs": 54, "fat": 24, "fibre": 8 },
   "ingredients": [
     ["600 g", "pork shoulder steaks, thinly sliced", "Meat & fish"],
     ["3", "lemongrass stalks, tender core minced", "Fruit & veg"],

@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 10,
   "cook": 35,
-  "nutrition": { "kcal": 268, "protein": 12, "carbs": 22, "fat": 15, "fibre": 1 },
   "ingredients": [
     ["600 g", "ricotta", "Dairy & eggs"],
     ["2", "eggs", "Dairy & eggs"],

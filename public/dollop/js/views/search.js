@@ -1,5 +1,5 @@
 import { html, raw, plural } from '../core.js';
-import { FILTERS, SORTS, find } from '../data.js';
+import { FILTERS, SORTS, ALLERGENS, find, recipe } from '../data.js';
 import { COLLECTIONS, collection } from '../collections.js';
 import { card, icon, sheet, thumb, letterhead, PINK_PAGE } from '../ui.js';
 import { tiles, cuisines } from './home.js';
@@ -7,6 +7,9 @@ import { tiles, cuisines } from './home.js';
 const PAGE = 24;
 const readPicks = (params) => Object.fromEntries(FILTERS.map((g) => [g.key, params.get(g.key)?.split(',').filter((k) => g.options.some(([o]) => o === k)) ?? []]));
 const count = (picks) => Object.values(picks).reduce((n, l) => n + l.length, 0);
+
+/** ', without raw tomato, strawberries or pineapple', so nobody has to wonder whether the filter is still on. */
+const without = (keys) => { const l = keys.map((k) => ALLERGENS[k][1]); return l.length ? `, without ${l.length > 1 ? `${l.slice(0, -1).join(', ')} or ${l.at(-1)}` : l[0]}` : ''; };
 
 /** A list of cards that adds more as you scroll. */
 function endless(el, list) {
@@ -63,7 +66,7 @@ export default function search(params, key) {
   };
   const browsing = () => !set && !all && !q.trim() && !count(picks) && sort === 'best';
   const quick = [['time', '30', '30 min'], ['macros', 'p40', '40g+ protein'], ['diet', 'vegetarian', 'Vegetarian'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']];
-  const cover = set && set.list().find((r) => r.id === set.cover);
+  const cover = set && recipe(set.cover);
 
   return {
     tab: set ? 'home' : 'search',
@@ -94,7 +97,7 @@ export default function search(params, key) {
         stop();
         if (!b) {
           stop = endless(el, l);
-          el.querySelector('[data-count]').innerHTML = l.length ? String(html`${plural(l.length, 'recipe')}${sort === 'best' ? '' : html`, ${SORTS[sort][0].toLowerCase()} first`}`) : String(html`<b>Nothing for that yet.</b> Try one ingredient, or take a filter off.<button class="btn small" data-reset>Clear everything</button>`);
+          el.querySelector('[data-count]').innerHTML = l.length ? String(html`${plural(l.length, 'recipe')}${without(picks.free)}${sort === 'best' ? '' : html`, ${SORTS[sort][0].toLowerCase()} first`}`) : String(html`<b>Nothing for that yet.</b> Try one ingredient, or take a filter off.<button class="btn small" data-reset>Clear everything</button>`);
         }
         if (!first) {
           const u = new URLSearchParams();

@@ -4,12 +4,12 @@
   "cuisine": "Indian",
   "course": "main",
   "diet": ["chicken"],
+  "also": ["flour for sealing the lid"],
   "skill": "Expert",
   "serves": 6,
   "prep": 50,
   "cook": 60,
   "ahead": "2 hrs marinating",
-  "nutrition": { "kcal": 598, "protein": 44, "carbs": 62, "fat": 18, "fibre": 7 },
   "ingredients": [
     ["1 kg", "chicken thighs, skinless bone-in", "Meat & fish"],
     ["300 g", "full-fat yoghurt", "Dairy & eggs"],
@@ -48,7 +48,7 @@
   },
   "tip": "Five minutes on the rice, no more. It finishes in the steam of the dum, and rice boiled through here turns to paste in the pot.",
   "swaps": {
-    "gluten": "free",
+    "gluten": "Seal the lid with foil rather than dough.",
     "onion": null,
     "peanut": "free"
   }

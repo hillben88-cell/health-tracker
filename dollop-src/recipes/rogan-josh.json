@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 150,
-  "nutrition": { "kcal": 548, "protein": 44, "carbs": 26, "fat": 30, "fibre": 6 },
   "ingredients": [
     ["900 g", "lamb shoulder, cut into 4cm pieces", "Meat & fish"],
     ["3 tbsp", "ghee", "Dairy & eggs"],
@@ -42,7 +41,7 @@
   },
   "tip": "Split yoghurt is the classic failure here. Take the pan off the boil, whisk the yoghurt smooth first, and add it in stages.",
   "swaps": {
-    "gluten": "free",
+    "gluten": "Use a gluten-free asafoetida, or leave it out. It’s often mixed with wheat flour.",
     "onion": "free",
     "peanut": "free"
   }

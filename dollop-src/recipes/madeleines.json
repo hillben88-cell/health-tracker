@@ -9,7 +9,6 @@
   "prep": 20,
   "cook": 12,
   "ahead": "3 hrs chilling",
-  "nutrition": { "kcal": 128, "protein": 2, "carbs": 14, "fat": 7, "fibre": 0 },
   "ingredients": [
     ["3", "eggs", "Dairy & eggs"],
     ["130 g", "caster sugar", "Cupboard"],

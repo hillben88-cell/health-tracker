@@ -4,12 +4,12 @@
   "cuisine": "Middle Eastern",
   "course": "main",
   "diet": ["lamb"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 4,
   "prep": 25,
   "cook": 20,
   "ahead": "30 min chilling",
-  "nutrition": { "kcal": 562, "protein": 42, "carbs": 34, "fat": 28, "fibre": 9 },
   "ingredients": [
     ["600 g", "lamb mince, 10 percent fat", "Meat & fish"],
     ["1", "onion, grated and squeezed dry", "Fruit & veg"],

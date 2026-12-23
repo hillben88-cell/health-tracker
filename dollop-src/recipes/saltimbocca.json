@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 20,
-  "nutrition": { "kcal": 512, "protein": 58, "carbs": 26, "fat": 20, "fibre": 8 },
   "ingredients": [
     ["4", "chicken breasts, butterflied and flattened", "Meat & fish"],
     ["8", "sage leaves", "Fruit & veg"],

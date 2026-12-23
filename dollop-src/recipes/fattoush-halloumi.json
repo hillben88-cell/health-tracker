@@ -4,11 +4,11 @@
   "cuisine": "Middle Eastern",
   "course": "main",
   "diet": ["vegetarian"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 452, "protein": 26, "carbs": 32, "fat": 26, "fibre": 8 },
   "ingredients": [
     ["2", "wholemeal flatbreads", "Bakery & baking"],
     ["4 tbsp", "olive oil", "Cupboard"],

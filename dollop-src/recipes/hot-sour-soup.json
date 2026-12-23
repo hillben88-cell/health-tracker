@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 20,
-  "nutrition": { "kcal": 286, "protein": 18, "carbs": 28, "fat": 10, "fibre": 5 },
   "ingredients": [
     ["1.2 l", "vegetable or chicken stock", "Cupboard"],
     ["200 g", "firm tofu, in matchsticks", "Chilled"],
@@ -40,8 +39,8 @@
   },
   "tip": "White pepper is the heat here, not chilli, and it needs more than feels sensible – two full teaspoons, freshly ground.",
   "swaps": {
-    "gluten": "Use tamari in place of the light soy sauce.",
+    "gluten": "Use tamari in place of the light soy sauce, and rice vinegar in place of the black vinegar.",
     "onion": "Leave the spring onions off the top.",
-    "peanut": "free"
+    "peanut": "Use a chilli oil without peanuts, or leave it off."
   }
 }

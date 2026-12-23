@@ -4,11 +4,11 @@
   "cuisine": "Indian",
   "course": "main",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "cooked",
   "skill": "Practised",
   "serves": 4,
   "prep": 10,
   "cook": 35,
-  "nutrition": { "kcal": 438, "protein": 18, "carbs": 48, "fat": 20, "fibre": 18 },
   "ingredients": [
     ["300 g", "red lentils", "Cupboard"],
     ["400 ml", "coconut milk", "World foods"],

@@ -4,12 +4,12 @@
   "cuisine": "Italian",
   "course": "snack",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 10,
   "prep": 25,
   "cook": 25,
   "ahead": "overnight proving",
-  "nutrition": { "kcal": 286, "protein": 6, "carbs": 38, "fat": 12, "fibre": 2 },
   "ingredients": [
     ["500 g", "strong white bread flour", "Bakery & baking"],
     ["7 g", "fast-action yeast", "Bakery & baking"],

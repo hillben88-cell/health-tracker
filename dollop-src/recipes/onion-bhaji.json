@@ -8,7 +8,6 @@
   "serves": 12,
   "prep": 20,
   "cook": 20,
-  "nutrition": { "kcal": 186, "protein": 5, "carbs": 22, "fat": 9, "fibre": 3 },
   "ingredients": [
     ["4", "large onions, very finely sliced", "Fruit & veg"],
     ["1 tsp", "fine salt", "Cupboard"],

@@ -8,7 +8,6 @@
   "serves": 10,
   "prep": 20,
   "cook": 45,
-  "nutrition": { "kcal": 342, "protein": 7, "carbs": 32, "fat": 21, "fibre": 3 },
   "ingredients": [
     ["200 g", "ground almonds", "Cupboard"],
     ["100 g", "fine polenta", "Cupboard"],

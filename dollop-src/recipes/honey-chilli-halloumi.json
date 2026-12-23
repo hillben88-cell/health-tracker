@@ -1,0 +1,37 @@
+{
+  "title": "Baked Halloumi with Honey and Chilli",
+  "blurb": "Scored, baked and basted in honey until the edges crisp. Put it in the middle of the table with warm bread.",
+  "cuisine": "Greek",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 10,
+  "cook": 25,
+  "ingredients": [
+    ["500 g", "halloumi, in 1cm slices", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["6", "thyme sprigs", "Fruit & veg"],
+    ["1", "red chilli, finely sliced", "Fruit & veg"],
+    ["2 tbsp", "runny honey", "Cupboard"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["25 g", "mint leaves", "Fruit & veg"],
+    ["6", "flatbreads, to serve", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the oven to 190°C fan. Score the {500 g} halloumi slices in a shallow criss-cross and lay them in a baking dish, slightly overlapping.",
+    "Press the zest of the {1} lemon, the leaves from the {6} thyme sprigs and the {1} chilli into the cuts. Drizzle with the {2 tbsp} honey and {2 tbsp} oil and season with plenty of black pepper.",
+    "Bake for 25 minutes, spooning the juices back over two or three times, until the edges are deep gold.",
+    "Warm the {6} flatbreads for the last 3 minutes.",
+    "Squeeze over the lemon juice, scatter with the {25 g} mint and serve while it’s hot."
+  ],
+  "why": {
+    "3": ["Why doesn’t halloumi melt?", "The curd is heated in hot whey when it’s made, which sets its protein into a firm net. In the oven it softens and browns, but it holds its shape."]
+  },
+  "tip": "Eat it hot. Halloumi goes from soft to squeaky as it cools, so get everyone to the table first.",
+  "swaps": {
+    "gluten": "Serve with gluten-free flatbreads.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

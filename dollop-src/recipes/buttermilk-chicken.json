@@ -9,7 +9,7 @@
   "prep": 25,
   "cook": 30,
   "ahead": "overnight marinating",
-  "nutrition": { "kcal": 712, "protein": 48, "carbs": 52, "fat": 34, "fibre": 3 },
+  "eaten": {"fine salt": 0.25, "buttermilk": 0.4},
   "ingredients": [
     ["1.2 kg", "chicken thighs and drumsticks, bone in", "Meat & fish"],
     ["600 ml", "buttermilk", "Dairy & eggs"],

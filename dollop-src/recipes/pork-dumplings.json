@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 50,
   "cook": 15,
-  "nutrition": { "kcal": 382, "protein": 20, "carbs": 38, "fat": 16, "fibre": 3 },
   "ingredients": [
     ["300 g", "plain flour", "Cupboard"],
     ["180 ml", "just-boiled water", "Cupboard"],
@@ -44,6 +43,6 @@
   "swaps": {
     "gluten": null,
     "onion": "Use only garlic chives, or leave the chives out and double the cabbage.",
-    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
+    "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut. Check the chilli oil is peanut free too."
   }
 }

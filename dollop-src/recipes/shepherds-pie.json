@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 30,
   "cook": 120,
-  "nutrition": { "kcal": 642, "protein": 42, "carbs": 52, "fat": 30, "fibre": 9 },
   "ingredients": [
     ["900 g", "lamb mince, 15 percent fat", "Meat & fish"],
     ["2", "onions, finely diced", "Fruit & veg"],

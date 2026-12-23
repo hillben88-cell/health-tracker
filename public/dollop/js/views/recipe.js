@@ -1,11 +1,13 @@
-import { html, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
+import { html, raw, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
 import { asText } from '../mine.js';
-import { recipe, RECIPES, SKILLS, amount, agree, stepPieces, SKILL, addToShop } from '../data.js';
+import { recipe, RECIPES, SKILLS, ALLERGENS, amount, agree, stepPieces, SKILL, addToShop, family } from '../data.js';
+import { nutritionHtml } from '../nutrition.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration, blob } from '../ui.js';
 import { awake } from '../awake.js';
 
 const ticked = new Map(); // ingredients ticked off, for as long as the app is open
-export const servesFor = (r) => state.serves[r.id] ?? r.serves;
+export const servesFor = (r) => state.serves[family(r)] ?? r.serves;
+let reading = null; // which tab was open when they swapped what's in it, so they stay on it
 
 export const ingredientRows = (r, serves, ticks) => {
   const f = serves / r.serves;
@@ -40,14 +42,14 @@ export function planSheet(r, done) {
 
 const similar = (r) => {
   const items = new Set(r.hay.items.split(/[^a-z]+/).filter((w) => w.length > 4));
-  return RECIPES.filter((x) => x !== r && x.course === r.course)
+  return RECIPES.filter((x) => x.id !== family(r) && x.course === r.course)
     .map((x) => [x, (x.cuisine === r.cuisine ? 4 : 0) + x.diet.filter((d) => r.diet.includes(d)).length * 3 - Math.abs(x.time - r.time) / 60 + x.hay.items.split(/[^a-z]+/).filter((w) => items.has(w)).length * 0.15])
     .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([x]) => x);
 };
 
 const SWAPS = [
   ['Gluten free', 'Yes, as it’s written.', 'Not this one. The flour is what makes it.'],
-  ['Without onion', 'Yes, there’s no onion in it.', 'Not this one. Onion is doing too much of the work.'],
+  ['Without onion', 'Yes, none is added. Check stock, sausages and curry pastes, as many contain it.', 'Not this one. Onion is doing too much of the work.'],
   ['Peanut free', 'Yes, as it’s written.', 'No, it needs the peanuts.'],
 ];
 
@@ -57,7 +59,8 @@ export default function view(params, id) {
   let serves = servesFor(r);
   const ticks = ticked.get(id) ?? ticked.set(id, new Set()).get(id);
   const cooked = state.cooked[id] ?? [];
-  const [kcal, protein, carbs, fat, fibre] = r.n ?? [];
+  const [, protein, carbs, fat, fibre] = r.n ?? [];
+  const own = family(r);
   const site = r.from && /^https:\/\/(?:www\.)?([^/]+)/.exec(r.from)?.[1];
 
   return {
@@ -72,15 +75,18 @@ export default function view(params, id) {
         <header class="title"><p class="kicker">${r.mine ? 'Your recipe' : `${r.cuisine} · ${SKILL[r.skill]}`}</p><h1>${r.title}</h1>${r.blurb ? html`<p class="blurb">${r.blurb}</p>` : ''}${site ? html`<p class="source">From <a href="${r.from}" target="_blank" rel="noopener">${site}</a></p>` : ''}
           <ul class="facts"><li>${icon('clock')}<span><b>${duration(r.time)}</b>${r.cook ? html`${duration(r.prep)} prep, ${duration(r.cook)} cook` : 'No cooking'}</span></li>${r.ahead ? html`<li class="ahead">${icon('plan')}<span><b>Start ahead</b>Plus ${r.ahead}</span></li>` : ''}</ul></header></div>
       <div class="paper">
-        ${r.n ? html`<dl class="macros" aria-label="Per serving"><div><dt>kcal</dt><dd>${kcal}</dd></div><div><dt>protein</dt><dd>${protein}g</dd></div><div><dt>carbs</dt><dd>${carbs}g</dd></div><div><dt>fat</dt><dd>${fat}g</dd></div><div><dt>fibre</dt><dd>${fibre}g</dd></div></dl>` : ''}
+        ${r.kinds ? html`<nav class="kinds" aria-label="Make it with"><h2>Make it with</h2><div>${r.kinds.map((k) => html`<a class="pill" href="#/r/${k.id}" data-swap data-kind ${k === r ? raw('aria-current="page"') : ''}>${k.uses}${k.diet.includes('plant-based') ? html` <small>vegan</small>` : ''}</a>`)}</div></nav>` : ''}
+        ${r.n ? html`<dl class="macros" aria-label="In one portion"><div><dt>protein</dt><dd>${protein}g</dd></div><div><dt>carbs</dt><dd>${carbs}g</dd></div><div><dt>fat</dt><dd>${fat}g</dd></div><div><dt>fibre</dt><dd>${fibre}g</dd></div></dl>` : ''}
         <div class="two"><button class="btn line" data-plan>${icon('plan')} Plan it</button><button class="btn line" data-shop>${icon('shop')} Add to shop</button></div>
         <div class="seg" role="tablist" aria-label="Recipe"><button role="tab" id="tab-i" aria-controls="pane-i" aria-selected="true">Ingredients</button><button role="tab" id="tab-m" aria-controls="pane-m" aria-selected="false" tabindex="-1">Method</button></div>
         <div class="panes">
           <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul></section>
           <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}<button class="with" data-with>${icon('dishes')}<span><b>Cooking something with it?</b>Get one running order for the lot</span>${icon('next')}</button></section>
         </div>
-        ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${SWAPS.map(([name, yes, no], i) => html`<div class="${r.swaps[i] === 'free' ? 'yes' : r.swaps[i] ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${r.swaps[i] === 'free' ? yes : r.swaps[i] ? r.swaps[i] : no}</dd></div>`)}</dl><p class="note">Cooking for an allergy? Check the labels on everything you use.</p></section>`}
-        <section class="notes"><h2>Your notes</h2>${cooked.length ? html`<p class="note">You’ve cooked this ${cooked.length === 1 ? 'once' : cooked.length === 2 ? 'twice' : plural(cooked.length, 'time')}, last on ${shortDate(cooked.at(-1))}.</p>` : ''}<textarea rows="3" placeholder="More chilli next time, 5 minutes less in our oven…" aria-label="Your notes on ${r.title}">${state.notes[id] ?? ''}</textarea></section>
+        ${nutritionHtml(r)}
+        ${r.contains ? html`<section class="contains"><h2>Contains</h2>${Object.keys(r.contains).length ? html`<ul>${Object.entries(r.contains).map(([k, from]) => html`<li><b>${ALLERGENS[k][0]}</b> ${from}</li>`)}</ul>` : html`<p>None of the ${Object.keys(ALLERGENS).length} things Dollop looks for.</p>`}<p class="note">This goes by what’s usually in the supermarket version. Brands differ, above all for stock, sauces, spice mixes and chocolate, so check the label if it matters.</p></section>` : ''}
+        ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${SWAPS.map(([name, yes, no], i) => html`<div class="${r.swaps[i] === 'free' ? 'yes' : r.swaps[i] ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${r.swaps[i] === 'free' ? yes : r.swaps[i] ? r.swaps[i] : no}</dd></div>`)}</dl></section>`}
+        <section class="notes"><h2>Your notes</h2>${cooked.length ? html`<p class="note">You’ve cooked this ${cooked.length === 1 ? 'once' : cooked.length === 2 ? 'twice' : plural(cooked.length, 'time')}, last on ${shortDate(cooked.at(-1))}.</p>` : ''}<textarea rows="3" placeholder="More chilli next time, 5 minutes less in our oven…" aria-label="Your notes on ${r.title}">${state.notes[own] ?? ''}</textarea></section>
         ${rail('More like this', similar(r))}
       </div>
       <div class="cta"><a class="btn butter big" href="#/cook/${id}">${state.cooking?.id === id && state.cooking.step > 0 ? 'Carry on cooking' : 'Start cooking'}</a></div>
@@ -93,11 +99,14 @@ export default function view(params, id) {
       method();
       el.querySelector('[data-method]').addEventListener('toggle', (e) => { const i = [...e.currentTarget.children].indexOf(e.target.closest('li')); if (e.target.open) opened.add(i); else opened.delete(i); }, true);
       const show = (name) => { for (const t of ['i', 'm']) { const on = t === name; const b = el.querySelector(`#tab-${t}`); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; el.querySelector(`#pane-${t}`).classList.toggle('on', on); } };
-      const reading = new IntersectionObserver((seen) => { if (seen.some((x) => x.isIntersecting)) awake(true); }); // from first sight of the method until they leave, so checking an amount doesn't undo it
-      reading.observe(el.querySelector('#pane-m'));
+      const onMethod = new IntersectionObserver((seen) => { if (seen.some((x) => x.isIntersecting)) awake(true); }); // from first sight of the method until they leave, so checking an amount doesn't undo it
+      onMethod.observe(el.querySelector('#pane-m'));
+      if (reading === own) show('m');
+      reading = null;
       const seg = el.querySelector('.seg');
       seg.addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; const n = el.querySelector('#tab-i').getAttribute('aria-selected') === 'true' ? 'm' : 'i'; show(n); el.querySelector(`#tab-${n}`).focus(); });
       el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-kind]')) reading = el.querySelector('#tab-m').getAttribute('aria-selected') === 'true' ? own : null;
         const b = e.target.closest('button');
         if (!b) return;
         if (b.role === 'tab' || b.getAttribute('role') === 'tab') {
@@ -106,7 +115,7 @@ export default function view(params, id) {
           if (scrollY > y) scrollTo({ top: y });
         } else if (b.dataset.step) {
           serves = Math.min(24, Math.max(1, serves + Number(b.dataset.step)));
-          if (serves === r.serves) delete state.serves[id]; else state.serves[id] = serves;
+          if (serves === r.serves) delete state.serves[own]; else state.serves[own] = serves;
           save();
           const dir = b.dataset.step;
           el.querySelector('[data-n]').innerHTML = String(stepper(serves, 'servings'));
@@ -134,7 +143,7 @@ export default function view(params, id) {
           toast(`On your list, for ${serves}`, 'Undo', () => { Object.assign(state.shop, JSON.parse(before)); save(); });
         }
       });
-      el.querySelector('textarea').addEventListener('input', (e) => { const v = e.target.value; if (v.trim()) state.notes[id] = v; else delete state.notes[id]; save(); });
+      el.querySelector('textarea').addEventListener('input', (e) => { const v = e.target.value; if (v.trim()) state.notes[own] = v; else delete state.notes[own]; save(); });
       // Text fades out behind the button, into whichever colour is there: the dish's or the white page's.
       const cta = el.querySelector('.cta');
       const paper = el.querySelector('.paper');
@@ -149,7 +158,7 @@ export default function view(params, id) {
       addEventListener('scroll', behind, { passive: true });
       addEventListener('resize', behind);
       go.share = () => r.mine ? { title: r.title, text: asText(id) } : ({ title: r.title, text: `${r.title}. ${r.blurb}`, url: location.href });
-      return () => { removeEventListener('scroll', behind); removeEventListener('resize', behind); reading.disconnect(); awake(false); };
+      return () => { removeEventListener('scroll', behind); removeEventListener('resize', behind); onMethod.disconnect(); awake(false); };
     },
   };
 }

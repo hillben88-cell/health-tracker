@@ -8,7 +8,7 @@
   "serves": 4,
   "prep": 5,
   "cook": 8,
-  "nutrition": { "kcal": 112, "protein": 3, "carbs": 8, "fat": 8, "fibre": 3 },
+  "eaten": {"flaky sea salt": 0.5},
   "ingredients": [
     ["300 g", "Padrón or shishito peppers", "Fruit & veg"],
     ["2 tbsp", "olive oil", "Cupboard"],

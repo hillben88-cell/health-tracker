@@ -4,11 +4,11 @@
   "cuisine": "North African",
   "course": "main",
   "diet": ["fish"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 4,
   "prep": 25,
   "cook": 30,
-  "nutrition": { "kcal": 518, "protein": 44, "carbs": 42, "fat": 20, "fibre": 11 },
   "ingredients": [
     ["4", "sea bass fillets, skin on", "Meat & fish"],
     ["50 g", "coriander", "Fruit & veg"],

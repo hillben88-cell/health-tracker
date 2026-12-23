@@ -1,0 +1,37 @@
+{
+  "title": "Warm Goat’s Cheese Salad with Sticky Red Onions",
+  "blurb": "Red onions cooked down with sugar and vinegar, and goat’s cheese warmed until it just gives.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 10,
+  "cook": 20,
+  "ingredients": [
+    ["1", "red pepper, in strips", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["1", "large red onion, finely sliced", "Fruit & veg"],
+    ["1 tbsp", "light muscovado sugar", "Bakery & baking"],
+    ["2 tbsp", "red wine vinegar", "Cupboard"],
+    ["150 g", "goat’s cheese, in 4 thick rounds", "Dairy & eggs"],
+    ["2", "baby gem lettuces, leaves separated", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat {1 tbsp} of the oil in a frying pan and cook the {1} pepper over a high heat for 6 minutes, until it blisters. Lift it out.",
+    "Turn the heat down, add the {1} onion and a pinch of salt and cook for 10 minutes, until soft. Stir in the {1 tbsp} sugar and half the {2 tbsp} vinegar and bubble for 2 minutes, until sticky.",
+    "Whisk the rest of the vinegar with the remaining oil and some salt and pepper to make a dressing.",
+    "Heat the grill to high. Sit the {150 g} goat’s cheese on a lined tray and grill for 2 to 3 minutes, until golden and just starting to slump.",
+    "Toss the {2} baby gem and the pepper in the dressing, then top with the sticky onions and the warm cheese."
+  ],
+  "why": {
+    "2": "soft-onions",
+    "3": "dressing"
+  },
+  "tip": "Chill the cheese until the moment it goes under the grill. It browns on top before the middle runs away.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  }
+}

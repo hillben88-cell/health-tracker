@@ -4,11 +4,11 @@
   "cuisine": "Mexican",
   "course": "main",
   "diet": ["chicken"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,
   "cook": 40,
-  "nutrition": { "kcal": 512, "protein": 46, "carbs": 44, "fat": 18, "fibre": 10 },
   "ingredients": [
     ["6", "chicken thighs, skinless boneless", "Meat & fish"],
     ["1", "onion, halved", "Fruit & veg"],

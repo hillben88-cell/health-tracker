@@ -4,11 +4,11 @@
   "cuisine": "Peruvian",
   "course": "main",
   "diet": ["beef"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 20,
   "cook": 15,
-  "nutrition": { "kcal": 678, "protein": 44, "carbs": 58, "fat": 32, "fibre": 7 },
   "ingredients": [
     ["600 g", "sirloin or rump steak, in thick strips", "Meat & fish"],
     ["600 g", "Maris Piper potatoes, in chips", "Fruit & veg"],

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 90,
-  "nutrition": { "kcal": 642, "protein": 36, "carbs": 24, "fat": 46, "fibre": 3 },
   "ingredients": [
     ["900 g", "pork belly, skin on, in 3cm cubes", "Meat & fish"],
     ["2 tbsp", "groundnut oil", "Cupboard"],

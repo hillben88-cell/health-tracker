@@ -1,0 +1,45 @@
+{
+  "title": "Cabbage and Red Lentil Lasagne",
+  "blurb": "Savoy cabbage leaves do the job of the pasta, between layers of lentil ragù and ricotta.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 6,
+  "prep": 40,
+  "cook": 60,
+  "from": "https://www.happyveggiekitchen.com/cabbage-red-lentil-lasagne/",
+  "ingredients": [
+    ["1", "large savoy cabbage", "Fruit & veg"],
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["1", "red onion, finely chopped", "Fruit & veg"],
+    ["6", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tbsp", "dried mixed herbs", "Herbs & spices"],
+    ["150 ml", "dry white wine", "Cupboard"],
+    ["1.2 kg", "tinned chopped tomatoes", "Cupboard"],
+    ["200 g", "red lentils, rinsed", "Cupboard"],
+    ["1 tbsp", "balsamic vinegar", "Cupboard"],
+    ["500 g", "ricotta", "Dairy & eggs"],
+    ["150 g", "mozzarella, grated and drained", "Dairy & eggs"],
+    ["75 g", "Parmesan or a vegetarian hard cheese, grated", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the {2 tbsp} oil in a wide pan and cook the {1} onion for 8 minutes, until soft. Add the {6} garlic and {1 tbsp} mixed herbs for 1 minute.",
+    "Pour in the {150 ml} wine and bubble for 3 minutes, until nearly gone. Add the {1.2 kg} tomatoes, {200 g} lentils and {1 tbsp} vinegar and simmer for 25 minutes, stirring often, until thick. Season.",
+    "Meanwhile, pull {12} large leaves off the {1} cabbage and shave down the thick ribs. Boil for 3 minutes, cool in cold water, then pat them really dry.",
+    "Beat the {500 g} ricotta with half the {75 g} Parmesan, salt and plenty of black pepper.",
+    "Heat the oven to 180°C fan. Layer lentil sauce, cabbage leaves and ricotta in a deep dish three times, finishing with sauce. Top with the {150 g} mozzarella and the rest of the Parmesan.",
+    "Bake for 35 minutes, until browned and bubbling. Leave it for 15 minutes before cutting."
+  ],
+  "why": {
+    "2": "reduce-tomato",
+    "3": "blanch",
+    "6": "rest-bake"
+  },
+  "tip": "Dry the cabbage leaves in a clean tea towel. Any water left on them ends up in the bottom of the dish.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out and use two finely diced celery sticks.",
+    "peanut": "free"
+  }
+}

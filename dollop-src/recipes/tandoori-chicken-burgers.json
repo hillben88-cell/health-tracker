@@ -1,0 +1,51 @@
+{
+  "title": "Tandoori Chicken Burgers",
+  "blurb": "Yoghurt-marinated thighs, charred on a barbecue or griddle, with kachumber, mint yoghurt and mango chutney.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["chicken"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 25,
+  "cook": 15,
+  "ahead": "3 hrs marinating",
+  "tomato": "raw",
+  "from": "https://www.mobkitchen.co.uk/recipes/tandoori-chicken-burger",
+  "ingredients": [
+    ["600 g", "natural yoghurt", "Dairy & eggs"],
+    ["3", "garlic cloves, crushed", "Fruit & veg"],
+    ["20 g", "fresh ginger, grated", "Fruit & veg"],
+    ["3 tbsp", "tandoori masala", "Herbs & spices"],
+    ["1 tsp", "Kashmiri chilli powder", "Herbs & spices"],
+    ["1 tsp", "garam masala", "Herbs & spices"],
+    ["1", "lemon", "Fruit & veg"],
+    ["8", "chicken thigh fillets", "Meat & fish"],
+    ["15 g", "mint, chopped", "Fruit & veg"],
+    ["2", "large tomatoes, diced", "Fruit & veg"],
+    ["0.5", "cucumber, diced", "Fruit & veg"],
+    ["0.5", "red onion, finely diced", "Fruit & veg"],
+    ["1", "red chilli, finely chopped", "Fruit & veg"],
+    ["15 g", "coriander, chopped", "Fruit & veg"],
+    ["4", "burger buns", "Bakery & baking"],
+    ["4 tbsp", "mango chutney", "Cupboard"]
+  ],
+  "method": [
+    "Mix {400 g} of the yoghurt with the {3} garlic, {20 g} ginger, {3 tbsp} tandoori masala, {1 tsp} chilli powder, {1 tsp} garam masala, half the juice of the {1} lemon and a good pinch of salt. Coat the {8} chicken thighs and chill for at least 3 hours.",
+    "Stir the {15 g} mint and a pinch of salt into the rest of the yoghurt.",
+    "Mix the {2} tomatoes, {0.5} cucumber, {0.5} red onion, {1} chilli and {15 g} coriander with the rest of the lemon juice and a little salt.",
+    "Get a barbecue or griddle pan very hot. Shake the extra marinade off the chicken and cook for 5 to 6 minutes on each side, until charred and cooked through, with no pink in the middle.",
+    "Rest the chicken for 3 minutes while you toast the {4} buns.",
+    "Spread the buns with the mint yoghurt and {4 tbsp} chutney, add two thighs to each and pile on the tomato salad."
+  ],
+  "why": {
+    "1": "yoghurt-marinade",
+    "4": "char",
+    "5": "rest-meat"
+  },
+  "tip": "Drain the tomato salad before it goes in the bun, or the bread will be soaked before you sit down.",
+  "swaps": {
+    "gluten": "Use gluten-free buns, and check the tandoori masala.",
+    "onion": "Leave the onion out of the salad. Check the chutney too.",
+    "peanut": "free"
+  }
+}

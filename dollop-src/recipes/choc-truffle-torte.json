@@ -1,0 +1,41 @@
+{
+  "title": "Chocolate Truffle Torte",
+  "blurb": "Dark chocolate, cream and rum, set overnight on crushed amaretti. No oven, and nobody ever believes it.",
+  "cuisine": "British",
+  "course": "sweet",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 10,
+  "prep": 30,
+  "cook": 10,
+  "ahead": "overnight chilling",
+  "from": "https://www.deliaonline.com/recipes/occasions/christmas/christmas-desserts/the-famous-chocolate-truffle-torte",
+  "ingredients": [
+    ["75 g", "amaretti biscuits, crushed", "Bakery & baking"],
+    ["450 g", "dark chocolate, 70 percent, chopped", "Bakery & baking"],
+    ["5 tbsp", "liquid glucose", "Bakery & baking"],
+    ["5 tbsp", "dark rum", "Cupboard"],
+    ["570 ml", "double cream, room temperature", "Dairy & eggs"],
+    ["2 tbsp", "cocoa powder", "Bakery & baking"],
+    ["150 ml", "single cream, to serve", "Dairy & eggs"]
+  ],
+  "method": [
+    "Line the base of a 23cm springform tin with baking paper and oil the sides lightly. Scatter the {75 g} amaretti evenly over the base.",
+    "Put the {450 g} chocolate, {5 tbsp} glucose and {5 tbsp} rum in a bowl over a pan of barely simmering water. Leave for 8 minutes, until melted, then stir until smooth. Take it off the heat and cool for 5 minutes, until just warm.",
+    "Whip the {570 ml} double cream until it has only just begun to thicken. It should still pour.",
+    "Fold half the cream into the chocolate, then fold that back into the rest of the cream until there are no streaks.",
+    "Pour it into the tin and tap it on the worktop to level it. Cover and chill overnight.",
+    "Run a warm knife round the edge, release the tin and turn the torte out onto a plate. Dust with the {2 tbsp} cocoa and serve with the {150 ml} single cream."
+  ],
+  "why": {
+    "2": "chocolate",
+    "3": ["Why stop so early?", "Cold chocolate firms the cream up as they mix. If the cream is already stiff, it goes past thick into grainy."],
+    "4": "fold"
+  },
+  "tip": "Take the cream out of the fridge an hour before. Cold cream makes warm chocolate seize into lumps.",
+  "swaps": {
+    "gluten": "Use gluten-free amaretti.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

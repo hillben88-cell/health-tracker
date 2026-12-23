@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 30,
   "cook": 120,
-  "nutrition": { "kcal": 642, "protein": 46, "carbs": 52, "fat": 28, "fibre": 7 },
   "ingredients": [
     ["400 g", "raw prawns, shell on", "Meat & fish"],
     ["6", "chicken thighs, skinless boneless, chunked", "Meat & fish"],
@@ -44,7 +43,7 @@
   },
   "tip": "Forty minutes of whisking, with your full attention. Walk away for two minutes near the end and the roux is ruined.",
   "swaps": {
-    "gluten": "Make the roux with a gluten-free flour blend – it browns noticeably faster, so watch it closely.",
+    "gluten": "Make the roux with a gluten-free flour blend – it browns noticeably faster, so watch it closely. Use a gluten-free sausage and Worcestershire sauce too.",
     "onion": "Leave the onions out and double the celery and green pepper.",
     "peanut": "free"
   }

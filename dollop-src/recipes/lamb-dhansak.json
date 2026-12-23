@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 30,
   "cook": 120,
-  "nutrition": { "kcal": 598, "protein": 46, "carbs": 48, "fat": 24, "fibre": 16 },
   "ingredients": [
     ["900 g", "lamb shoulder, in 4cm cubes", "Meat & fish"],
     ["100 g", "toor dal", "World foods"],

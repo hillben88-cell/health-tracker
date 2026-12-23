@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 40,
   "cook": 180,
-  "nutrition": { "kcal": 712, "protein": 48, "carbs": 72, "fat": 26, "fibre": 6 },
   "ingredients": [
     ["1.5 kg", "chicken wings and carcass", "Meat & fish"],
     ["2", "onions, halved", "Fruit & veg"],
@@ -46,7 +45,7 @@
   },
   "tip": "Season in the bowl, not the pot. Keeping the broth unsalted and adding tare per serving is how ramen shops control it exactly.",
   "swaps": {
-    "gluten": "Use rice noodles and tamari for both the tare and the seasoning.",
+    "gluten": "Use rice noodles and tamari for both the tare and the seasoning, and pork belly rather than char siu.",
     "onion": "Leave the onions out of the broth and the spring onions off the top.",
     "peanut": "Use sunflower or rapeseed oil in place of the groundnut oil – groundnut is another name for peanut."
   }

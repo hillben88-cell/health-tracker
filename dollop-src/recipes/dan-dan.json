@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 15,
-  "nutrition": { "kcal": 598, "protein": 32, "carbs": 62, "fat": 26, "fibre": 6 },
   "ingredients": [
     ["300 g", "pork mince", "Meat & fish"],
     ["400 g", "wheat noodles", "World foods"],
@@ -42,8 +41,8 @@
   },
   "tip": "Take the chilli oil from the bottom of the jar with plenty of sediment. The clear oil off the top has colour but little flavour.",
   "swaps": {
-    "gluten": "Use rice noodles, tamari, and dry sherry in place of the Shaoxing.",
+    "gluten": "Use rice noodles, tamari, dry sherry for the Shaoxing wine and rice vinegar for the black vinegar. Check the chilli oil is gluten free.",
     "onion": "Leave the spring onions off the top.",
-    "peanut": "Use sunflower oil, leave the crushed peanuts out, and choose the sesame paste or tahini."
+    "peanut": "Use sunflower oil, leave the crushed peanuts out, and choose the sesame paste or tahini. Check the chilli oil is peanut free."
   }
 }

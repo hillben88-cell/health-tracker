@@ -1,0 +1,47 @@
+{
+  "title": "Coconut Masoor Dal",
+  "blurb": "Red lentils with mustard seeds, tomatoes and coconut. Works in an ordinary pan or a pressure cooker.",
+  "cuisine": "Indian",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 10,
+  "cook": 40,
+  "tomato": "cooked",
+  "from": "https://holycowvegan.net/instant-pot-masoor-dal-red-lentil-dal/",
+  "ingredients": [
+    ["1 tbsp", "coconut oil", "Cupboard"],
+    ["1 tsp", "black mustard seeds", "Herbs & spices"],
+    ["10", "fresh curry leaves (optional)", "Fruit & veg"],
+    ["1", "large onion, finely diced", "Fruit & veg"],
+    ["20 g", "fresh ginger, grated", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["0.5 tsp", "ground turmeric", "Herbs & spices"],
+    ["1 tbsp", "ground coriander", "Herbs & spices"],
+    ["0.5 tsp", "chilli flakes", "Herbs & spices"],
+    ["4", "tomatoes, finely diced", "Fruit & veg"],
+    ["200 g", "red lentils, rinsed", "Cupboard"],
+    ["750 ml", "water", "Cupboard"],
+    ["120 ml", "coconut milk", "World foods"],
+    ["1", "lemon", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the {1 tbsp} coconut oil in a large pan, add the {1 tsp} mustard seeds and wait for them to pop. Add the {10} curry leaves, then the {1} onion, and cook for 8 minutes, until golden.",
+    "Stir in the {20 g} ginger, {4} garlic, {0.5 tsp} turmeric, {1 tbsp} ground coriander and {0.5 tsp} chilli flakes for 1 minute.",
+    "Add the {4} tomatoes and cook hard for 6 minutes, until they break down and the oil starts to show at the edges.",
+    "Tip in the {200 g} lentils and {750 ml} water. Simmer for 25 minutes, stirring now and then, until creamy. In a pressure cooker, use {600 ml} water and cook on high for 8 minutes instead.",
+    "Stir in the {120 ml} coconut milk and warm through for 2 minutes. Season with salt and plenty of juice from the {1} lemon."
+  ],
+  "why": {
+    "1": "whole-spices",
+    "3": "oil-separates",
+    "5": "coconut-gentle"
+  },
+  "tip": "Salt it at the end, when you know how thick it’s going to be.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Banana Oat Pancakes with Chocolate Chips",
+  "blurb": "Everything goes in the blender. Oats, a banana and almond milk make a proper stack before a long day.",
+  "cuisine": "American",
+  "course": "sweet",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 5,
+  "cook": 15,
+  "ingredients": [
+    ["110 g", "rolled oats or oat flour", "Cupboard"],
+    ["1", "ripe banana", "Fruit & veg"],
+    ["240 ml", "almond milk", "Chilled"],
+    ["1 tsp", "baking powder", "Bakery & baking"],
+    ["45 g", "dark chocolate chips", "Bakery & baking"],
+    ["1 tsp", "neutral oil", "Cupboard"]
+  ],
+  "method": [
+    "Blitz the {110 g} oats to a fine flour. Add the {1} banana, {240 ml} almond milk, {1 tsp} baking powder and a pinch of salt and blend until smooth. Leave for 5 minutes, until it thickens.",
+    "Stir in the {45 g} chocolate chips.",
+    "Wipe a non-stick pan with a little of the {1 tsp} oil and set it over a medium heat. Add small ladlefuls of batter and cook for 2 to 3 minutes, until bubbles open on top and the edges look dry.",
+    "Flip and cook for 1 to 2 minutes more. Repeat with the rest of the batter, keeping the pancakes warm in a low oven."
+  ],
+  "why": {
+    "1": ["Why let it stand?", "Oats have no gluten to hold them together. As they sit, they soak up the milk and turn sticky, which is what binds the pancakes."]
+  },
+  "tip": "Keep them small, about 8cm across. Big ones are too soft to flip.",
+  "swaps": {
+    "gluten": "Use gluten-free oats and gluten-free baking powder.",
+    "onion": "free",
+    "peanut": "free"
+  }
+}

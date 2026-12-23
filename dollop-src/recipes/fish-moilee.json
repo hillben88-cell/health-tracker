@@ -4,11 +4,11 @@
   "cuisine": "Indian",
   "course": "main",
   "diet": ["fish"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,
   "cook": 25,
-  "nutrition": { "kcal": 452, "protein": 40, "carbs": 20, "fat": 25, "fibre": 5 },
   "ingredients": [
     ["700 g", "cod or pollock loin, cut into large chunks", "Meat & fish"],
     ["1 tsp", "ground turmeric", "Herbs & spices"],

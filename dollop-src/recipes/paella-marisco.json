@@ -4,11 +4,11 @@
   "cuisine": "Spanish",
   "course": "main",
   "diet": ["seafood"],
+  "tomato": "cooked",
   "skill": "Expert",
   "serves": 4,
   "prep": 30,
   "cook": 35,
-  "nutrition": { "kcal": 562, "protein": 42, "carbs": 64, "fat": 14, "fibre": 5 },
   "ingredients": [
     ["400 g", "raw king prawns, shell on", "Meat & fish"],
     ["400 g", "mussels or clams", "Meat & fish"],

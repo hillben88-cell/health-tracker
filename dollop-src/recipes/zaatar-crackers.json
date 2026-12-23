@@ -8,7 +8,6 @@
   "serves": 8,
   "prep": 20,
   "cook": 20,
-  "nutrition": { "kcal": 186, "protein": 6, "carbs": 18, "fat": 10, "fibre": 4 },
   "ingredients": [
     ["150 g", "wholemeal spelt flour", "Bakery & baking"],
     ["50 g", "plain flour", "Cupboard"],

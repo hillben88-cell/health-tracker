@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 25,
-  "nutrition": { "kcal": 452, "protein": 18, "carbs": 44, "fat": 24, "fibre": 9 },
   "ingredients": [
     ["800 g", "cooked potatoes, roughly crushed", "Fruit & veg"],
     ["400 g", "cooked cabbage or greens, chopped", "Fruit & veg"],
@@ -38,7 +37,7 @@
   },
   "tip": "Patience twice over. Two undisturbed stretches of eight and six minutes give you the crust; constant stirring gives you mash.",
   "swaps": {
-    "gluten": "free",
+    "gluten": "Use a gluten-free English mustard, as many are thickened with wheat flour.",
     "onion": "Leave the onions and chives out – the cabbage and mustard are enough.",
     "peanut": "free"
   }

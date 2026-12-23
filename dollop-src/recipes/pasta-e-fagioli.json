@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 50,
-  "nutrition": { "kcal": 452, "protein": 20, "carbs": 64, "fat": 12, "fibre": 17 },
   "ingredients": [
     ["800 g", "borlotti or cannellini beans, drained", "Cupboard"],
     ["3 tbsp", "olive oil", "Cupboard"],
@@ -41,7 +40,7 @@
   },
   "tip": "It should be thick enough that a spoon stands for a second before falling. Anything thinner is minestrone.",
   "swaps": {
-    "gluten": "Use gluten-free pasta, added 2 minutes later than the recipe says.",
+    "gluten": "Use gluten-free pasta, added 2 minutes later than the recipe says, and the Parmesan rind rather than the yeast extract.",
     "onion": "Leave the onion out; the celery and carrot carry the soffritto.",
     "peanut": "free"
   }

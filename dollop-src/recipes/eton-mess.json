@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 20,
   "cook": 90,
-  "nutrition": { "kcal": 382, "protein": 5, "carbs": 48, "fat": 20, "fibre": 3 },
   "ingredients": [
     ["4", "egg whites", "Dairy & eggs"],
     ["220 g", "caster sugar", "Cupboard"],

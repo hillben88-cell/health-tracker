@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 45,
-  "nutrition": { "kcal": 542, "protein": 26, "carbs": 58, "fat": 24, "fibre": 13 },
   "ingredients": [
     ["1", "large cauliflower, in wedges, leaves kept", "Fruit & veg"],
     ["3 tbsp", "olive oil", "Cupboard"],
@@ -43,7 +42,7 @@
   },
   "tip": "Off the heat for the cheese, every time. Sixty degrees is all it takes for cheddar to split out of a béchamel.",
   "swaps": {
-    "gluten": "Use quinoa in place of the spelt, and a gluten-free flour blend for the sauce.",
+    "gluten": "Use quinoa in place of the spelt, a gluten-free flour blend for the sauce and a gluten-free English mustard.",
     "onion": "Leave the leeks out and add another 200g of kale.",
     "peanut": "free"
   }

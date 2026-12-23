@@ -1,0 +1,44 @@
+{
+  "title": "Veggie Mince Bolognese with Penne",
+  "blurb": "Mushrooms chopped as small as the mince, so every forkful has some depth to it.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 40,
+  "ingredients": [
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["1", "onion, finely diced", "Fruit & veg"],
+    ["1", "carrot, finely diced", "Fruit & veg"],
+    ["1", "celery stick, finely diced", "Fruit & veg"],
+    ["200 g", "chestnut mushrooms, finely chopped", "Fruit & veg"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["1 tbsp", "tomato purée", "Cupboard"],
+    ["350 g", "vegetarian mince", "Chilled"],
+    ["400 g", "tinned chopped tomatoes", "Cupboard"],
+    ["1 tsp", "dried oregano", "Herbs & spices"],
+    ["400 g", "penne", "Cupboard"],
+    ["50 g", "mature Cheddar, grated", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the {2 tbsp} oil in a wide pan and cook the {1} onion, {1} carrot and {1} celery stick for 8 minutes, until soft.",
+    "Turn up the heat, add the {200 g} mushrooms and cook for 8 minutes, until their water has gone and they start to brown.",
+    "Stir in the {2} garlic and {1 tbsp} tomato purée for 2 minutes, then the {350 g} mince for 3 minutes.",
+    "Add the {400 g} tomatoes, half a tin of water and the {1 tsp} oregano. Simmer for 15 minutes, until thick, and season well.",
+    "Meanwhile, boil the {400 g} penne in salted water until it has 1 minute left to go. Save a mugful of the water, then drain.",
+    "Toss the pasta through the sauce over the heat for 1 minute, loosening it with a splash of the water. Serve with the {50 g} Cheddar."
+  ],
+  "why": {
+    "2": "mushrooms",
+    "3": "tomato-puree",
+    "6": "finish-pasta"
+  },
+  "tip": "A teaspoon of Marmite or soy sauce in the sauce gives veggie mince the savouriness it’s missing.",
+  "swaps": {
+    "gluten": "Use gluten-free penne and a gluten-free mince.",
+    "onion": "Leave the onion out and use a second carrot and celery stick.",
+    "peanut": "free"
+  }
+}

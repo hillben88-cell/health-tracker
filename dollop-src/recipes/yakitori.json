@@ -8,7 +8,7 @@
   "serves": 4,
   "prep": 25,
   "cook": 20,
-  "nutrition": { "kcal": 318, "protein": 32, "carbs": 14, "fat": 14, "fibre": 1 },
+  "eaten": {"light soy sauce": 0.5},
   "ingredients": [
     ["800 g", "chicken thigh fillets, in 3cm pieces", "Meat & fish"],
     ["8", "spring onions, in 3cm lengths", "Fruit & veg"],

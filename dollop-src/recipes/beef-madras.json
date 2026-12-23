@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 180,
-  "nutrition": { "kcal": 562, "protein": 50, "carbs": 28, "fat": 28, "fibre": 7 },
   "ingredients": [
     ["900 g", "beef shin, cut into 4cm cubes", "Meat & fish"],
     ["3 tbsp", "coconut oil", "Cupboard"],
@@ -47,5 +46,81 @@
     "gluten": "free",
     "onion": null,
     "peanut": "free"
+  },
+  "protein": "Beef",
+  "proteins": {
+    "lamb": {
+      "name": "Lamb",
+      "title": "Lamb Madras",
+      "diet": ["lamb"],
+      "blurb": "Lamb shoulder cooked slowly in a roasted-spice masala until it falls apart. Hot, but built on depth.",
+      "cook": 140,
+      "use": {
+        "beef shin, cut into 4cm cubes": ["900 g", "lamb shoulder, cut into 4cm cubes", "Meat & fish"],
+        "beef stock": ["500 ml", "lamb or beef stock", "Cupboard"]
+      },
+      "steps": {
+        "2": "Season the {900 g} lamb heavily. Heat the {3 tbsp} coconut oil in a casserole and brown the lamb in three batches over high heat until each piece has a dark crust, about 6 minutes a batch. Set aside.",
+        "5": "Return the lamb with any juices, add the {400 g} tomatoes and {500 ml} stock. Bring to a simmer, cover, and cook at the barest bubble for 1 hour 30 minutes, or in a 150°C fan oven for 2 hours.",
+        "6": "Uncover, stir in the {2 tbsp} tamarind and reduce over medium heat for 20 minutes until the sauce is thick, dark and clings to the meat. Skim off the fat as it rises."
+      },
+      "tip": "Shoulder, not leg. It has more fat running through it, so it stays juicy for as long as it needs."
+    },
+    "chicken": {
+      "name": "Chicken",
+      "title": "Chicken Madras",
+      "diet": ["chicken"],
+      "blurb": "Chicken thighs in a roasted-spice masala, sharpened with tamarind. Hot, but built on depth.",
+      "cook": 75,
+      "use": {
+        "beef shin, cut into 4cm cubes": ["900 g", "chicken thigh fillets, halved", "Meat & fish"],
+        "beef stock": ["300 ml", "chicken stock", "Cupboard"]
+      },
+      "steps": {
+        "2": "Season the {900 g} chicken well. Heat the {3 tbsp} coconut oil in a casserole and brown the chicken in two batches over high heat, about 5 minutes a batch. Set aside.",
+        "5": "Return the chicken with any juices, add the {400 g} tomatoes and {300 ml} stock. Bring to a simmer, cover, and cook gently for 25 minutes, until cooked through with no pink in the middle.",
+        "6": "Uncover, stir in the {2 tbsp} tamarind and reduce over medium heat for 10 minutes until the sauce is thick, dark and clings to the meat."
+      },
+      "why": {"1": "toast-spices", "2": "brown-meat"},
+      "tip": "Thighs, not breast. They can take half an hour in the sauce and come out better for it."
+    },
+    "paneer": {
+      "name": "Paneer",
+      "title": "Paneer Madras",
+      "diet": ["vegetarian"],
+      "blurb": "Golden paneer in a roasted-spice masala, sharpened with tamarind. Hot, but built on depth.",
+      "cook": 70,
+      "use": {
+        "beef shin, cut into 4cm cubes": ["450 g", "paneer, in 3cm cubes", "Dairy & eggs"],
+        "beef stock": ["300 ml", "vegetable stock", "Cupboard"]
+      },
+      "steps": {
+        "2": "Heat the {3 tbsp} coconut oil in a casserole and fry the {450 g} paneer for 5 minutes, turning, until golden. Lift it into a bowl of warm salted water, which keeps it soft.",
+        "5": "Add the {400 g} tomatoes and {300 ml} stock, bring to a simmer and cook gently for 25 minutes.",
+        "6": "Stir in the {2 tbsp} tamarind and reduce for 5 minutes, until the sauce is thick and dark. Drain the paneer, add it and warm through for 5 minutes."
+      },
+      "why": {"1": "toast-spices", "2": "paneer"},
+      "tip": "Add the paneer at the end. A long simmer makes it tough.",
+      "swaps": {"gluten": "Use a gluten-free stock cube."}
+    },
+    "tofu": {
+      "name": "Tofu",
+      "title": "Tofu Madras",
+      "diet": ["vegetarian", "plant-based"],
+      "blurb": "Fried tofu in a roasted-spice masala, sharpened with tamarind. Hot, and completely plant-based.",
+      "cook": 70,
+      "use": {
+        "beef shin, cut into 4cm cubes": ["450 g", "extra-firm tofu, pressed, in 3cm cubes", "Chilled"],
+        "beef stock": ["300 ml", "vegetable stock", "Cupboard"]
+      },
+      "steps": {
+        "2": "Heat the {3 tbsp} coconut oil in a casserole and fry the {450 g} tofu for 8 minutes, turning, until golden on most sides. Set aside.",
+        "5": "Add the {400 g} tomatoes and {300 ml} stock, bring to a simmer and cook gently for 15 minutes.",
+        "6": "Stir in the {2 tbsp} tamarind, return the tofu and simmer for 15 minutes, until the sauce is thick and dark and has soaked in."
+      },
+      "why": {"1": "toast-spices", "2": "press-tofu"},
+      "tip": "Press the tofu under something heavy for 15 minutes. The drier it is, the better it fries.",
+      "swaps": {"gluten": "Use a gluten-free stock cube."}
+    }
   }
 }

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 120,
-  "nutrition": { "kcal": 185, "protein": 8, "carbs": 14, "fat": 9, "fibre": 6 },
   "ingredients": [
     ["125 g", "whole black urad dal", "World foods"],
     ["30 g", "butter", "Dairy & eggs"],

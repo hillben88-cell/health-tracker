@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 35,
-  "nutrition": { "kcal": 512, "protein": 18, "carbs": 68, "fat": 17, "fibre": 4 },
   "ingredients": [
     ["320 g", "carnaroli rice", "Cupboard"],
     ["1", "onion, very finely diced", "Fruit & veg"],

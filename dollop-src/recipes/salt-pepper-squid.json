@@ -8,7 +8,7 @@
   "serves": 4,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 342, "protein": 32, "carbs": 22, "fat": 14, "fibre": 2 },
+  "eaten": {"flaky sea salt": 0.4},
   "ingredients": [
     ["600 g", "squid, cleaned, in rings and triangles", "Meat & fish"],
     ["100 g", "cornflour", "Cupboard"],

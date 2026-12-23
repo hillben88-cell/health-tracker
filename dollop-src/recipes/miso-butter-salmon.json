@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 20,
-  "nutrition": { "kcal": 542, "protein": 42, "carbs": 48, "fat": 20, "fibre": 6 },
   "ingredients": [
     ["4", "salmon fillets, about 150g each", "Meat & fish"],
     ["3 tbsp", "white miso paste", "World foods"],

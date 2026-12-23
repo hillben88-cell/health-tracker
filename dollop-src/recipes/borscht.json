@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 25,
   "cook": 60,
-  "nutrition": { "kcal": 312, "protein": 10, "carbs": 48, "fat": 10, "fibre": 12 },
   "ingredients": [
     ["1 kg", "raw beetroot", "Fruit & veg"],
     ["2", "onions, diced", "Fruit & veg"],

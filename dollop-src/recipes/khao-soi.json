@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 25,
   "cook": 45,
-  "nutrition": { "kcal": 652, "protein": 44, "carbs": 58, "fat": 28, "fibre": 7 },
   "ingredients": [
     ["8", "chicken thighs, skinless bone-in", "Meat & fish"],
     ["4 tbsp", "red curry paste", "World foods"],

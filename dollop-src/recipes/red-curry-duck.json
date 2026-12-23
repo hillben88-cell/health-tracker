@@ -4,11 +4,11 @@
   "cuisine": "Thai",
   "course": "main",
   "diet": ["duck"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,
   "cook": 30,
-  "nutrition": { "kcal": 598, "protein": 42, "carbs": 28, "fat": 38, "fibre": 6 },
   "ingredients": [
     ["1", "cooked roast duck, meat shredded, or 4 duck breasts", "Meat & fish"],
     ["400 ml", "coconut milk", "World foods"],
@@ -41,7 +41,7 @@
   },
   "tip": "This is the best use for a leftover roast duck there is. Buy a cooked one from a Chinese supermarket if you are not roasting your own.",
   "swaps": {
-    "gluten": "free",
+    "gluten": "Use plain duck breasts. Shop-bought roast duck is usually glazed with soy sauce.",
     "onion": "free",
     "peanut": "free"
   }

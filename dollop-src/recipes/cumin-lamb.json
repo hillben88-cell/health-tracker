@@ -4,11 +4,11 @@
   "cuisine": "Chinese",
   "course": "main",
   "diet": ["lamb"],
+  "tomato": "raw",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,
   "cook": 10,
-  "nutrition": { "kcal": 512, "protein": 42, "carbs": 32, "fat": 24, "fibre": 7 },
   "ingredients": [
     ["700 g", "lamb leg or shoulder, in 3cm pieces with some fat", "Meat & fish"],
     ["3 tbsp", "cumin seeds", "Herbs & spices"],

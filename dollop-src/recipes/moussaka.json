@@ -8,7 +8,6 @@
   "serves": 8,
   "prep": 45,
   "cook": 90,
-  "nutrition": { "kcal": 642, "protein": 38, "carbs": 42, "fat": 36, "fibre": 9 },
   "ingredients": [
     ["3", "large aubergines, sliced 1cm", "Fruit & veg"],
     ["600 g", "potatoes, sliced 5mm", "Fruit & veg"],

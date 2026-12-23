@@ -1,0 +1,42 @@
+{
+  "title": "Charred Corn, Chorizo and Blue Cheese Salad",
+  "blurb": "Sweet, smoky, salty and crunchy, dressed in the warm chorizo oil. A salad that earns its place at a barbecue.",
+  "cuisine": "American",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 20,
+  "cook": 25,
+  "ingredients": [
+    ["6", "corn cobs, husks removed", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["225 g", "cooking chorizo, diced", "Meat & fish"],
+    ["10", "spring onions, in 3cm lengths", "Fruit & veg"],
+    ["4 tbsp", "red wine vinegar", "Cupboard"],
+    ["3", "romano peppers, sliced into rings", "Fruit & veg"],
+    ["2", "baby gem lettuces, sliced", "Fruit & veg"],
+    ["40 g", "almonds, chopped", "Cupboard"],
+    ["200 g", "blue cheese, crumbled", "Dairy & eggs"],
+    ["20 g", "flat-leaf parsley, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat a barbecue or griddle pan until very hot. Rub the {6} corn cobs with {1 tbsp} of the oil and cook for 12 minutes, turning, until charred all over.",
+    "Meanwhile, cook the {225 g} chorizo in a dry frying pan over a medium heat for 7 minutes, until crisp and sitting in its own oil. Lift it out.",
+    "Cook the {10} spring onions in the chorizo oil for 2 minutes. Take the pan off the heat and stir in the {4 tbsp} vinegar and the remaining oil to make a warm dressing.",
+    "Stand each cob on its end and slice down to take off the kernels.",
+    "Toss the corn, {3} peppers, {2} baby gem, {40 g} almonds and chorizo in the warm dressing.",
+    "Break over the {200 g} blue cheese, scatter with the {20 g} parsley and serve straight away."
+  ],
+  "why": {
+    "1": "char",
+    "2": "render-fat",
+    "3": "deglaze"
+  },
+  "tip": "No barbecue? Hold the cobs over a gas flame with tongs, or roast at 200°C fan for 30 minutes and finish under the grill.",
+  "swaps": {
+    "gluten": "Use a gluten-free chorizo.",
+    "onion": "Leave the spring onions out and add a third baby gem.",
+    "peanut": "free"
+  }
+}

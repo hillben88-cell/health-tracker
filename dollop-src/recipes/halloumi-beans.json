@@ -1,0 +1,41 @@
+{
+  "title": "Halloumi-Topped Smoky Tomato Beans",
+  "blurb": "Posh beans on a weeknight: white beans in smoky tomato, spinach through it, halloumi on top. Fifteen minutes.",
+  "cuisine": "Spanish",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 5,
+  "cook": 12,
+  "ingredients": [
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["1", "red onion, finely sliced", "Fruit & veg"],
+    ["2", "garlic cloves, sliced", "Fruit & veg"],
+    ["1 tbsp", "smoked paprika", "Herbs & spices"],
+    ["2 tsp", "dried oregano", "Herbs & spices"],
+    ["200 g", "tomato frito or passata", "Cupboard"],
+    ["240 g", "cannellini beans, drained (1 tin)", "Cupboard"],
+    ["1 tbsp", "balsamic vinegar", "Cupboard"],
+    ["80 g", "baby spinach", "Fruit & veg"],
+    ["200 g", "halloumi, in 1cm slices", "Dairy & eggs"],
+    ["1", "baby gem lettuce, leaves separated", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat half the {2 tbsp} oil in a frying pan and cook the {1} onion for 5 minutes, until it softens. Add the {2} garlic for 1 minute.",
+    "Take the pan off the heat and stir in the {1 tbsp} paprika and {2 tsp} oregano, then the {200 g} frito, {240 g} beans, {1 tbsp} vinegar and a splash of water.",
+    "Simmer for 4 minutes, then fold in the {80 g} spinach until it wilts.",
+    "Meanwhile, heat the rest of the oil in a second pan and fry the {200 g} halloumi for 2 minutes on each side, until deep gold.",
+    "Serve the beans with the halloumi on top and the {1} baby gem for scooping."
+  ],
+  "why": {
+    "2": "paprika",
+    "4": "leave-it"
+  },
+  "tip": "Pat the halloumi dry first. It browns in half the time and doesn’t spit.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out and add a sliced red pepper.",
+    "peanut": "free"
+  }
+}

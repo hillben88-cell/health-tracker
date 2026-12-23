@@ -1,0 +1,47 @@
+{
+  "title": "Mushroom Bourguignon with Mash",
+  "blurb": "Everything that makes the beef version good, with the mushrooms browned hard and their stalks melted into the sauce.",
+  "cuisine": "French",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 2,
+  "prep": 25,
+  "cook": 55,
+  "ingredients": [
+    ["400 g", "button mushrooms", "Fruit & veg"],
+    ["50 g", "butter", "Dairy & eggs"],
+    ["2 tbsp", "plain flour", "Bakery & baking"],
+    ["1", "small onion, finely chopped", "Fruit & veg"],
+    ["1", "celery stick, finely chopped", "Fruit & veg"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["175 ml", "red wine", "Cupboard"],
+    ["500 ml", "vegetable stock", "Cupboard"],
+    ["5", "thyme sprigs", "Fruit & veg"],
+    ["12", "small Chantenay carrots", "Fruit & veg"],
+    ["10", "pearl onions or small shallots, peeled", "Fruit & veg"],
+    ["500 g", "floury potatoes, in chunks", "Fruit & veg"],
+    ["3 tbsp", "whole milk", "Dairy & eggs"],
+    ["1 tbsp", "olive oil", "Cupboard"]
+  ],
+  "method": [
+    "Twist the stalks off the {400 g} mushrooms and chop them finely. Heat the {1 tbsp} oil in a wide pan and cook the caps over a high heat for 6 minutes, without moving them much, until deep brown. Lift them out.",
+    "Turn the heat down and melt {30 g} of the butter in the same pan. Stir in the {2 tbsp} flour and cook for 4 minutes, until it’s the colour of hazelnuts.",
+    "Add the chopped mushroom stalks, {1} onion and {1} celery stick and cook for 8 minutes, until soft. Stir in the {5} garlic and {2 tbsp} tomato purée for 1 minute.",
+    "Pour in the {175 ml} wine and scrape up everything stuck to the pan. Bubble for 3 minutes, then add the {500 ml} stock, {5} thyme sprigs, {12} carrots and {10} pearl onions. Simmer for 25 minutes, until the vegetables are tender and the sauce is glossy.",
+    "Meanwhile, boil the {500 g} potatoes in salted water for 15 minutes, until they fall off a knife. Drain, leave them in the hot pan for 3 minutes to dry, then mash with the rest of the butter and the {3 tbsp} milk.",
+    "Return the mushroom caps to the sauce for 3 minutes. Take out the thyme, season well and serve over the mash."
+  ],
+  "why": {
+    "1": "mushrooms",
+    "4": "deglaze",
+    "5": "fluffy-mash"
+  },
+  "tip": "If your pan is small, brown the mushrooms in two batches. A crowded pan gives you grey mushrooms and no flavour to scrape up.",
+  "swaps": {
+    "gluten": "Leave the flour out, and thicken the sauce at the end with 1 tbsp cornflour mixed into cold water.",
+    "onion": null,
+    "peanut": "free"
+  }
+}

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 25,
-  "nutrition": { "kcal": 482, "protein": 48, "carbs": 26, "fat": 20, "fibre": 7 },
   "ingredients": [
     ["600 g", "venison loin, in two pieces", "Meat & fish"],
     ["2 tsp", "juniper berries, crushed", "Herbs & spices"],

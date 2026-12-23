@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 20,
   "cook": 45,
-  "nutrition": { "kcal": 382, "protein": 7, "carbs": 44, "fat": 20, "fibre": 5 },
   "ingredients": [
     ["900 g", "Maris Piper potatoes, in 3cm cubes", "Fruit & veg"],
     ["800 ml", "groundnut oil, for frying", "Cupboard"],
@@ -22,7 +21,7 @@
     ["2 tbsp", "sherry vinegar", "Cupboard"],
     ["1 tsp", "caster sugar", "Cupboard"],
     ["1 tsp", "flaky sea salt", "Cupboard"],
-    ["3 tbsp", "aioli or garlic mayonnaise", "Cupboard"],
+    ["3 tbsp", "aioli or vegan garlic mayonnaise", "Cupboard"],
     ["20 g", "flat-leaf parsley", "Fruit & veg"]
   ],
   "method": [

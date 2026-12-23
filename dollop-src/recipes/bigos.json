@@ -8,7 +8,6 @@
   "serves": 6,
   "prep": 25,
   "cook": 180,
-  "nutrition": { "kcal": 598, "protein": 42, "carbs": 32, "fat": 36, "fibre": 11 },
   "ingredients": [
     ["400 g", "pork shoulder, in chunks", "Meat & fish"],
     ["250 g", "smoked sausage (kielbasa), sliced", "Meat & fish"],
@@ -45,7 +44,7 @@
   },
   "tip": "Rinse the sauerkraut but keep some of its sourness. Rinsed to blandness, the whole pot tastes of nothing but pork fat.",
   "swaps": {
-    "gluten": "Serve with potatoes rather than rye bread.",
+    "gluten": "Use a gluten-free smoked sausage, and serve with potatoes rather than rye bread.",
     "onion": "Leave the onions out; the sauerkraut and mushrooms carry it.",
     "peanut": "free"
   }

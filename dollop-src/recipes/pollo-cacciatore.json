@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 50,
-  "nutrition": { "kcal": 542, "protein": 48, "carbs": 24, "fat": 28, "fibre": 6 },
   "ingredients": [
     ["8", "chicken thighs, skin on bone in", "Meat & fish"],
     ["2 tbsp", "olive oil", "Cupboard"],

@@ -13,15 +13,22 @@ export async function loadRecipes() {
   if (!res.ok) throw new Error(`recipes: ${res.status}`);
   const data = await res.json();
   CORE = data.recipes;
+  VERSIONS = data.versions ?? [];
   SKILLS = data.skills;
   WHYS = data.whys;
   const home = {};
   for (const [key, s] of Object.entries(SKILLS)) for (const w of s.notes) home[w] = key;
-  for (const r of CORE) prepare(r, home);
+  for (const r of [...CORE, ...VERSIONS]) prepare(r, home);
+  for (const v of VERSIONS) { const r = CORE.find((x) => x.id === v.of); v.kinds = (r.kinds ??= [r]); r.kinds.push(v); }
   setMine([]);
   return RECIPES;
 }
 let CORE = [];
+let VERSIONS = []; // the same dish with something else in it: Chicken Ruby, from Paneer Ruby
+/** A dish and its versions share one set of notes and one number of servings. */
+export const family = (r) => r.of ?? r.id;
+/** One card for each dish: as it's written if that passes, or else the first version of it that does. */
+export const matching = (test, list = RECIPES) => list.map((r) => (r.kinds ? r.kinds.find(test) : test(r) && r)).filter(Boolean);
 function prepare(r, home = {}) {
   r.time = r.prep + r.cook;
   [r.kcal, r.protein, r.carbs, r.fat, r.fibre] = r.n ?? [NaN, NaN, NaN, NaN, NaN]; // one of your own may not say
@@ -36,7 +43,7 @@ export function setMine(list) {
   for (const r of list) prepare(r);
   RECIPES = [...list, ...CORE];
   byId.clear();
-  for (const r of RECIPES) byId.set(r.id, r);
+  for (const r of [...RECIPES, ...VERSIONS]) byId.set(r.id, r);
 }
 
 const luminance = (hex) => {
@@ -137,6 +144,15 @@ export function timers(step) {
 }
 export const clock = (s) => { const h = Math.floor(s / 3600); const m = Math.floor((s % 3600) / 60); const x = String(Math.floor(s % 60)).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 
+// ------------------------------------------------------------------ what's in a portion
+/** In the order of r.m: [name, unit, a day's worth for an adult (UK labels)]. The first three have no target here: they're only there to look up. */
+export const MICROS = [['Saturates', 'g'], ['Sugars', 'g'], ['Salt', 'g'], ['Calcium', 'mg', 800], ['Iron', 'mg', 14], ['Magnesium', 'mg', 375], ['Potassium', 'mg', 2000], ['Zinc', 'mg', 10], ['Vitamin A', 'µg', 800], ['Vitamin C', 'mg', 80], ['Vitamin D', 'µg', 5], ['Vitamin B12', 'µg', 2.5], ['Folate', 'µg', 200]];
+/** Up to three vitamins or minerals a portion has at least 40% of the day's worth of, best first: 'iron, folate and vitamin C'. */
+export function plentyOf(r) {
+  const l = MICROS.map(([name, , day], i) => [name, day ? (r.m?.[i] ?? 0) / day : 0]).filter(([, v]) => v >= 0.4).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n]) => n.replace(/^[A-Z](?!12)/, (c) => c.toLowerCase()));
+  return l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0] ?? '';
+}
+
 // ------------------------------------------------------------------ search and filters
 export const SAME = { eggplant: 'aubergine', cilantro: 'coriander', zucchini: 'courgette', shrimp: 'prawn', arugula: 'rocket', scallion: 'spring onion', garbanzo: 'chickpea', dessert: 'pudding', veggie: 'vegetarian', veg: 'vegetarian', vegan: 'plant-based', bbq: 'brisket', pasta: 'spaghetti|linguine|tagliatelle|pasta|macaroni|orecchiette|lasagne|trofie|bucatini', noodle: 'noodle|ramen|udon', noodles: 'noodle|ramen|udon', dal: 'dal|daal|lentil', dhal: 'dal|daal|lentil', daal: 'daal|dal|lentil', curry: 'curry|masala|korma|ruby|daal|madras|dal|josh|makhani|rendang|saag|dhansak|chettinad|moilee', soup: 'soup|ramen|broth|skink|chowder|tom yum|tom kha|gazpacho|borscht|harira|pho|congee|caldo', cake: 'cake|torte|brownie|madeleine|clafoutis', pizza: 'flatbread|focaccia|khachapuri', stew: 'stew|bourguignon|cassoulet|tagine|chilli|goulash|bigos|vin' };
 export function score(r, q) {
@@ -159,14 +175,21 @@ export function score(r, q) {
   return total;
 }
 
+/** What Dollop checks its own recipes for: [name on the filter, name in a sentence]. The first 13 are the UK's allergens (lupin, the 14th, isn't in any recipe). */
+export const ALLERGENS = {
+  gluten: ['Gluten', 'gluten'], milk: ['Milk', 'milk'], eggs: ['Eggs', 'eggs'], nuts: ['Nuts', 'nuts'], peanuts: ['Peanuts', 'peanuts'], sesame: ['Sesame', 'sesame'], soya: ['Soya', 'soya'],
+  fish: ['Fish', 'fish'], crustaceans: ['Prawns and crab', 'prawns or crab'], molluscs: ['Mussels and squid', 'mussels or squid'], celery: ['Celery', 'celery'], mustard: ['Mustard', 'mustard'], sulphites: ['Sulphites', 'sulphites'],
+  tomato: ['Raw tomato', 'raw tomato'], strawberry: ['Strawberries', 'strawberries'], pineapple: ['Pineapple', 'pineapple'],
+};
 const has = (...ds) => (r) => ds.some((d) => r.diet.includes(d));
 /** Filter groups. any: a recipe needs one of the picks; all: every pick; one: only one can be picked. */
 export const FILTERS = [
   { key: 'time', name: 'Ready in', pick: 'one', options: [['20', '20 min', (r) => r.time <= 20 && !r.long], ['30', '30 min', (r) => r.time <= 30 && !r.long], ['45', '45 min', (r) => r.time <= 45 && !r.long], ['60', '1 hour', (r) => r.time <= 60 && !r.long]] },
   { key: 'course', name: 'Course', pick: 'one', options: Object.entries(COURSE).map(([k, v]) => [k, v, (r) => r.course === k]) },
   { key: 'diet', name: 'What’s in it', pick: 'any', options: [['vegetarian', 'Vegetarian', has('vegetarian')], ['plant', 'Plant-based', has('plant-based')], ['fish', 'Fish and seafood', has('fish', 'seafood')], ['chicken', 'Chicken', has('chicken')], ['beef', 'Beef', has('beef')], ['lamb', 'Lamb', has('lamb')], ['pork', 'Pork', has('pork')], ['duck', 'Duck and game', has('duck', 'game')]] },
-  { key: 'macros', name: 'Per serving', pick: 'all', options: [['p30', '30g+ protein', (r) => r.protein >= 30], ['p40', '40g+ protein', (r) => r.protein >= 40], ['c60', '60g+ carbs', (r) => r.carbs >= 60], ['f10', '10g+ fibre', (r) => r.fibre >= 10], ['k500', 'Under 500 kcal', (r) => r.kcal < 500]] },
-  { key: 'needs', name: 'Can be made', pick: 'all', note: 'Includes recipes that need a swap. The recipe tells you what to change.', options: [['gluten', 'Gluten free', (r) => r.swaps?.[0]], ['onion', 'Without onion', (r) => r.swaps?.[1]], ['peanut', 'Peanut free', (r) => r.swaps?.[2]]] },
+  { key: 'free', name: 'Free from', pick: 'all', note: 'Hides any recipe that lists it, even as an optional extra. Raw tomato also covers tomato that’s only lightly cooked. Your own recipes are hidden, as Dollop can’t check them.', options: Object.entries(ALLERGENS).map(([k, [name]]) => [k, name, (r) => r.contains && !r.contains[k]]) },
+  { key: 'macros', name: 'Per serving', pick: 'all', options: [['p30', '30g+ protein', (r) => r.protein >= 30], ['p40', '40g+ protein', (r) => r.protein >= 40], ['c60', '60g+ carbs', (r) => r.carbs >= 60], ['f10', '10g+ fibre', (r) => r.fibre >= 10], ['iron', 'Plenty of iron', (r) => r.m && r.m[4] >= 7]] },
+  { key: 'needs', name: 'Fine with a small swap', pick: 'all', note: 'Shows more recipes than Free from, as you may need to change something. The recipe tells you what.', options: [['gluten', 'Gluten free', (r) => r.swaps?.[0]], ['onion', 'Without onion', (r) => r.swaps?.[1]], ['peanut', 'Peanut free', (r) => r.swaps?.[2]]] },
   { key: 'skill', name: 'Effort', pick: 'any', options: SKILL.map((s, i) => [String(i), s, (r) => r.skill === i]) },
   { key: 'cuisine', name: 'From', pick: 'any', options: [] },
 ];
@@ -176,19 +199,19 @@ export function setCuisines() {
   FILTERS.find((f) => f.key === 'cuisine').options = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c]) => [c, c, (r) => r.cuisine === c]);
 }
 const by = (k, way = -1) => (a, b) => isNaN(a[k]) - isNaN(b[k]) || (a[k] - b[k]) * way || 0; // recipes that don't say go last
-export const SORTS = { best: ['Our order', null], quick: ['Quickest', by('time', 1)], protein: ['Most protein', by('protein')], carbs: ['Most carbs', by('carbs')], fibre: ['Most fibre', by('fibre')], light: ['Fewest calories', by('kcal', 1)], az: ['A to Z', (a, b) => a.title.localeCompare(b.title)] };
+export const SORTS = { best: ['Our order', null], quick: ['Quickest', by('time', 1)], protein: ['Most protein', by('protein')], carbs: ['Most carbs', by('carbs')], fibre: ['Most fibre', by('fibre')], az: ['A to Z', (a, b) => a.title.localeCompare(b.title)] };
 
 /** picks: { time: ['30'], diet: ['fish', 'chicken'] … } */
 export function find({ q = '', picks = {}, sort = 'best', only } = {}) {
-  let list = only ? RECIPES.filter(only) : RECIPES;
-  for (const g of FILTERS) {
-    const tests = g.options.filter(([k]) => picks[g.key]?.includes(k)).map(([, , t]) => t);
-    if (tests.length) list = list.filter((r) => (g.pick === 'any' ? tests.some((t) => t(r)) : tests.every((t) => t(r))));
-  }
+  const groups = FILTERS.map((g) => [g.pick, g.options.filter(([k]) => picks[g.key]?.includes(k)).map(([, , t]) => t)]).filter(([, tests]) => tests.length);
+  const fits = (r) => (!only || only(r)) && groups.every(([pick, tests]) => (pick === 'any' ? tests.some((t) => t(r)) : tests.every((t) => t(r))));
+  let list;
   if (q.trim()) {
-    const s = new Map(list.map((r) => [r, score(r, q)]));
-    list = list.filter((r) => s.get(r)).sort((a, b) => s.get(b) - s.get(a));
-  }
+    const s = new Map();
+    const points = (r) => (s.has(r) ? s : s.set(r, fits(r) ? score(r, q) : 0)).get(r);
+    // Of a dish's versions, the one that's most like what they typed: 'chicken korma' finds the chicken one.
+    list = RECIPES.map((r) => (r.kinds ?? [r]).reduce((a, b) => (points(b) > points(a) ? b : a))).filter(points).sort((a, b) => points(b) - points(a));
+  } else list = matching(fits);
   return SORTS[sort]?.[1] ? [...list].sort(SORTS[sort][1]) : list;
 }
 
@@ -205,7 +228,7 @@ export function aisleOf(name) {
   if (!aisles) {
     aisles = { whole: new Map(), word: new Map() };
     const note = (m, k, a) => { const c = m.get(k) ?? m.set(k, {}).get(k); c[a] = (c[a] ?? 0) + 1; };
-    for (const r of CORE) for (const [, , n, a] of r.ingredients) { const k = itemKey(n); note(aisles.whole, k, a); note(aisles.word, k.split(' ').at(-1), a); }
+    for (const r of [...CORE, ...VERSIONS]) for (const [, , n, a] of r.ingredients) { const k = itemKey(n); note(aisles.whole, k, a); note(aisles.word, k.split(' ').at(-1), a); }
   }
   const top = (c) => c && Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
   const key = itemKey(name.replace(/^(?:handful|bunch|knob|splash|drizzle|sprig|few sprigs|slices?|pieces?|\d+cm piece) (?:of )?/, ''));

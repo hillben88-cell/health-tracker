@@ -1,0 +1,50 @@
+{
+  "title": "Sweet Potato and Black Bean Enchiladas",
+  "blurb": "A quick red chilli sauce, a sweet and smoky filling, and no cheese needed.",
+  "cuisine": "Mexican",
+  "course": "main",
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 25,
+  "cook": 50,
+  "from": "https://thekindlife.com/blog/2014/10/thug-kitchen-sweet-potato-squash-black-bean-enchiladas/",
+  "ingredients": [
+    ["550 ml", "vegetable stock", "Cupboard"],
+    ["5 tbsp", "tomato purée", "Cupboard"],
+    ["3 tbsp", "mild chilli powder", "Herbs & spices"],
+    ["1 tbsp", "ground cumin", "Herbs & spices"],
+    ["1.5 tsp", "dried oregano", "Herbs & spices"],
+    ["5", "garlic cloves, crushed", "Fruit & veg"],
+    ["2 tsp", "tamari", "World foods"],
+    ["1", "lime", "Fruit & veg"],
+    ["450 g", "sweet potato, in 1cm dice", "Fruit & veg"],
+    ["1 tbsp", "olive oil", "Cupboard"],
+    ["1", "small onion, chopped", "Fruit & veg"],
+    ["1", "courgette, coarsely grated", "Fruit & veg"],
+    ["240 g", "black beans, drained (1 tin)", "Cupboard"],
+    ["1 tsp", "maple syrup", "Cupboard"],
+    ["8", "corn tortillas", "World foods"],
+    ["1", "avocado, sliced", "Fruit & veg"],
+    ["20 g", "coriander, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Whisk the {550 ml} stock, {5 tbsp} tomato purée, two thirds of the {3 tbsp} chilli powder, two thirds of the {1 tbsp} cumin, the {1.5 tsp} oregano and half the {5} garlic in a pan. Simmer for 12 minutes, until it coats a spoon. Stir in the {2 tsp} tamari and half the juice of the {1} lime.",
+    "Meanwhile, boil the {450 g} sweet potato for 8 minutes, until soft. Drain well and crush roughly.",
+    "Heat the {1 tbsp} oil in a wide pan and cook the {1} onion for 6 minutes. Add the {1} grated courgette and cook for 4 minutes, until its water has gone. Stir in the rest of the chilli powder, cumin and garlic for 1 minute.",
+    "Add the {240 g} beans, sweet potato, {1 tsp} maple syrup and the rest of the lime juice. Season.",
+    "Heat the oven to 180°C fan. Warm the {8} tortillas in a dry pan, then dip each one in the sauce, fill it and roll it up. Pack them seam-side down into a dish spread with a little sauce.",
+    "Pour over the rest of the sauce, cover with foil and bake for 20 minutes. Uncover and bake for 5 minutes more.",
+    "Serve with the {1} avocado and {20 g} coriander."
+  ],
+  "why": {
+    "1": "reduce-sauce",
+    "5": ["Why dip the tortillas?", "Dry corn tortillas crack when you roll them. Warmth and sauce make them bend, and the sauce seasons them all the way through."]
+  },
+  "tip": "Don’t skip warming the tortillas. A cold one splits down the fold every time.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onion out and use a second courgette. Check the stock too.",
+    "peanut": "free"
+  }
+}

@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 10,
   "cook": 25,
-  "nutrition": { "kcal": 642, "protein": 34, "carbs": 68, "fat": 26, "fibre": 9 },
   "ingredients": [
     ["400 g", "orecchiette", "Cupboard"],
     ["500 g", "good pork sausages, skins removed", "Meat & fish"],
@@ -37,7 +36,7 @@
   },
   "tip": "Cook the broccoli until it is falling apart, not until it is bright green. It is meant to be the sauce, not a vegetable on the side.",
   "swaps": {
-    "gluten": "Use gluten-free pasta and gluten-free breadcrumbs.",
+    "gluten": "Use gluten-free pasta, sausages and breadcrumbs.",
     "onion": "free",
     "peanut": "free"
   }

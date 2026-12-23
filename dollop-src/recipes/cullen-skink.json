@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 35,
-  "nutrition": { "kcal": 418, "protein": 34, "carbs": 38, "fat": 14, "fibre": 5 },
   "ingredients": [
     ["500 g", "undyed smoked haddock", "Meat & fish"],
     ["600 ml", "whole milk", "Dairy & eggs"],

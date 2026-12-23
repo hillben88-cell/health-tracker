@@ -4,12 +4,12 @@
   "cuisine": "Spanish",
   "course": "main",
   "diet": ["vegetarian", "plant-based"],
+  "tomato": "raw",
   "skill": "Practised",
   "serves": 4,
   "prep": 20,
   "cook": 0,
   "ahead": "4 hrs chilling",
-  "nutrition": { "kcal": 312, "protein": 7, "carbs": 28, "fat": 20, "fibre": 6 },
   "ingredients": [
     ["1 kg", "very ripe tomatoes", "Fruit & veg"],
     ["1", "cucumber, peeled", "Fruit & veg"],

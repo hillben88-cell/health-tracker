@@ -8,7 +8,6 @@
   "serves": 4,
   "prep": 15,
   "cook": 40,
-  "nutrition": { "kcal": 290, "protein": 6, "carbs": 14, "fat": 23, "fibre": 6 },
   "ingredients": [
     ["1", "large cauliflower, in florets", "Fruit & veg"],
     ["30 g", "butter or ghee", "Dairy & eggs"],
@@ -48,5 +47,100 @@
     "gluten": "Use a gluten-free stock cube. Everything else already is.",
     "onion": null,
     "peanut": "free"
+  },
+  "protein": "Cauliflower",
+  "proteins": {
+    "paneer": {
+      "name": "Paneer",
+      "title": "Paneer Korma",
+      "diet": ["vegetarian"],
+      "blurb": "Mild and creamy, built on coconut milk and ground almonds. The paneer is fried until golden, then rested in warm water so it stays soft.",
+      "cook": 40,
+      "use": {
+        "large cauliflower, in florets": ["400 g", "paneer, in 2cm cubes", "Dairy & eggs"]
+      },
+      "steps": {
+        "1": "Melt half the {30 g} butter in a wide pan over medium heat and fry the {400 g} paneer for 5 minutes, turning, until golden. Drop it into a bowl of warm salted water, which keeps it soft.",
+        "2": "Melt the rest of the butter in the same pan. Add the {1} onion, {1} carrot, {3} garlic cloves and {20 g} ginger and cook for 8 to 10 minutes, stirring now and then, until soft.",
+        "6": "Drain the paneer, fold it in and warm through for 5 minutes. Don’t let it boil."
+      },
+      "why": {"1": "paneer", "3": "bloom-spices"},
+      "tip": "Dry the paneer well before you fry it. It colours faster and spits less."
+    },
+    "chicken": {
+      "name": "Chicken",
+      "title": "Chicken Korma",
+      "diet": ["chicken"],
+      "blurb": "Mild and creamy, built on coconut milk and ground almonds. The chicken is browned, then finished gently so it stays tender.",
+      "cook": 45,
+      "use": {
+        "large cauliflower, in florets": ["600 g", "chicken breast, in bite-size pieces", "Meat & fish"],
+        "vegetable stock": ["100 ml", "chicken stock", "Cupboard"]
+      },
+      "steps": {
+        "1": "Melt half the {30 g} butter in a wide pan over medium-high heat and brown the {600 g} chicken for 5 minutes. It doesn’t need to be cooked through yet. Lift it out.",
+        "2": "Melt the rest of the butter in the same pan over medium heat. Add the {1} onion, {1} carrot, {3} garlic cloves and {20 g} ginger and cook for 8 to 10 minutes, stirring now and then, until soft.",
+        "6": "Return the chicken with any juices and simmer gently for 10 minutes, until it’s cooked through with no pink in the middle."
+      },
+      "why": {"1": "brown-meat", "3": "bloom-spices"},
+      "tip": "Thighs work too, and they’re harder to overcook. Give them 5 minutes longer."
+    },
+    "lamb": {
+      "name": "Lamb",
+      "title": "Lamb Korma",
+      "diet": ["lamb"],
+      "blurb": "Mild and creamy, built on coconut milk and ground almonds. The lamb cooks slowly in the sauce until it’s soft enough to cut with a spoon.",
+      "cook": 110,
+      "use": {
+        "large cauliflower, in florets": ["600 g", "lamb shoulder, in 3cm cubes", "Meat & fish"],
+        "vegetable stock": ["250 ml", "lamb or beef stock", "Cupboard"]
+      },
+      "steps": {
+        "1": "Melt half the {30 g} butter in a wide pan over medium-high heat and brown the {600 g} lamb in two batches, about 5 minutes each. Lift it out.",
+        "2": "Melt the rest of the butter in the same pan over medium heat. Add the {1} onion, {1} carrot, {3} garlic cloves and {20 g} ginger and cook for 8 to 10 minutes, stirring now and then, until soft.",
+        "4": "Stir in the {2 tbsp} ground almonds, then the {200 ml} coconut milk, {250 ml} stock and the lamb. Cover and simmer very gently for 1 hour 15 minutes, until the lamb is tender. Uncover for the last 10 minutes so the sauce thickens.",
+        "6": "Warm through for 5 minutes, and skim off any fat that has risen to the top."
+      },
+      "why": {"1": "brown-meat", "3": "bloom-spices", "4": "low-slow"},
+      "tip": "Keep it at the barest simmer. A hard boil toughens the lamb and splits the coconut milk."
+    },
+    "quorn": {
+      "name": "Quorn",
+      "title": "Quorn Korma",
+      "diet": ["vegetarian"],
+      "blurb": "Mild and creamy, built on coconut milk and ground almonds. The Quorn is browned in butter before it goes in the sauce.",
+      "cook": 45,
+      "use": {
+        "large cauliflower, in florets": ["350 g", "Quorn pieces", "Frozen"]
+      },
+      "steps": {
+        "1": "Melt half the {30 g} butter in a wide pan over medium heat and fry the {350 g} Quorn pieces from frozen for 6 minutes, until golden. Lift them out.",
+        "2": "Melt the rest of the butter in the same pan. Add the {1} onion, {1} carrot, {3} garlic cloves and {20 g} ginger and cook for 8 to 10 minutes, stirring now and then, until soft.",
+        "6": "Return the Quorn and simmer gently for 8 minutes, until piping hot all the way through."
+      },
+      "why": {"3": "bloom-spices", "4": "coconut-gentle"},
+      "tip": "Brown the Quorn properly at the start. It has very little flavour of its own, so the butter does the work."
+    },
+    "tofu": {
+      "name": "Tofu",
+      "title": "Tofu Korma",
+      "diet": ["vegetarian", "plant-based"],
+      "blurb": "Mild, creamy and completely plant-based, built on coconut milk and ground almonds. The tofu is fried until golden first.",
+      "cook": 42,
+      "use": {
+        "large cauliflower, in florets": ["450 g", "extra-firm tofu, pressed and cubed", "Chilled"],
+        "butter or ghee": ["2 tbsp", "coconut oil", "Cupboard"],
+        "double cream": ["50 ml", "soya cream", "Chilled"],
+        "runny honey or sugar": ["1 tsp", "caster sugar", "Bakery & baking"]
+      },
+      "steps": {
+        "1": "Heat half the {2 tbsp} coconut oil in a wide pan over medium-high heat and fry the {450 g} tofu for 8 minutes, turning, until golden. Lift it out.",
+        "2": "Heat the rest of the coconut oil in the same pan over medium heat. Add the {1} onion, {1} carrot, {3} garlic cloves and {20 g} ginger and cook for 8 to 10 minutes, stirring now and then, until soft.",
+        "5": "Stir in the {50 ml} soya cream and {1 tsp} sugar, then taste and season with salt.",
+        "6": "Return the tofu and warm it through for 5 minutes, so it takes up some of the sauce."
+      },
+      "why": {"1": "press-tofu", "3": "bloom-spices"},
+      "tip": "Press the tofu under something heavy for 15 minutes. The drier it is, the better it fries."
+    }
   }
 }

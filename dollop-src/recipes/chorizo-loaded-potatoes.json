@@ -1,0 +1,46 @@
+{
+  "title": "Crispy Chorizo Loaded Potatoes",
+  "blurb": "Roast potatoes under a smoky chorizo and tomato sauce, with a mellow roast garlic aioli.",
+  "cuisine": "Spanish",
+  "course": "snack",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 15,
+  "cook": 55,
+  "from": "https://www.mobkitchen.co.uk/recipes/crispy-chorizo-loaded-potatoes",
+  "ingredients": [
+    ["750 g", "floury potatoes, in 3cm chunks", "Fruit & veg"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["1", "garlic bulb, halved", "Fruit & veg"],
+    ["100 g", "cooking chorizo, diced", "Meat & fish"],
+    ["2", "garlic cloves, crushed", "Fruit & veg"],
+    ["1", "red chilli, finely chopped", "Fruit & veg"],
+    ["1 tbsp", "sweet smoked paprika", "Herbs & spices"],
+    ["1 tbsp", "plain flour", "Bakery & baking"],
+    ["1 tbsp", "tomato purée", "Cupboard"],
+    ["400 g", "passata", "Cupboard"],
+    ["150 ml", "chicken stock", "Cupboard"],
+    ["4 tbsp", "mayonnaise", "Cupboard"],
+    ["2", "spring onions, sliced", "Fruit & veg"],
+    ["15 g", "flat-leaf parsley, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Heat the oven to 210°C fan. Boil the {750 g} potatoes in salted water for 8 minutes, until soft at the edges. Drain, leave to steam for 3 minutes, then shake the pan to rough them up.",
+    "Toss with {3 tbsp} of the oil on a hot tray. Wrap the halved {1} garlic bulb in foil and add it. Roast for 40 minutes, turning once, until the potatoes are crisp.",
+    "Meanwhile, cook the {100 g} chorizo in the rest of the oil over a medium heat for 6 minutes, until crisp. Lift it out and leave the red oil behind.",
+    "Add the {2} garlic and {1} chilli to the oil for 1 minute, then the {1 tbsp} paprika, {1 tbsp} flour and {1 tbsp} tomato purée. Stir in the {400 g} passata and {150 ml} stock and simmer for 15 minutes, until thick.",
+    "Squeeze the soft roast garlic into the {4 tbsp} mayonnaise and mash it in with a pinch of salt.",
+    "Spoon the sauce over the potatoes, then add the aioli, chorizo, {2} spring onions and {15 g} parsley."
+  ],
+  "why": {
+    "1": ["Why rough them up?", "Boiling softens the outside, and shaking turns it into a starchy fuzz. That soaks up oil and gives you far more edges to go crisp."],
+    "3": "render-fat"
+  },
+  "tip": "Sauce them at the last second. Crisp potatoes stay crisp for about five minutes.",
+  "swaps": {
+    "gluten": "Use cornflour in place of the plain flour.",
+    "onion": "Leave the spring onions off the top. Check the stock too.",
+    "peanut": "free"
+  }
+}

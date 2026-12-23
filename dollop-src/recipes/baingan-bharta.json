@@ -4,11 +4,11 @@
   "cuisine": "Indian",
   "course": "main",
   "diet": ["vegetarian"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,
   "cook": 45,
-  "nutrition": { "kcal": 312, "protein": 11, "carbs": 34, "fat": 15, "fibre": 14 },
   "ingredients": [
     ["3", "large aubergines", "Fruit & veg"],
     ["3 tbsp", "cold-pressed rapeseed oil", "Cupboard"],

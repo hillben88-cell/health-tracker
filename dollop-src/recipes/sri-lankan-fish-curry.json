@@ -4,11 +4,11 @@
   "cuisine": "Sri Lankan",
   "course": "main",
   "diet": ["fish"],
+  "tomato": "cooked",
   "skill": "Advanced",
   "serves": 4,
   "prep": 20,
   "cook": 30,
-  "nutrition": { "kcal": 482, "protein": 42, "carbs": 22, "fat": 26, "fibre": 5 },
   "ingredients": [
     ["700 g", "firm white fish (kingfish, monkfish or cod), in chunks", "Meat & fish"],
     ["1 tsp", "ground turmeric", "Herbs & spices"],
