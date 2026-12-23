@@ -1,6 +1,6 @@
 import { html, state, save } from '../core.js';
 import { recipe, shopping, shopText } from '../data.js';
-import { icon, empty, stepper, share, thumb, toast, sheet, letterhead } from '../ui.js';
+import { icon, empty, stepper, share, thumb, toast, sheet, letterhead, PINK_PAGE } from '../ui.js';
 
 export default function shop() {
   const s = state.shop;
@@ -22,6 +22,7 @@ export default function shop() {
   return {
     tab: 'shop',
     title: 'Shop',
+    ...PINK_PAGE,
     live: true,
     body: html`${letterhead()}<div class="shop"><header class="week"><h1 class="page-title">Shopping</h1><button class="round quiet" data-share-list aria-label="Send the list to someone">${icon('share')}</button></header><div data-body>${content()}</div></div>`,
     mount(el) {

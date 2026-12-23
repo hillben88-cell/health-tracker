@@ -1,7 +1,7 @@
 import { html, raw, plural } from '../core.js';
 import { FILTERS, SORTS, find } from '../data.js';
 import { COLLECTIONS, collection } from '../collections.js';
-import { card, icon, sheet, thumb, letterhead } from '../ui.js';
+import { card, icon, sheet, thumb, letterhead, PINK_PAGE } from '../ui.js';
 import { tiles, cuisines } from './home.js';
 
 const PAGE = 24;
@@ -69,7 +69,7 @@ export default function search(params, key) {
     tab: set ? 'home' : 'search',
     title: set ? set.name : 'Search',
     back: Boolean(set),
-    tint: cover?.colour[0],
+    ...(set ? { tint: cover.colour[0] } : PINK_PAGE),
     body: html`<div class="search">
       ${set ? html`<header class="set-head" style="--bg:${cover.colour[1]};--top:${cover.colour[0]}" data-tone="${cover.dark ? 'dark' : 'light'}"><img src="${thumb(cover.id)}" alt="" /><div><h1>${set.name}</h1><p>${set.line}</p></div></header>` : html`${letterhead()}<h1 class="page-title">Search</h1>`}
       <div class="bar ${set ? 'in-set' : ''}">

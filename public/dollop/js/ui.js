@@ -1,7 +1,7 @@
 // Pieces used on more than one screen: icons, cards, sheets, messages.
 import { html, raw, state, save, duration, plural } from './core.js';
 import { thumb, full } from './photos.js';
-import { WORDMARK, LETTER, GREEN } from './logo.js';
+import { WORDMARK, LETTER, GREEN, PINK } from './logo.js';
 
 const P = {
   home: '<path d="M4 10.6 12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2a3 3 0 0 0-6 0v5.2H5.5A1.5 1.5 0 0 1 4 19z"/>',
@@ -26,6 +26,8 @@ export { thumb, full };
 export const letterhead = () => html`<header class="top"><a class="wordmark" href="#/" aria-label="Dollop, home">${raw(WORDMARK)}</a></header>`;
 /** The round pink d. On the inner pages it goes to Home. */
 export const badge = () => html`<a class="d-badge" href="#/" aria-label="Dollop, home">${raw(LETTER(.72))}</a>`;
+/** The five tabs carry on from the pink start screen. Spread this into the view. */
+export const PINK_PAGE = { tint: PINK, look: 'pink' };
 /** The secondary pages (Skills, Use it up and so on) open on the logo's other colours. Spread GREEN_PAGE into the view as well. */
 export const GREEN_PAGE = { back: true, tint: GREEN, look: 'green' };
 export const greenHead = (title, line) => html`<header class="green-head"><h1 class="page-title">${title}</h1>${line ? html`<p class="intro">${line}</p>` : ''}</header>`;

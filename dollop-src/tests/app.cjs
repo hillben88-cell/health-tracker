@@ -84,6 +84,13 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
         return Promise.all(all.map(async (i) => { const g = new Image(); g.src = i.src; await g.decode().catch(() => {}); return g.naturalWidth === parseInt(i.sizes) ? '' : i.src; }));
       });
       check('every app icon is there at the right size', icons.length === 5 && !icons.some(Boolean), icons);
+      const stack = () => page.$$eval('.deck > *', (l) => l.map((x) => x.style.getPropertyValue('--bg')));
+      check('tonight’s dish sits on two others, each a different colour', new Set(await stack()).size === 3, await stack());
+      const usual = page.viewportSize();
+      const wide = [];
+      for (const width of [320, 390, 440, 820]) { await page.setViewportSize({ width, height: 800 }); wide.push(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)); }
+      await page.setViewportSize(usual);
+      check('nothing makes Home scroll sideways', wide.every((w) => w <= 0), wide);
       const first = await page.textContent('.feature h2');
       await page.click('[data-shuffle]');
       check('shuffle shows a different dish', (await page.textContent('.feature h2')) !== first, first);
@@ -142,7 +149,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('nothing behind it can be reached', await page.evaluate(() => ['app', 'tabs'].every((id) => document.getElementById(id).inert)));
       await page.click('#start .go');
       await page.waitForFunction(() => !document.getElementById('start'));
-      check('Let’s cook opens Home', !(await page.evaluate(() => document.getElementById('app').inert)) && (await page.isVisible('.home .wordmark svg')) && (await tint()) === '#ffffff' && !(await page.getAttribute('html', 'class'))?.includes('start'));
+      check('Let’s cook opens Home', !(await page.evaluate(() => document.getElementById('app').inert)) && (await page.isVisible('.home .wordmark svg')) && (await tint()) === '#ffb3d4' && !(await page.getAttribute('html', 'class'))?.includes('start'));
       await page.reload();
       await page.waitForSelector('.feature');
       check('it doesn’t come back on a refresh', !(await up()));
@@ -161,6 +168,13 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.bringToFront();
       const appears = (sel) => page.waitForSelector(sel, { timeout: 3000 }).then(() => true, () => false); // screens change with an animation here, so give each one a moment
       for (const [hash, sel] of [['/search', '.top .wordmark svg'], ['/plan', '.top .wordmark svg'], ['/shop', '.top .wordmark svg'], ['/saved', '.top .wordmark svg'], ['/r/pad-thai', '.nav .d-badge svg'], ['/skills', '.nav .d-badge svg'], ['/cook/pad-thai', '.ready .d-badge svg']]) { await open(hash); await page.waitForFunction((h) => document.querySelector(h), { '/search': '.search', '/plan': '.plan', '/shop': '.shop', '/saved': '.saved', '/r/pad-thai': '.recipe', '/skills': '.skills', '/cook/pad-thai': '.cook' }[hash]); check(`the logo is on ${hash}`, await appears(sel)); }
+      const page_ = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+      const pink = [];
+      for (const [hash, sel] of [['/', '.home'], ['/search', '.search'], ['/plan', '.plan'], ['/shop', '.shop'], ['/saved', '.saved']]) { await open(hash); await appears(sel); pink.push(`${await page_()} ${await tint()}`); }
+      check('the five tabs are pink like the start screen', pink.every((p) => p === 'rgb(255, 179, 212) #ffb3d4'), pink);
+      await open('/r/pad-thai');
+      await appears('.recipe');
+      check('a recipe is still on white, in its dish’s colour', (await page_()) === 'rgb(255, 255, 255)' && (await tint()) !== '#ffb3d4', [await page_(), await tint()]);
       const green = [];
       for (const hash of ['/skills', '/fridge', '/together', '/add', '/sync']) { await open(hash); await appears(`.screen > .${{ '/add': 'edit' }[hash] ?? hash.slice(1)}`); green.push(await page.$eval('.green-head', (h) => getComputedStyle(h).backgroundColor + getComputedStyle(document.querySelector('.nav .d-badge path')).fill).catch(() => hash)); }
       check('the secondary pages are green with a yellow d', green.every((g) => g === 'rgb(18, 105, 74)rgb(255, 214, 64)'), green);
