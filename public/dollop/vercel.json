@@ -1,4 +1,8 @@
 {
+  "rewrites": [
+    { "source": "/icons/icon-:size(180|192|512|maskable-512).png", "destination": "/icons/d-:size.png" },
+    { "source": "/apple-touch-icon:rest(.*).png", "destination": "/icons/d-180.png" }
+  ],
   "headers": [
     {
       "source": "/:dir(js|css|icons|data)/:file*",

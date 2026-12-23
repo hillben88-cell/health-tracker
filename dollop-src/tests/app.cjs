@@ -128,9 +128,6 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
     group('start', { started: false, reducedMotion: 'no-preference' }, async ({ page, open }) => {
       const up = () => page.evaluate(() => Boolean(document.getElementById('start')) && getComputedStyle(document.getElementById('start')).display !== 'none');
       const tint = () => page.getAttribute('meta[name="theme-color"]', 'content');
-      let release; // the start screen waits for the recipes, so holding them back holds it there to be looked at
-      const held = new Promise((r) => { release = r; });
-      await page.route('**/data/recipes.json', async (route) => { await held; await route.continue(); });
       await page.goto(base, { waitUntil: 'commit' });
       await page.waitForSelector('#start .name svg');
       check('opens on the pink start screen', (await up()) && (await tint()) === '#ffb3d4', await tint());
@@ -138,9 +135,14 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('the start screen has its logo and dishes', (await page.$$('#start .name svg path')).length === 6);
       const clear = await page.evaluate(async () => { await Promise.all([...document.querySelectorAll('#start img')].map((i) => Promise.all(i.getAnimations().map((a) => a.finished)))); const words = document.querySelector('#start p').getBoundingClientRect(); return Math.min(...[...document.querySelectorAll('#start img')].map((i) => i.getBoundingClientRect().top)) - words.bottom; });
       check('the dishes stay clear of the words', clear > 0, clear);
-      release();
+      await page.waitForSelector('.home', { state: 'attached' });
+      await page.mouse.click(200, 200);
+      await page.waitForTimeout(2500);
+      check('it stays until the button is pressed', (await up()) && (await page.isVisible('#start .go')));
+      check('nothing behind it can be reached', await page.evaluate(() => ['app', 'tabs'].every((id) => document.getElementById(id).inert)));
+      await page.click('#start .go');
       await page.waitForFunction(() => !document.getElementById('start'));
-      check('then gives way to Home by itself', (await page.isVisible('.home .wordmark svg')) && (await tint()) === '#ffffff' && !(await page.getAttribute('html', 'class'))?.includes('start'));
+      check('Let’s cook opens Home', !(await page.evaluate(() => document.getElementById('app').inert)) && (await page.isVisible('.home .wordmark svg')) && (await tint()) === '#ffffff' && !(await page.getAttribute('html', 'class'))?.includes('start'));
       await page.reload();
       await page.waitForSelector('.feature');
       check('it doesn’t come back on a refresh', !(await up()));
@@ -149,14 +151,13 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await other.waitForSelector('.shop');
       check('a link to another screen goes straight there', await other.evaluate(() => getComputedStyle(document.getElementById('start')).display === 'none'));
       const again = await page.context().newPage();
+      await again.addInitScript(() => localStorage.setItem('dollop:v1', JSON.stringify({ timers: [{ id: '1', recipeId: 'pad-thai', step: 0, label: 'Soak', total: 600, end: Date.now() + 6e5 }] })));
       await again.goto(base);
-      await again.waitForFunction(() => document.querySelector('.home'));
-      const t = await again.evaluate(() => performance.now());
-      await again.click('#start', { force: true });
-      await again.waitForFunction(() => !document.getElementById('start'));
-      check('a tap skips it', (await again.evaluate(() => performance.now())) - t < 1500);
+      await again.waitForSelector('.home');
+      check('it stays out of the way while a timer is going', await again.evaluate(() => getComputedStyle(document.getElementById('start')).display === 'none'));
       await other.close();
       await again.close();
+      await page.evaluate(() => localStorage.clear());
       await page.bringToFront();
       const appears = (sel) => page.waitForSelector(sel, { timeout: 3000 }).then(() => true, () => false); // screens change with an animation here, so give each one a moment
       for (const [hash, sel] of [['/search', '.top .wordmark svg'], ['/plan', '.top .wordmark svg'], ['/shop', '.top .wordmark svg'], ['/saved', '.top .wordmark svg'], ['/r/pad-thai', '.nav .d-badge svg'], ['/skills', '.nav .d-badge svg'], ['/cook/pad-thai', '.ready .d-badge svg']]) { await open(hash); await page.waitForFunction((h) => document.querySelector(h), { '/search': '.search', '/plan': '.plan', '/shop': '.shop', '/saved': '.saved', '/r/pad-thai': '.recipe', '/skills': '.skills', '/cook/pad-thai': '.cook' }[hash]); check(`the logo is on ${hash}`, await appears(sel)); }
