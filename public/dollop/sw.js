@@ -4,7 +4,7 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-85674230c9';
+const VERSION = 'dollop-abd6ba2cb1';
 const FILES = {
   'css/app.css': '1c16f24356',
   'data/recipes.json': 'd15b8e6a8a',
@@ -565,8 +565,8 @@ const FILES = {
   'img/thumb/whipped-ricotta-tomatoes.webp': 'a3f00ea59d',
   'img/thumb/yakitori.webp': 'ee6f13a2b6',
   'img/thumb/zaatar-crackers.webp': 'c97d8580c5',
-  'index.html': '16347e1949',
-  'js/app.js': '657a6a2c8b',
+  'index.html': '3c179c950e',
+  'js/app.js': '0676461b2c',
   'js/awake.js': '608b682cd4',
   'js/collections.js': '11be60d0c7',
   'js/core.js': '1085f056b6',
@@ -577,7 +577,7 @@ const FILES = {
   'js/parse.js': '4b84eaa959',
   'js/photos.js': '47b844963c',
   'js/schedule.js': '6f3687eef8',
-  'js/start.js': 'f379827545',
+  'js/start.js': '7bb10a5935',
   'js/sync.js': 'e7c04e71c8',
   'js/timers.js': '16e515408e',
   'js/ui.js': 'f4c524b77e',
