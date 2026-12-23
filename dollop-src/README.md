@@ -25,8 +25,6 @@ syncing. There are two small server functions, both optional:
      `"2 tbsp"`, `"1"`, or `""` for "to taste").
    - In `method`, put amounts that should scale in curly brackets: `"Beat the {3 tbsp} miso…"`. Leave
      temperatures and times bare. Times such as "12 minutes" become timers by themselves.
-   - `course` is `main`, `side`, `snack` (bites and starters) or `sweet`. Add `"side": true` to a main or snack that also
-     works as a side dish.
    - `ahead` is for waiting that isn't in `prep` or `cook`, such as `"overnight marinating"`.
    - `why` (optional) explains the science behind a step, for someone who wants to become a better cook:
      `"why": { "2": "rest-meat" }` puts the note called `rest-meat` in `dollop-src/whys.json` under step 2. Use one from

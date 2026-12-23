@@ -14,7 +14,7 @@ const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 const AISLES = ['Fruit & veg', 'Meat & fish', 'Chilled', 'Dairy & eggs', 'Bakery & baking', 'Cupboard', 'World foods', 'Herbs & spices', 'Frozen'];
 const UNITS = ['', 'g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'pinch', 'large pinch', 'sheet'];
-const COURSES = ['main', 'side', 'snack', 'sweet'];
+const COURSES = ['main', 'snack', 'sweet'];
 const SKILLS = ['Practised', 'Advanced', 'Expert'];
 const DIETS = ['chicken', 'beef', 'lamb', 'pork', 'duck', 'game', 'fish', 'seafood', 'vegetarian', 'plant-based'];
 
@@ -48,7 +48,6 @@ const recipes = files.map((file) => {
   for (const k of ['title', 'blurb', 'cuisine', 'course', 'skill', 'serves', 'prep', 'cook', 'nutrition', 'ingredients', 'method']) if (r[k] == null || r[k] === '') bad(`"${k}" is missing`);
   if (errors.some((e) => e.startsWith(id + ':'))) return null;
   if (!COURSES.includes(r.course)) bad(`course "${r.course}" should be one of ${COURSES.join(', ')}`);
-  if (r.side && r.course === 'side') bad('"side" is only for something else that also works as a side');
   if (!SKILLS.includes(r.skill)) bad(`skill "${r.skill}" should be one of ${SKILLS.join(', ')}`);
   for (const d of r.diet) if (!DIETS.includes(d)) bad(`diet "${d}" should be one of ${DIETS.join(', ')}`);
 
@@ -95,7 +94,6 @@ const recipes = files.map((file) => {
     blurb: r.blurb,
     cuisine: r.cuisine,
     course: r.course,
-    ...(r.side && { side: true }),
     diet: r.diet,
     skill: SKILLS.indexOf(r.skill),
     serves: r.serves,

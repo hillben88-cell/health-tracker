@@ -3,7 +3,6 @@
   "blurb": "Each vegetable cooked alone and combined at the end. It takes longer and tastes like five things instead of one.",
   "cuisine": "French",
   "course": "main",
-  "side": true,
   "diet": ["vegetarian", "plant-based"],
   "tomato": "cooked",
   "skill": "Advanced",

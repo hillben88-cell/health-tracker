@@ -132,19 +132,6 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('filters survive a reload', (await page.textContent('[data-filter-label]')) === 'Filter (3)', await page.textContent('[data-filter-label]'));
     }),
 
-    group('sides', {}, async ({ page, open }) => {
-      await open('/search?course=side');
-      const names = await page.$$eval('.grid .card', (l) => l.map((x) => x.textContent));
-      check('side dishes are a meal type', names.length >= 20 && names.some((n) => /Naan/.test(n)) && names.some((n) => /Rice and Peas/i.test(n)), names.length);
-      await open('/search?course=main');
-      check('a main that works as a side is still a main', parseInt(await page.textContent('.found'), 10) >= 190, await page.textContent('.found'));
-      await open('/c/sides');
-      check('and have their own collection', (await page.textContent('.set-head h1')) === 'Side dishes');
-      await open('/add');
-      await page.click('[data-type]');
-      check('your own recipe can be a side', (await page.textContent('[data-course=side]').catch(() => '')) === 'Side dish');
-    }),
-
     group('free from', {}, async ({ page, open, shot }) => {
       const { recipes } = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'recipes.json'), 'utf8'));
       // A second opinion on allergens.json: plain words that must never turn up in the ingredients of a recipe the filter shows.

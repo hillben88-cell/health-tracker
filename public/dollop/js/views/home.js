@@ -75,7 +75,7 @@ export default function home() {
       ${rail('Meat-free mains', deal('veg'), '#/c/veg')}
       ${feature(big, 'Got the whole afternoon?')}
       <section class="band"><header class="row-head"><h2>Get better at it</h2><a class="more" href="#/skills">All ${Object.keys(SKILLS).length} skills</a></header>${skillTiles(learn(today))}</section>
-      <section><header class="row-head"><h2>And then there’s</h2></header>${tiles(['light', 'fish', 'guests', 'sides', 'bake', 'bites'])}</section>
+      <section><header class="row-head"><h2>And then there’s</h2></header>${tiles(['light', 'fish', 'guests', 'weekend', 'bake', 'bites'])}</section>
       ${rail('Something sweet', deal('sweet'), '#/c/sweet')}
       <section class="finale"><h2>Still looking?</h2><a class="btn big" href="#/search?all=1">See all ${RECIPES.length} recipes</a><div class="dishes" aria-hidden="true">${[1, 2, 3].map((n) => html`<img src="img/start/${n}.webp" alt="" loading="lazy" />`)}</div></section>
     </div>`,
