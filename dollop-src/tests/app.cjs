@@ -54,7 +54,9 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
 
 (async () => {
   const base2 = await database.start();
-  for (const [k, file] of [['sync', 'sync.mjs'], ['link', 'import.mjs']]) api[k] = await import(pathToFileURL(path.join(PUBLIC, 'api', file)));
+  for (const [k, file] of [['sync', '../api/dollop-sync.mjs'], ['link', 'api/import.mjs']]) api[k] = await import(pathToFileURL(path.join(PUBLIC, file)));
+  const passedOn = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'vercel.json'), 'utf8')).rewrites.find((r) => r.source === '/api/sync')?.destination ?? '';
+  check('syncing is passed on to a function that exists', passedOn.startsWith('https://') && fs.existsSync(path.join(PUBLIC, '..', `${new URL(passedOn).pathname}.mjs`)) && !fs.existsSync(path.join(PUBLIC, 'api', 'sync.mjs')), passedOn);
   await new Promise((r) => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -645,6 +647,10 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await a.waitForSelector('[data-start]');
       check('stopping keeps everything here', Object.keys((await has(a)).saved).length === 2);
       await other.close();
+      const photo = `data:image/jpeg;base64,${'A'.repeat(400000)}`;
+      const sent = [];
+      for (let i = 0; i < 70; i += 1) sent.push((await api.sync.POST(new Request('http://localhost/api/sync', { method: 'POST', body: JSON.stringify({ op: 'photo-put', code, id: `my-big${i % 50}`, at: 1, data: photo }) }))).status);
+      check('nobody can fill the shared database in a day', sent[0] === 200 && sent.at(-1) === 429 && sent.filter((x) => x === 200).length > 55, sent.join());
     }),
 
     group('awake', {}, async ({ page, open }) => {

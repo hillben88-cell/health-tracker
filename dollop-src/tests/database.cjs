@@ -1,4 +1,4 @@
-// Stands in for the online database while the tests run: just the commands public/dollop/api/sync.mjs uses.
+// Stands in for the online database while the tests run: just the commands public/api/dollop-sync.mjs uses.
 const http = require('http');
 
 const data = new Map();
@@ -12,8 +12,9 @@ const RUN = {
   EXISTS: (k) => Number(data.has(k)),
   EXPIRE: () => 1,
   INCR: (k) => { const n = Number(hash(k).get('n') ?? 0) + 1; hash(k).set('n', n); return n; },
+  INCRBY: (k, by) => { const n = Number(hash(k).get('n') ?? 0) + Number(by); hash(k).set('n', n); return n; },
   DEL: (...k) => k.filter((x) => data.delete(x)).length,
-  // The same as the script in sync.mjs, which is what really runs.
+  // The same as the script in dollop-sync.mjs, which is what really runs.
   EVAL: (script, n, k, keep, max, ...a) => {
     if (!data.has(k)) return -1;
     const rev = Number(hash(k).get('_rev')) + 1;
@@ -23,7 +24,7 @@ const RUN = {
     return wrote ? rev : rev - 1;
   },
 };
-/** Start it and point sync.mjs at it. */
+/** Start it and point dollop-sync.mjs at it. */
 exports.start = async () => {
   const s = http.createServer(async (q, r) => {
     let body = '';

@@ -151,6 +151,9 @@ To see how many people play, the app sends small anonymous events to `/api/colle
 2. **Settings → Environment Variables:** add `STATS_KEY` with a password of your choice.
 3. Redeploy. The stats page is at `/stats/`; it asks for that password.
 
+The database is shared with Dollop, the recipe app, which keeps its syncing there under keys starting `dollop:`
+(`public/api/dollop-sync.mjs`).
+
 Without a database the endpoint quietly does nothing, so the app works either way. Local
 development never sends counts (unless `localStorage['elevenses.track.test']` is set).
 
