@@ -37,6 +37,10 @@
     "Mix the {2 tbsp} cornflour with {4 tbsp} cold water and add it in three stages, letting the sauce return to a boil between each, until it is glossy and coats the tofu.",
     "Off the heat, scatter the ground Sichuan pepper, {1 tsp} chilli flakes and {6} spring onions. Serve with the rice and blanched {300 g} greens."
   ],
+  "why": {
+    "4": "fry-paste",
+    "7": "slurry"
+  },
   "tip": "Add the cornflour slurry in three goes, not one. Restaurant mapo gets its clinging texture from building the thickness in layers.",
   "swaps": {
     "gluten": "Use tamari and a gluten-free doubanjiang.",

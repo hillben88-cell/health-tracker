@@ -35,6 +35,10 @@
     "Bake for 30 minutes without opening the oven at any point. Opening it early collapses the rise for good.",
     "Serve straight from the tin with the onion gravy and {600 g} vegetables."
   ],
+  "why": {
+    "1": "rest-batter",
+    "5": "yorkshire"
+  },
   "tip": "Smoking fat and a cold batter poured in one movement. Hesitate, or open the door at twenty minutes, and it will not climb.",
   "swaps": {
     "gluten": null,

@@ -35,6 +35,10 @@
     "Heat the {1 l} oil to 170°C. Drop in craggy spoonfuls, four or five at a time, and fry for 4 to 5 minutes, turning, until deep golden and crisp.",
     "Drain on a rack and salt immediately. Serve with the {150 g} yoghurt and the {1} lemon."
   ],
+  "why": {
+    "1": ["Why salt the onions first?", "Salt pulls water out of the onions, and that water makes the batter. It tastes of onion and stays thick enough to fry crisp."],
+    "6": "fry-temp"
+  },
   "tip": "Keep the batter as dry as it will tolerate. A wet mixture gives you a round dumpling instead of a craggy, lacy bhaji.",
   "swaps": {
     "gluten": "free",

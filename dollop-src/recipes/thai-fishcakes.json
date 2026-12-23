@@ -35,6 +35,10 @@
     "Fry in the {2 tbsp} oil over medium-high heat for 3 minutes a side until deep golden and springy to the touch.",
     "Serve on the {200 g} leaves with the relish, spooning over some of its liquid, and the {30 g} crushed peanuts."
   ],
+  "why": {
+    "3": ["Why slap the mixture about?", "It links up the protein in the fish, much as kneading does in bread. That gives the cakes their bounce and holds them together."],
+    "4": "chill-set"
+  },
   "tip": "Slapping the paste is not optional. Skip it and you get a soft, crumbly fishcake instead of the bouncy texture you are after.",
   "swaps": {
     "gluten": "free",

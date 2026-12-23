@@ -37,6 +37,11 @@
     "Heat the {800 ml} oil to 175°C and fry in batches of five for 3 to 4 minutes until deep brown and crisp. Below 170°C they drink oil; above 185°C they burn before the middle cooks.",
     "Whisk the {100 g} tahini with the juice of {1} lemon, a crushed garlic clove and cold water added slowly to a pourable sauce. Serve the falafel in warm {4} pittas with the sauce, {200 g} salad and {100 g} pickles."
   ],
+  "why": {
+    "1": ["Why use raw chickpeas?", "Soaked but uncooked, they still have starch that sets in the hot oil and holds the falafel together. Cooked chickpeas turn to mush."],
+    "3": "chill-set",
+    "7": "tahini"
+  },
   "tip": "Dried and soaked only. Every failed falafel recipe on the internet starts with a tin of chickpeas.",
   "swaps": {
     "gluten": "Serve in gluten-free wraps, or over salad.",

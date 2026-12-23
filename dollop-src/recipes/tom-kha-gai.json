@@ -34,6 +34,10 @@
     "Take the pan off the heat entirely, then season with the {3 tbsp} fish sauce, {2 tsp} palm sugar and the juice of the {3} limes.",
     "Taste and adjust: it should be sour first, then salty, then faintly sweet. Serve with the {25 g} coriander and the {200 g} rice."
   ],
+  "why": {
+    "2": "coconut-gentle",
+    "5": "poach-gentle"
+  },
   "tip": "Lime juice never goes near the heat. Boiled, it turns dull and slightly bitter and the soup loses its point.",
   "swaps": {
     "gluten": "free",

@@ -27,6 +27,10 @@
     "Fold this into the dal and mash it lightly against the side of the pan. Simmer for 15 to 20 minutes, stirring often so it doesn’t catch, until thick.",
     "Stir through the {1 tbsp} cream and the last of the butter. Season well with salt and finish with a swirl of extra cream if you like."
   ],
+  "why": {
+    "4": "tomato-puree",
+    "5": ["Why simmer it a second time?", "The lentils break down and let out their starch, which thickens the daal. Stirring mixes the butter into it, and that’s what makes it creamy."]
+  },
   "tip": "Don’t rush the second simmer. That slow cook after the butter and tomato go in is what turns it from lentil soup into proper black daal.",
   "swaps": {
     "gluten": "free",

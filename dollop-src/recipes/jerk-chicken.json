@@ -38,6 +38,10 @@
     "Finish under a hot grill, or on a barbecue, for 5 to 8 minutes until blackened in patches. Jerk should be genuinely charred, not merely browned.",
     "Rest 10 minutes, squeeze the second lime over and serve with {400 g} rice and peas and the {300 g} slaw."
   ],
+  "why": {
+    "3": "marinade",
+    "6": "char"
+  },
   "tip": "Allspice is the flavour people recognise as jerk, not the chilli. Two tablespoons is right, and it should smell like Christmas.",
   "swaps": {
     "gluten": "Use tamari in place of the dark soy sauce.",

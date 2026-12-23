@@ -27,6 +27,10 @@
     "Take the pan off the heat entirely and let it stand 60 seconds. Add the pasta and toss in the fat.",
     "Now add the egg mixture and toss hard and continuously, adding splashes of pasta water, until it turns into a glossy sauce that coats every strand. If the pan is too hot you get scrambled egg with no way back."
   ],
+  "why": {
+    "2": "render-fat",
+    "7": "gentle-egg"
+  },
   "tip": "Off the heat, and wait a full minute before the eggs go in. Carbonara is a custard, and custards curdle above about 70°C.",
   "swaps": {
     "gluten": "Use gluten-free spaghetti, and save extra pasta water – it releases less starch.",

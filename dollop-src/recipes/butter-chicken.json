@@ -41,6 +41,11 @@
     "Return to the pan, add the {1 tsp} sugar and the {1 tsp} fenugreek crushed between your palms, then stir in the {100 ml} cream and remaining {20 g} butter off the heat.",
     "Fold the grilled chicken through with any juices, warm gently without boiling, and serve with the {300 g} rice, remaining garam masala and {25 g} coriander."
   ],
+  "why": {
+    "1": "yoghurt-marinade",
+    "3": "char",
+    "7": "butter-off-heat"
+  },
   "tip": "Grill the chicken separately and hard. Chicken simmered raw in the sauce gives you a perfectly nice curry that is not butter chicken.",
   "swaps": {
     "gluten": "free",

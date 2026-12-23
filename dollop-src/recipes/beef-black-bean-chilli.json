@@ -38,6 +38,10 @@
     "Stir in the {20 g} dark chocolate until it melts, then season hard with salt and the juice of {1} lime. The chocolate is not for sweetness; it rounds off the acidity of the tomatoes.",
     "Rest 10 minutes and serve with the {300 g} rice, {150 g} soured cream, {30 g} coriander and the second lime in wedges."
   ],
+  "why": {
+    "1": "brown-meat",
+    "3": "bloom-spices"
+  },
   "tip": "Brown the mince in batches in a dry pan. Mince tipped in all at once boils in its own liquid and never develops any depth.",
   "swaps": {
     "gluten": "free",

@@ -33,6 +33,11 @@
     "Pour the {100 ml} Marsala into the pan and reduce by two thirds, scraping the base, then add the {200 ml} stock and reduce by half.",
     "Off the heat, whisk in the {40 g} cold butter a cube at a time until the sauce is glossy, then add a squeeze of the {1} lemon. Serve over the beans with the sauce spooned across."
   ],
+  "why": {
+    "1": "thin-even",
+    "6": "deglaze",
+    "7": "butter-off-heat"
+  },
   "tip": "Butter goes in off the heat, one cube at a time. Boiled butter splits and the sauce turns greasy instead of glossy.",
   "swaps": {
     "gluten": "Dust the chicken in cornflour instead of plain flour.",

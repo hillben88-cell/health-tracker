@@ -33,6 +33,10 @@
     "Prick the hot cake all over with a skewer and pour the hot syrup over it slowly. Hot cake and hot syrup is the combination that lets it soak in rather than sit on top.",
     "Cool completely in the tin. Serve with the {100 g} crème fraîche and the {30 g} pistachios."
   ],
+  "why": {
+    "2": "eggs-air",
+    "3": "emulsify"
+  },
   "tip": "Polenta cakes go dry if you bake them to a clean skewer. A few moist crumbs is exactly right.",
   "swaps": {
     "gluten": "free",

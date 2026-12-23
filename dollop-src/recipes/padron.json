@@ -25,6 +25,9 @@
     "Tip straight onto a plate and scatter the lemon salt over while they are still glistening.",
     "Eat immediately with your fingers, holding the stalks. About one pepper in ten will be fiercely hot; that is the game."
   ],
+  "why": {
+    "5": "leave-it"
+  },
   "tip": "The pan must be smoking before anything goes in. A moderate pan gives you soft, sad peppers with no char at all.",
   "swaps": {
     "gluten": "free",

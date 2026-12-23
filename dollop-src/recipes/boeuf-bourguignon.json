@@ -39,6 +39,11 @@
     "While the sauce reduces, boil the {1 kg} potatoes in well-salted water for 15 to 18 minutes until a knife slides through. Drain, leave to steam dry for 2 minutes, then mash with the last {1 tbsp} of the oil and a splash of the cooking water.",
     "Return everything, warm through, and scatter with the {30 g} parsley and the lardons. Serve with the mash and the {400 g} savoy cabbage, shredded and steamed for 4 minutes."
   ],
+  "why": {
+    "2": "brown-meat",
+    "5": "low-slow",
+    "8": "steam-dry"
+  },
   "tip": "Cheeks are better than shin here and most large supermarkets carry them. Ask at the counter if they are not on the shelf.",
   "swaps": {
     "gluten": "Thicken with cornflour slaked in cold water instead of plain flour.",

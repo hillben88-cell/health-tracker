@@ -32,6 +32,9 @@
     "Season with the {1 tsp} flaky salt and taste; beetroot is sweet and needs more acid than you expect.",
     "Spread on a plate, pour the {3 tbsp} olive oil over, and top with the reserved walnuts, the {40 g} feta and the rest of the dill. Serve with the {4} flatbreads."
   ],
+  "why": {
+    "4": "toast-nuts"
+  },
   "tip": "Grate the beetroot rather than blending it. Blended, it turns an unpleasant uniform pink and loses all its texture.",
   "swaps": {
     "gluten": "Serve with gluten-free flatbread or raw vegetables.",

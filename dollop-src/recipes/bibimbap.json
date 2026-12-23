@@ -38,6 +38,11 @@
     "For the crisp base, press the hot rice into an oiled heavy pan over medium heat and leave it for 4 minutes without touching it until a crust forms.",
     "Divide the rice between bowls, arrange the vegetables and tofu in sections around the top, add the egg, {150 g} kimchi and a spoonful of sauce, and mix everything hard before eating."
   ],
+  "why": {
+    "4": "separately",
+    "5": "press-tofu",
+    "7": "rice-crust"
+  },
   "tip": "Do not stir the rice while the crust forms. That layer of scorched rice is the best part of the bowl.",
   "swaps": {
     "gluten": "Use tamari and a gluten-free gochujang.",

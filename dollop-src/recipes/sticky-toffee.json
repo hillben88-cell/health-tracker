@@ -35,6 +35,10 @@
     "Prick the hot sponge all over with a skewer and pour a third of the sauce over it. Leave 15 minutes to soak in.",
     "Serve warm with the rest of the sauce and the {200 g} crème fraîche."
   ],
+  "why": {
+    "1": ["Why bicarbonate of soda?", "It’s alkaline, which breaks down the tough date skins. It also helps the sponge rise and bake to a deep, dark brown."],
+    "3": "cream-butter"
+  },
   "tip": "Do not skip the bicarbonate of soda. It is what turns the dates to pulp and gives the pudding its colour and its texture.",
   "swaps": {
     "gluten": "Use a gluten-free self-raising flour blend.",

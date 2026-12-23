@@ -37,6 +37,10 @@
     "Add the {300 g} peas and cook uncovered for 6 minutes until the mixture is moist but not wet. Skim any excess fat.",
     "Finish with the {1 tsp} garam masala, the {25 g} coriander and the juice of the {1} lemon."
   ],
+  "why": {
+    "1": "brown-meat",
+    "4": "oil-separates"
+  },
   "tip": "Do not stir the mince for the first four minutes. That crust is most of the flavour and you cannot get it back later.",
   "swaps": {
     "gluten": "free",

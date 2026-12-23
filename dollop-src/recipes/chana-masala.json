@@ -37,6 +37,11 @@
     "Stir in the {2 tsp} amchur and {1 tsp} garam masala, then the {100 g} spinach until just wilted. Season generously with salt.",
     "Fold through the charred onion wedges, the juice of the {1} lemon and the {20 g} coriander."
   ],
+  "why": {
+    "3": "brown-onions",
+    "4": "oil-separates",
+    "5": "crush-beans"
+  },
   "tip": "Crushing a quarter of the chickpeas is what gives the sauce body without flour or cream.",
   "swaps": {
     "gluten": "free",

@@ -35,6 +35,11 @@
     "Heat the {1 l} oil to 175°C and fry four at a time for 3 to 4 minutes, turning, until deep golden.",
     "Drain on paper and rest 2 minutes – the cheese inside is molten. Serve with the {200 g} tomato sauce."
   ],
+  "why": {
+    "2": ["Why chill it overnight?", "As rice cools, its starch sets firm. That’s what lets you shape it and stops it falling apart in the oil."],
+    "4": "crumb",
+    "6": "fry-temp"
+  },
   "tip": "Overnight in the fridge, uncovered. The rice needs to dry out and set solid or you will be fishing risotto out of your fryer.",
   "swaps": {
     "gluten": "Use gluten-free flour and breadcrumbs; the risotto inside is already gluten free.",

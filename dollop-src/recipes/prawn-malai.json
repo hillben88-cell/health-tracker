@@ -39,6 +39,10 @@
     "Return the prawns for 2 minutes only, then take the pan off the heat, add the {1 tsp} garam masala and rest 5 minutes.",
     "Serve with the {300 g} rice and {25 g} coriander."
   ],
+  "why": {
+    "6": "coconut-gentle",
+    "7": "prawns"
+  },
   "tip": "Onion paste needs a full twelve minutes. Under-fried, it tastes raw and slightly bitter and no amount of spice covers it.",
   "swaps": {
     "gluten": "free",

@@ -38,6 +38,10 @@
     "Rest on a rack, not paper, and salt immediately.",
     "Toss the {400 g} shredded cabbage with the {3 tbsp} mayonnaise and {1 tbsp} cider vinegar and serve alongside."
   ],
+  "why": {
+    "1": ["Why buttermilk?", "It’s only slightly acidic, so it softens the chicken gently while the salt works its way in. It also gives the flour something to stick to."],
+    "6": "fry-temp"
+  },
   "tip": "165°C and a probe. Bone-in chicken needs fifteen minutes, and guessing is how people end up with burnt crust and raw meat.",
   "swaps": {
     "gluten": "Use a gluten-free flour blend alongside the cornflour.",

@@ -34,6 +34,11 @@
     "Rest the steaks on a board for 8 minutes, then slice thickly against the grain, keeping any juices.",
     "Toss the {100 g} watercress and {2} chicory with the remaining dressing, plate with the potatoes, then the steak and its juices, the {80 g} blue cheese, {60 g} walnuts and {1 tbsp} capers."
   ],
+  "why": {
+    "1": "salt-ahead",
+    "4": "warm-dress",
+    "6": "rest-meat"
+  },
   "tip": "Dress the potatoes hot. Cold potatoes sit in dressing without ever absorbing it, which is why most potato salads taste of nothing.",
   "swaps": {
     "gluten": "free",

@@ -34,6 +34,10 @@
     "Nestle the chicken back in skin-side up, so the skin stays above the sauce, and cook uncovered at 180°C fan for 30 minutes.",
     "Scatter the ham back over for the last 5 minutes. Serve with the {300 g} brown rice and the {30 g} parsley."
   ],
+  "why": {
+    "1": "chicken-skin",
+    "6": "skin-up"
+  },
   "tip": "Keep the skin proud of the sauce in the oven. Submerged, it goes flabby and you have wasted the browning.",
   "swaps": {
     "gluten": "free",

@@ -35,6 +35,10 @@
     "Mix the {4 tbsp} tonkatsu sauce, {1 tbsp} ketchup, {1 tsp} Worcestershire sauce and {1 tsp} mustard.",
     "Slice the pork into thick fingers, and serve with the cabbage, {300 g} rice, the sauce, the {1} lemon and the {2 tbsp} crushed sesame seeds."
   ],
+  "why": {
+    "3": ["Why iced water?", "The cut cabbage soaks up cold water until every cell is swollen and tight. That tightness is what you hear as crunch."],
+    "4": "crumb"
+  },
   "tip": "A rack, not kitchen paper. Anything fried and laid flat steams its own bottom crust soft within two minutes.",
   "swaps": {
     "gluten": "Use gluten-free flour, gluten-free panko and a gluten-free tonkatsu sauce.",

@@ -36,6 +36,11 @@
     "Brush the pork with the glaze and roast 5 minutes. Repeat twice more, so it is glazed three times in the last 15 minutes and the edges char.",
     "Rest for 10 minutes, then slice across the grain. Serve with the {300 g} rice, {400 g} pak choi stir-fried in the {1 tbsp} groundnut oil, and the {4} spring onions."
   ],
+  "why": {
+    "2": "marinade",
+    "6": "glaze-late",
+    "7": "across-grain"
+  },
   "tip": "Glaze in thin layers near the end. Honey brushed on at the start burns black long before the pork is cooked.",
   "swaps": {
     "gluten": "Use tamari, a gluten-free hoisin, and dry sherry in place of the Shaoxing wine.",

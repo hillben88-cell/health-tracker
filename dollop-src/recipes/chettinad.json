@@ -39,6 +39,10 @@
     "Pour in the remaining stock, bring to a simmer, cover and cook for 20 minutes. Uncover and reduce for 8 minutes more until the sauce clings to the chicken and oil beads at the edge.",
     "Fry the last {10} curry leaves in a teaspoon of oil until crisp and scatter over with the {20 g} coriander. Season with salt and serve with brown basmati."
   ],
+  "why": {
+    "2": "toast-spices",
+    "4": "brown-onions"
+  },
   "tip": "The dry-roast is the whole dish. Take the coconut to a proper toasted sand colour and the pepper right to the edge of smoking, or the masala tastes raw and thin.",
   "swaps": {
     "gluten": "free",

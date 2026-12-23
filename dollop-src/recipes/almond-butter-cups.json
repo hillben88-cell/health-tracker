@@ -29,6 +29,9 @@
     "Spoon the rest of the chocolate over, tap the tin firmly on the worktop twice to level it and knock out air bubbles.",
     "Scatter the {1 tsp} flaky salt over and chill for 1 hour. Keep them in the fridge; they soften quickly at room temperature."
   ],
+  "why": {
+    "2": ["Why melt only part of it?", "Chocolate sets shiny and snappy when the right kind of crystals form. The unmelted pieces carry those crystals and pass them on to the rest."]
+  },
   "tip": "Stirring the last third of the chocolate in off the heat is what sets it hard and glossy. Fully melted chocolate sets soft and streaky.",
   "swaps": {
     "gluten": "free",

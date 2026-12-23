@@ -36,6 +36,10 @@
     "Ladle the soup into ovenproof bowls, float two toasts on each and pile the {200 g} Gruyère on top, letting it fall over the rim.",
     "Grill on high for 4 minutes until blistered and bubbling. Finish with the {1 tsp} black pepper."
   ],
+  "why": {
+    "2": "brown-onions",
+    "4": "reduce-wine"
+  },
   "tip": "An hour of onions, honestly. Anyone who tells you it can be done in twenty is making a different soup.",
   "swaps": {
     "gluten": "Thicken with cornflour and use gluten-free bread for the gratin topping.",

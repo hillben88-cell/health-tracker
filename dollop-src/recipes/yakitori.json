@@ -32,6 +32,10 @@
     "Now brush with tare and return to the heat for 45 seconds. Repeat twice more, so the glaze builds up in three thin layers rather than one thick one.",
     "Serve with the {1 tsp} shichimi togarashi and the {1} lemon. Any leftover tare keeps for weeks in the fridge and gets better."
   ],
+  "why": {
+    "2": "reduce-sauce",
+    "6": "glaze-late"
+  },
   "tip": "Salt first, glaze last. Tare on from the start burns to carbon before the chicken is anywhere near done.",
   "swaps": {
     "gluten": "Use tamari in place of the light soy sauce.",

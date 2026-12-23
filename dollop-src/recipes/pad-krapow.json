@@ -35,6 +35,10 @@
     "Kill the heat, throw in the {30 g} holy basil and the {1} sliced long red chilli, and toss twice. Residual heat wilts it; direct heat turns it black and bitter.",
     "Fry the {2} eggs in the remaining {2 tbsp} oil, very hot, spooning oil over until the whites are blistered and lacy and the yolk still runs. Serve over the rice with the {1} lime."
   ],
+  "why": {
+    "4": "hot-wok",
+    "6": "herbs-end"
+  },
   "tip": "Premix the sauce and prep everything before the wok goes on. From first garlic to plate is under three minutes and there is no time to measure.",
   "swaps": {
     "gluten": "Use tamari and a gluten-free oyster sauce.",

@@ -37,6 +37,11 @@
     "For the gravy, pour off the fat from the beef tin, set it over a flame, add the {200 ml} wine and reduce by half, scraping the base. Add the {300 ml} stock and {1 tbsp} redcurrant jelly and simmer 10 minutes, then strain.",
     "Carve the beef across the grain and serve with the puddings, {1 kg} roast potatoes, {600 g} vegetables, gravy and the {2 tbsp} horseradish."
   ],
+  "why": {
+    "3": "thermometer",
+    "4": "rest-meat",
+    "6": "yorkshire"
+  },
   "tip": "Cold batter into smoking fat. Every failed Yorkshire comes down to one of those two being wrong.",
   "swaps": {
     "gluten": null,

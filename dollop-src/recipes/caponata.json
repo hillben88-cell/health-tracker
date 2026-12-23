@@ -35,6 +35,10 @@
     "Return the aubergine with the {80 g} olives, {3 tbsp} capers, {40 g} raisins, {400 g} chickpeas and the {1 tbsp} cocoa if using, and cook 5 minutes.",
     "Take off the heat and leave for at least an hour. Serve at room temperature with the {40 g} pine nuts and {30 g} basil."
   ],
+  "why": {
+    "1": "salt-draws",
+    "7": "better-rested"
+  },
   "tip": "Caponata is a room-temperature dish and it is much better the next day. Made hot and eaten hot, it just tastes of vinegar.",
   "swaps": {
     "gluten": "free",

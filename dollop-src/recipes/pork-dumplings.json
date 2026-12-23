@@ -35,6 +35,11 @@
     "Add 100ml water, clamp the lid on and steam 6 minutes, then uncover and cook until the water has gone and the bases crisp again, about 2 minutes.",
     "Repeat with the rest. Serve with the {3 tbsp} black vinegar and {1 tbsp} chilli oil."
   ],
+  "why": {
+    "1": ["Why use hot water?", "Hot water cooks some of the starch and stops the gluten getting too tight. The dough stays soft and rolls out thin without springing back."],
+    "2": "juicy-mince",
+    "7": "steam-fry"
+  },
   "tip": "Beating the stock into the pork is what makes the filling juicy rather than a dry pellet. Always beat in one direction.",
   "swaps": {
     "gluten": null,

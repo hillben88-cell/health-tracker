@@ -35,6 +35,9 @@
     "Mix the {3 tbsp} brown sauce with the {1 tbsp} soy and brush over the top of each.",
     "Zigzag the {3 tbsp} mayonnaise over, then scatter the {2 tbsp} sesame seeds, shredded {1 sheet} nori, the rest of the spring onions and the {1 tsp} pickled ginger."
   ],
+  "why": {
+    "1": "rest-batter"
+  },
   "tip": "Press the pancake once when you flip it and then leave it alone. Repeated pressing squeezes out the steam that cooks the cabbage through.",
   "swaps": {
     "gluten": null,

@@ -33,6 +33,10 @@
     "Add the flaked haddock, the {100 ml} cream and the {0.25 tsp} white pepper. Warm through for 3 minutes.",
     "Taste before adding any salt; the haddock is usually enough. Finish with the {30 g} chives and a squeeze of the {1} lemon, and serve with the {300 g} sourdough."
   ],
+  "why": {
+    "1": "low-fish",
+    "2": "soft-onions"
+  },
   "tip": "Undyed haddock only. The bright yellow kind is dyed, over-salted, and turns the soup an unappetising colour.",
   "swaps": {
     "gluten": "No flour is needed – the potatoes thicken it. Serve with gluten-free bread.",

@@ -37,6 +37,10 @@
     "Lift out the meat and vegetables. Skim the fat off the sauce and reduce it hard for 10 to 15 minutes until it is syrupy and dark.",
     "Return everything and turn to glaze. Scatter the {6} spring onions and {2 tbsp} sesame seeds and serve with the {300 g} rice and wilted {300 g} spinach."
   ],
+  "why": {
+    "4": "low-slow",
+    "6": "reduce-sauce"
+  },
   "tip": "The soak and blanch at the start is not fussiness. It is the difference between a clear, glossy braise and a greasy one.",
   "swaps": {
     "gluten": "Use tamari in place of the light soy sauce.",

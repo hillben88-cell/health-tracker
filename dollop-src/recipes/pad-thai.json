@@ -38,6 +38,9 @@
     "Tip out and repeat with the second half. Cooking it in two batches is the only way to get enough heat in a domestic wok.",
     "Serve with the {80 g} crushed peanuts, {2} limes and {1 tsp} chilli flakes."
   ],
+  "why": {
+    "7": "hot-wok"
+  },
   "tip": "Two batches, always. One big panful drops the wok temperature and you end up stewing noodles in tamarind.",
   "swaps": {
     "gluten": "free",

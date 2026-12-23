@@ -30,6 +30,10 @@
     "Pour the remaining oil over, scatter the {3} rosemary sprigs, {2} sliced garlic, {200 g} tomatoes and {2 tsp} flaky salt.",
     "Bake at 220°C fan for 22 to 25 minutes until deep golden and crisp underneath. Lift it out of the tin onto a rack immediately or the base goes soft."
   ],
+  "why": {
+    "1": "wet-dough",
+    "3": "prove"
+  },
   "tip": "Do not be tempted to add flour. The dough should be wet enough to pour, and the fridge is what makes it manageable.",
   "swaps": {
     "gluten": null,

@@ -33,6 +33,11 @@
     "Beat the {6} eggs and season. Take the pan off the heat, add the potatoes and the eggs together and stir constantly with a spatula for 60 to 90 seconds. Residual heat alone should set them to a soft, glossy curd.",
     "Scatter with the {80 g} olives and {30 g} parsley and serve immediately with the {200 g} salad and the {1} lemon."
   ],
+  "why": {
+    "3": "fry-temp",
+    "4": "soft-onions",
+    "6": "gentle-egg"
+  },
   "tip": "Eggs go in off the heat. If the pan is still on the hob they scramble hard and the dish turns from silky to rubbery.",
   "swaps": {
     "gluten": "free",

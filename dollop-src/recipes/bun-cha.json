@@ -37,6 +37,11 @@
     "Divide the warm broth between four bowls and drop three patties into each so they soak.",
     "Serve with the noodles, the {1} baby gem torn, {50 g} herbs, {200 g} beansprouts and the 2 sliced shallots. Eat by dipping noodles and herbs into the bowl."
   ],
+  "why": {
+    "1": "knead-mince",
+    "4": "char",
+    "5": "rinse-noodles"
+  },
   "tip": "The broth should taste slightly weak on its own. It gets seasoned by the pork sitting in it and by everything you dip.",
   "swaps": {
     "gluten": "free",

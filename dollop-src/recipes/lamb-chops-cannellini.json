@@ -33,6 +33,11 @@
     "Rest the chops on a warm plate for 6 minutes.",
     "Wilt the {200 g} spinach through the beans, add the juice of {1} lemon, the {2 tbsp} capers and most of the {40 g} parsley. Serve the chops on the beans with the resting juices, the second lemon and steamed {400 g} tenderstem."
   ],
+  "why": {
+    "2": "umami",
+    "3": "crush-beans",
+    "6": "rest-meat"
+  },
   "tip": "Render the fat edge first. Cutlets cooked flat from the start leave you with a strip of raw white fat nobody eats.",
   "swaps": {
     "gluten": "free",

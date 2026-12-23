@@ -30,6 +30,10 @@
     "Drain, keeping a mugful of water, and return everything to the warm pan off the heat.",
     "Loosen the pesto with {4 tbsp} of the cooking water, then fold it through. Never let pesto touch direct heat or it turns khaki and bitter."
   ],
+  "why": {
+    "1": "toast-nuts",
+    "7": "pasta-water"
+  },
   "tip": "A blender heats the basil with friction and turns the pesto grey within the hour. The mortar is genuinely the difference.",
   "swaps": {
     "gluten": "Use gluten-free pasta.",

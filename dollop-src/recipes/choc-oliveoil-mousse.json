@@ -30,6 +30,11 @@
     "Divide between six glasses and chill for at least 4 hours, or overnight.",
     "Serve with the {150 g} raspberries, the {20 g} pistachios and the {1 pinch} flaky salt over the top."
   ],
+  "why": {
+    "1": "chocolate",
+    "3": "egg-whites",
+    "5": "fold"
+  },
   "tip": "Use an olive oil you would happily dip bread in. It is a headline flavour here, not a fat you can hide.",
   "swaps": {
     "gluten": "free",

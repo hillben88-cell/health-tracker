@@ -25,6 +25,10 @@
     "Drain the pasta, keeping the water, and toss it in the pepper pan for 1 minute to finish cooking.",
     "Take the pan off the heat and wait 30 seconds so it drops below 70°C. Add the cheese paste and toss hard, adding pasta water a splash at a time, until it turns into a glossy sauce that coats each strand. Finish with the rest of the pepper."
   ],
+  "why": {
+    "2": "pasta-water",
+    "7": "cheese-off-heat"
+  },
   "tip": "Heat is the enemy. Pecorino added to a hot pan seizes into strings instantly, and once it has, nothing recovers it.",
   "swaps": {
     "gluten": "Use gluten-free spaghetti – and note it needs more pasta water, as it releases less starch.",

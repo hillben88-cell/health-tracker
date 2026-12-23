@@ -208,6 +208,13 @@ img.missing { visibility: hidden; }
 .method li::before { content: counter(s); font: 800 27px/1 var(--display); letter-spacing: -.04em; padding-top: 1px; }
 .method p { font-size: 17px; line-height: 1.55; text-wrap: pretty; }
 .method b, .say b { font-weight: 750; white-space: nowrap; }
+.why { grid-column: 2; margin-top: 8px; }
+.why summary { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 7px 16px 7px 8px; border-radius: 20px; background: var(--wash); font-weight: 650; font-size: 15px; line-height: 1.25; list-style: none; cursor: pointer; }
+.why summary::-webkit-details-marker { display: none; }
+.why summary::before { content: '?'; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 58% 42% 55% 45% / 62% 58% 42% 38%; background: var(--butter); font: 800 15px/1 var(--display); }
+.why[open] summary { background: none; padding-left: 0; }
+.why summary:active { background: var(--line); }
+.why[open] p { margin: 2px 0 4px; padding-left: 33px; font-size: 16px; line-height: 1.5; color: var(--soft); }
 .tip { margin-top: 18px; padding: 20px 22px 22px; border-radius: 24px; background: var(--butter); }
 .tip h3 { font-size: 19px; margin-bottom: 6px; }
 .tip p { line-height: 1.5; text-wrap: pretty; }

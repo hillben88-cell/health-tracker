@@ -36,6 +36,10 @@
     "Boil the {400 g} noodles, adding the {300 g} choi sum for the last 90 seconds. Drain, keeping a mugful of water.",
     "Toss the noodles and greens through the sauce, top with the crisp tofu, {6} spring onions and {2 tbsp} sesame seeds."
   ],
+  "why": {
+    "1": "press-tofu",
+    "4": ["Why pour hot oil over?", "It cooks the chilli and garlic in seconds and pulls their flavour and colour into the oil, which then coats every noodle."]
+  },
   "tip": "Judge the oil by sight: shimmering with the first wisp of smoke. Pour it straight onto the aromatics and listen for a hard, brief sizzle.",
   "swaps": {
     "gluten": "Use rice noodles and tamari.",

@@ -34,6 +34,10 @@
     "Season with the {1 tsp} flaky salt and {1 tsp} cardamom, and stir the {200 g} spinach through until wilted.",
     "Finish with the juice of the {1} lemon and the {25 g} coriander, and serve with the {4} injera."
   ],
+  "why": {
+    "1": "brown-onions",
+    "3": "bloom-spices"
+  },
   "tip": "Berbere varies enormously in heat between brands. Add two thirds, taste, and work up from there.",
   "swaps": {
     "gluten": "Use 100 percent teff injera, or serve with rice.",

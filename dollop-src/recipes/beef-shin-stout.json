@@ -38,6 +38,10 @@
     "Skim the fat, check the seasoning and stir in the {400 g} kale for the last 5 minutes.",
     "Mix the {3 tbsp} horseradish into the {150 g} crème fraîche and serve a spoonful on each bowl with the {30 g} parsley."
   ],
+  "why": {
+    "1": "brown-meat",
+    "4": "low-slow"
+  },
   "tip": "Reduce the stout before anything else goes back in. This is the step that turns it from bitter to malty.",
   "swaps": {
     "gluten": null,

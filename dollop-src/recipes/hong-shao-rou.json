@@ -35,6 +35,10 @@
     "Uncover and raise the heat. Reduce for 20 to 25 minutes, turning the pork often, until the liquid becomes a thick, dark syrup that clings to each piece.",
     "While the pork finishes, rinse the {300 g} rice, then simmer it, covered, in one and a half times its volume of water for 12 minutes. Take it off the heat and leave the lid on for 10 minutes more. Steam the {400 g} pak choi for 3 minutes. Scatter the {4} spring onions over the pork and serve."
   ],
+  "why": {
+    "2": "brown-meat",
+    "5": "low-slow"
+  },
   "tip": "Watch the last ten minutes closely. The sauce goes from syrup to burnt sugar quickly once most of the water is gone.",
   "swaps": {
     "gluten": "Use tamari, and dry sherry in place of the Shaoxing wine.",

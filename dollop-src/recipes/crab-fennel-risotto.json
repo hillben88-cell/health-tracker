@@ -33,6 +33,10 @@
     "Taste a grain: tender with the faintest resistance at the core. Pull it off the heat one ladle before you think it is ready.",
     "Beat in the {50 g} cold butter hard for a minute, then fold in the {200 g} white crab meat, the zest and juice of {2} lemons and the {30 g} parsley. Loosen with stock until it spreads slowly on the plate, and finish with the fennel fronds and {2 tbsp} extra virgin olive oil."
   ],
+  "why": {
+    "3": "toast-rice",
+    "5": "risotto"
+  },
   "tip": "Fold the white meat in at the very end, off the heat. Cooked into the risotto it goes stringy and you lose what you paid for.",
   "swaps": {
     "gluten": "free",

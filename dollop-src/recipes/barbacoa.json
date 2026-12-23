@@ -38,6 +38,11 @@
     "Shred the beef, skim the fat from the liquid and reduce it hard for 10 minutes, then fold it back through the meat.",
     "Serve in warmed {12} tortillas with the {400 g} black beans, sliced {300 g} radishes and cabbage, {30 g} coriander and the {2} limes."
   ],
+  "why": {
+    "1": "dried-chilli",
+    "3": "brown-meat",
+    "6": "low-slow"
+  },
   "tip": "Keep the braising liquid shallow. Meat half-submerged roasts and braises at once, which is where the depth comes from.",
   "swaps": {
     "gluten": "free",

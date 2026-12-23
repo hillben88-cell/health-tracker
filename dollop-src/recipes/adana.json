@@ -37,6 +37,10 @@
     "Char the {4} long green peppers alongside in the last {1 tbsp} oil until blackened and soft.",
     "Warm the {4} flatbreads under the kofte to catch the juices. Serve with the ezme, {200 g} yoghurt, {1} sliced red onion tossed with the {2 tsp} sumac, and the peppers."
   ],
+  "why": {
+    "2": "knead-mince",
+    "5": "char"
+  },
   "tip": "Fifteen percent fat mince, not lean. Lean lamb on a screaming griddle gives you dry, crumbly kofte every time.",
   "swaps": {
     "gluten": "Serve with gluten-free flatbreads.",

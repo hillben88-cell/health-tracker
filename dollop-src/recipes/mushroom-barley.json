@@ -35,6 +35,10 @@
     "Stir in the chopped porcini and the {2 tbsp} miso dissolved in a little stock. Fold two thirds of the fried mushrooms through.",
     "Beat in the {2 tbsp} extra virgin olive oil hard for a minute to make it creamy, then finish with the rest of the mushrooms, the {60 g} walnuts, {30 g} parsley and the zest and juice of the {1} lemon."
   ],
+  "why": {
+    "2": "mushrooms",
+    "5": "risotto"
+  },
   "tip": "Miso stands in for the Parmesan here and gives the same savoury weight. Dissolve it in stock first so it does not sit in lumps.",
   "swaps": {
     "gluten": null,

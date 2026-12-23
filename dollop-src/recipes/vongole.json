@@ -30,6 +30,11 @@
     "Add the drained pasta and a ladle of its water and cook over high heat for 2 minutes, tossing constantly, until the liquid thickens into a sauce that clings.",
     "Off the heat, return all the clams, add the remaining {2 tbsp} olive oil, the {30 g} parsley and a squeeze of the {1} lemon, and toss hard. Add the {200 g} tomatoes now if using."
   ],
+  "why": {
+    "3": "garlic-gentle",
+    "4": "shellfish",
+    "6": "finish-pasta"
+  },
   "tip": "Never salt this dish before the end. Clam liquor is seawater and the sauce is usually seasoned enough on its own.",
   "swaps": {
     "gluten": "Use gluten-free spaghetti.",

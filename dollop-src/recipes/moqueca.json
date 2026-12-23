@@ -36,6 +36,10 @@
     "Take it off the heat and rest 5 minutes.",
     "Finish with the rest of the coriander, the {1} sliced chilli and the third lime in wedges. Serve with the rice and {200 g} greens."
   ],
+  "why": {
+    "2": "rest-rice",
+    "6": "low-fish"
+  },
   "tip": "Layer and leave it alone. The point of a moqueca is large intact pieces of fish, and stirring gives you a coconut fish soup.",
   "swaps": {
     "gluten": "free",

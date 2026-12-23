@@ -33,6 +33,10 @@
     "Drain on paper. In a separate pan, fry the {4} garlic, {2} chillies and {4} spring onions in the {1 tbsp} oil for 45 seconds.",
     "Toss the squid with the aromatics and the rest of the salt and pepper mix, and serve immediately with the {2} limes and {25 g} coriander."
   ],
+  "why": {
+    "3": "starch-coat",
+    "5": ["Why cook it so fast?", "Squid is tender for a minute or two, then its fibres tighten and it turns to rubber. After that, only a long, slow cook softens it again."]
+  },
   "tip": "Ninety seconds at 190°C, no more. Squid is either cooked fast or cooked for forty minutes; anything in between is rubber.",
   "swaps": {
     "gluten": "Use cornflour alone for the coating, leaving out the plain flour.",

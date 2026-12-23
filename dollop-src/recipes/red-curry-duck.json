@@ -34,6 +34,11 @@
     "Slice or shred the duck and add it to warm through for 3 minutes only.",
     "Season off the heat with the {2 tbsp} fish sauce, {2 tsp} palm sugar and the juice of the {1} lime, and finish with the {2} chillies and {30 g} Thai basil. Serve with the {300 g} rice."
   ],
+  "why": {
+    "1": "duck-skin",
+    "2": "split-coconut",
+    "3": "fry-paste"
+  },
   "tip": "This is the best use for a leftover roast duck there is. Buy a cooked one from a Chinese supermarket if you are not roasting your own.",
   "swaps": {
     "gluten": "free",

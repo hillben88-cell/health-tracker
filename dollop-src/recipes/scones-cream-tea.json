@@ -32,6 +32,9 @@
     "Brush the tops only with the {1} beaten egg, keeping it off the sides, and bake for 12 to 15 minutes until risen and golden.",
     "Cool 10 minutes and serve warm with the {200 g} clotted cream and {200 g} jam."
   ],
+  "why": {
+    "2": "cold-butter"
+  },
   "tip": "Push the cutter straight down and lift it straight up. That single habit is the difference between tall scones and leaning ones.",
   "swaps": {
     "gluten": "Use a gluten-free self-raising blend; expect a slightly shorter, more crumbly scone.",

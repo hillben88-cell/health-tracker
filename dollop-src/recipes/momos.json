@@ -38,6 +38,10 @@
     "Line a steamer with baking paper punched with holes, or oiled cabbage leaves, and sit the momos in it without touching.",
     "Steam over rapidly boiling water for 12 to 14 minutes until the wrappers look translucent and firm. Serve immediately with the achar."
   ],
+  "why": {
+    "1": "rest-dough",
+    "3": "juicy-mince"
+  },
   "tip": "Space them in the steamer. Momos that touch weld together and tear apart when you lift them out.",
   "swaps": {
     "gluten": null,

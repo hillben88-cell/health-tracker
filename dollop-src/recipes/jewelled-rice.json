@@ -36,6 +36,10 @@
     "Dot the remaining {80 g} butter over, wrap the lid in a tea towel and clamp it on. Cook on medium for 8 minutes, then the lowest heat for 45 minutes.",
     "Sit the base of the pan in cold water for a minute to release the crust, then invert onto a plate. Pour the rest of the saffron water over and scatter the {80 g} pistachios and {80 g} almonds."
   ],
+  "why": {
+    "1": "rinse-rice",
+    "7": "rice-crust"
+  },
   "tip": "The tea towel absorbs the condensation that would otherwise drip back and turn the rice sticky. It matters more than the recipe suggests.",
   "swaps": {
     "gluten": "free",

@@ -34,6 +34,10 @@
     "Season hard, add the {1 tbsp} red wine vinegar to lift it, and tear in most of the {30 g} basil.",
     "Rest for at least 20 minutes off the heat; it is better warm than hot, and better still the next day. Serve over the {400 g} white beans, with {4} eggs baked into it for 8 minutes if you want the protein."
   ],
+  "why": {
+    "2": "separately",
+    "7": "better-rested"
+  },
   "tip": "Cooking everything in one pot gives you a grey stew. Separate pans, one after another, is the whole recipe.",
   "swaps": {
     "gluten": "free",

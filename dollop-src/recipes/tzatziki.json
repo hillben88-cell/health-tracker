@@ -32,6 +32,10 @@
     "Season and add more lemon until it tastes sharp, then chill for at least an hour.",
     "Serve with the {3 tbsp} olive oil poured over, the {1 tsp} dried oregano and the {4} flatbreads."
   ],
+  "why": {
+    "3": "salt-draws",
+    "4": "garlic-acid"
+  },
   "tip": "Two separate draining jobs: the yoghurt and the cucumber. Skip either and you have a bowl of thin white liquid by dinner.",
   "swaps": {
     "gluten": "Serve with gluten-free flatbread or raw vegetables.",

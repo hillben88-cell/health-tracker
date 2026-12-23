@@ -35,6 +35,11 @@
     "Scatter the lardons in the case, with the {80 g} Gruyère if you’re using it, sit it on a tray in the oven, then pour the custard in – filling it in place avoids spills.",
     "Bake at 150°C fan for 35 to 40 minutes until set with a slight wobble at the centre. Trim the pastry overhang, cool 20 minutes and serve warm with the {300 g} salad."
   ],
+  "why": {
+    "2": "chill-pastry",
+    "3": "blind-bake",
+    "8": "wobble"
+  },
   "tip": "Low and slow, and out while it still wobbles. A quiche baked until firm and puffed has scrambled and will sink and weep.",
   "swaps": {
     "gluten": "Use a gluten-free shortcrust, and blind bake it a few minutes longer.",

@@ -38,6 +38,10 @@
     "Toss the chicken through the sauce in a large bowl for no more than 20 seconds, and get it onto plates immediately.",
     "Scatter the {2 tbsp} sesame seeds and {4} spring onions and serve with the {300 g} pickles."
   ],
+  "why": {
+    "1": "dry-sear",
+    "4": "double-fry"
+  },
   "tip": "Sauce it at the table, not in the kitchen. Even ninety seconds sitting in that glaze softens the crust.",
   "swaps": {
     "gluten": "Use cornflour alone in the batter and a gluten-free gochujang.",

@@ -34,6 +34,10 @@
     "Crush a ladleful of beans against the pan to thicken, then stir in the {300 g} spring greens for 5 minutes.",
     "Lay the morcilla on top for the last 3 minutes so it warms without collapsing. Rest 10 minutes, finish with the {30 g} parsley, and check the salt: the meats bring a lot."
   ],
+  "why": {
+    "1": "render-fat",
+    "6": "crush-beans"
+  },
   "tip": "Paprika burns easily and turns bitter. Take the pan off the heat before it goes in and stir it into the fat.",
   "swaps": {
     "gluten": "Choose a gluten-free morcilla or black pudding – many contain barley or oats.",

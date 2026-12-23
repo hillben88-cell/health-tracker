@@ -36,6 +36,10 @@
     "Crumble over the {200 g} feta for the last 10 minutes if using.",
     "Rest 10 minutes and finish with the rest of the dill, the {30 g} parsley and the juice of the {1} lemon. Serve warm rather than hot, with the salad and bread."
   ],
+  "why": {
+    "1": "soft-onions",
+    "2": "tomato-puree"
+  },
   "tip": "This is better warm than straight from the oven, and better still the next day. Make it in the morning if you can.",
   "swaps": {
     "gluten": "Serve with gluten-free bread.",

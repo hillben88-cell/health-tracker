@@ -15,6 +15,9 @@ export const ingredientRows = (r, serves, ticks) => {
 };
 export const stepHtml = (step, f) => html`${stepPieces(step, f).map(([t, hot]) => (hot ? html`<b>${t}</b>` : t))}`;
 
+/** The short "why" under a step: just the question until it's tapped, so the method stays quick to read. */
+const whyHtml = (w, open) => (w ? html`<details class="why"${open ? ' open' : ''}><summary>${w[0]}</summary><p>${w[1]}</p></details>` : '');
+
 /** Choose a day (and how many are eating) to add a recipe to the plan. */
 export function planSheet(r, done) {
   let serves = servesFor(r);
@@ -82,8 +85,10 @@ export default function view(params, id) {
     mount(el, go) {
       state.recent = [id, ...state.recent.filter((x) => x !== id)].slice(0, 20);
       save();
-      const method = () => { const f = serves / r.serves; el.querySelector('[data-method]').innerHTML = r.method.map((s) => `<li><p>${stepHtml(s, f)}</p></li>`).join(''); };
+      const method = () => { const f = serves / r.serves; el.querySelector('[data-method]').innerHTML = r.method.map((s, i) => `<li><p>${stepHtml(s, f)}</p>${whyHtml(r.why?.[i + 1], opened.has(i))}</li>`).join(''); };
+      const opened = new Set(); // whys someone has open stay open when the portions change
       method();
+      el.querySelector('[data-method]').addEventListener('toggle', (e) => { const i = [...e.currentTarget.children].indexOf(e.target.closest('li')); if (e.target.open) opened.add(i); else opened.delete(i); }, true);
       const show = (name) => { for (const t of ['i', 'm']) { const on = t === name; const b = el.querySelector(`#tab-${t}`); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; el.querySelector(`#pane-${t}`).classList.toggle('on', on); } };
       const seg = el.querySelector('.seg');
       seg.addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; const n = el.querySelector('#tab-i').getAttribute('aria-selected') === 'true' ? 'm' : 'i'; show(n); el.querySelector(`#tab-${n}`).focus(); });

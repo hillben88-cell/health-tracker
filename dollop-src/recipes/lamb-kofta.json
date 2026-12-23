@@ -38,6 +38,10 @@
     "Grill the kofta on the highest heat, or on a griddle, for 4 minutes a side until charred outside and just cooked through.",
     "Warm the {4} flatbreads and serve with the tahini sauce, sumac onions, {200 g} tomatoes, {1} cucumber and the {150 g} yoghurt."
   ],
+  "why": {
+    "2": "knead-mince",
+    "5": "tahini"
+  },
   "tip": "Tahini sauce always splits before it comes together. Add the water slowly and past the seizing point, and it turns pourable and pale.",
   "swaps": {
     "gluten": "Serve with gluten-free flatbreads.",

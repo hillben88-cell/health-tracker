@@ -40,6 +40,11 @@
     "Add the {200 g} tenderstem for 3 minutes, then the prawns for 3 minutes until just opaque.",
     "Season off the heat with the {2 tbsp} fish sauce and the juice of {1} lime. Divide the soaked {300 g} rice noodles and {200 g} beansprouts between bowls, ladle the laksa over, and top with the eggs, {30 g} coriander and the second lime."
   ],
+  "why": {
+    "1": "shell-stock",
+    "3": "fry-paste",
+    "5": "coconut-gentle"
+  },
   "tip": "Fry the paste until you can see clear oil pooling at the edges. Eight minutes feels long and is the minimum.",
   "swaps": {
     "gluten": "free",

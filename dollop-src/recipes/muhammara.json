@@ -33,6 +33,10 @@
     "Season with the {1 tsp} salt and more molasses or lemon until it tastes sweet, sour and smoky in equal measure.",
     "Chill for at least 2 hours. Serve with the reserved walnuts, {30 g} parsley, a slick of oil and the {4} flatbreads."
   ],
+  "why": {
+    "1": "char-peppers",
+    "2": "toast-nuts"
+  },
   "tip": "Make it the day before. The walnut oil and molasses need a few hours to stop tasting like separate ingredients.",
   "swaps": {
     "gluten": "Use gluten-free breadcrumbs, and serve with gluten-free flatbread.",

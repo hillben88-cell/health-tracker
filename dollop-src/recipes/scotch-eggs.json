@@ -32,6 +32,10 @@
     "Fry two or three at a time for 7 to 8 minutes, turning, until deep golden. Below 165°C they go greasy; above 180°C the crumb burns before the pork cooks.",
     "Drain on paper, rest 5 minutes and cut in half to serve with the {2 tbsp} mustard and {200 g} watercress."
   ],
+  "why": {
+    "1": "boiled-egg",
+    "5": "crumb"
+  },
   "tip": "Six minutes and straight into iced water, then keep them cold right up to the fryer. That is the whole trick to a running yolk.",
   "swaps": {
     "gluten": "Use gluten-free flour and gluten-free breadcrumbs for the coating.",

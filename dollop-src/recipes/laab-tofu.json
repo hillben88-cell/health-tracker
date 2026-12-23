@@ -34,6 +34,10 @@
     "Fold through the {4} shallots, {4} spring onions, {200 g} blanched green beans, {30 g} mint, {25 g} coriander and two thirds of the toasted rice powder.",
     "Serve in {1} baby gem leaves with the rest of the rice powder over the top and the {200 g} brown rice alongside."
   ],
+  "why": {
+    "1": "toasted-rice",
+    "2": "press-tofu"
+  },
   "tip": "Add the toasted rice powder at the last moment. It softens within minutes of hitting the dressing and the crunch is the point.",
   "swaps": {
     "gluten": "Use tamari in place of the light soy sauce.",

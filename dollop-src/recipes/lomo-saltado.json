@@ -35,6 +35,10 @@
     "Return the beef, pour in the {3 tbsp} soy and {3 tbsp} red wine vinegar and toss hard for 45 seconds so it steams up and glazes everything.",
     "Fold the chips through at the very last second, scatter the {25 g} coriander and serve with the rice."
   ],
+  "why": {
+    "2": "double-fry",
+    "4": "hot-wok"
+  },
   "tip": "The chips go in as you take the pan off the heat. Any earlier and they soften into the sauce.",
   "swaps": {
     "gluten": "Use tamari in place of the light soy sauce.",

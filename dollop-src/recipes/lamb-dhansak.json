@@ -40,6 +40,10 @@
     "Season with the {2 tbsp} tamarind, {1 tbsp} brown sugar and plenty of salt. It should land sweet, sour and hot in that order – keep adjusting until it does.",
     "Fold in most of the {40 g} coriander and {30 g} mint and serve with the {300 g} rice."
   ],
+  "why": {
+    "2": "brown-meat",
+    "4": "oil-separates"
+  },
   "tip": "Balance it at the very end and take your time. Dhansak is defined by the three-way tension between tamarind, sugar and chilli.",
   "swaps": {
     "gluten": "free",

@@ -33,6 +33,10 @@
     "Make eight wells with the back of a spoon and crack in the {8} eggs. Scatter the {60 g} Manchego between them.",
     "Bake at 190°C fan for 9 to 11 minutes, until the whites are just set and the yolks still move when you shake the pan. Rest 2 minutes, finish with the {30 g} parsley and serve with the {400 g} sourdough."
   ],
+  "why": {
+    "3": "paprika",
+    "4": "reduce-tomato"
+  },
   "tip": "Pull the pan when the whites look barely set. Carryover heat in a hot tomato base finishes the eggs on the way to the table.",
   "swaps": {
     "gluten": "Serve with gluten-free bread.",

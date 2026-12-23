@@ -33,6 +33,10 @@
     "Bring the frying oil to 190°C and fry the chips again for 3 minutes until deep gold. Drain, salt hard.",
     "Whisk the remaining {20 g} butter and any steak resting juices into the sauce. Slice the steaks, pour the sauce over and serve with the chips and {200 g} watercress."
   ],
+  "why": {
+    "2": "double-fry",
+    "4": "butter-baste"
+  },
   "tip": "Rest the steaks longer than feels right. Eight minutes on a rack loses no heat that matters and keeps the juices in the meat.",
   "swaps": {
     "gluten": "free",

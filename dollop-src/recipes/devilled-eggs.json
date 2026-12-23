@@ -31,6 +31,9 @@
     "Pipe or spoon back into the whites, mounding generously.",
     "Dust with the {1 tsp} smoked paprika and {0.25 tsp} cayenne and scatter the {2 tbsp} chives just before serving."
   ],
+  "why": {
+    "1": "boiled-egg"
+  },
   "tip": "Nine minutes, then straight into iced water. The green ring around the yolk is overcooking, and it tastes as sulphurous as it looks.",
   "swaps": {
     "gluten": "free",

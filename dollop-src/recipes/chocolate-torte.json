@@ -32,6 +32,11 @@
     "Bake for 32 to 35 minutes until risen and cracked, with the centre still slightly soft under a light press.",
     "Cool completely in the tin, where it will sink into a dense middle with a crisp rim. Dust with the {2 tbsp} cocoa and serve with the {200 g} crème fraîche and {200 g} raspberries."
   ],
+  "why": {
+    "2": "chocolate",
+    "4": "egg-whites",
+    "6": "fold"
+  },
   "tip": "It will crack and collapse as it cools and that is the finished texture, not a fault. Do not be tempted to bake it longer.",
   "swaps": {
     "gluten": "free",

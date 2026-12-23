@@ -34,6 +34,10 @@
     "Season off the heat with the {2 tbsp} fish sauce, {2 tbsp} palm sugar and the juice of the {1} lime.",
     "Blanch the {300 g} green beans and stir them through. Finish with the {6} shredded lime leaves, {2} sliced chillies and {30 g} Thai basil, and serve with the {300 g} rice."
   ],
+  "why": {
+    "2": "split-coconut",
+    "5": "low-slow"
+  },
   "tip": "Reduce it further than you think. If the sauce runs off the back of a spoon it is a red curry, not a panang.",
   "swaps": {
     "gluten": "free",

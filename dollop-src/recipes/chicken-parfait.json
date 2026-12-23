@@ -36,6 +36,10 @@
     "Pour into ramekins, tap to settle, and chill for 2 hours. Pour the melted {100 g} clarified butter over to seal and chill overnight.",
     "Serve with toasted {8} slices of sourdough, {100 g} cornichons and the {3 tbsp} chutney."
   ],
+  "why": {
+    "2": "reduce-wine",
+    "5": ["Why add the butter bit by bit?", "Small pieces break into tiny drops as they blend in, so the parfait sets silky. All at once, the fat splits out and it goes greasy."]
+  },
   "tip": "The sieve is non-negotiable and there is no shortcut. Blending alone leaves sinew you will feel on the tongue.",
   "swaps": {
     "gluten": "Serve with gluten-free toast.",

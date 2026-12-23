@@ -36,6 +36,10 @@
     "Uncover and cook until the water has evaporated and a thin lacy crust has formed and crisped, about 3 minutes. Slide out crust-side up.",
     "Repeat for the other batches. Serve with the {3 tbsp} rice vinegar, {2 tbsp} soy and {1 tsp} chilli oil mixed as a dip."
   ],
+  "why": {
+    "1": "salt-draws",
+    "6": "steam-fry"
+  },
   "tip": "The flour in the steaming water is what makes the lacy wing. Plain water steams them fine but you lose the best part.",
   "swaps": {
     "gluten": null,

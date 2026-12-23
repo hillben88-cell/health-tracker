@@ -38,6 +38,11 @@
     "Stir in the {1 tbsp} treacle and season. Taste for the balance between sour and sweet; sauerkraut brands vary a lot.",
     "Cool completely and reheat the next day – bigos is traditionally reheated several times and genuinely improves each time. Serve with {600 g} potatoes."
   ],
+  "why": {
+    "2": "brown-meat",
+    "6": "low-slow",
+    "8": "better-rested"
+  },
   "tip": "Rinse the sauerkraut but keep some of its sourness. Rinsed to blandness, the whole pot tastes of nothing but pork fat.",
   "swaps": {
     "gluten": "Serve with potatoes rather than rye bread.",

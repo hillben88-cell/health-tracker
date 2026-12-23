@@ -31,6 +31,11 @@
     "Beat in the remaining {40 g} cold butter and the {80 g} Parmesan vigorously for a full minute. This is the mantecatura and it must be violent. Loosen with stock until the risotto spreads slowly when the plate is tapped.",
     "Blanch the {200 g} asparagus for 3 minutes and lay it over. Finish with lemon zest."
   ],
+  "why": {
+    "3": "toast-rice",
+    "5": "risotto",
+    "7": "butter-off-heat"
+  },
   "tip": "All’onda means like a wave. If it holds a peak on the plate it is too thick, and another ladle of stock beaten in will fix it.",
   "swaps": {
     "gluten": "free",

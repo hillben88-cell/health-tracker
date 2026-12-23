@@ -34,6 +34,10 @@
     "Pour in the {300 ml} cider and reduce by two thirds, then add the {200 ml} stock and reduce by half.",
     "Stir in the {100 ml} cream, {2 tsp} Dijon and {1 tsp} wholegrain mustard and simmer 2 minutes. Whisk in the last {20 g} butter off the heat with any resting juices, and pour over the chops."
   ],
+  "why": {
+    "1": "brine",
+    "7": "butter-off-heat"
+  },
   "tip": "Thirty minutes in salt water changes pork chops completely. Rinse and dry them properly afterwards or the sauce ends up too salty.",
   "swaps": {
     "gluten": "free",

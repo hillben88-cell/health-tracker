@@ -38,6 +38,11 @@
     "Make the gremolata: chop the zest of the {2} lemons with {4} garlic cloves and the {30 g} parsley until fine. Do this at the last minute, not in advance.",
     "Whisk the {300 g} polenta into {1.2 l} simmering salted water and stir over a low heat until thick and soft, following the packet for the time. Wilt the {400 g} cavolo nero in boiling water for 3 minutes and drain. Serve the shin on the polenta, sauce spooned over, gremolata scattered thickly on top."
   ],
+  "why": {
+    "2": "brown-meat",
+    "4": "deglaze",
+    "5": "low-slow"
+  },
   "tip": "Stand the pieces upright and do not stir once they are in. Marrow that slides out into the sauce is marrow you do not get to eat.",
   "swaps": {
     "gluten": "Dust the shin in cornflour instead of plain flour.",

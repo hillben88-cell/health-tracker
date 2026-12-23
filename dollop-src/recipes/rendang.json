@@ -37,6 +37,10 @@
     "Add the kerisik, {2 tbsp} tamarind and {2 tbsp} palm sugar and continue for another hour, stirring more often as it thickens.",
     "It is ready when the sauce has gone from soup to a dark paste clinging to the meat, and the beef is frying in the released oil rather than simmering. Serve with the {300 g} rice and blanched {400 g} green beans."
   ],
+  "why": {
+    "3": "fry-paste",
+    "5": "low-slow"
+  },
   "tip": "The last forty minutes need near-constant attention. That is when it goes from curry to rendang, and also when it catches and burns.",
   "swaps": {
     "gluten": "free",

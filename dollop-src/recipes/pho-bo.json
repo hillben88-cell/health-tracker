@@ -40,6 +40,11 @@
     "Strain the broth and season with the {3 tbsp} fish sauce and {2 tbsp} brown sugar. It should taste clean, sweet and deeply beefy.",
     "Put cooked {500 g} noodles in each bowl with the brisket and raw {300 g} sirloin, and ladle the broth over boiling hot so it cooks the raw slices. Serve with the {200 g} beansprouts, {40 g} basil, {30 g} coriander, {2} limes, {2} chillies and {4} spring onions."
   ],
+  "why": {
+    "1": "blanch-meat",
+    "3": "toast-spices",
+    "5": "gentle-stock"
+  },
   "tip": "The broth must never boil after the first skim. A rolling boil emulsifies the fat into it and turns it grey and greasy.",
   "swaps": {
     "gluten": "free",

@@ -35,6 +35,10 @@
     "Boil the remaining egg noodles for 2 minutes, drain and divide between four deep bowls. Ladle the curry over.",
     "Top each bowl with the crisp noodles, the {4} sliced shallots raw, the {80 g} pickled greens, the {25 g} coriander and the remaining {2} limes in wedges. The raw garnishes are not optional; they are the balance."
   ],
+  "why": {
+    "1": "fry-temp",
+    "2": "fry-paste"
+  },
   "tip": "Fry the crisp noodles first, while the oil is clean, and keep them out of the broth until the bowl reaches the table.",
   "swaps": {
     "gluten": "Use flat rice noodles in the bowl, and fry rice noodles for the crisp topping.",

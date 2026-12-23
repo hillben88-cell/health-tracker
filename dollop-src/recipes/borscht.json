@@ -38,6 +38,9 @@
     "Season with the {1 tbsp} sugar, salt and more vinegar until it is clearly sour and just sweet.",
     "Serve with the {200 g} soured cream, plenty of the {40 g} dill and the {400 g} rye bread."
   ],
+  "why": {
+    "6": ["Why does this keep it red?", "Beetroot’s red colour breaks down with long cooking. Acid protects it, so a late handful with vinegar brings the colour back."]
+  },
   "tip": "The vinegar is doing chemistry, not just seasoning. Acid fixes the pigment, and without it the soup turns the colour of gravy.",
   "swaps": {
     "gluten": "Serve with potatoes or gluten-free bread.",

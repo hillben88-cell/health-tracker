@@ -36,6 +36,10 @@
     "Season the romesco hard with salt and more vinegar until it tastes bright rather than sweet.",
     "Warm the {400 g} lentils, dress with the juice of the {1} lemon and the {2 tbsp} capers, and serve the cauliflower over the romesco with the lentils and {40 g} parsley."
   ],
+  "why": {
+    "1": "char-peppers",
+    "5": "emulsify"
+  },
   "tip": "Cut through the core, not across it. Slabs without a piece of core in them fall apart the moment you turn them.",
   "swaps": {
     "gluten": "Use gluten-free bread in the romesco.",

@@ -31,6 +31,9 @@
     "Stir the kale into the simmering soup and cook for 4 minutes only, so it stays green.",
     "Season with the {1 tsp} flaky salt and {1 tsp} black pepper, return the chorizo, and pour the reserved chorizo oil and the last {2 tbsp} olive oil over each bowl. Serve with the {300 g} bread."
   ],
+  "why": {
+    "1": "render-fat"
+  },
   "tip": "Shred the kale far finer than feels reasonable. In Portugal it is cut on a machine to the thickness of grass.",
   "swaps": {
     "gluten": "Serve with gluten-free bread.",

@@ -37,6 +37,11 @@
     "Fill a pie dish, brush the rim with {1} beaten egg and lay the {320 g} puff pastry over. Press down at the edges, glaze, and score the top lightly without cutting through.",
     "Bake at 200°C fan for 30 to 35 minutes until risen and deep gold. Serve with the {600 g} greens and carrots."
   ],
+  "why": {
+    "1": "poach-gentle",
+    "2": "reduce-sauce",
+    "4": "roux"
+  },
   "tip": "Score the pastry but never pierce it, except for one central vent. Cuts all the way through let the sauce boil up and stop it rising.",
   "swaps": {
     "gluten": null,

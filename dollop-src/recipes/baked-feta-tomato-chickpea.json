@@ -33,6 +33,9 @@
     "Add the {2 tbsp} red wine vinegar and the juice of the {1} lemon, and crush a few chickpeas to thicken it further.",
     "Tear the {30 g} basil over and serve with the {200 g} rocket."
   ],
+  "why": {
+    "6": "acid-end"
+  },
   "tip": "Do not stir the feta in before it bakes. It needs to sit whole and brown, then break down into the juices at the end.",
   "swaps": {
     "gluten": "free",

@@ -35,6 +35,11 @@
     "Uncover and reduce for 15 minutes until the sauce is glossy and rust-red and the ghee separates out at the sides. Skim off what you do not want.",
     "Stir in the {0.5 tsp} garam masala, rest for 10 minutes off the heat, then serve with the {200 g} wilted spinach."
   ],
+  "why": {
+    "1": "brown-meat",
+    "4": "yoghurt-gentle",
+    "5": "low-slow"
+  },
   "tip": "Split yoghurt is the classic failure here. Take the pan off the boil, whisk the yoghurt smooth first, and add it in stages.",
   "swaps": {
     "gluten": "free",

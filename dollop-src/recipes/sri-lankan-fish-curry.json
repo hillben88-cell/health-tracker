@@ -39,6 +39,11 @@
     "Slide the fish in in one layer and cook 8 minutes, spooning the sauce over rather than stirring, until it flakes.",
     "Finish with the juice of the {1} lime and serve with the {300 g} rice."
   ],
+  "why": {
+    "2": "whole-spices",
+    "6": "coconut-gentle",
+    "7": "low-fish"
+  },
   "tip": "Roasted curry powder is dark brown and quite different from ordinary curry powder. Most large supermarkets stock it, or dry-roast standard curry powder for three minutes.",
   "swaps": {
     "gluten": "free",

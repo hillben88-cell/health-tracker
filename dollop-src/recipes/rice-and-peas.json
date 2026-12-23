@@ -32,6 +32,10 @@
     "Take it off the heat and leave it covered for another 10 minutes to finish steaming.",
     "Lift out the chilli, thyme stalks and spring onions, and fork the rice through gently."
   ],
+  "why": {
+    "4": "rinse-rice",
+    "6": "rest-rice"
+  },
   "tip": "Handle the scotch bonnet carefully and count it out at the end. Whoever gets it in their portion will find out.",
   "swaps": {
     "gluten": "free",

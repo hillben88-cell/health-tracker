@@ -37,6 +37,9 @@
     "Layer the noodles, beansprouts and {1} cucumber on a platter, pile the torn chicken over.",
     "Pour the dressing over and finish with the {6} spring onions, {40 g} peanuts and {25 g} coriander. Toss at the table."
   ],
+  "why": {
+    "2": "poach-gentle"
+  },
   "tip": "Off the heat the moment it simmers. Chicken breast boiled for twenty minutes is dry, and this method gives you the opposite.",
   "swaps": {
     "gluten": "Use tamari, and check the chilli oil and sesame paste are wheat free.",

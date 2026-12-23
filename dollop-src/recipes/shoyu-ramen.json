@@ -39,6 +39,11 @@
     "Strain the chicken broth and combine with the shiitake dashi. Keep it hot.",
     "To serve, put 3 tbsp of tare in each bowl, ladle 400ml of hot broth over, add cooked {500 g} noodles, then the {400 g} pork, halved eggs, {200 g} beansprouts, {200 g} pak choi, remaining spring onions, {2 sheet} nori and a spoonful of aromatic oil."
   ],
+  "why": {
+    "2": "gentle-stock",
+    "3": "dashi",
+    "5": "boiled-egg"
+  },
   "tip": "Season in the bowl, not the pot. Keeping the broth unsalted and adding tare per serving is how ramen shops control it exactly.",
   "swaps": {
     "gluten": "Use rice noodles and tamari for both the tare and the seasoning.",

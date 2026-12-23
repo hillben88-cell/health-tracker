@@ -34,6 +34,10 @@
     "In the last minute, press the skewers into the crushed spice mix on a plate so it sticks to the hot fat, then return to the heat for 30 seconds.",
     "Scatter with the {6} spring onions and {30 g} coriander and serve in warm {4} flatbreads with the {300 g} salad."
   ],
+  "why": {
+    "2": "toast-spices",
+    "5": "leave-it"
+  },
   "tip": "Spice on at the end, not the start. Cumin on the grill for six minutes is bitter; cumin on for thirty seconds is the dish.",
   "swaps": {
     "gluten": "Use tamari and dry sherry, and serve with rice or gluten-free flatbreads.",

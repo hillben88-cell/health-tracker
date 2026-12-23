@@ -35,6 +35,11 @@
     "Raise the heat back to 230°C fan for a final 20 minutes to blister the crackling, adding the {800 g} potatoes to the fat below for the last 40 minutes at whatever temperature.",
     "Rest 20 minutes before carving into thick slices. Steam the {400 g} tenderstem and serve alongside."
   ],
+  "why": {
+    "1": "dry-skin",
+    "6": "low-slow",
+    "8": "rest-meat"
+  },
   "tip": "Uncovered overnight in the fridge is the single most important step. Skin with any surface moisture will bubble but never shatter.",
   "swaps": {
     "gluten": "free",

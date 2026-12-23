@@ -40,6 +40,10 @@
     "Meanwhile brown the {250 g} shallots in {20 g} of the butter with the {1 tsp} sugar and a splash of water for 15 minutes until glazed, and separately fry the {250 g} mushrooms in the rest of the butter over high heat until browned.",
     "Lift the chicken out, strain the sauce, and reduce it hard for 10 minutes until it coats a spoon. Return the chicken with the lardons, shallots and mushrooms, warm through, and finish with the {30 g} parsley. Serve with celeriac mash and the {400 g} green beans."
   ],
+  "why": {
+    "3": "brown-meat",
+    "8": "reduce-sauce"
+  },
   "tip": "Cooking the garnish separately is what keeps this from being brown stew. Mushrooms braised in wine for an hour taste of nothing.",
   "swaps": {
     "gluten": "Thicken with cornflour slaked in cold water instead of plain flour.",

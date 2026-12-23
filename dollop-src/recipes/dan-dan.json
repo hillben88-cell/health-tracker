@@ -37,6 +37,9 @@
     "Pile the noodles onto the sauce in each bowl, top with the crisp pork, {6} spring onions and {40 g} crushed peanuts.",
     "Toss hard at the table before eating, adding a splash of noodle water if it is tight."
   ],
+  "why": {
+    "1": "brown-meat"
+  },
   "tip": "Take the chilli oil from the bottom of the jar with plenty of sediment. The clear oil off the top has colour but little flavour.",
   "swaps": {
     "gluten": "Use rice noodles, tamari, and dry sherry in place of the Shaoxing.",

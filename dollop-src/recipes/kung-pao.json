@@ -38,6 +38,10 @@
     "Raise the heat, add the {5} garlic and {25 g} ginger for 15 seconds, then return the chicken.",
     "Stir the sauce and pour it in. It will thicken in about 30 seconds. Toss in the {80 g} peanuts and {6} spring onions and serve at once with the rice and broccoli."
   ],
+  "why": {
+    "1": "velvet",
+    "4": "hot-wok"
+  },
   "tip": "Everything chopped and the sauce mixed before the wok goes on. The cook is 90 seconds from chilli to plate.",
   "swaps": {
     "gluten": "Use tamari, and dry sherry in place of the Shaoxing wine.",

@@ -40,6 +40,11 @@
     "Fork the mash over, starting at the edges and sealing to the rim, then rough the surface up. Scatter the {60 g} Cheddar.",
     "Bake at 190°C fan for 35 minutes until browned and bubbling at the edges. Serve with the {400 g} peas and greens."
   ],
+  "why": {
+    "1": "low-fish",
+    "2": "fluffy-mash",
+    "4": "roux"
+  },
   "tip": "Underdo the fish in the poach. It cooks again in the oven, and twice-cooked fish is what makes most fish pies dry.",
   "swaps": {
     "gluten": "Make the velouté with cornflour or a gluten-free flour blend.",

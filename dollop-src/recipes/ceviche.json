@@ -32,6 +32,10 @@
     "Fold in the drained onion, the sliced {1} celery stick and the {200 g} sweetcorn.",
     "Spoon into cold bowls with the sweet potato rounds, sliced {1} avocado, the sliced {1} chilli, the coriander leaves and the juice of the remaining {2} limes."
   ],
+  "why": {
+    "1": "onion-soak",
+    "5": "ceviche"
+  },
   "tip": "Buy the fish the same day and ask whether it has been frozen. Very fresh, very cold, and cured for minutes rather than hours.",
   "swaps": {
     "gluten": "free",

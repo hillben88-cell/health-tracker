@@ -40,6 +40,11 @@
     "Spread the mash over the filling, sealing to the edges, and rough the top up with a fork. Scatter the {60 g} Cheddar.",
     "Bake at 190°C fan for 35 minutes until crusted and bubbling at the sides. Rest 10 minutes and serve with the {400 g} greens."
   ],
+  "why": {
+    "1": "brown-meat",
+    "3": "tomato-puree",
+    "6": "fluffy-mash"
+  },
   "tip": "Steam-dry the potatoes in the empty pan for five minutes before mashing. Wet mash slides off the filling and never crisps.",
   "swaps": {
     "gluten": "Thicken with cornflour instead of plain flour, and use a gluten-free Worcestershire sauce.",
