@@ -11,7 +11,7 @@ Screen and runs full-screen and offline). It has nine games:
 | **Spokes** | A seven-letter word wheel: make words of four or more letters that use the hub letter. Letters can be reused. Every wheel has at least one *Full Circle* word using all seven letters (+10 points). Ranks run from *Stabilisers* to *Yellow Jersey* and *Hors Catégorie* (every counted word). Less common words are accepted as bonus words. **Hints** show words left by first letter and length, two-letter starts, and can reveal the start of a word. |
 | **Quartets** | Sixteen words, four hidden groups of four, four lives. Categories are British-flavoured. **Hints** reveal a group's theme (easiest first), then mark its words. |
 | **Ramble** | A themed word trail: every letter of the 6×7 grid belongs to one theme word. Find bonus words to earn hints. |
-| **Pub Quiz** | Two quizzes of ten a day (three before 22 Dec 2026). Each quiz has one multiple-choice question from every round (general knowledge, history, geography, science, music, TV & film, sport, books, food & drink, Britain): four medium, then six hard. One 50:50 per quiz; each quiz earns a title from *Wooden Spoon* (0–2) to *Perfect Pint* (10). |
+| **Pub Quiz** | Two quizzes of ten a day (three before 22 Dec 2026). Each quiz has one multiple-choice question from every round (general knowledge, history, geography, science, music, TV & film, sport, books, food & drink, Britain): two gentle, four medium, then four hard (four medium and six hard before 26 Dec 2026). One 50:50 per quiz; each quiz earns a title from *Wooden Spoon* (0–2) to *Perfect Pint* (10). |
 | **Conundrum** | Five seven-letter anagrams a day, easiest first. Tap the scrambled tiles (or type) to spell each word; every one has a single answer. Hints lock in the next letter; Reveal gives up on a word. Timed, with a perfect day for five without hints. |
 | **Crossings** | A criss-cross grid whose 10–13 interlocking words are all spelled from one wheel of eight letters, against a five-minute clock (drag across the wheel, or tap or type; a clue costs 15 seconds). Then a seven-letter conundrum with 30 seconds on the clock. Stars for each part (★★★ for 2:00 left on the grid, 20 seconds left on the conundrum) make a bronze, silver or gold medal. |
 | **Rebus** | Nine picture puzzles a day (three easy, three medium, three hard): words, emoji and arrangements on a card stand for a phrase, place, film or saying (MIND over MATTER). The category and letter counts are shown; type the answer and it's checked when every box is full. A hint locks in a letter; Give up shows the answer. Scored out of nine. |
@@ -172,8 +172,9 @@ All puzzle data is generated ahead of time by `scripts/build.mjs` into
 | `clues-mini.txt` | ~1,000 trickier clues (misdirection, wordplay, British references) used by the Mini in place of the plain ones. The Mini generator strongly prefers words that have one. |
 | `quartets.txt` | ~340 categories with difficulty levels and tags. `level \| tags \| Title \| MEMBERS, …` |
 | `ramble.txt` | ~150 themes. `Theme \| Hint \| WORDS, …` |
-| `pubquiz.txt` | ~840 questions in ten `## code \| Round name` sections. `difficulty (1–3) \| question \| answer \| wrong \| wrong \| wrong` |
-| `pubquiz-more.txt` | ~430 more medium and hard questions in the same format. Difficulty 1 (easy) questions in either file are no longer used. |
+| `pubquiz.txt` | ~840 questions in ten `## code \| Round name` sections. `difficulty (0–3) \| question \| answer \| wrong \| wrong \| wrong` |
+| `pubquiz-more.txt` | ~430 more medium and hard questions in the same format. Difficulty 0 (too easy) questions in `pubquiz.txt` are no longer used. |
+| `pubquiz-gentle.txt` | ~340 gentle (difficulty 1) questions, a step below medium. |
 | `inkling-answers.txt` | ~1,740 answer words (one per line) |
 | `blocklist.txt` | Words never used as generated answers |
 
@@ -226,9 +227,9 @@ The generators:
   Rebus and Iconic share their play screen (`js/games/picture-play.js`).
 - **Spokes word lists** — the letters are chosen from a tight vocabulary; the counted list then
   adds everyday words and inflections, and anything else in the dictionary is a bonus word.
-- **Pub Quiz** — two quizzes of ten a day (three before 22 Dec 2026; the data still holds three, and the app plays the first two). Each quiz takes one question from every round:
-  four rounds give a medium question and six a hard one (medium first). About 2,000 questions
-  across `pubquiz.txt`, `pubquiz-more.txt` and `pubquiz-2027.txt`, and no question comes back
+- **Pub Quiz** — two quizzes of ten a day (three before 22 Dec 2026; the data holds three up to 25 Dec 2026, and the app plays the first two). Each quiz takes one question from every round:
+  two rounds give a gentle question, four a medium one and four a hard one, in that order. About
+  2,400 questions across the four `pubquiz*.txt` files, and no question comes back
   within 60 days. Answer order is shuffled per day.
 - **No repeats within 60 days** (Pub Quiz, Rebus, Iconic) — the builders keep every day up to
   `PUBLISHED_TO` (in `scripts/lib/util.mjs`) exactly as already published, then schedule the rest

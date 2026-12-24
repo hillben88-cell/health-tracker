@@ -1,0 +1,363 @@
+# Pub Quiz questions, set 4: gentler ones (added December 2026). Same format as pubquiz.txt.
+# Level 1 sits a step below medium: most people have a fair chance, but nobody should find it silly.
+# Question ids follow file order, so add new questions at the END of this file only.
+
+## gk | General Knowledge
+1 | What colour is the 'black box' flight recorder on an aeroplane? | Orange | Black | Yellow | Silver
+1 | How many hours are there in a week? | 168 | 144 | 186 | 172
+1 | How many sides does a 50p coin have? | Seven | Six | Eight | Nine
+1 | Which zodiac sign is represented by a pair of scales? | Libra | Gemini | Virgo | Aquarius
+1 | Which zodiac sign is represented by a crab? | Cancer | Scorpio | Pisces | Taurus
+1 | Which birthday do you celebrate when you become an octogenarian? | 80th | 70th | 90th | 60th
+1 | What is the Japanese art of paper folding called? | Origami | Ikebana | Karaoke | Bonsai
+1 | What is arachnophobia a fear of? | Spiders | Snakes | Heights | Birds
+1 | What is claustrophobia a fear of? | Enclosed spaces | Crowds | The dark | Flying
+1 | Which vegetable did Cinderella's fairy godmother turn into a coach? | Pumpkin | Marrow | Turnip | Cabbage
+1 | In a standard pack of cards, how many are picture cards? | 12 | 16 | 9 | 13
+1 | Which chess piece can only move diagonally? | Bishop | Rook | Knight | Queen
+1 | What does the 'www' at the start of a web address stand for? | World Wide Web | World Web Window | Wide World Web | Web Without Wires
+1 | What does DIY stand for? | Do It Yourself | Done In Years | Design It Yourself | Do In Yard
+1 | What is the Roman numeral for 50? | L | C | D | X
+1 | What is the Roman numeral for 100? | C | L | M | D
+1 | In Cluedo, which of these is one of the murder weapons? | Lead piping | Poison | Axe | Crossbow
+1 | How much do you collect for passing 'Go' in classic UK Monopoly? | £200 | £100 | £500 | £50
+1 | Which day of the week is named after the Norse god Thor? | Thursday | Tuesday | Wednesday | Friday
+1 | Which flower is traditionally worn for Remembrance Day? | Poppy | Rose | Cornflower | Carnation
+1 | What is a group of wolves called? | A pack | A pride | A school | A gaggle
+1 | What is a group of geese on the ground called? | A gaggle | A pack | A murder | A litter
+1 | What is a young goat called? | A kid | A calf | A foal | A leveret
+1 | What is a female sheep called? | A ewe | A sow | A nanny | A mare
+1 | What is an animal doctor called? | A vet | An optician | A farrier | A zoologist
+1 | What does an optician test? | Eyesight | Hearing | Blood pressure | Balance
+1 | How many years are there in a millennium? | 1,000 | 100 | 10,000 | 500
+1 | What colour are the stars on the flag of the European Union? | Yellow | White | Blue | Red
+1 | What are the colours of the French flag? | Blue, white and red | Green, white and red | Black, red and gold | Red, yellow and red
+1 | On a ship, which side is port? | Left | Right | Front | Back
+1 | What is the back end of a ship called? | The stern | The bow | The keel | The galley
+1 | What is it said to be unlucky to open indoors? | An umbrella | A window | A letter | A bottle of wine
+1 | What is a male chicken called? | A cockerel | A drake | A gander | A stag
+1 | What is a group of puppies born together called? | A litter | A pack | A brood | A clutch
+
+## hist | History
+1 | Which wall did the Romans build across northern England? | Hadrian's Wall | The Antonine Wall | Offa's Dyke | The London Wall
+1 | Who was the admiral killed at the Battle of Trafalgar? | Horatio Nelson | Francis Drake | The Duke of Wellington | Robert Blake
+1 | Which nurse was known as 'the Lady with the Lamp'? | Florence Nightingale | Edith Cavell | Mary Seacole | Clara Barton
+1 | Which Tudor monarch was known as 'the Virgin Queen'? | Elizabeth I | Mary I | Lady Jane Grey | Anne
+1 | Who was the first President of the United States? | George Washington | Thomas Jefferson | Abraham Lincoln | Benjamin Franklin
+1 | How many wives did Henry VIII have? | Six | Four | Eight | Five
+1 | Which king was forced to agree to Magna Carta? | King John | Richard I | Henry II | Edward I
+1 | Which country did Britain fight in the 1982 Falklands War? | Argentina | Chile | Spain | Brazil
+1 | Which volcano buried the Roman town of Pompeii? | Vesuvius | Etna | Stromboli | Krakatoa
+1 | Which people came to Britain in longships and raided Lindisfarne in 793? | The Vikings | The Romans | The Normans | The Saxons
+1 | Which language did the ancient Romans speak? | Latin | Greek | Italian | Etruscan
+1 | What were trained fighters in the Roman Colosseum called? | Gladiators | Centurions | Senators | Legionaries
+1 | What was the title of the rulers of ancient Egypt? | Pharaoh | Emperor | Sultan | Tsar
+1 | What is the picture writing of ancient Egypt called? | Hieroglyphics | Cuneiform | Runes | Calligraphy
+1 | Who led the Normans to victory at the Battle of Hastings? | William the Conqueror | Harold Godwinson | Richard the Lionheart | King Canute
+1 | Which embroidered cloth tells the story of the Norman conquest of England? | The Bayeux Tapestry | The Turin Shroud | The Book of Kells | The Mappa Mundi
+1 | Which great plague reached England in 1348? | The Black Death | Spanish flu | Cholera | Smallpox
+1 | In Greek legend, which city was captured with the help of a giant wooden horse? | Troy | Sparta | Athens | Carthage
+1 | What was the nickname of the German bombing of British cities in 1940 and 1941? | The Blitz | The Somme | The Armada | The Siege
+1 | What did British people put up at night in the war so that bombers couldn't see lights? | Blackout curtains | Barrage balloons | Sandbags | Tin roofs
+1 | What was the wartime campaign urging Britons to grow their own vegetables called? | Dig for Victory | Keep Calm and Carry On | Make Do and Mend | Careless Talk Costs Lives
+1 | Who wrote a famous diary while hiding from the Nazis in Amsterdam? | Anne Frank | Sophie Scholl | Miep Gies | Corrie ten Boom
+1 | In which decade did England win the men's football World Cup? | 1960s | 1950s | 1970s | 1980s
+1 | Which US President was assassinated in Dallas in 1963? | John F. Kennedy | Abraham Lincoln | Richard Nixon | Lyndon B. Johnson
+1 | Which civil rights leader said 'I have a dream' in 1963? | Martin Luther King Jr | Malcolm X | Nelson Mandela | Jesse Jackson
+1 | Who became South Africa's first Black president in 1994? | Nelson Mandela | Desmond Tutu | Thabo Mbeki | Steve Biko
+1 | Who led India's non-violent campaign for independence? | Mahatma Gandhi | Indira Gandhi | Jawaharlal Nehru | Rabindranath Tagore
+1 | Who was the first woman to be UK Prime Minister? | Margaret Thatcher | Theresa May | Barbara Castle | Shirley Williams
+1 | What were campaigners such as Emmeline Pankhurst known as? | Suffragettes | Chartists | Luddites | Levellers
+1 | Which legendary king had a Round Table? | Arthur | Alfred | Lear | Canute
+1 | Which outlaw was said to rob the rich to give to the poor? | Robin Hood | Dick Turpin | Ned Kelly | Rob Roy
+1 | Which highwayman was hanged in York in 1739? | Dick Turpin | Robin Hood | Guy Fawkes | Blackbeard
+
+## geo | Geography
+1 | Which river flows through Paris? | Seine | Loire | Rhône | Rhine
+1 | What is the highest mountain in Africa? | Kilimanjaro | Mount Kenya | Table Mountain | Mount Elgon
+1 | What is the highest mountain in the UK? | Ben Nevis | Snowdon | Scafell Pike | Slieve Donard
+1 | Which city stands on the north bank of the Tyne, facing Gateshead? | Newcastle | Sunderland | Durham | Middlesbrough
+1 | Marrakesh and Casablanca are cities in which country? | Morocco | Tunisia | Egypt | Algeria
+1 | What is the capital of Portugal? | Lisbon | Porto | Madrid | Faro
+1 | What is the capital of Ireland? | Dublin | Cork | Belfast | Galway
+1 | What is the capital of Denmark? | Copenhagen | Oslo | Stockholm | Helsinki
+1 | What is the capital of Austria? | Vienna | Salzburg | Berlin | Budapest
+1 | What is the capital of Belgium? | Brussels | Antwerp | Bruges | Amsterdam
+1 | What is the capital of the Netherlands? | Amsterdam | Rotterdam | The Hague | Brussels
+1 | What is the capital of Hungary? | Budapest | Bucharest | Vienna | Prague
+1 | What is the capital of the Czech Republic? | Prague | Bratislava | Warsaw | Budapest
+1 | What is the capital of Thailand? | Bangkok | Hanoi | Phuket | Manila
+1 | What is the capital of China? | Beijing | Shanghai | Hong Kong | Tokyo
+1 | What is the capital of the United States? | Washington, D.C. | New York | Los Angeles | Philadelphia
+1 | Barcelona is in which country? | Spain | Portugal | Italy | France
+1 | Which Italian city is famous for its canals and gondolas? | Venice | Milan | Naples | Turin
+1 | Which Italian city has a famous leaning tower? | Pisa | Florence | Verona | Bologna
+1 | In which city would you find the Colosseum? | Rome | Athens | Naples | Milan
+1 | In which city would you find the Acropolis? | Athens | Rome | Istanbul | Cairo
+1 | In which city is Christ the Redeemer? | Rio de Janeiro | Lisbon | Buenos Aires | Mexico City
+1 | The Great Barrier Reef lies off the coast of which country? | Australia | Indonesia | Mexico | South Africa
+1 | Which US state is made up of islands in the Pacific? | Hawaii | Florida | Alaska | California
+1 | Which country lies directly south of the main part of the United States? | Mexico | Cuba | Guatemala | Brazil
+1 | Tenerife and Lanzarote belong to which island group? | The Canary Islands | The Balearic Islands | The Azores | The Greek Islands
+1 | Majorca, Menorca and Ibiza belong to which country? | Spain | Italy | Portugal | France
+1 | Which stretch of water separates England from France? | The English Channel | The Irish Sea | The Bristol Channel | The Solent
+1 | What name is given to the imaginary line around the middle of the Earth? | The Equator | The Greenwich Meridian | The Arctic Circle | The Tropic of Cancer
+1 | Mount Fuji is in which country? | Japan | China | Nepal | South Korea
+1 | In which country is the Amazon rainforest mostly found? | Brazil | Peru | Mexico | India
+1 | Which country is nicknamed 'the Emerald Isle'? | Ireland | Iceland | Scotland | New Zealand
+1 | Which mountain is the highest in the world above sea level? | Everest | K2 | Kilimanjaro | Mont Blanc
+1 | The city of Dubai is in which country? | United Arab Emirates | Qatar | Saudi Arabia | Oman
+1 | Which country's flag has a single red circle on a white background? | Japan | China | South Korea | Vietnam
+
+## sci | Science & Nature
+1 | What is the chemical symbol for gold? | Au | Ag | Go | Gd
+1 | Which planet is closest to the Sun? | Mercury | Venus | Mars | Earth
+1 | Which planet is known as the Red Planet? | Mars | Venus | Jupiter | Mercury
+1 | Which British scientist worked out the law of gravity, by legend after seeing an apple fall? | Isaac Newton | Charles Darwin | Stephen Hawking | Michael Faraday
+1 | What does a caterpillar make around itself before it becomes a moth? | A cocoon | A web | A nest | A shell
+1 | How many legs does an insect have? | Six | Eight | Four | Ten
+1 | What is the tallest living animal? | Giraffe | Elephant | Ostrich | Camel
+1 | What is a badger's home called? | A sett | A drey | A holt | A den
+1 | What is a beaver's home called? | A lodge | A sett | A burrow | An eyrie
+1 | Which of these animals is a mammal? | Dolphin | Shark | Penguin | Turtle
+1 | Which bird is famous for laying its eggs in other birds' nests? | Cuckoo | Magpie | Robin | Swallow
+1 | Which black and white bird is said to be a sign of sorrow if you see just one? | Magpie | Penguin | Lapwing | Puffin
+1 | What do giant pandas mainly eat? | Bamboo | Eucalyptus | Fish | Grass
+1 | What do you call an animal that eats only plants? | A herbivore | A carnivore | An omnivore | An insectivore
+1 | Which tree do acorns come from? | Oak | Beech | Horse chestnut | Ash
+1 | Which tree do conkers come from? | Horse chestnut | Oak | Sycamore | Elm
+1 | What do pine trees keep their seeds in? | Cones | Conkers | Acorns | Catkins
+1 | Which gas makes party balloons float? | Helium | Oxygen | Nitrogen | Neon
+1 | What instrument measures temperature? | Thermometer | Barometer | Speedometer | Altimeter
+1 | What does a barometer measure? | Air pressure | Temperature | Wind speed | Rainfall
+1 | How many colours are traditionally said to be in a rainbow? | Seven | Six | Five | Eight
+1 | What is the Earth's only natural satellite? | The Moon | Mars | The Sun | Halley's Comet
+1 | Which organs filter waste from the blood to make urine? | Kidneys | Lungs | Heart | Stomach
+1 | What is the everyday name for the patella? | Kneecap | Shoulder blade | Collarbone | Shin
+1 | What is the everyday name for the cranium? | Skull | Spine | Ribcage | Jaw
+1 | Which mineral found in milk is important for strong bones? | Calcium | Iron | Iodine | Zinc
+1 | Which metal rusts when it's left in the rain? | Iron | Gold | Silver | Copper
+1 | Who came up with the theory of evolution by natural selection? | Charles Darwin | Albert Einstein | Louis Pasteur | Galileo
+1 | What does the 'E' stand for in Einstein's equation E = mc²? | Energy | Electricity | Earth | Einstein
+1 | What does a zoologist study? | Animals | Weather | Fossils | Volcanoes
+1 | Which British mammal rolls into a spiky ball when it's scared? | Hedgehog | Badger | Mole | Otter
+1 | What is the largest planet in the solar system? | Jupiter | Saturn | Neptune | Uranus
+1 | What does a botanist study? | Plants | Rocks | Stars | Insects
+
+## music | Music
+1 | Which band sang 'Wonderwall'? | Oasis | Blur | Pulp | Radiohead
+1 | Who sang 'Rolling in the Deep' and 'Someone Like You'? | Adele | Duffy | Amy Winehouse | Leona Lewis
+1 | Which group sang 'Stayin' Alive'? | Bee Gees | The Jacksons | ABBA | Boney M.
+1 | Which rock band is fronted by Mick Jagger? | The Rolling Stones | The Who | The Kinks | Led Zeppelin
+1 | Which composer kept writing music after he went deaf? | Beethoven | Mozart | Bach | Handel
+1 | Which country do ABBA come from? | Sweden | Norway | Denmark | Germany
+1 | Which singer was known as 'the King of Rock and Roll'? | Elvis Presley | Chuck Berry | Little Richard | Buddy Holly
+1 | Who sang 'Thriller' and 'Billie Jean'? | Michael Jackson | Prince | Stevie Wonder | Lionel Richie
+1 | Which 'Queen of Pop' sang 'Like a Prayer' and 'Vogue'? | Madonna | Cher | Kylie Minogue | Whitney Houston
+1 | Which Australian singer had hits with 'I Should Be So Lucky' and 'Can't Get You Out of My Head'? | Kylie Minogue | Natalie Imbruglia | Olivia Newton-John | Sia
+1 | Who sang 'I Will Always Love You' in the film 'The Bodyguard'? | Whitney Houston | Mariah Carey | Celine Dion | Tina Turner
+1 | Who sang 'My Heart Will Go On' from 'Titanic'? | Celine Dion | Whitney Houston | Mariah Carey | Shania Twain
+1 | Who sang 'The Best', often known as 'Simply the Best'? | Tina Turner | Diana Ross | Bonnie Tyler | Gloria Gaynor
+1 | Who sang 'I Will Survive'? | Gloria Gaynor | Donna Summer | Diana Ross | Aretha Franklin
+1 | Which band did Harry Styles belong to? | One Direction | Westlife | JLS | The Wanted
+1 | Which boy band had hits with 'Back for Good' and 'Patience'? | Take That | Boyzone | East 17 | Westlife
+1 | Who had hits with 'Shape of You' and 'Thinking Out Loud'? | Ed Sheeran | Sam Smith | James Blunt | George Ezra
+1 | Who sang 'Angels' and 'Rock DJ'? | Robbie Williams | Gary Barlow | Ronan Keating | Will Young
+1 | Which singer had hits with 'Shake It Off' and 'Love Story'? | Taylor Swift | Katy Perry | Ariana Grande | Miley Cyrus
+1 | Who sang 'Umbrella' and 'Diamonds'? | Rihanna | Beyoncé | Alicia Keys | Nicki Minaj
+1 | Beyoncé was the lead singer of which group? | Destiny's Child | TLC | En Vogue | The Pussycat Dolls
+1 | Which band had a hit with 'Livin' on a Prayer'? | Bon Jovi | Aerosmith | Guns N' Roses | Europe
+1 | Who sang 'Born to Run' and 'Dancing in the Dark'? | Bruce Springsteen | Bryan Adams | Billy Joel | Tom Petty
+1 | Which singer had hits with 'Space Oddity' and 'Life on Mars?'? | David Bowie | Marc Bolan | Elton John | Rod Stewart
+1 | Which duo was George Michael half of? | Wham! | Erasure | Pet Shop Boys | Tears for Fears
+1 | Which of these is a woodwind instrument? | Clarinet | Trumpet | Cello | Timpani
+1 | Which of these is a brass instrument? | Trumpet | Oboe | Viola | Flute
+1 | Which wind instrument is most associated with Scotland? | Bagpipes | Harmonica | Pan pipes | Didgeridoo
+1 | Which wooden wind instrument is traditionally played by Aboriginal Australians? | Didgeridoo | Bagpipes | Alphorn | Ukulele
+1 | How many strings does a ukulele usually have? | Four | Six | Five | Eight
+1 | What does the person who leads an orchestra with a baton do? | Conducts | Composes | Accompanies | Tunes
+1 | How many people sing or play in a quartet? | Four | Three | Five | Eight
+1 | Which musical features the songs 'Summer Nights' and 'Greased Lightnin''? | Grease | Hairspray | Fame | Footloose
+1 | Which musical is built around the songs of ABBA? | Mamma Mia! | Jersey Boys | We Will Rock You | Chicago
+1 | Which singer, born Farrokh Bulsara, fronted Queen? | Freddie Mercury | Brian May | Roger Taylor | George Michael
+
+## tv | TV & Film
+1 | Who played Mary Poppins in the 1964 film? | Julie Andrews | Audrey Hepburn | Angela Lansbury | Petula Clark
+1 | What is the name of the coffee shop in 'Friends'? | Central Perk | Monk's Café | Café Nervosa | The Peach Pit
+1 | Which drama follows the Crawley family and their servants? | Downton Abbey | Upstairs, Downstairs | Bridgerton | Poldark
+1 | Who played Del Boy in 'Only Fools and Horses'? | David Jason | Nicholas Lyndhurst | Ronnie Barker | Richard Briers
+1 | Which actor played Mr Bean? | Rowan Atkinson | Lee Evans | Hugh Laurie | Griff Rhys Jones
+1 | In 'Star Wars', who is Luke Skywalker's father? | Darth Vader | Obi-Wan Kenobi | Han Solo | Yoda
+1 | In which film does Tom Hanks say 'Life was like a box of chocolates'? | Forrest Gump | Big | Cast Away | Philadelphia
+1 | What does the Doctor's TARDIS look like from the outside? | A police box | A lighthouse | A wardrobe | A lift
+1 | What does Paddington Bear keep under his hat? | A marmalade sandwich | A map | A jar of honey | A biscuit
+1 | From which country does Paddington Bear come? | Peru | Brazil | Canada | Mexico
+1 | Which computer-animated film stars Woody and Buzz Lightyear? | Toy Story | Cars | Shrek | Antz
+1 | In 'Finding Nemo', what kind of fish is Nemo? | Clownfish | Goldfish | Angelfish | Pufferfish
+1 | What kind of creature is Shrek? | An ogre | A troll | A goblin | A giant
+1 | In 'The Jungle Book', what kind of animal is Baloo? | A bear | A panther | A tiger | A monkey
+1 | In 'The Jungle Book', what is the name of the tiger? | Shere Khan | Bagheera | Kaa | King Louie
+1 | In 'Peter Pan', which animal swallowed a clock and follows Captain Hook? | A crocodile | A shark | A whale | An octopus
+1 | Which film has Macaulay Culkin defending his house from burglars at Christmas? | Home Alone | Elf | Jingle All the Way | The Santa Clause
+1 | Who plays Buddy in the 2003 Christmas film 'Elf'? | Will Ferrell | Jim Carrey | Adam Sandler | Ben Stiller
+1 | Which film stars Bruce Willis in Nakatomi Plaza on Christmas Eve? | Die Hard | Lethal Weapon | The Fifth Element | Speed
+1 | Which 2003 romantic comedy has Hugh Grant as a dancing Prime Minister? | Love Actually | Notting Hill | About a Boy | Bridget Jones's Diary
+1 | Which 1993 film brought dinosaurs back to life in a theme park? | Jurassic Park | Godzilla | King Kong | The Land Before Time
+1 | Which film follows an alien who wants to 'phone home'? | E.T. the Extra-Terrestrial | Close Encounters of the Third Kind | Alien | Men in Black
+1 | What is James Bond's code number? | 007 | 006 | 001 | 009
+1 | How does James Bond like his martini? | Shaken, not stirred | Stirred, not shaken | On the rocks | With a cherry
+1 | Which cartoon family lives in Springfield? | The Simpsons | The Flintstones | The Griffins | The Jetsons
+1 | What is the name of Fred Flintstone's wife? | Wilma | Betty | Marge | Jane
+1 | Which cartoon dog solves mysteries with Shaggy? | Scooby-Doo | Snoopy | Scrappy | Odie
+1 | In 'Peppa Pig', what is the name of Peppa's little brother? | George | Harry | Freddy | Danny
+1 | Which ballroom show awards the Glitterball Trophy? | Strictly Come Dancing | Dancing on Ice | Britain's Got Talent | The X Factor
+1 | Whose catchphrase is 'You're fired!' in the UK's 'The Apprentice'? | Alan Sugar | Peter Jones | Simon Cowell | Duncan Bannatyne
+1 | What does 'Mastermind' put its contestants in? | A black chair | A glass box | A red sofa | A white booth
+1 | Which naturalist presented 'The Blue Planet' and 'Planet Earth'? | David Attenborough | Chris Packham | Steve Irwin | Bill Oddie
+1 | Which film has the song 'Let It Go'? | Frozen | Moana | Tangled | Brave
+1 | In which film does a DeLorean travel through time? | Back to the Future | The Time Machine | Bill & Ted's Excellent Adventure | Ghostbusters
+1 | Which 1997 film is about a doomed love affair on an ocean liner? | Titanic | The Poseidon Adventure | A Night to Remember | Overboard
+
+## sport | Sport
+1 | Which country won the men's football World Cup in 1966? | England | Brazil | West Germany | Italy
+1 | Which football club is nicknamed 'the Gunners'? | Arsenal | West Ham United | Chelsea | Tottenham Hotspur
+1 | How many balls are there in a standard over in cricket? | Six | Eight | Five | Ten
+1 | Which trophy do England and Australia play for in Test cricket? | The Ashes | The Ryder Cup | The Calcutta Cup | The Davis Cup
+1 | Which famous steeplechase is run at Aintree? | The Grand National | The Derby | The Oaks | The St Leger
+1 | Which snooker ball is worth seven points? | Black | Pink | Blue | Brown
+1 | Which snooker ball is worth one point? | Red | Yellow | White | Green
+1 | Who was the first athlete to win both the Olympic 100m and 200m at three Games in a row? | Usain Bolt | Carl Lewis | Michael Johnson | Jesse Owens
+1 | How many players from one team are on a basketball court at a time? | Five | Six | Seven | Four
+1 | How many players from one team are on a hockey pitch at a time? | 11 | 9 | 7 | 15
+1 | How many rings are there on the Olympic flag? | Five | Four | Six | Seven
+1 | In which country did the ancient Olympic Games begin? | Greece | Italy | Egypt | France
+1 | What do footballers get for a second yellow card in a match? | A red card | A penalty | A free kick | A blue card
+1 | How long is a football match, not counting stoppages or extra time? | 90 minutes | 80 minutes | 60 minutes | 100 minutes
+1 | From how many yards is a football penalty taken? | 12 | 10 | 18 | 6
+1 | What is it called when one player scores three goals in a match? | A hat-trick | A treble top | A triple crown | A full house
+1 | Which country does footballer Lionel Messi come from? | Argentina | Spain | Brazil | Portugal
+1 | Which country does footballer Cristiano Ronaldo come from? | Portugal | Spain | Brazil | Italy
+1 | Which football stadium has a famous arch over it in London? | Wembley | The Emirates | Stamford Bridge | Selhurst Park
+1 | Which nation's rugby team performs the haka and is known as the All Blacks? | New Zealand | Australia | South Africa | Fiji
+1 | How many sets must a man win to take a match at Wimbledon? | Three | Two | Four | Five
+1 | In tennis, what score comes after 30? | 40 | 45 | 50 | 35
+1 | Which Scottish tennis player won the Wimbledon men's singles in 2013 and 2016? | Andy Murray | Tim Henman | Greg Rusedski | Jamie Murray
+1 | In tennis, what is a serve the opponent doesn't touch called? | An ace | A let | A lob | A volley
+1 | In golf, what is it called when you get the ball in the hole with your first shot? | A hole-in-one | An eagle | A birdie | A bogey
+1 | In which sport would you score a strike or a spare? | Tenpin bowling | Darts | Croquet | Curling
+1 | In which sport do you throw a 'double top'? | Darts | Basketball | Bowls | Shot put
+1 | In which sport is Lewis Hamilton a world champion? | Formula One | Rallying | Speedway | Motorcycling
+1 | In Formula One, which flag marks the end of a race? | Chequered | Red | Yellow | Blue
+1 | Which swimming stroke is swum on your back? | Backstroke | Butterfly | Front crawl | Breaststroke
+1 | Which Japanese martial art's name means 'empty hand'? | Karate | Judo | Aikido | Kendo
+1 | In which sport do teams sweep the ice with brushes? | Curling | Ice hockey | Bobsleigh | Speed skating
+1 | In which sport would you use a shuttlecock? | Badminton | Squash | Table tennis | Lacrosse
+1 | Which colour jersey does the overall leader of the Tour de France wear? | Yellow | Green | Pink | White
+
+## lit | Books & Words
+1 | Who wrote 'Treasure Island'? | Robert Louis Stevenson | Daniel Defoe | Jules Verne | Rudyard Kipling
+1 | Who wrote 'Alice's Adventures in Wonderland'? | Lewis Carroll | Edward Lear | J. M. Barrie | A. A. Milne
+1 | Who wrote 'Charlie and the Chocolate Factory'? | Roald Dahl | Enid Blyton | David Walliams | C. S. Lewis
+1 | Who wrote 'Pride and Prejudice'? | Jane Austen | Charlotte Brontë | George Eliot | Mary Shelley
+1 | Who wrote 'The Hobbit'? | J. R. R. Tolkien | C. S. Lewis | Terry Pratchett | Philip Pullman
+1 | Who wrote 'Nineteen Eighty-Four'? | George Orwell | Aldous Huxley | H. G. Wells | Ray Bradbury
+1 | Who created James Bond? | Ian Fleming | John le Carré | Agatha Christie | Frederick Forsyth
+1 | Which Belgian detective did Agatha Christie create? | Hercule Poirot | Miss Marple | Maigret | Tintin
+1 | Which Shakespeare play is about a Prince of Denmark? | Hamlet | Macbeth | Othello | King Lear
+1 | In which book would you meet Toad, Ratty and Mole? | The Wind in the Willows | Watership Down | Winnie-the-Pooh | The Animals of Farthing Wood
+1 | Which Enid Blyton series features Julian, Dick, Anne, George and Timmy the dog? | The Famous Five | The Secret Seven | Malory Towers | The Faraway Tree
+1 | In 'The Lion, the Witch and the Wardrobe', what is the name of the magical land? | Narnia | Neverland | Wonderland | Middle-earth
+1 | In 'Oliver Twist', who trains the gang of child pickpockets? | Fagin | Scrooge | Mr Micawber | Magwitch
+1 | Which miser in 'A Christmas Carol' says 'Bah! Humbug!'? | Ebenezer Scrooge | Jacob Marley | Bob Cratchit | Fagin
+1 | How many ghosts visit Scrooge in 'A Christmas Carol', including Marley's? | Four | Three | Two | Five
+1 | In 'Romeo and Juliet', what is Romeo's family name? | Montague | Capulet | Escalus | Paris
+1 | Which Hogwarts house is Harry Potter in? | Gryffindor | Slytherin | Ravenclaw | Hufflepuff
+1 | Which Roald Dahl book is about a very clever girl with awful parents? | Matilda | The Witches | George's Marvellous Medicine | The BFG
+1 | What does BFG stand for in the Roald Dahl book? | Big Friendly Giant | Big Funny Giant | Brave Fighting Giant | Big Fearless Giant
+1 | In 'Winnie-the-Pooh', what kind of animal is Eeyore? | A donkey | A horse | A rabbit | A kangaroo
+1 | In the Eric Carle picture book, which creature is 'very hungry'? | A caterpillar | A bear | A mouse | A wolf
+1 | In the nursery rhyme, who fell off a wall? | Humpty Dumpty | Jack Horner | Georgie Porgie | Wee Willie Winkie
+1 | In the fairy tale, who lets down their long hair from a tower? | Rapunzel | Cinderella | Snow White | Goldilocks
+1 | In the fable by Aesop, which animal beats the hare in a race? | The tortoise | The fox | The snail | The hedgehog
+1 | Who writes the 'Diary of a Wimpy Kid' books? | Jeff Kinney | David Walliams | Dav Pilkey | Jacqueline Wilson
+1 | What is a word that means the opposite of another word called? | An antonym | A synonym | An acronym | A homonym
+1 | What do you call a story someone writes about their own life? | An autobiography | A biography | A novel | An anthology
+1 | What type of word describes a noun, like 'happy' or 'green'? | An adjective | A verb | An adverb | A pronoun
+1 | Which punctuation mark shows that letters are missing, as in 'don't'? | An apostrophe | A comma | A colon | A hyphen
+1 | How many vowels are there in the English alphabet, not counting Y? | Five | Six | Four | Seven
+1 | What is the French word for 'thank you'? | Merci | Bonjour | Pardon | Oui
+1 | What does the Spanish word 'hola' mean? | Hello | Goodbye | Please | Thank you
+1 | In cockney rhyming slang, what are 'apples and pears'? | Stairs | Chairs | Bears | Shares
+1 | In cockney rhyming slang, what is your 'dog and bone'? | Phone | Home | Throne | Loan
+
+## food | Food & Drink
+1 | Which herb is the main ingredient of a classic green pesto? | Basil | Parsley | Coriander | Mint
+1 | Which drink is made from fermented pears? | Perry | Cider | Mead | Sherry
+1 | What is a Bramley? | A cooking apple | A blue cheese | A pork sausage | A pale ale
+1 | Which vegetable is used to make sauerkraut? | Cabbage | Cauliflower | Beetroot | Turnip
+1 | What is the main ingredient of guacamole? | Avocado | Peas | Cucumber | Green pepper
+1 | What is a dried grape called? | A raisin | A prune | A date | A fig
+1 | What is a dried plum called? | A prune | A raisin | A sultana | A currant
+1 | Which vegetable makes your eyes water when you chop it? | Onion | Carrot | Courgette | Parsnip
+1 | What do Americans call an aubergine? | Eggplant | Zucchini | Squash | Rutabaga
+1 | What do Americans call crisps? | Chips | Fries | Crackers | Cookies
+1 | What do Americans call coriander leaves? | Cilantro | Arugula | Scallions | Parsley
+1 | Which pasta shape is a small square parcel with a filling? | Ravioli | Rigatoni | Farfalle | Orzo
+1 | Which country does sushi come from? | Japan | China | Thailand | Vietnam
+1 | Which country does feta cheese come from? | Greece | Italy | Turkey | France
+1 | Which country is known for kimchi, a spicy fermented cabbage? | Korea | Japan | India | Mexico
+1 | Which Indian bread is traditionally baked in a tandoor oven? | Naan | Poppadom | Focaccia | Pitta
+1 | What are poppadoms usually made from? | Lentil flour | Rice flour | Potato | Cornflour
+1 | Which meat is traditionally used in a shepherd's pie? | Lamb | Beef | Pork | Chicken
+1 | Which meat is traditionally used in a cottage pie? | Beef | Lamb | Turkey | Pork
+1 | What is venison? | Deer meat | Rabbit meat | Goat meat | Pigeon meat
+1 | What is calamari? | Squid | Octopus | Prawns | Mussels
+1 | What is wrapped around a boiled egg to make a Scotch egg? | Sausage meat | Pastry | Bacon | Mashed potato
+1 | What is wrapped in bacon to make 'pigs in blankets'? | Sausages | Dates | Prawns | Stuffing balls
+1 | Which sauce is traditionally served with roast pork? | Apple sauce | Mint sauce | Cranberry sauce | Bread sauce
+1 | Which sauce is traditionally served with roast beef? | Horseradish sauce | Mint sauce | Apple sauce | Tartare sauce
+1 | What is added to flour to make plain flour into self-raising flour? | Baking powder | Yeast | Cornflour | Icing sugar
+1 | What makes bread dough rise? | Yeast | Sugar | Butter | Salt
+1 | What is whisked with sugar to make a meringue? | Egg whites | Egg yolks | Double cream | Butter
+1 | Which hot drink is an espresso topped with steamed milk and lots of foam? | Cappuccino | Americano | Ristretto | Mocha
+1 | Which fruit is traditionally eaten with cream at Wimbledon? | Strawberries | Raspberries | Cherries | Peaches
+1 | Which country does paella come from? | Spain | Italy | Portugal | Mexico
+
+## uk | Around Britain
+1 | Which English city is home to well-preserved Roman Baths? | Bath | York | Chester | Lincoln
+1 | In which city is the Royal Mile? | Edinburgh | Glasgow | London | Cardiff
+1 | Which birds are said to protect the Tower of London by staying there? | Ravens | Crows | Swans | Pigeons
+1 | Which island hosts the TT motorcycle races? | Isle of Man | Isle of Wight | Jersey | Anglesey
+1 | What is the national emblem of Scotland? | Thistle | Leek | Shamrock | Rose
+1 | Which prehistoric stone circle stands on Salisbury Plain? | Stonehenge | Avebury | The Ring of Brodgar | Castlerigg
+1 | In which city would you find the Cavern Club? | Liverpool | Manchester | Leeds | Newcastle
+1 | Which architect designed St Paul's Cathedral? | Christopher Wren | Inigo Jones | John Nash | Edwin Lutyens
+1 | What is Scotland's largest city? | Glasgow | Edinburgh | Aberdeen | Dundee
+1 | What is the capital of Northern Ireland? | Belfast | Derry | Lisburn | Dublin
+1 | Which animal appears on the flag of Wales? | A dragon | A lion | A unicorn | A sheep
+1 | What colour is the cross on the flag of England? | Red | Blue | White | Green
+1 | Whose cross is on the flag of Scotland? | St Andrew's | St George's | St Patrick's | St David's
+1 | Who is the patron saint of England? | St George | St Andrew | St Patrick | St David
+1 | Who is the patron saint of Ireland? | St Patrick | St Columba | St David | St George
+1 | What is the nickname of someone from Liverpool? | Scouser | Geordie | Brummie | Mancunian
+1 | What is the nickname of someone from Newcastle? | Geordie | Scouser | Brummie | Cockney
+1 | What is the nickname of someone from Birmingham? | Brummie | Geordie | Mancunian | Scouser
+1 | Which northern seaside resort is famous for its Tower and its Illuminations? | Blackpool | Scarborough | Whitby | Skegness
+1 | Which seaside city in East Sussex has the Palace Pier and the Lanes? | Brighton | Bournemouth | Southend | Margate
+1 | In which city is York Minster? | York | Leeds | Durham | Ripon
+1 | In which city is the Bullring shopping centre? | Birmingham | Manchester | Leicester | Nottingham
+1 | Which two English cities are famous for the country's oldest universities? | Oxford and Cambridge | Durham and York | Bath and Bristol | Leeds and Sheffield
+1 | Which English town is famous as Shakespeare's birthplace? | Stratford-upon-Avon | Henley-on-Thames | Tunbridge Wells | Bury St Edmunds
+1 | Land's End is in which county? | Cornwall | Devon | Dorset | Kent
+1 | John o' Groats is in which country? | Scotland | England | Wales | Northern Ireland
+1 | Which county is home to the white cliffs of Dover? | Kent | East Sussex | Essex | Hampshire
+1 | Windermere and Ullswater are in which national park? | The Lake District | The Peak District | Exmoor | The Broads
+1 | Which national park lies between Sheffield and Manchester? | The Peak District | Dartmoor | The Lake District | The New Forest
+1 | Which bridge in London opens to let tall ships through? | Tower Bridge | London Bridge | Westminster Bridge | Waterloo Bridge
+1 | Who stands on top of the column in Trafalgar Square? | Nelson | Wellington | Churchill | George V
+1 | Which London department store is famous for its food halls and is in Knightsbridge? | Harrods | Selfridges | Liberty | Fortnum & Mason
+1 | What is the big wheel on London's South Bank called? | The London Eye | The Millennium Dome | The Shard | The O2
+1 | Which colour is the Central line on the Tube map? | Red | Yellow | Green | Black
+1 | What do people traditionally eat on Shrove Tuesday in Britain? | Pancakes | Hot cross buns | Mince pies | Toffee apples
+1 | Which buns are traditionally eaten on Good Friday? | Hot cross buns | Chelsea buns | Iced buns | Bath buns
+1 | In which building do MPs meet to debate? | The Palace of Westminster | Buckingham Palace | Somerset House | Guildhall

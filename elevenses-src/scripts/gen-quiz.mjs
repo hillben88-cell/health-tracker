@@ -1,15 +1,16 @@
-// Pub Quiz: three quizzes of ten a day. Each quiz has one question from every round, four medium
-// then six hard (easy questions are kept in the bank files but never used). No question comes back
-// within REPEAT_GAP days, and days already published are kept as they were.
+// Pub Quiz: two quizzes of ten a day. Each quiz has one question from every round: two gentle, four
+// medium, then four hard. No question comes back within REPEAT_GAP days, and days already published
+// are kept as they were (those up to 25 Dec 2026 hold three quizzes of four medium and six hard).
 import fs from 'node:fs';
 import path from 'node:path';
 import { CONTENT, rng, hash, shuffle, freshPicker, publishedDays, readPublished } from './lib/util.mjs';
 
-export const QUIZZES = 3;
-export const MEDIUM = 4; // per quiz; the other six are hard
-// Question ids are positions in these files (easy lines skipped), so new questions go at the end of
+export const QUIZZES = 2;
+export const GENTLE = 2; // per quiz
+export const MEDIUM = 4; // per quiz; the other four are hard
+// Question ids are positions in these files (level 0 lines skipped), so new questions go at the end of
 // the last file, or in a new file added to the end of this list.
-const FILES = ['pubquiz.txt', 'pubquiz-more.txt', 'pubquiz-2027.txt'];
+const FILES = ['pubquiz.txt', 'pubquiz-more.txt', 'pubquiz-2027.txt', 'pubquiz-gentle.txt'];
 
 /** Parse the bank files: "## code | Category name" headers, then "difficulty | question | answer | wrong | wrong | wrong". */
 export function loadQuiz() {
@@ -33,11 +34,11 @@ export function loadQuiz() {
         continue;
       }
       const [d, text, answer, ...wrong] = parts;
-      if (new Set([answer, ...wrong].map((s) => s.toLowerCase())).size !== 4 || !/^[123]$/.test(d)) {
+      if (new Set([answer, ...wrong].map((s) => s.toLowerCase())).size !== 4 || !/^[0123]$/.test(d)) {
         problems.push(`${file}: duplicate options or bad difficulty: ${line}`);
         continue;
       }
-      if (d === '1') continue; // too easy: not used any more
+      if (d === '0') continue; // too easy: not used any more
       q.push([cat, +d, text, answer, ...wrong]);
     }
   }
@@ -48,7 +49,7 @@ export function loadQuiz() {
 export function genQuiz(N) {
   const bank = loadQuiz();
   const pools = {};
-  bank.q.forEach(([cat, d], id) => ((pools[cat] ||= { 2: [], 3: [] })[d].push(id)));
+  bank.q.forEach(([cat, d], id) => ((pools[cat] ||= { 1: [], 2: [], 3: [] })[d].push(id)));
   const rounds = Object.keys(pools);
 
   const prev = readPublished('quiz/bank.json');
@@ -63,11 +64,12 @@ export function genQuiz(N) {
 
   let late = 0;
   const take = (cat, want, day, rand) => {
-    const other = want === 2 ? 3 : 2;
-    let id = picker.pick(pools[cat][want], day, rand) ?? picker.pick(pools[cat][other], day, rand);
+    const levels = { 1: [1, 2, 3], 2: [2, 3, 1], 3: [3, 2, 1] }[want]; // nearest level first
+    let id = null;
+    for (const d of levels) id ??= picker.pick(pools[cat][d], day, rand);
     if (id == null) {
       late++; // nothing free in this round: fall back to its longest-unused question
-      id = [...pools[cat][want], ...pools[cat][other]].sort((a, b) => picker.last.get(a) - picker.last.get(b))[0];
+      id = levels.flatMap((d) => pools[cat][d]).sort((a, b) => picker.last.get(a) - picker.last.get(b))[0];
     }
     use(id, day);
     return id;
@@ -76,18 +78,19 @@ export function genQuiz(N) {
     const rand = rng(hash('quiz3-day') + day * 2654435761);
     const quizzes = [];
     for (let n = 0; n < QUIZZES; n++) {
-      // The medium slots go to the rounds with the most medium questions free, so both levels in
-      // every round are used at the rate they can sustain.
-      const share = (cat) => {
-        const m = picker.free(pools[cat][2], day).length;
-        return m / (m + picker.free(pools[cat][3], day).length + 1) + rand() * 0.2;
-      };
+      // Each level's slots go to the rounds with the most questions of that level free, so every
+      // level in every round is used at the rate it can sustain.
+      const free = (cat, d) => picker.free(pools[cat][d], day).length;
+      const top = (cats, score, k) => new Set(cats.map((cat) => [score(cat) + rand() * 0.2, cat]).sort((a, b) => b[0] - a[0]).slice(0, k).map(([, cat]) => cat));
       const order = shuffle(rounds, rand);
-      const byShare = order.map((cat) => [share(cat), cat]).sort((a, b) => b[0] - a[0]).map(([, cat]) => cat);
-      const mediumRounds = new Set(byShare.slice(0, MEDIUM));
-      const medium = order.filter((c) => mediumRounds.has(c)).map((cat) => take(cat, 2, day, rand));
-      const hard = order.filter((c) => !mediumRounds.has(c)).map((cat) => take(cat, 3, day, rand));
-      quizzes.push([...medium, ...hard]);
+      const gentle = top(order, (cat) => free(cat, 1) / (pools[cat][1].length + 1), GENTLE);
+      const rest = order.filter((c) => !gentle.has(c));
+      const medium = top(rest, (cat) => free(cat, 2) / (free(cat, 2) + free(cat, 3) + 1), MEDIUM);
+      quizzes.push([
+        ...order.filter((c) => gentle.has(c)).map((cat) => take(cat, 1, day, rand)),
+        ...rest.filter((c) => medium.has(c)).map((cat) => take(cat, 2, day, rand)),
+        ...rest.filter((c) => !medium.has(c)).map((cat) => take(cat, 3, day, rand)),
+      ]);
     }
     days.push(quizzes);
   }
