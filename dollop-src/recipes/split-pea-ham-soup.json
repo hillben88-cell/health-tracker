@@ -37,7 +37,7 @@
   "freeze": {"as": "soup", "after": 5, "ml": 450, "add": "rye bread", "what": "Freeze all of it. It sets solid, so loosen it with a good splash of water as it warms."},
   "swaps": {
     "gluten": "Serve it with gluten-free bread.",
-    "onion": "Use a leek or two more sticks of celery in place of the onions.",
+    "onion": "Use two more sticks of celery in place of the onions.",
     "peanut": "free"
   }
 }

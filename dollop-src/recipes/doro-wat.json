@@ -43,7 +43,7 @@
   "freeze": {"as": "curry", "after": 7, "ml": 275, "add": "boiled eggs and flatbreads", "what": "Pull the chicken off the bone first, so it fits the tray. Boil the eggs fresh, as they turn rubbery in the freezer."},
   "swaps": {
     "gluten": "Use 100 percent teff injera – many are blended with wheat – or serve with rice.",
-    "onion": "There is no version of this without onion – it is four fifths of the sauce.",
+    "onion": null,
     "peanut": "free"
   }
 }

@@ -34,7 +34,7 @@
   "freeze": {"as": "soup", "after": 3, "ml": 375, "add": "cream and bread", "what": "Freeze it before the cream goes in, then carry on from step 4."},
   "swaps": {
     "gluten": "Serve it with gluten-free bread, and check the stock.",
-    "onion": "Leave the onion out and use a fifth leek, if leeks are fine for you. Check the stock.",
+    "onion": null,
     "peanut": "free"
   }
 }

@@ -150,7 +150,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const never = {
         gluten: /(?<!gram.*|rice )\bflour|bread|pasta|spaghetti|soy sauce|barley|couscous|\boats?\b/i, milk: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond )milk|cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|parmesan|feta|ghee/i, lactose: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond )milk|(?<!hard )cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|feta|ghee|mozzarella|halloumi|paneer|ricotta|mascarpone/i, eggs: /\beggs?\b|(?<!vegan )mayo|aioli|quorn/i,
         nuts: /almond|hazelnut|walnut|pistachio|cashew|pine nut|amarett/i, peanuts: /peanut|groundnut/i, sesame: /sesame|tahini|hoisin/i, soya: /\bsoy|tofu|miso\b|edamame|hoisin/i, fish: /\bfish\b|salmon|\bcod\b|haddock|anchov|tuna|mackerel|sardine|\bbass\b|worcester/i, crustaceans: /prawn|shrimp|\bcrab/i, molluscs: /mussel|clam|squid|oyster sauce/i,
-        celery: /celer|stock\b/i, mustard: /mustard|mayo/i, sulphites: /\bwine\b(?! vinegar)|sherry|dried apricot/i, tomato: /salsa fresca|tomato salad/i, strawberry: /strawberr|mixed berries/i, pineapple: /pineapple/i,
+        celery: /celer|stock\b/i, mustard: /mustard|mayo/i, sulphites: /\bwine\b(?! vinegar)|sherry|dried apricot/i, onion: /onion|shallot|\bleek|\bchive|kimchi|(?:red|green|massaman) curry paste/i, tomato: /salsa fresca|tomato salad/i, strawberry: /strawberr|mixed berries/i, pineapple: /pineapple/i,
       };
       const missed = Object.entries(never).flatMap(([k, re]) => recipes.filter((x) => !x.contains[k]).flatMap((x) => x.ingredients.filter((i) => re.test(i[2]) && !(k === 'gluten' && /corn tortilla|gluten/.test(i[2])) && !/shaoxing/i.test(i[2] + k.replace('sulphites', ''))).map((i) => `${k}: ${x.id} (${i[2]})`)));
       check('nothing slips past the free from filter', !missed.length, missed.slice(0, 6));
@@ -182,6 +182,23 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.waitForSelector('.card');
       const free = new Set(recipes.filter((x) => !x.contains.lactose).map((x) => x.of ?? x.id)).size;
       check('Search can leave out lactose', (await page.textContent('.found')) === `${free} recipes, without lactose`, [await page.textContent('.found'), free]);
+      const noOnion = recipes.filter((x) => x.swaps[1]);
+      check('an onion note is a sentence, and only a recipe without any says so', recipes.every((x) => /^$|^free$|[.]$/.test(x.swaps[1]) && !(x.contains.onion && /^free$|^None is/.test(x.swaps[1]))) && ['doro-wat', 'imam-bayildi', 'onion-bhaji', 'soupe-a-loignon'].every((id) => !noOnion.some((x) => x.id === id)));
+      await open('/search');
+      await page.click('[data-filter]');
+      await page.click('.sheet [data-g=free][data-k=onion]');
+      await shot('free-from-onion');
+      await page.click('[data-done]');
+      await page.waitForTimeout(400);
+      check('onion shows recipes with none, or that say how to leave it out', (await page.textContent('.found')) === `${new Set(noOnion.map((x) => x.of ?? x.id)).size} recipes, without onion`, await page.textContent('.found'));
+      const cards = await page.$$eval('.grid .card', (l) => l.map((c) => [c.dataset.id, c.querySelector('.meta').textContent]));
+      check('and the card says when there’s some to leave out', cards.length > 10 && cards.every(([id, m]) => /onion/.test(m) === Boolean(recipes.find((x) => x.id === id).contains.onion)), cards.slice(0, 8));
+      await shot('free-from-onion-cards');
+      await open('/search?free=onion&q=onion bhaji');
+      await page.waitForTimeout(300);
+      check('but not one that’s all onion', !(await page.$('.grid a[href="#/r/onion-bhaji"]')));
+      await open('/r/sausage-lentils-grapes');
+      check('the recipe says how to leave the onion out', /Onion\s*onion/.test(await page.textContent('.contains')) && /Without onion\?\s*Leave the onion out/.test(await page.textContent('.swaps')), await page.textContent('.swaps'));
       await open('/search?needs=lactose');
       await page.waitForSelector('.card');
       check('and find what’s fine with a swap', parseInt(await page.textContent('[data-count]'), 10) > free, await page.textContent('[data-count]'));

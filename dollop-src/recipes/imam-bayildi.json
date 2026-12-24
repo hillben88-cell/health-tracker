@@ -42,7 +42,7 @@
   "tip": "The name means the imam fainted, supposedly at the amount of olive oil. Do not reduce it; the oil is the sauce.",
   "swaps": {
     "gluten": "free",
-    "onion": "There is no version without onion; it is the entire stuffing.",
+    "onion": null,
     "peanut": "free"
   }
 }
