@@ -4,13 +4,15 @@ import { html, state } from './core.js';
 import { MICROS, plentyOf } from './data.js';
 
 const round = (v, unit) => (unit === 'g' ? (v < 10 ? Number(v.toFixed(1)) : Math.round(v)) : v < 10 ? Number(v.toFixed(1)) : Math.round(v));
-/** [name, '12g', share of a day or null] for everything that's known about a portion. */
-export function facts(r) {
-  const [, protein, carbs, fat, fibre] = r.n;
-  const [saturates, sugars, salt] = r.m ?? [];
+/** [name, '12g', share of a day or null] for everything that's known about a portion, or about however many portions. */
+export function facts(r, portions = 1) {
+  const times = (v) => (v == null ? v : v * portions);
+  const [, protein, carbs, fat, fibre] = r.n.map(times);
+  const m = r.m?.map(times);
+  const [saturates, sugars, salt] = m ?? [];
   const g = (v) => (v == null ? null : `${round(v, 'g')}g`);
   const main = [['Protein', g(protein)], ['Carbohydrate', g(carbs)], ['of which sugars', g(sugars)], ['Fat', g(fat)], ['of which saturates', g(saturates)], ['Fibre', g(fibre)], ['Salt', g(salt)]].filter(([, v]) => v != null);
-  const micro = r.m ? MICROS.map(([name, unit, day], i) => [name, `${round(r.m[i], unit)}${unit}`, day && r.m[i] / day]).filter(([, , share]) => share != null) : [];
+  const micro = m ? MICROS.map(([name, unit, day], i) => [name, `${round(m[i], unit)}${unit}`, day && m[i] / day]).filter(([, , share]) => share != null) : [];
   return { main, micro };
 }
 export function nutritionHtml(r) {

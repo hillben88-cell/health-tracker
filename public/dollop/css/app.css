@@ -498,7 +498,14 @@ img.missing { visibility: hidden; }
 .meal small { display: block; font-size: 14px; color: var(--soft); margin-top: 3px; }
 .meal-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 0 89px; }
 .meal-row .stepper button { width: 44px; height: 44px; }
-.meal-row .round .i { width: 20px; height: 20px; }
+.meal-row .round .i, .meal .bin .i { width: 20px; height: 20px; }
+.portions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.day .meal { position: relative; } .day .meal a { padding-right: 34px; }
+.meal .bin { position: absolute; top: 22px; right: -10px; background: none; color: var(--soft); }
+.portions > div > span { display: block; margin: 0 0 4px 14px; font-size: 14px; color: var(--soft); }
+.portions .stepper button { width: 40px; height: 44px; } .portions .stepper output { min-width: 28px; }
+@media (max-width: 374px) { .portions { gap: 6px; } .portions .stepper button { width: 36px; } }
+@media (max-width: 349px) { .portions > div { display: flex; align-items: center; justify-content: space-between; width: 100%; } .portions > div > span { margin: 0; } }
 .sum { font-size: 14.5px; color: var(--soft); }
 .sum b { color: var(--ink); }
 

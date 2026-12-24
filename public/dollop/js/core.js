@@ -58,5 +58,9 @@ export const dayName = (s) => {
 };
 export const shortDate = (s) => { const d = fromIso(s); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
 
+/** Portions of a planned meal that they'll eat themselves. `serves` is how many get cooked, which can be 0 for leftovers. */
+export const eats = (p) => p.eat ?? 1;
+/** 1.5 → '1½' */
+export const halves = (n) => (n % 1 ? `${Math.floor(n) || ''}½` : String(n));
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 export const duration = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)} hr${min >= 120 ? 's' : ''}${min % 60 ? ` ${min % 60}` : ''}`);

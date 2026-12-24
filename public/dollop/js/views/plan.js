@@ -1,4 +1,4 @@
-import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural } from '../core.js';
+import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural, eats } from '../core.js';
 import { recipe, RECIPES, find, matching, isPlant, addToShop } from '../data.js';
 import { icon, sheet, plantPill, stepper, thumb, toast, duration, about, letterhead, PINK_PAGE } from '../ui.js';
 import { servesFor } from './recipe.js';
@@ -67,13 +67,14 @@ export default function plan(params) {
 
   const day = (d) => {
     const list = meals(d);
-    const known = list.map((p) => recipe(p.id)).filter((r) => r.n);
-    const sum = (k) => known.reduce((n, r) => n + r[k], 0);
+    const mine = list.filter((p) => eats(p) > 0);
+    const known = mine.filter((p) => recipe(p.id).n);
+    const sum = (k) => Math.round(known.reduce((n, p) => n + recipe(p.id)[k] * eats(p), 0));
     const past = d < today;
     return html`<section class="day ${d === today ? 'today' : ''} ${past ? 'past' : ''}" data-day="${d}"><header><h2><span>${DAYS[fromIso(d).getDay()].slice(0, 3)}</span>${fromIso(d).getDate()}</h2></header><div class="day-body">
-      ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span><b>${r.title}</b><small>${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}</small></span></a><div class="meal-row"><span data-i="${i}">${stepper(p.serves, 'servings')}</span><button class="round quiet" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
-      ${known.length ? html`<p class="sum"><b>${sum('protein')}g protein</b> · ${sum('carbs')}g carbs · ${sum('fat')}g fat each${known.length < list.length ? ', not counting your own' : ''}</p>` : ''}
-      ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>${list.length > 1 && !past ? html`<button class="add" data-together>${icon('dishes')} Cook them all at once</button>` : ''}`}</div></section>`;
+      ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span><b>${r.title}</b><small>${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}</small></span></a><div class="portions" data-i="${i}"><div><span>${p.serves ? 'Cooking' : 'Leftovers'}</span>${stepper(p.serves, 'portions to cook', 'serves', 0)}</div><div><span>I’ll eat</span>${stepper(eats(p), 'portions to eat', 'eat', 0)}</div><button class="round quiet bin" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
+      ${known.length ? html`<p class="sum">What you’ll eat: <b>${sum('protein')}g protein</b> · ${sum('carbs')}g carbs · ${sum('fat')}g fat${known.length < mine.length ? ', not counting your own' : ''}</p>` : ''}
+      ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>${list.filter((p) => p.serves).length > 1 && !past ? html`<button class="add" data-together>${icon('dishes')} Cook them all at once</button>` : ''}`}</div></section>`;
   };
   const planned = () => days.flatMap(meals);
 
@@ -96,7 +97,7 @@ export default function plan(params) {
         else if ('send' in b.dataset) {
           if (!planned().length) toast('Plan something first');
           else sendSheet(days, title.toLowerCase());
-        } else if ('together' in b.dataset) { setTogether(meals(d), d); go.to('#/together'); }
+        } else if ('together' in b.dataset) { setTogether(meals(d).filter((p) => p.serves), d); go.to('#/together'); }
         else if (b.dataset.remove) {
           const i = Number(b.dataset.remove);
           const [gone] = state.plan[d].splice(state.plan[d].indexOf(meals(d)[i]), 1);
@@ -106,9 +107,14 @@ export default function plan(params) {
           toast('Taken off the plan', 'Undo', () => { (state.plan[d] ??= []).splice(i, 0, gone); save(); draw(); });
         } else if (b.dataset.step) {
           const p = meals(d)[Number(b.closest('[data-i]').dataset.i)];
-          p.serves = Math.min(24, Math.max(1, p.serves + Number(b.dataset.step)));
+          const kind = b.closest('[data-stepper]').dataset.stepper;
+          const way = Number(b.dataset.step);
+          if (kind === 'eat') p.eat = Math.min(6, Math.max(0, eats(p) + way / 2));
+          else p.serves = Math.min(24, Math.max(0, p.serves + way));
           save();
+          const i = b.closest('[data-i]').dataset.i;
           draw();
+          el.querySelector(`[data-day="${d}"] [data-i="${i}"] [data-stepper="${kind}"] [data-step="${way}"]:not(:disabled)`)?.focus({ preventScroll: true });
         } else if ('fill' in b.dataset) {
           const before = JSON.stringify(state.plan);
           const n = fill(days).length;
@@ -117,8 +123,9 @@ export default function plan(params) {
           if (n) toast(`${plural(n, 'dinner')} added`, 'Undo', () => { state.plan = JSON.parse(before); save(); draw(); });
           else toast('No gaps left to fill');
         } else if ('shop' in b.dataset) {
-          const list = days.filter((x) => x >= today).flatMap(meals);
-          if (!list.length) return toast(planned().length ? 'Those days have been and gone' : 'Plan something first');
+          const ahead = days.filter((x) => x >= today).flatMap(meals);
+          const list = ahead.filter((p) => p.serves); // leftovers are already bought
+          if (!list.length) return toast(ahead.length ? 'It’s all leftovers, so there’s nothing to buy' : planned().length ? 'Those days have been and gone' : 'Plan something first');
           const before = JSON.stringify(state.shop);
           for (const p of list) addToShop(p.id, p.serves);
           save();

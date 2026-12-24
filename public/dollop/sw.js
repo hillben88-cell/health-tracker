@@ -4,9 +4,9 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-4cf4749ba1';
+const VERSION = 'dollop-81cd1e5c5b';
 const FILES = {
-  'css/app.css': 'f2fb608a67',
+  'css/app.css': 'e6e9918a79',
   'data/recipes.json': '407318ac5f',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
@@ -764,35 +764,35 @@ const FILES = {
   'js/app.js': '87c986302b',
   'js/awake.js': '608b682cd4',
   'js/collections.js': '1915481b2e',
-  'js/core.js': '53ad788017',
+  'js/core.js': 'c7ba5244d7',
   'js/data.js': 'f75b11406c',
   'js/freezer.js': '74e257aae1',
   'js/fridge.js': '66d4d214c5',
   'js/logo.js': '0ea1e88880',
   'js/mine.js': '8925e6b93a',
-  'js/nutrition.js': '733afbcb9c',
+  'js/nutrition.js': '424dee26f7',
   'js/parse.js': '4b84eaa959',
   'js/photos.js': 'fa42792c4a',
   'js/schedule.js': '6f3687eef8',
   'js/start.js': '7bb10a5935',
   'js/sync.js': 'e7c04e71c8',
   'js/timers.js': '16e515408e',
-  'js/ui.js': '685cd2da91',
+  'js/ui.js': 'd87b61cac8',
   'js/views/cook.js': '0801c83a9a',
   'js/views/edit.js': '1d0b5332f9',
   'js/views/freezer.js': 'adf068f005',
   'js/views/fridge.js': 'ccfb58d713',
   'js/views/home.js': 'c65c97a4e5',
-  'js/views/plan.js': '74c3b59fa6',
+  'js/views/plan.js': '9c3c387eab',
   'js/views/recipe.js': '536c339480',
   'js/views/saved.js': '178f568c27',
   'js/views/search.js': '3469c160bc',
-  'js/views/send.js': '4aad486c41',
+  'js/views/send.js': '1e03402ce2',
   'js/views/settings.js': '69dc6280ef',
   'js/views/shop.js': '87610884e3',
   'js/views/skills.js': 'afccc0cbae',
   'js/views/sync.js': 'bd835b8276',
-  'js/views/together.js': 'a5463f2ac6',
+  'js/views/together.js': '424b65cad8',
   'manifest.webmanifest': '8909f0bcfb',
 };
 // FILES:END
