@@ -1,0 +1,8 @@
+{
+  "name": "elevenses-functions",
+  "private": true,
+  "description": "What the functions in api/ need. The app itself has no dependencies and no build step.",
+  "dependencies": {
+    "web-push": "^4.0.0"
+  }
+}

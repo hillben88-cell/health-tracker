@@ -7,9 +7,9 @@
 // FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
 // in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
 // FILES:START
-const VERSION = 'elevenses-c6a808bd40d6';
+const VERSION = 'elevenses-5096655c0177';
 const FILES = {
-  'css/app.css': 'acac290f963c',
+  'css/app.css': 'adb9b3d08e59',
   'data/clues-mini.json': 'b897d199e051',
   'data/clues.json': 'fa44e9ed825e',
   'data/conundrum/2026.json': '045e86dec8f7',
@@ -72,6 +72,7 @@ const FILES = {
   'data/spokes/2030.json': 'b1c229453fdf',
   'data/words.txt': 'cc02d62f1d03',
   'data/words5.txt': '90176f6c5897',
+  'icons/badge.png': 'f5d88459bafa',
   'icons/icon-180.png': 'add0f9986ab6',
   'icons/icon-192.png': 'e9b949089dee',
   'icons/icon-512.png': '9e9c8c219687',
@@ -79,8 +80,9 @@ const FILES = {
   'icons/icon.svg': '67208c34f30b',
   'index.html': 'b2a07b62aab5',
   'js/achievements.js': '48f0d536435b',
-  'js/app.js': '909d4a897542',
-  'js/core.js': 'c412deabd217',
+  'js/app.js': 'c18e0482edc4',
+  'js/bell.js': 'fd83f4f632fe',
+  'js/core.js': '5c403a925165',
   'js/festive.js': 'a43d1bd1dddb',
   'js/games/anagram.js': 'e6669500b59d',
   'js/games/christmas.js': 'cae2eaf40436',
@@ -113,6 +115,7 @@ const SHELL = [
   'js/app.js',
   'js/core.js',
   'js/track.js',
+  'js/bell.js',
   'js/achievements.js',
   'js/icons.js',
   'js/games/crossword.js',
@@ -219,3 +222,50 @@ async function fromCache(e, path) {
     return Response.error();
   }
 }
+
+/* ---------------- Morning notification ---------------- */
+// Phones insist that every message shows something, even one that can't be read.
+self.addEventListener('push', (e) => {
+  let m = {};
+  try {
+    m = e.data.json();
+  } catch {}
+  e.waitUntil(
+    self.registration.showNotification(m.title || 'Today’s puzzles are ready', {
+      body: m.body || '',
+      icon: `${BASE}icons/icon-192.png`,
+      badge: `${BASE}icons/badge.png`,
+      tag: 'elevenses-morning', // a new one replaces yesterday's rather than piling up
+      renotify: true,
+    }),
+  );
+});
+
+// Tapped: go to today's puzzles, in the app if it's already open.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    (async () => {
+      const open = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).find((c) => new URL(c.url).pathname.startsWith(BASE));
+      if (!open) return self.clients.openWindow(BASE);
+      await open.focus();
+      open.postMessage({ to: 'today' });
+    })(),
+  );
+});
+
+// Phones change their push address now and then: pass on the new one, keeping the chosen hour.
+self.addEventListener('pushsubscriptionchange', (e) => {
+  e.waitUntil(
+    (async () => {
+      const applicationServerKey = e.oldSubscription?.options?.applicationServerKey;
+      const sub = e.newSubscription ?? (applicationServerKey && (await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey })));
+      if (!sub) return; // the app sorts it out the next time it's opened
+      await fetch(new URL('../api/bell', self.location), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ op: 'on', sub: sub.toJSON(), old: e.oldSubscription?.endpoint, tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+      });
+    })(),
+  );
+});

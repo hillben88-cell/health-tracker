@@ -163,6 +163,34 @@ The database is shared with Dollop, the recipe app, which keeps its syncing ther
 Without a database the endpoint quietly does nothing, so the app works either way. Local
 development never sends counts (unless `localStorage['elevenses.track.test']` is set).
 
+## Morning notification
+
+One a day, saying the puzzles are ready, for anyone who turns it on (Settings → *Morning notification*, or the
+one-off offer on the installed app's home screen once they've finished a puzzle). It's web push: free, with no App Store.
+
+- **On the phone:** `js/bell.js` asks permission and registers the phone, `app.js` has the screen (`bellSheet`), and
+  `sw.js` shows the notification and opens today's puzzles when it's tapped. iPhones need iOS 16.4 or later and the
+  app opened from the Home Screen, so anyone in a browser tab gets the steps for that instead.
+- **On the server:** `public/api/bell.mjs` (turn on, change the hour, send one now, turn off) and
+  `public/api/remind.mjs` (the hourly run), both using `public/api/_push.mjs`. The `web-push` library is listed in
+  `public/package.json`; Vercel installs it.
+- **The schedule:** Vercel's free plan runs each scheduled job once a day at most, at any point in its hour, but
+  allows 100, so `public/vercel.json` has 24, one for each hour. Each run sends to the phones whose chosen hour it is
+  in their own time zone (or was, up to three hours ago). That's why the app says it arrives between, say, 8am and
+  9am. A lock in the database means nobody gets the same day's twice.
+- **When there's nothing to say, nothing goes out:** the app checks in once a day when it's opened, and a phone that
+  has already checked in that day is skipped. That's one extra request a day, only for players who turned it on.
+- **What's saved,** under keys starting `elevenses:` in the shared database: the phone's push address, its time zone,
+  the chosen hour and the last day it opened the app. Turning it off deletes that, and a phone that no longer exists
+  is forgotten when a send comes back 404 or 410.
+- **Keys:** the pair that proves a notification came from Elevenses is made the first time it's needed. The private
+  one is encrypted with the database's own token (or `APP_SECRET`, if set). If that changes, new keys are made and each
+  phone re-registers the next time the app is opened.
+- **`CRON_SECRET`** (Settings → Environment Variables, any long random text): Vercel sends it with each scheduled run,
+  so nobody else can set one off. Without it, the run only checks that the caller says it's Vercel.
+
+Tests: `cd public && npm install && cd .. && node --test elevenses-src/tests/*.test.mjs`
+
 > Local preview: `cd public/elevenses && python3 -m http.server 8000`, then open
 > <http://localhost:8000>. (With `npm run dev`, use `/elevenses/index.html`
 > explicitly, because Vite's dev server hands bare folders to the main app.)
@@ -254,7 +282,7 @@ node elevenses-src/scripts/build.mjs clues      # re-export edited clue text wit
 ```
 
 To extend past 2030, change `END` in `scripts/lib/util.mjs` and `LAST` in
-`public/elevenses/js/core.js`, then rebuild. Adding categories, themes or clues and
+`public/elevenses/js/core.js` and `public/api/_push.mjs`, then rebuild. Adding categories, themes or clues and
 rebuilding gives more variety.
 
 **After changing any file in `public/elevenses`, run `node elevenses-src/scripts/stamp-sw.mjs`**
