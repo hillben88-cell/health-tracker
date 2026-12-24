@@ -24,8 +24,8 @@ export const tiles = (keys) => html`<div class="tiles">${keys.map(tile)}</div>`;
 export const cuisines = (min = 3) => {
   const n = new Map();
   for (const r of RECIPES) if (r.course === 'main' && !r.mine) n.set(r.cuisine, [...(n.get(r.cuisine) ?? []), r]);
-  // A place shows here once it has a real photo in img/cut; the rest are still in the filter. Persian and Portuguese show a typical plate, not one of our recipes.
-  const FACE = { British: 'roast-tomato-soup', Italian: 'pizza-margherita', French: 'ratatouille', Indian: 'rogan-josh', Spanish: 'gambas-al-ajillo', 'Middle Eastern': 'shakshuka', Thai: 'mango-sticky-rice', Chinese: 'mapo-tofu', Japanese: 'shoyu-ramen', Greek: 'moussaka', Korean: 'bibimbap', Mexican: 'veggie-chilli', American: 'banana-oat-pancakes', Turkish: 'adana', Vietnamese: 'pho-bo', 'North African': 'tagine', Caribbean: 'jerk-chicken', Persian: 'persian', 'West African': 'jollof-rice', Polish: 'borscht', Portuguese: 'pastel-de-nata' };
+  // A place shows here once it has a real photo in img/cut; the rest are still in the filter. British, Indian, Persian and Portuguese show a typical plate, not one of our recipes.
+  const FACE = { British: 'fish-and-chips', Italian: 'pizza-margherita', French: 'ratatouille', Indian: 'thali', Spanish: 'gambas-al-ajillo', 'Middle Eastern': 'shakshuka', Thai: 'mango-sticky-rice', Chinese: 'mapo-tofu', Japanese: 'shoyu-ramen', Greek: 'moussaka', Korean: 'bibimbap', Mexican: 'veggie-chilli', American: 'banana-oat-pancakes', Turkish: 'adana', Vietnamese: 'pho-bo', 'North African': 'tagine', Caribbean: 'jerk-chicken', Persian: 'persian', 'West African': 'jollof-rice', Polish: 'borscht', Portuguese: 'pastel-de-nata' };
   return html`<div class="rail plates">${[...n].filter(([c, l]) => l.length >= min && FACE[c]).sort((a, b) => b[1].length - a[1].length).map(([c]) => html`<a class="plate" href="#/search?cuisine=${encodeURIComponent(c)}"><span><img src="${dish(FACE[c])}" alt="" loading="lazy" width="640" height="640" /></span>${c}</a>`)}</div>`;
 };
 

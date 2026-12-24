@@ -4,7 +4,7 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-35dbe13b3b';
+const VERSION = 'dollop-d803908ef3';
 const FILES = {
   'css/app.css': 'f2fb608a67',
   'data/recipes.json': '182d4acd91',
@@ -27,6 +27,7 @@ const FILES = {
   'img/cut/crema-catalana.webp': 'f41c82d9a7',
   'img/cut/creme-caramel.webp': 'd297f90a77',
   'img/cut/crisp-skin.webp': '61fec18634',
+  'img/cut/fish-and-chips.webp': 'bb443c0dd0',
   'img/cut/gambas-al-ajillo.webp': 'a47cb47562',
   'img/cut/hummus-proper.webp': '6dee521da3',
   'img/cut/jerk-chicken.webp': '1dc50fd904',
@@ -45,7 +46,6 @@ const FILES = {
   'img/cut/pho-bo.webp': '37a14f02f0',
   'img/cut/pizza-margherita.webp': '266191fae6',
   'img/cut/ratatouille.webp': '5d7d610c1c',
-  'img/cut/roast-tomato-soup.webp': 'b9e27b803c',
   'img/cut/rogan-josh.webp': '840b401dcd',
   'img/cut/saag-paneer.webp': '2c3212fc5b',
   'img/cut/samosas.webp': '9e09f1f569',
@@ -55,6 +55,7 @@ const FILES = {
   'img/cut/tagine.webp': '91f203afe6',
   'img/cut/tarka-dal.webp': '92fc348431',
   'img/cut/tarte-tatin.webp': '13d541b8fb',
+  'img/cut/thali.webp': '2339a9de92',
   'img/cut/tom-yum.webp': 'dc597c9bb1',
   'img/cut/veggie-chilli.webp': 'bb8feb8582',
   'img/cut/yakitori.webp': 'f22dd2a078',
@@ -781,7 +782,7 @@ const FILES = {
   'js/views/edit.js': '1d0b5332f9',
   'js/views/freezer.js': 'adf068f005',
   'js/views/fridge.js': 'ccfb58d713',
-  'js/views/home.js': '88f1af2318',
+  'js/views/home.js': 'c65c97a4e5',
   'js/views/plan.js': '74c3b59fa6',
   'js/views/recipe.js': 'c91ae24513',
   'js/views/saved.js': '178f568c27',
