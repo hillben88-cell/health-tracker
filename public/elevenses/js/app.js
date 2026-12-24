@@ -18,9 +18,13 @@ import conundrum from './games/conundrum.js';
 import crossings from './games/crossings.js';
 import rebus from './games/rebus.js';
 import iconic from './games/iconic.js';
+import christmas from './games/christmas.js';
+import { isChristmasDay, festiveGreeting, santaHat, lights, snow, hills } from './festive.js';
 
 export const GAMES = [mini, midi, inkling, spokes, quartets, ramble, quiz, conundrum, crossings, rebus, iconic];
-const byId = Object.fromEntries(GAMES.map((g) => [g.id, g]));
+// The eleven daily games plus the Christmas Day special, which counts towards the daily streak.
+const ALL = [...GAMES, christmas];
+const byId = Object.fromEntries(ALL.map((g) => [g.id, g]));
 const app = document.getElementById('app');
 let cleanup = null;
 
@@ -84,7 +88,7 @@ let updateReady = false; // a new version of the app is waiting to be loaded
 function route() {
   const seq = ++navSeq;
   const [view, a, b] = parse();
-  const v = view === 'play' && byId[a] ? 'play' : view === 'archive' || view === 'stats' ? view : 'home';
+  const v = view === 'play' && byId[a] && (!byId[a].special || isChristmasDay()) ? 'play' : view === 'archive' || view === 'stats' ? view : 'home';
   if (updateReady && v !== 'play') return location.reload();
   const dir = lastView == null ? null : reduceMotion() ? 'fade' : nextDir || (v === 'play' && lastView !== 'play' ? 'forward' : lastView === 'play' && v !== 'play' ? 'back' : 'fade');
   nextDir = null;
@@ -100,7 +104,7 @@ function route() {
     }, dir);
   if (v === 'play') {
     const g = byId[a];
-    const date = b && isPlayable(b) ? b : today();
+    const date = b && isPlayable(b) && !g.special ? b : today();
     const data = g.load(date);
     data.catch(() => {});
     // Give the puzzle a moment to load, so the game slides in ready rather than as a spinner.
@@ -108,7 +112,7 @@ function route() {
       .catch(() => {})
       .then(() => seq === navSeq && show(() => playScreen(g, date, data)));
   }
-  if (v === 'archive') return show(() => archiveScreen(byId[a] ? a : GAMES[0].id, b));
+  if (v === 'archive') return show(() => archiveScreen(byId[a] && !byId[a].special ? a : GAMES[0].id, b));
   if (v === 'stats') return show(statsScreen);
   return show(homeScreen);
 }
@@ -161,6 +165,7 @@ function weekStrip(g, d) {
 }
 function homeScreen() {
   const d = today();
+  const festive = festiveGreeting(d);
   const done = GAMES.filter((g) => rec(g, d)?.done || (g.id === 'spokes' && rec(g, d)?.found?.length)).length;
   const cards = GAMES.map((g) => {
     const r = rec(g, d);
@@ -178,20 +183,22 @@ function homeScreen() {
   app.replaceChildren(
     h(
       'div',
-      { class: 'screen home' },
+      { class: `screen home ${festive ? 'festive' : ''}` },
       h(
         'header',
         { class: 'home-head' },
-        h('div', { class: 'brand' }, h('span', { class: 'logo', html: LOGO }), h('span', { class: 'wordmark' }, 'Elevenses')),
+        h('div', { class: 'brand' }, h('span', { class: 'logo', html: LOGO }), festive ? santaHat() : null, h('span', { class: 'wordmark' }, 'Elevenses')),
         iconBtn('gear', 'Settings', settingsModal),
       ),
       h(
         'section',
         { class: 'hero' },
-        h('p', { class: 'hero-greet' }, greeting()),
+        festive ? [snow(), hills(), lights()] : null,
+        h('p', { class: 'hero-greet' }, festive || greeting()),
         h('h1', { class: 'hero-date' }, dayMonth(d)),
         h('div', { class: 'hero-progress' }, h('div', { class: 'pips' }, GAMES.map((g) => h('i', { class: rec(g, d)?.done ? 'on' : rec(g, d) ? 'half' : '', style: { '--accent': g.color } }))), h('span', null, done === GAMES.length ? 'All done for today — lovely work.' : `${done} of ${GAMES.length} played today`)),
       ),
+      isChristmasDay(d) ? christmasCard(d) : null,
       safely(streakCard),
       installTip(),
       picksSection(d),
@@ -200,7 +207,44 @@ function homeScreen() {
     ),
     tabBar('home'),
   );
-  setTimeout(() => browserNotice() || sharePrompt(), 900); // once the home screen has settled
+  setTimeout(() => christmasPopup() || browserNotice() || sharePrompt(), 900); // once the home screen has settled
+}
+
+/* ---------------- Christmas Day ---------------- */
+// A greeting that pops up once on Christmas Day, with a button straight into the 12 Questions of
+// Christmas. It goes ahead of the other prompts, which wait for the next visit to the home screen.
+const CHRISTMAS_KEY = 'elevenses.christmas'; // the day it was shown
+let straightIn = false; // skip the game's start screen: the pop-up's button has already said Play
+function playChristmas() {
+  straightIn = true;
+  go(`play/${christmas.id}/${today()}`);
+}
+function christmasCard(d) {
+  const r = rec(christmas, d);
+  return h('a', { class: 'xm-card', href: hashFor(`play/${christmas.id}/${d}`) },
+    h('div', { class: 'card-icon', html: GAME_ICONS.christmas }),
+    h('div', { class: 'card-body' },
+      h('div', { class: 'xm-tag' }, 'Today only'),
+      h('div', { class: 'card-name' }, christmas.name),
+      h('div', { class: 'xm-status' }, christmas.summary(r))),
+    h('div', { class: 'card-cta' }, r?.done ? 'View' : r ? 'Resume' : 'Play'));
+}
+function christmasPopup() {
+  const d = today();
+  if (!isChristmasDay(d) || parse()[0] || modalOpen() || ls.get(CHRISTMAS_KEY) === d || rec(christmas, d)?.done) return false;
+  if (!ls.set(CHRISTMAS_KEY, d)) return false;
+  const sheet = modal(
+    h('div', { class: 'notice xm-popup' },
+      h('div', { class: 'xm-scene', 'aria-hidden': 'true' }, snow(18), hills(), lights(), h('div', { class: 'xm-cup' }, h('span', { class: 'logo', html: LOGO }), santaHat())),
+      h('h2', { class: 'notice-title' }, 'Happy Christmas!'),
+      h('p', { class: 'notice-lead' }, 'Thank you for playing Elevenses. Here’s a little present: the 12 Questions of Christmas, a festive quiz for today only.'),
+      h('div', { class: 'notice-actions' },
+        h('button', { class: 'btn primary big xm-play', onclick: playChristmas }, rec(christmas, d) ? 'Carry on with the quiz' : 'Play the Christmas quiz'),
+        h('button', { class: 'btn ghost', onclick: () => sheet.close() }, 'Maybe later')),
+    ),
+    { label: 'Happy Christmas!', cls: 'notice-sheet' },
+  );
+  return true;
 }
 
 /* ---------------- Install ---------------- */
@@ -466,7 +510,7 @@ function badgeModal(b) {
 
 /** Home screen: the daily streak, what it's heading for, and any new badges. */
 function streakCard() {
-  const p = progress(GAMES);
+  const p = progress(ALL);
   const list = badges(p);
   const earned = list.filter((b) => b.earned).length;
   const fresh = notViewed(list);
@@ -545,7 +589,7 @@ function safely(fn) {
 
 /** Result screen: the daily streak, progress to the next milestone and any badges just earned. */
 function streakStrip(g, date) {
-  const p = progress(GAMES);
+  const p = progress(ALL);
   if (!p.playedToday) return null;
   const fresh = claimNew(badges(p));
   const extendedNow = justExtended === `${g.id}/${date}`;
@@ -588,7 +632,7 @@ function streakStrip(g, date) {
 
 /** A puzzle started counting with no result screen to follow (Spokes at Club Run): a short message. */
 function quietCelebrate(g, date) {
-  const p = progress(GAMES);
+  const p = progress(ALL);
   const fresh = claimNew(badges(p));
   const parts = [];
   if (justExtended === `${g.id}/${date}`) {
@@ -601,7 +645,7 @@ function quietCelebrate(g, date) {
 
 /** Stats screen: streak tiles, rest days and the badge collection. */
 function achievementsSection() {
-  const p = progress(GAMES);
+  const p = progress(ALL);
   const list = badges(p);
   const isNew = new Set(notViewed(list).map((b) => b.id));
   claimNew(list);
@@ -816,7 +860,7 @@ function splash(g, date, onPlay) {
       h('p', { class: 'splash-blurb' }, g.tagline || g.blurb),
       h('button', { class: 'btn primary big', onclick: onPlay }, r ? 'Continue' : 'Play'),
       h('button', { class: 'btn ghost', onclick: () => helpModal(g) }, 'How to play'),
-      h('div', { class: 'splash-meta' }, h('strong', null, longDate(date)), h('span', null, `No. ${puzzleNo(date)}`), date !== today() ? h('span', { class: 'chip' }, 'From the archive') : null),
+      h('div', { class: 'splash-meta' }, h('strong', null, longDate(date)), h('span', null, g.special ? 'Today only' : `No. ${puzzleNo(date)}`), date !== today() ? h('span', { class: 'chip' }, 'From the archive') : null),
     ),
   );
 }
@@ -843,14 +887,14 @@ function resultModal(g, date, { headline, sub, shareText, extra }) {
     sub ? h('p', { class: 'result-sub' }, sub) : null,
     extra || null,
     safely(() => streakStrip(g, date)),
-    h('div', { class: 'stats-body' }, g.stats(store.all(g.id), date)),
+    g.stats ? h('div', { class: 'stats-body' }, g.stats(store.all(g.id), date)) : null,
     h(
       'div',
       { class: 'result-actions' },
       shareText ? h('button', { class: 'btn primary', onclick: () => { share(shareText); trackShare(g.id); }, html: ICON.share + '<span>Share</span>' }) : null,
-      h('a', { class: 'btn ghost', href: hashFor(`archive/${g.id}`) }, 'Play the archive'),
+      g.special ? null : h('a', { class: 'btn ghost', href: hashFor(`archive/${g.id}`) }, 'Play the archive'),
     ),
-    isToday ? h('p', { class: 'result-next' }, 'New ', g.name, ' in ', countdownEl()) : null,
+    isToday && !g.special ? h('p', { class: 'result-next' }, 'New ', g.name, ' in ', countdownEl()) : null,
     playNextTile(g, date, () => (leaving = true)),
   );
   modal(body, { cls: 'result-sheet', onClose: () => !leaving && setTimeout(sharePrompt, 450) });
@@ -870,7 +914,7 @@ function playScreen(g, date, pending) {
     title,
     extraSlot,
     iconBtn('help', 'How to play', () => helpModal(g)),
-    iconBtn('stats', 'Statistics', () => statsModal(g)),
+    g.stats ? iconBtn('stats', 'Statistics', () => statsModal(g)) : null,
     iconBtn('gear', 'Settings', settingsModal),
   );
   const screen = h('div', { class: `screen play game-${g.id}`, style: { '--accent': g.color, '--tint': g.tint } }, header, body);
@@ -933,7 +977,7 @@ function playScreen(g, date, pending) {
         if (nowCounts) {
           counted = true;
           r.solvedAt ??= Date.now();
-          extended = !playedTodayExcept(GAMES, g.id, date);
+          extended = !playedTodayExcept(ALL, g.id, date);
         }
         ctx.rec = r;
         store.set(g.id, date, r);
@@ -973,6 +1017,7 @@ function playScreen(g, date, pending) {
     // If the puzzle took a while (the spinner showed), ease the game in.
     if (performance.now() - t0 > 60) fadeIn(body, { dy: 8 });
     let seen = true;
+    if (g.special) return; // explains itself, so no How to play on the first go
     try {
       seen = !!localStorage.getItem('elevenses.seen.' + g.id);
       if (!seen) localStorage.setItem('elevenses.seen.' + g.id, '1');
@@ -980,7 +1025,9 @@ function playScreen(g, date, pending) {
     if (!seen) setTimeout(() => alive && helpModal(g), 350); // after the screen has settled
   };
 
-  if (!rec(g, date)) {
+  const skipSplash = straightIn;
+  straightIn = false;
+  if (!rec(g, date) && !skipSplash) {
     const play = () =>
       swap(() => {
         app.replaceChildren(screen);
@@ -1184,8 +1231,8 @@ function settingsModal() {
 }
 
 /* ---------------- Boot ---------------- */
-unseen(badges(progress(GAMES))); // first run after badges arrived: note those already earned
-setStreakSource(() => streakBand(progress(GAMES).current));
+unseen(badges(progress(ALL))); // first run after badges arrived: note those already earned
+setStreakSource(() => streakBand(progress(ALL).current));
 route();
 trackOpen();
 addEventListener('pointerdown', persistStorage, { once: true });

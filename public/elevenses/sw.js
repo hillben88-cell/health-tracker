@@ -7,9 +7,9 @@
 // FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
 // in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
 // FILES:START
-const VERSION = 'elevenses-5d71a0927e03';
+const VERSION = 'elevenses-c6a808bd40d6';
 const FILES = {
-  'css/app.css': 'ac60baec20cd',
+  'css/app.css': 'acac290f963c',
   'data/clues-mini.json': 'b897d199e051',
   'data/clues.json': 'fa44e9ed825e',
   'data/conundrum/2026.json': '045e86dec8f7',
@@ -78,10 +78,12 @@ const FILES = {
   'icons/icon-maskable-512.png': 'fa6885dd333f',
   'icons/icon.svg': '67208c34f30b',
   'index.html': 'b2a07b62aab5',
-  'js/achievements.js': 'ac062cc345c6',
-  'js/app.js': '83dbfddbea76',
+  'js/achievements.js': '48f0d536435b',
+  'js/app.js': '909d4a897542',
   'js/core.js': 'c412deabd217',
+  'js/festive.js': 'a43d1bd1dddb',
   'js/games/anagram.js': 'e6669500b59d',
+  'js/games/christmas.js': 'cae2eaf40436',
   'js/games/conundrum.js': '38af03bee5fa',
   'js/games/crossings.js': 'd015fa0381b3',
   'js/games/crossword.js': '0725c09f14b9',
@@ -96,7 +98,7 @@ const FILES = {
   'js/games/rebus-scene.js': 'b4ab2f110709',
   'js/games/rebus.js': 'c11f61c60f8f',
   'js/games/spokes.js': '5cb7a564168a',
-  'js/icons.js': 'f31b24ad29f2',
+  'js/icons.js': '766fb49814b8',
   'js/track.js': '95cfe59cd8db',
   'manifest.webmanifest': 'e5ab47176050',
   'og-image.png': '7d829cd31cf0',
@@ -128,6 +130,8 @@ const SHELL = [
   'js/games/picture-play.js',
   'js/games/rebus.js',
   'js/games/iconic.js',
+  'js/games/christmas.js',
+  'js/festive.js',
   'icons/icon.svg',
   'icons/icon-180.png',
   'icons/icon-192.png',

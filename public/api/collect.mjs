@@ -9,7 +9,7 @@
 // Without a connected database this does nothing and returns 204.
 import { GAMES, DEVICES, MILESTONES, PROMPTS, SOURCES, BADGES, STREAK_BANDS, database, pipeline, ukNow, addDays } from './_db.mjs';
 
-const games = new Set(GAMES);
+const games = new Set([...GAMES, 'christmas']); // and the one-off Christmas Day quiz
 const devices = new Set(DEVICES);
 const sources = new Set(SOURCES);
 
