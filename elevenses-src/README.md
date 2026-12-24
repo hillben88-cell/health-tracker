@@ -165,8 +165,8 @@ development never sends counts (unless `localStorage['elevenses.track.test']` is
 
 ## Morning notification
 
-One a day, saying the puzzles are ready, for anyone who turns it on (Settings → *Morning notification*, or the
-one-off offer on the installed app's home screen once they've finished a puzzle). It's web push: free, with no App Store.
+One a day, saying the puzzles are ready, for anyone who turns it on. The installed app asks when it's opened, and never
+again once it's had a no; it can be turned on or changed later in Settings → *Morning notification*. It's web push: free, with no App Store.
 
 - **On the phone:** `js/bell.js` asks permission and registers the phone, `app.js` has the screen (`bellSheet`), and
   `sw.js` shows the notification and opens today's puzzles when it's tapped. iPhones need iOS 16.4 or later and the

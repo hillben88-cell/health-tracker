@@ -403,9 +403,10 @@ function exportScores() {
 }
 
 /* ---------------- Morning notification ---------------- */
-// One a day, saying the puzzles are ready (bell.js, and api/_push.mjs on the server). Set up from Settings, and
-// offered once on the home screen of the installed app to players who have finished a puzzle.
-const BELL_ASKED = 'elevenses.bellAsked';
+// One a day, saying the puzzles are ready (bell.js, and api/_push.mjs on the server). The installed app asks about it
+// when it's opened, until it gets an answer: after a no (or closing the question) it never asks again, and the
+// notification can still be turned on in Settings.
+const BELL_ANSWERED = 'elevenses.bellAnswered'; // the day the question was answered, either way
 const clock = (n) => (n === 12 ? '12pm' : n > 12 ? `${n - 12}pm` : `${n}am`);
 const between = (at) => `between ${clock(at)} and ${clock(at + 1)}`;
 const BELL_TROUBLE = {
@@ -416,13 +417,13 @@ const BELL_TROUBLE = {
 };
 
 function bellPrompt() {
-  if (parse()[0] || modalOpen() || !isStandalone() || !canRing() || permission() !== 'default' || ls.get(BELL_ASKED) || !finishedCount()) return false;
-  if (!ls.set(BELL_ASKED, today())) return false;
-  bellSheet();
+  if (parse()[0] || modalOpen() || !isStandalone() || !canRing() || isOn() || permission() === 'denied' || ls.get(BELL_ANSWERED)) return false;
+  bellSheet({ asking: true });
   return true;
 }
 
-function bellSheet() {
+/** `asking`: the app brought it up, rather than the player opening it from Settings. */
+function bellSheet({ asking = false } = {}) {
   const os = mobileOs();
   if (os === 'ios' && !isStandalone()) {
     return showNotice(os, false, {
@@ -509,8 +510,13 @@ function bellSheet() {
           button('primary big', 'Turn on', run(async () => {
             const answer = await turnOn(at);
             if (answer === 'granted') toast('Notifications are on');
+            else if (asking && answer === 'denied') {
+              // They've just said no, so leave it there rather than showing how to undo it.
+              close();
+              toast('No problem. You can change this in Settings.', { ms: 3000 });
+            }
           })),
-          button('ghost', 'Not now', close)),
+          button('ghost', asking ? 'No thanks' : 'Not now', close)),
       );
     }
   }
@@ -518,7 +524,10 @@ function bellSheet() {
   // Back from the phone's own settings: show how things stand now.
   const back = () => !document.hidden && !busy && draw();
   document.addEventListener('visibilitychange', back);
-  modal(body, { label: 'Morning notification', cls: 'notice-sheet', onClose: () => document.removeEventListener('visibilitychange', back) });
+  modal(body, { label: 'Morning notification', cls: 'notice-sheet', onClose: () => {
+    document.removeEventListener('visibilitychange', back);
+    ls.set(BELL_ANSWERED, today());
+  } });
 }
 
 /* ---------------- Share prompt ---------------- */
