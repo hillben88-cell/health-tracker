@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stamp } from './stamp-sw.mjs';
-import { allergensIn } from './allergens.mjs';
+import { allergensIn, withoutLactose } from './allergens.mjs';
 import { portion } from './nutrition.mjs';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -147,7 +147,7 @@ const recipes = [...written, ...versions].map(([id, r]) => {
     method: r.method,
     why,
     tip: r.tip ?? '',
-    swaps: [r.swaps?.gluten ?? '', r.swaps?.onion ?? '', r.swaps?.peanut ?? ''],
+    swaps: [r.swaps?.gluten ?? '', r.swaps?.onion ?? '', r.swaps?.peanut ?? '', contains.lactose ? r.swaps?.lactose ?? withoutLactose(r) : 'free'],
     contains,
     ...(fz ? { freeze: { as: fz.as, after: fz.after, ml: fz.ml, add: fz.add, what: fz.what } } : {}),
     added: r.added ?? '',

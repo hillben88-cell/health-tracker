@@ -7,17 +7,19 @@ export const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').r
 const stem = (w) => w.replace(/ies$/, 'y').replace(/oes$/, 'o').replace(/ves$/, 'f').replace(/([^s])s$/, '$1');
 const stems = (s) => plain(s).split(' ').map(stem).join(' ');
 const phrases = [...Object.entries(data.contains).flatMap(([codes, l]) => l.map((p) => [stems(p), codes.split(' '), p])), ...data.safePhrases.map((p) => [stems(p), [], p])].sort((a, b) => b[0].length - a[0].length);
+// Mature hard cheeses have next to no lactose left (about 0.1 g in 100 g). Everything else with milk in it counts.
+const HARD = new Set(['parmesan', 'pecorino', 'pecorino romano', 'cheddar', 'gruyere', 'manchego', 'kefalotyri', 'vegetarian hard cheese'].map(stems));
 const safe = new Set(data.safeWords.split(' ').map(stem));
 
 /** 'dark soy sauce' → { codes: ['gluten', 'soya'], unknown: [] } */
 export function contents(name) {
   let rest = ` ${stems(name.replace(/,? for .*/, ''))} `; // 'egg yolks, for the custard'
   const codes = new Set();
-  for (const [p, c] of phrases) while (rest.includes(` ${p} `)) { rest = rest.replace(` ${p} `, ' | '); for (const x of c) codes.add(x); }
+  for (const [p, c] of phrases) while (rest.includes(` ${p} `)) { rest = rest.replace(` ${p} `, ' | '); for (const x of c) codes.add(x); if (c.includes('milk') && !HARD.has(p)) codes.add('lactose'); }
   return { codes: [...codes], unknown: rest.split(' ').filter((w) => w && w !== '|' && !safe.has(w)) };
 }
 
-export const ALLERGENS = ['gluten', 'milk', 'eggs', 'nuts', 'peanuts', 'sesame', 'soya', 'fish', 'crustaceans', 'molluscs', 'celery', 'mustard', 'sulphites', 'tomato', 'strawberry', 'pineapple'];
+export const ALLERGENS = ['gluten', 'milk', 'lactose', 'eggs', 'nuts', 'peanuts', 'sesame', 'soya', 'fish', 'crustaceans', 'molluscs', 'celery', 'mustard', 'sulphites', 'tomato', 'strawberry', 'pineapple'];
 const FRESH = /\btomato(?:es)?\b/;
 const TINNED = /tinned (?:chopped|plum)|tomato (?:pur|sauce|ketchup|frito)/;
 /** Everything a recipe carries and which ingredient brings it: { gluten: 'soy sauce, flour' }. `bad` is told about anything it can't settle. */
@@ -40,4 +42,38 @@ export function allergensIn(r, bad) {
   const never = r.diet.includes('plant-based') ? ['fish', 'crustaceans', 'molluscs', 'milk', 'eggs'] : r.diet.includes('vegetarian') ? ['fish', 'crustaceans', 'molluscs'] : [];
   for (const n of names) if (!/optional| or |vegetarian|dark chocolate/.test(n) && contents(n).codes.some((c) => never.includes(c))) bad(`is marked ${r.diet.at(-1)} but has "${n}"`);
   return Object.fromEntries(ALLERGENS.filter((a) => found[a]).map((a) => [a, found[a].join(', ')]));
+}
+
+// What to buy instead, for anything with lactose in it. First match wins. Fresh cheeses that make the dish (paneer, halloumi,
+// ricotta, blue…) aren't here, so those recipes say no. [what to look for, what to call it, 'version', 'check' the label or 'use' that]
+const INSTEAD = [
+  [/feta/, 'feta', 'version'], [/evaporated|clotted|goats? cheese|queso|reblochon|camembert|ricotta|halloumi|paneer|mascarpone|blue cheese|stilton/, null],
+  [/puff pastry/, 'puff pastry', 'check'], [/brioche|burger bun/, 'buns', 'check'], [/amaretti/, 'amaretti', 'check'], [/meatball/, 'meatballs', 'check'], [/quorn/, 'vegan Quorn', 'use'],
+  [/chorizo/, 'chorizo', 'check'], [/smoked sausage|kielbasa/, 'smoked sausage', 'check'], [/chocolate/, 'chocolate', 'check'], [/horseradish/, 'horseradish', 'check'],
+  [/ice cream/, 'ice cream', 'version'], [/custard/, 'custard', 'version'], [/cream cheese/, 'cream cheese', 'version'], [/mozzarella/, 'mozzarella', 'version'],
+  [/creme fraiche/, 'crème fraîche', 'version'], [/soured cream/, 'soured cream', 'version'], [/yoghurt|kefir/, 'yoghurt', 'version'], [/buttermilk/, 'yoghurt in place of the buttermilk', 'version'], [/cream/, 'cream', 'version'], [/milk/, 'milk', 'version'], [/butter/, 'butter', 'version'], [/ghee/, 'oil', 'use'],
+];
+const list = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+/** 'free', a sentence saying what to buy instead, or '' if the dairy is what makes the dish. */
+export function withoutLactose(r) {
+  const names = [...r.ingredients.map((i) => i[1]), ...(r.also ?? [])].filter((n) => contents(n).codes.includes('lactose'));
+  if (!names.length) return 'free';
+  const swap = { version: new Set(), check: new Set(), use: new Set() }; const leave = new Set(); const go = new Set();
+  for (const name of names) {
+    const short = name.replace(/\s*\(.*?\)/g, '').split(',')[0].trim();
+    const choices = short.split(' or ');
+    const other = !/meatball/.test(short) && choices.length > 1 && choices.find((c) => !contents(c).codes.includes('lactose'));
+    if (other) { go.add(other.replace(/^\d.*? (?=[a-z])/, '')); continue; }
+    if (/optional/.test(name)) { leave.add(short); continue; }
+    const hit = INSTEAD.find(([re]) => re.test(plain(short)));
+    if (!hit?.[1]) return '';
+    swap[hit[2]].add(hit[1]);
+  }
+  const say = [];
+  if (swap.version.size) say.push(`Use lactose-free or plant-based ${list([...swap.version])}.`);
+  if (go.size) say.push(`Go for the ${list([...go])}.`);
+  if (swap.use.size) say.push(`Use ${list([...swap.use])}${swap.use.has('oil') ? ' instead of ghee' : ''}.`);
+  if (leave.size) say.push(`Leave out the ${list([...leave])}.`);
+  if (swap.check.size) say.push(`${say.length ? 'Check' : 'Yes, but check'} the label on the ${list([...swap.check])} for milk.`);
+  return say.join(' ');
 }
