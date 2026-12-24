@@ -99,6 +99,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const ids = await page.$$eval('.home .rail .card, .home .feature', (l) => l.map((x) => x.dataset.id));
       const lost = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); return Object.entries(COLLECTIONS).filter(([, c]) => c.list().length < 8 || !c.list().some((r) => r.id === c.cover)).map(([k]) => k); });
       check('every collection has plenty in it, its cover included', !lost.length, lost);
+      check('Home has a tile for the plant-based ones', Boolean(await page.$('.home .tile[href="#/c/plants"]')));
       check('no dish appears twice on Home', new Set(ids).size === ids.length, ids.filter((x, i) => ids.indexOf(x) !== i));
       await page.evaluate(() => scrollTo(0, 1500));
       await page.waitForTimeout(150);
@@ -353,7 +354,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
         await p.waitForTimeout(slow ? 1200 : 0);
         await p.click(`#start button[onclick*="'${path}'"]`);
         load();
-        await p.waitForFunction(() => !document.getElementById('start') && !document.documentElement.className);
+        await p.waitForFunction(() => !document.getElementById('start') && !/start/.test(document.documentElement.className)); // from Thursday the plan scrolls to today, which adds a class of its own
         return { p, said };
       };
       const plan = await fresh('/plan');
@@ -536,6 +537,101 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await shot('results');
       await page.click('[data-off="moon dust"]');
       check('takes one off', (await saved()).fridge.length === 2);
+    }),
+
+    group('plant-based', {}, async ({ page, open, saved, shot }) => {
+      await open('/c/plants');
+      const book = await page.evaluate(async () => { const d = await (await fetch('data/recipes.json')).json(); return [...d.recipes, ...d.versions].map((r) => ({ id: r.id, title: r.title, diet: r.diet, course: r.course, of: r.of, says: r.swaps[4], contains: r.contains })); });
+      const green = new Set(book.filter((r) => r.diet.includes('plant-based')).map((r) => r.id));
+      const ids = () => page.$$eval('.card', (l) => l.map((x) => x.dataset.id));
+      const all = async () => { const n = parseInt(await page.textContent('[data-count]'), 10); for (let i = 0; i < 60 && (await ids()).length < n; i++) { await page.evaluate(() => { scrollTo(0, 0); scrollTo(0, 1e6); }); await page.waitForTimeout(60); } return ids(); }; // cards arrive as you scroll
+      const pill = () => page.$eval('.quick [data-k="plant"]', (b) => b.getAttribute('aria-pressed'));
+
+      await open('/c/plants');
+      const got = await all();
+      check('the Plant-based collection has every one, and nothing else', got.length > 60 && got.every((i) => green.has(i)) && new Set(got).size === got.length && [...green].every((i) => got.includes(i)), [got.length, green.size, [...green].filter((i) => !got.includes(i))]);
+      check('dinners come first', got.map((i) => ['main', 'snack', 'sweet'].indexOf(book.find((r) => r.id === i).course)).every((x, i, l) => !i || l[i - 1] <= x));
+      check('and it doesn’t offer to filter what’s already filtered', !(await page.$('.quick [data-k="plant"]')) && !(await page.$('.quick [data-k="chicken"]')));
+
+      const sets = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); const { matching, isPlant } = await import(new URL('js/data.js', location.href)); return Object.entries(COLLECTIONS).map(([k, c]) => [k, c.list().length, matching((r) => c.has(r) && isPlant(r)).length, c.list().map((r) => r.id).join()]); });
+      const wrong = [];
+      for (const [key, size, plants, order] of sets) {
+        await open(`/c/${key}`);
+        const before = await all();
+        const has = Boolean(await page.$('.quick [data-k="plant"]'));
+        if (before.join() !== order || has !== (plants > 0 && plants < size)) wrong.push([key, size, plants, before.length, has]);
+        if (!has) continue;
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.click('.quick [data-k="plant"]');
+        const l = await all();
+        if (l.length !== plants || !l.every((i) => green.has(i))) wrong.push([key, plants, l]);
+      }
+      check('every collection with some in it can show just those', !wrong.length, wrong);
+
+      await open('/c/curry');
+      await page.click('.quick [data-k="plant"]');
+      const curry = await all();
+      check('Curry night finds the tofu versions', ['paneer-ruby--tofu', 'cauliflower-korma--tofu', 'beef-madras--tofu', 'tarka-dal'].every((i) => curry.includes(i)) && !curry.includes('paneer-ruby'), curry);
+      check('and remembers it for Back', page.url().endsWith('#/c/curry?diet=plant') && (await pill()) === 'true', page.url());
+      await page.evaluate(() => scrollTo(0, 0));
+      await shot('curry');
+      await page.click('.quick [data-k="plant"]');
+      check('tapping it again brings the rest back', (await all()).includes('butter-chicken'));
+
+      await open('/search');
+      const row = await page.$eval('.quick [data-k="plant"]', (b) => b.getBoundingClientRect().right);
+      check('Search shows it without scrolling the row', row <= page.viewportSize().width, row);
+      await page.click('.quick [data-k="plant"]');
+      check('and it works there', (await page.textContent('[data-count]')) === `${got.length} recipes`, await page.textContent('[data-count]'));
+
+      await open('/freezer');
+      const most = (await ids()).length;
+      await page.click('[data-plant]');
+      const cold = await ids();
+      check('the freezer page can too, tofu curries included', cold.length > 10 && cold.length < most && cold.every((i) => green.has(i)) && cold.includes('paneer-ruby--tofu'), cold);
+      await page.click('[data-show="soup"]');
+      check('along with a kind of dish', (await page.$$('.freezer .grid')).length === 1 && (await ids()).every((i) => green.has(i)) && page.url().endsWith('#/freezer?show=soup&plant=1'), page.url());
+      check('and passes it on to Search', (await page.getAttribute('[data-all]', 'href')) === '#/search?ahead=freeze&diet=plant');
+      await shot('freezer');
+      await open('/freezer?show=bake&plant=1');
+      check('it says when there aren’t any', (await ids()).length > 0 || /No plant-based ones/.test(await page.textContent('[data-shown]')));
+
+      await open('/fridge');
+      check('Use it up waits until there’s something to filter', !(await page.$('[data-plant]')));
+      await page.fill('.fridge input', 'chickpeas, spinach');
+      await page.press('.fridge input', 'Enter');
+      await page.click('[data-plant]');
+      const up = await ids();
+      check('then shows only plant-based ideas', up.length > 3 && up.every((i) => green.has(i)) && (await page.getAttribute('[data-plant]', 'aria-pressed')) === 'true', up);
+      await shot('fridge');
+      for (const x of ['chickpeas', 'spinach']) await page.click(`[data-off="${x}"]`);
+      await page.fill('.fridge input', 'chorizo');
+      await page.press('.fridge input', 'Enter');
+      check('and says when nothing is', /Nothing plant-based uses chorizo yet/.test(await page.textContent('[data-found]')), await page.textContent('[data-found]'));
+
+      await open('/plan');
+      await page.click('[data-day]:not(.past) [data-add]');
+      await page.waitForSelector('.sheet [data-plant]');
+      check('its search box is tall enough to tap', (await page.$eval('.sheet .field', (f) => f.offsetHeight)) >= 44);
+      await page.click('.sheet [data-plant]');
+      const picks = () => page.$$eval('.sheet [data-pick]', (l) => l.map((x) => x.dataset.pick));
+      check('adding a meal can show only plant-based ones', (await picks()).length > 10 && (await picks()).every((i) => green.has(i)), await picks());
+      await page.fill('.sheet input', 'ruby');
+      check('searching there keeps to it', (await picks()).join() === 'paneer-ruby--tofu', await picks());
+      await page.click('.sheet [data-pick]');
+      check('and plans the tofu one', JSON.stringify((await saved()).plan).includes('paneer-ruby--tofu'));
+      await open('/together');
+      await page.click('[data-add]');
+      await page.waitForSelector('.sheet [data-plant]');
+      await page.click('.sheet [data-plant]');
+      check('so can adding a dish to cook alongside', (await picks()).length > 20 && (await picks()).every((i) => green.has(i)));
+
+      check('each one says how it stays that way, and only those do', book.every((r) => (r.says !== '') === green.has(r.id) && /^$|^free$|^Yes.*[.]$/.test(r.says) && (r.says !== 'free' || !['milk', 'eggs', 'fish', 'crustaceans', 'molluscs'].some((k) => r.contains[k]))), book.filter((r) => r.says && r.says !== 'free').map((r) => `${r.id}: ${r.says}`));
+      await open('/r/gigantes');
+      check('a recipe with an optional extra says to leave it out', /Plant-based\?\s*Yes, if you leave out the feta\./.test(await page.textContent('.swaps')) && /Gluten free\?/.test(await page.textContent('.swaps')), await page.textContent('.swaps'));
+      await shot('recipe');
+      await open('/r/butter-chicken');
+      check('others don’t mention it', !(await page.textContent('.swaps')).includes('Plant-based') && /Peanut free\?\s*Yes/.test(await page.textContent('.swaps')), await page.textContent('.swaps'));
     }),
 
     group('freezer', {}, async ({ page, open, shot }) => {

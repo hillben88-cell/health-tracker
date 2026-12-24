@@ -1,7 +1,8 @@
 // Fill the freezer: soups, sauces and stews to make now, with what's left to add on the night.
 import { html, raw, plural } from '../core.js';
+import { isPlant } from '../data.js';
 import { GROUPS, freezable, justCarb } from '../freezer.js';
-import { card, greenHead, GREEN_PAGE } from '../ui.js';
+import { card, plantPill, greenHead, GREEN_PAGE } from '../ui.js';
 
 const HOW = [
   ['Cool it quickly', 'Spread it out in something shallow, and get it in the freezer within two hours of cooking.'],
@@ -16,12 +17,14 @@ const WHY = [
 ];
 
 export default function freezer(params) {
-  const all = freezable();
+  let plant = params.has('plant');
   const pills = [['', 'All'], ['carb', 'Just add a carb'], ...Object.entries(GROUPS)];
   let pick = pills.some(([k]) => k === params.get('show')) ? params.get('show') : '';
   const cards = (l) => html`<div class="grid">${l.map((r) => card(r, { meta: html`<b class="did">Just add</b> ${r.freeze.add}` }))}</div>`;
   const shown = () => {
-    const groups = pick === 'carb' ? [['', 'Just add a carb', all.filter(justCarb)]] : Object.entries(GROUPS).filter(([k]) => !pick || k === pick).map(([k, name]) => [k, name, all.filter((r) => r.freeze.as === k)]);
+    const all = freezable(plant ? isPlant : undefined);
+    const groups = pick === 'carb' ? [['', 'Just add a carb', all.filter(justCarb)]] : Object.entries(GROUPS).filter(([k]) => !pick || k === pick).map(([k, name]) => [k, name, all.filter((r) => r.freeze.as === k)]).filter(([, , l]) => l.length);
+    if (!groups.length) return html`<p class="note none">No plant-based ones here yet.</p>`;
     return html`${groups.map(([, name, l]) => html`<section><header class="row-head"><h2>${name}</h2><span class="note">${plural(l.length, 'recipe')}</span></header>${cards(l)}</section>`)}`;
   };
   return {
@@ -31,19 +34,23 @@ export default function freezer(params) {
     body: html`${greenHead('Fill the freezer', 'Cook once and freeze the rest in portions. On the night, heat a cube and just add the rice, pasta or bread.')}
       <div class="freezer">
         <details class="how-to"><summary>How to freeze it well</summary><ol>${HOW.map(([t, x]) => html`<li><p><b>${t}.</b> ${x}</p></li>`)}</ol>${WHY.map(([t, x]) => html`<details class="why"><summary>${t}</summary><p>${x}</p></details>`)}</details>
-        <div class="quick">${pills.map(([k, name]) => html`<button class="pill" data-show="${k}" aria-pressed="${k === pick ? 'true' : 'false'}">${name}</button>`)}</div>
+        <div class="quick">${plantPill(plant)}${pills.map(([k, name]) => html`<button class="pill" data-show="${k}" aria-pressed="${k === pick ? 'true' : 'false'}">${name}</button>`)}</div>
         <div data-shown>${shown()}</div>
-        <a class="btn line" href="#/search?ahead=freeze">Search and filter these</a>
+        <a class="btn line" data-all href="#/search?ahead=freeze${plant ? '&diet=plant' : ''}">Search and filter these</a>
       </div>`,
     mount(el, go) {
       el.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-show]');
+        const b = e.target.closest('[data-show], [data-plant]');
         if (!b) return;
-        pick = b.dataset.show;
-        for (const p of el.querySelectorAll('[data-show]')) p.setAttribute('aria-pressed', String(p === b));
+        if ('plant' in b.dataset) plant = !plant;
+        else pick = b.dataset.show;
+        for (const p of el.querySelectorAll('[data-show]')) p.setAttribute('aria-pressed', String(p.dataset.show === pick));
+        el.querySelector('[data-plant]').setAttribute('aria-pressed', String(plant));
+        el.querySelector('[data-all]').setAttribute('href', `#/search?ahead=freeze${plant ? '&diet=plant' : ''}`);
         el.querySelector('[data-shown]').innerHTML = String(shown());
         b.scrollIntoView({ block: 'nearest', inline: 'center' });
-        go.replace(`#/freezer${pick ? `?show=${pick}` : ''}`);
+        const u = [pick && `show=${pick}`, plant && 'plant=1'].filter(Boolean).join('&');
+        go.replace(`#/freezer${u ? `?${u}` : ''}`);
       });
     },
   };

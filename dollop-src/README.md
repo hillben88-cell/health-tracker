@@ -39,6 +39,9 @@ syncing. There are two small server functions, both optional:
      sentence if there's a swap, or `null` if there isn't one. A swap has to cover everything the recipe contains: English
      mustard, black vinegar and sausages are easy to miss. The lactose one is worked out by `scripts/allergens.mjs`; add
      `"lactose"` to `swaps` only to say something better.
+   - Only put `plant-based` in `diet` if it can be made with nothing from an animal, honey included. Anything that isn't has to be
+     optional ("feta (optional)") or have a choice ("Parmesan or 3 tbsp nutritional yeast"). The recipe page then says which to
+     pick, also worked out by `scripts/allergens.mjs`, and the build stops if there's nothing to pick.
    - `tomato` is needed if it uses fresh tomatoes: `"raw"`, or `"cooked"` if every one of them gets a good 15 minutes of heat.
    - `also` lists anything the method uses that isn't an ingredient, such as flour to seal a lid.
    - `allergens.json` says what every food brings with it, and the build stops at a food it doesn't know. Go by what's

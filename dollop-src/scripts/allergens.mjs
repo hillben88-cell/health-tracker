@@ -77,3 +77,25 @@ export function withoutLactose(r) {
   if (swap.check.size) say.push(`${say.length ? 'Check' : 'Yes, but check'} the label on the ${list([...swap.check])} for milk.`);
   return say.join(' ');
 }
+
+const ANIMAL = ['fish', 'crustaceans', 'molluscs', 'milk', 'eggs'];
+/** For a plant-based recipe: 'free', or a sentence saying which of its options keeps it that way. '' for every other recipe. */
+export function staysPlantBased(r) {
+  if (!r.diet.includes('plant-based')) return '';
+  const animal = (t) => !/\b(?:vegan|plant based|meat free)\b/.test(plain(t)) && (/\b(?:honey|chicken|beef|lamb|pork|bacon)\b/.test(plain(t)) || contents(t).codes.some((c) => ANIMAL.includes(c)));
+  const go = new Set(); const leave = new Set(); const check = new Set();
+  for (const name of [...r.ingredients.map((i) => i[1]), ...(r.also ?? [])]) {
+    const short = name.replace(/\s*\(.*?\)/g, '').split(',')[0].trim();
+    const choices = short.split(' or ');
+    if (!choices.some(animal)) continue;
+    if (/chocolate/.test(plain(short))) check.add('chocolate');
+    else if (/optional/.test(name)) leave.add(short);
+    else if (choices.length > 1 && !animal(choices.at(-1))) go.add(choices.at(-1).replace(/^\d\S* (?:(?:tsp|tbsp|g|ml) )?/, ''));
+    else throw new Error(`${r.title} is marked plant-based, but has "${name}" with nothing plant-based to use instead`);
+  }
+  const say = [];
+  if (go.size) say.push(`Yes, with the ${list([...go])}.`);
+  if (leave.size) say.push(`${say.length ? 'Leave' : 'Yes, if you leave'} out the ${list([...leave])}.`);
+  if (check.size) say.push(`${say.length ? 'Check' : 'Yes, but check'} the label on the ${list([...check])} for milk.`);
+  return say.join(' ') || 'free';
+}
