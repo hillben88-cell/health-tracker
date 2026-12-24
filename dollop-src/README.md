@@ -15,6 +15,9 @@ syncing. There are two small server functions, both optional:
 
 - `public/dollop/` is the app itself. It has its own Vercel project, whose Root Directory is `public/dollop`, so it
   sits at the top of its own address and shares nothing with Elevenses.
+- One repo, three Vercel projects, one free allowance of 100 deployments a day between them. Pushes to the Dollop branches named
+  in `/vercel.json` and `/public/vercel.json` (`git.deploymentEnabled`) deploy Dollop only; a merge to `main` still deploys all
+  three. Name a new branch `claude/dollop-…` and it's covered. An "ignored build step" wouldn't help, as it still counts.
 - `dollop-src/` is what it's made from: the recipes, the kitchen that renders the pictures, and the scripts.
 
 ## Add or change a recipe
