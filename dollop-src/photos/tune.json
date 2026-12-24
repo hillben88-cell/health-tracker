@@ -36,5 +36,37 @@
  "pad-krapow": {
   "w": 0.98,
   "x": 0.515
+ },
+ "yakitori": {
+  "w": 1.0
+ },
+ "salmon-dill-potato-traybake": {
+  "w": 0.93,
+  "x": 0.565
+ },
+ "kimchi-jjigae": {
+  "w": 0.9,
+  "x": 0.6
+ },
+ "crema-catalana": {
+  "w": 0.78
+ },
+ "pots-de-creme": {
+  "w": 0.62
+ },
+ "khachapuri": {
+  "w": 0.8
+ },
+ "poached-pears": {
+  "w": 0.86
+ },
+ "madeleines": {
+  "w": 0.96,
+  "x": 0.52
+ },
+ "schnitzel": {
+  "w": 0.94,
+  "x": 0.535,
+  "flip": 1
  }
 }
