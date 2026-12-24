@@ -24,7 +24,7 @@ export const tiles = (keys) => html`<div class="tiles">${keys.map(tile)}</div>`;
 export const cuisines = (min = 3) => {
   const n = new Map();
   for (const r of RECIPES) if (r.course === 'main' && !r.mine) n.set(r.cuisine, [...(n.get(r.cuisine) ?? []), r]);
-  const FACE = { British: 'steak-ale-pie', Italian: 'puttanesca', French: 'moules', Indian: 'rogan-josh', Spanish: 'paella-marisco', 'Middle Eastern': 'musakhan', Thai: 'tom-yum', Chinese: 'mapo-tofu', Japanese: 'teriyaki-donburi', Greek: 'moussaka', Korean: 'bibimbap', Mexican: 'tinga', American: 'gumbo', Turkish: 'adana', Vietnamese: 'pho-bo', 'North African': 'harira', Caribbean: 'jerk-chicken', Persian: 'fesenjan', 'West African': 'jollof-rice', Ethiopian: 'doro-wat' };
+  const FACE = { British: 'roast-tomato-soup', Italian: 'pizza-margherita', French: 'moules', Indian: 'rogan-josh', Spanish: 'gazpacho', 'Middle Eastern': 'shakshuka', Thai: 'pad-krapow', Chinese: 'mapo-tofu', Japanese: 'shoyu-ramen', Greek: 'moussaka', Korean: 'bulgogi', Mexican: 'veggie-chilli', American: 'gumbo', Turkish: 'adana', Vietnamese: 'pho-bo', 'North African': 'harira', Caribbean: 'jerk-chicken', Persian: 'fesenjan', 'West African': 'jollof-rice', Ethiopian: 'doro-wat' };
   return html`<div class="rail plates">${[...n].filter(([, l]) => l.length >= min).sort((a, b) => b[1].length - a[1].length).map(([c, l]) => { const r = recipe(FACE[c]) ?? l[0]; return html`<a class="plate" href="#/search?cuisine=${encodeURIComponent(c)}"><span style="background:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" loading="lazy" width="400" height="500" /></span>${c}</a>`; })}</div>`;
 };
 
@@ -46,15 +46,16 @@ export default function home() {
   const planned = (state.plan[today] ?? []).map((p) => recipe(p.id)).filter(Boolean);
   const skip = state.tonight.day === today ? state.tonight.skip : 0;
   const pick = planned[0] ?? tonight(today, skip);
-  // Rails are dealt out so a dish doesn't turn up twice on the page.
+  // Rails are dealt out so a dish doesn't turn up twice on the page, with up to three real photos at the front of each.
   // Two more for under tonight's dish, in colours that stand out from it, from each other and from the page.
   const under = [];
-  for (let n = 1; under.length < 2 && n < 60; n += 1) { const r = tonight(today, skip + n); if (![PINK, pick.colour[1], ...under.map((x) => x.colour[1])].some((c) => alike(c, r.colour[1]))) under.push(r); }
+  const next = Array.from({ length: 59 }, (_, n) => tonight(today, skip + n + 1)).filter((r) => r.id !== pick.id).sort((a, b) => !!b.photo - !!a.photo);
+  for (const r of next) { if (under.length < 2 && ![PINK, pick.colour[1], ...under.map((x) => x.colour[1])].some((c) => alike(c, r.colour[1]))) under.push(r); }
   const seen = new Set([pick.id, ...under.map((r) => r.id)]);
-  const deal = (from, n = 9) => { const l = (Array.isArray(from) ? from : COLLECTIONS[from].list()).filter((r) => !seen.has(r.id)); const start = (new Date().getDate() * 3) % Math.max(1, l.length - n); const out = [...l.slice(start), ...l.slice(0, start)].slice(0, n); out.forEach((r) => seen.add(r.id)); return out; };
+  const deal = (from, n = 9) => { const l = (Array.isArray(from) ? from : COLLECTIONS[from].list()).filter((r) => !seen.has(r.id)); const start = (new Date().getDate() * 3) % Math.max(1, l.length - n); const turn = [...l.slice(start), ...l.slice(0, start)]; const shots = turn.filter((r) => r.photo).slice(0, 3); const out = [...shots, ...turn.filter((r) => !shots.includes(r))].slice(0, n); out.forEach((r) => seen.add(r.id)); return out; };
   const recent = state.recent.map(recipe).filter((r) => r && r !== pick).slice(0, 10);
   const left = toBuy();
-  const project = COLLECTIONS.weekend.list().filter((r) => !seen.has(r.id));
+  const project = COLLECTIONS.weekend.list().filter((r) => !seen.has(r.id) && r.photo);
   const big = project[new Date().getDate() % project.length];
   seen.add(big.id);
 

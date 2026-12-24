@@ -123,7 +123,26 @@ so when you add a note, add its name to a skill's `notes` as well. The build say
 
 ## Pictures
 
-Every dish is a 3D model, lit and rendered in Blender. None of them are photographs.
+Most dishes are 3D models, lit and rendered in Blender. The ones listed in `photos/pexels.json` are real photos from
+[Pexels](https://www.pexels.com/license/) (free to use and edit, no credit needed), cut out and put on the same coloured
+backgrounds. Home, the collections and the start screen show those first.
+
+### Real photos
+
+Only use one that's clearly the right dish, with nothing in it the recipe doesn't have: check it against the recipe's
+`contains`, and keep plant-based dishes plant-based. Add the recipe and the Pexels photo number to `photos/pexels.json`, then:
+
+```
+export PHOTOS=/tmp/photos; mkdir -p $PHOTOS/{big,cutout,final}   # save the photo as big/<number>.jpg, 2400 wide
+node photos/cut.cjs $PHOTOS/big/<number>.jpg $PHOTOS/cutout/<number>.png   # needs @imgly/background-removal-node
+python3 photos/clean.py <recipe>      # needs numpy, scipy and opencv; first say how to find its edge, in HOW
+python3 photos/compose.py <recipe>    # puts it on its colour; adjust size and brightness in tune.json
+python3 render/pack.py $PHOTOS/final
+```
+
+`masks.py` traces the shakshuka, pad thai and butter chicken, which needed doing by hand.
+
+### Rendered pictures
 
 `render/dishes.py` has a line per recipe saying what's on the plate, for example:
 

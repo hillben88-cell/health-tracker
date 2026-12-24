@@ -15,7 +15,7 @@ const inline = (f) => `data:${type[f.split('.').pop()]};base64,${fs.readFileSync
 // Width, height and pixel density of the iPhones and iPads that can run the app, upright. iPads are drawn both ways round.
 const SCREENS = [[440, 956, 3], [420, 912, 3], [402, 874, 3], [430, 932, 3], [393, 852, 3], [428, 926, 3], [390, 844, 3], [375, 812, 3], [414, 896, 3], [414, 896, 2], [375, 667, 2],
   [744, 1133, 2], [768, 1024, 2], [810, 1080, 2], [820, 1180, 2], [834, 1112, 2], [834, 1194, 2], [834, 1210, 2], [1024, 1366, 2], [1032, 1376, 2]];
-const STRIPS = [['pad-krapow', 'rogan-josh', 'momos'], ['korean-fried-chicken', 'pad-thai', 'goan-prawn'], ['tinga', 'yakitori', 'chana-masala']];
+const STRIPS = [['pizza-margherita', 'rogan-josh', 'shoyu-ramen'], ['shakshuka', 'pad-thai', 'butter-chicken'], ['tom-yum', 'pesto-pasta', 'bulgogi']];
 
 (async () => {
   const { MARK, WORDMARK, PINK, RED } = await import(pathToFileURL(path.join(APP, 'js/logo.js')));
