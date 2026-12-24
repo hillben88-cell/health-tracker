@@ -1,4 +1,10 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "claude/nifty-curie-6i6dpi": false,
+      "claude/dollop-*": false
+    }
+  },
   "redirects": [
     {
       "source": "/",
