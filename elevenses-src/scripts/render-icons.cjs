@@ -3,6 +3,7 @@
 //   public/elevenses/icons/icon-180.png        iPhone Home Screen
 //   public/elevenses/icons/icon-192.png / -512 Android Home Screen and the app's notices
 //   public/elevenses/icons/icon-maskable-512   Android adaptive icon (kept inside the safe circle)
+//   public/elevenses/icons/badge.png           the small white shape Android shows in its status bar for a notification
 //   elevenses-src/brand/profile-picture.png    1080x1080 social media profile picture
 // The small header logo is a simplified copy in public/elevenses/js/icons.js (LOGO).
 // Run: node elevenses-src/scripts/render-icons.cjs, then node elevenses-src/scripts/stamp-sw.mjs
@@ -32,20 +33,23 @@ const svg = (size, transform) => `<svg xmlns="http://www.w3.org/2000/svg" viewBo
 
 const ICON_SVG = svg(512, centred(512, 0.88)); // fills the square; iPhone rounds the corners
 const MASKABLE_SVG = svg(512, centred(512, 0.7)); // Android may cut it to a circle, so keep it small
+// Android keeps only the shape and ignores colours, so this is the cup and steam alone, on nothing.
+const BADGE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M16 5c-2.5 3 2.5 5.5 0 9M27 5c-2.5 3 2.5 5.5 0 9"/><path d="M38 22h2a5 5 0 0 1 0 10h-3"/><path d="M6 43h34"/></g><path d="M6 19h32v5a16 15 0 0 1-32 0z" fill="#fff"/></svg>`;
 const PROFILE_SVG = svg(1080, 'translate(572 588) scale(1.6)'); // sized for a circle crop
 
 (async () => {
   fs.writeFileSync(path.join(ICONS, 'icon.svg'), ICON_SVG);
   const b = await chromium.launch();
-  const png = async (markup, size, out) => {
+  const png = async (markup, size, out, clear = false) => {
     const p = await b.newPage({ viewport: { width: size, height: size }, deviceScaleFactor: 1 });
     await p.setContent(`<!doctype html><html><head><style>html,body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style></head><body>${markup}</body></html>`);
-    await p.screenshot({ path: out });
+    await p.screenshot({ path: out, omitBackground: clear });
     await p.close();
     console.log('wrote', path.relative(ROOT, out));
   };
   for (const s of [180, 192, 512]) await png(ICON_SVG, s, path.join(ICONS, `icon-${s}.png`));
   await png(MASKABLE_SVG, 512, path.join(ICONS, 'icon-maskable-512.png'));
+  await png(BADGE_SVG, 96, path.join(ICONS, 'badge.png'), true);
   await png(PROFILE_SVG, 1080, path.join(ROOT, 'elevenses-src', 'brand', 'profile-picture.png'));
   await b.close();
 })();

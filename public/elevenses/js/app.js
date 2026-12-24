@@ -7,6 +7,7 @@ import {
 import { progress, badges, GROUPS, nextGoal, unseen, markSeen, notViewed, markViewed, introCount, counts, playedTodayExcept, plural, streakBand, resetBadges, MAX_RESTS, REST_EVERY } from './achievements.js';
 import { GAME_ICONS, LOGO } from './icons.js';
 import { trackOpen, trackStart, trackFinish, trackMilestones, trackShare, trackPrompt, trackBadges, setStreakSource, browserOptOut } from './track.js';
+import { HOURS, canRing, chosenHour, isOn, keepOn, permission, sendOne, setHour, turnOff, turnOn } from './bell.js';
 import mini from './games/mini.js';
 import midi from './games/midi.js';
 import inkling from './games/inkling.js';
@@ -207,7 +208,7 @@ function homeScreen() {
     ),
     tabBar('home'),
   );
-  setTimeout(() => christmasPopup() || browserNotice() || sharePrompt(), 900); // once the home screen has settled
+  setTimeout(() => christmasPopup() || browserNotice() || bellPrompt() || sharePrompt(), 900); // once the home screen has settled
 }
 
 /* ---------------- Christmas Day ---------------- */
@@ -340,7 +341,7 @@ document.addEventListener('visibilitychange', () => {
   hiddenAt = 0;
 });
 
-function showNotice(os, second) {
+function showNotice(os, second, words) {
   const done = finishedCount();
   const step = (n, ...text) => h('li', null, h('span', { class: 'notice-n' }, n), h('span', null, ...text));
   const actions = h('div', { class: 'notice-actions' });
@@ -376,8 +377,8 @@ function showNotice(os, second) {
     actions.replaceChildren(h('button', { class: 'btn primary big', onclick: () => sheet.close() }, 'Got it'));
   };
   fill();
-  const title = second ? 'Still playing in your browser?' : 'Keep your streaks safe';
-  const lead = second && done
+  const title = words ? words.title : second ? 'Still playing in your browser?' : 'Keep your streaks safe';
+  const lead = words ? words.lead : second && done
     ? `You’ve finished ${done} puzzle${done === 1 ? '' : 's'} here, but a browser tab can wipe them. Add Elevenses to your Home Screen to keep your scores and streaks.`
     : 'In a browser tab, your scores and streaks can be wiped. Add Elevenses to your Home Screen to keep them.';
   const sheet = modal(
@@ -399,6 +400,125 @@ function exportScores() {
   const file = new File([blob], `elevenses-backup-${today()}.json`, { type: 'application/json' });
   if (navigator.canShare?.({ files: [file] })) navigator.share({ files: [file] }).catch(() => {});
   else h('a', { href: URL.createObjectURL(blob), download: file.name }).click();
+}
+
+/* ---------------- Morning notification ---------------- */
+// One a day, saying the puzzles are ready (bell.js, and api/_push.mjs on the server). Set up from Settings, and
+// offered once on the home screen of the installed app to players who have finished a puzzle.
+const BELL_ASKED = 'elevenses.bellAsked';
+const clock = (n) => (n === 12 ? '12pm' : n > 12 ? `${n - 12}pm` : `${n}am`);
+const between = (at) => `between ${clock(at)} and ${clock(at + 1)}`;
+const BELL_TROUBLE = {
+  offline: 'You seem to be offline. Try again in a moment.',
+  unsupported: 'This browser’s notifications don’t work with Elevenses.',
+  wait: 'Just sent one. Give it a few seconds.',
+  gone: 'That didn’t reach this device. Turn it off, then on again.',
+};
+
+function bellPrompt() {
+  if (parse()[0] || modalOpen() || !isStandalone() || !canRing() || permission() !== 'default' || ls.get(BELL_ASKED) || !finishedCount()) return false;
+  if (!ls.set(BELL_ASKED, today())) return false;
+  bellSheet();
+  return true;
+}
+
+function bellSheet() {
+  const os = mobileOs();
+  if (os === 'ios' && !isStandalone()) {
+    return showNotice(os, false, {
+      title: 'First, add it to your Home Screen',
+      lead: 'iPhones and iPads only allow notifications from apps on the Home Screen. Add Elevenses, open it from there, then go to Settings.',
+    });
+  }
+  let at = chosenHour();
+  let busy = false;
+  const body = h('div', { class: 'notice bell' });
+  const top = (title, lead) => [
+    h('img', { class: 'notice-icon', src: 'icons/icon-192.png', alt: '', width: 64, height: 64 }),
+    h('h2', { class: 'notice-title' }, title),
+    h('p', { class: 'notice-lead' }, lead),
+  ];
+  const button = (cls, label, onclick) => h('button', { class: `btn ${cls}`, onclick }, label);
+  /** Runs one job at a time, and says so if it doesn't work. */
+  const run = (job) => async (e) => {
+    if (busy) return;
+    busy = true;
+    const pressed = e.currentTarget;
+    pressed.classList.add('busy');
+    try {
+      await job();
+    } catch (err) {
+      toast(BELL_TROUBLE[err.message] || 'That didn’t work. Try again in a minute.', { ms: 3000 });
+    }
+    busy = false;
+    pressed.classList.remove('busy');
+    draw();
+  };
+  const hours = (pick) =>
+    h('div', { class: 'seg hours', role: 'group', 'aria-label': 'Time' },
+      HOURS.map((n) => h('button', { class: n === at ? 'on' : '', 'aria-pressed': String(n === at), onclick: pick(n) }, clock(n))));
+  const steps = (list) => h('ol', { class: 'notice-steps' }, list.map((t, i) => h('li', null, h('span', { class: 'notice-n' }, i + 1), h('span', null, t))));
+  const b = (t) => h('b', null, t);
+  const close = () => closeModal();
+
+  function draw() {
+    if (!canRing()) {
+      body.replaceChildren(
+        ...top('Not on this device yet', os === 'ios' ? 'Notifications need iOS 16.4 or later. Update in Settings → General → Software Update, then come back here.' : 'This browser can’t show notifications. Try Elevenses in Chrome.'),
+        h('div', { class: 'notice-actions' }, button('primary big', 'Got it', close)),
+      );
+    } else if (permission() === 'denied') {
+      body.replaceChildren(
+        ...top('Notifications are blocked', 'This device is set not to show them from Elevenses. Here’s how to change that.'),
+        steps(
+          os === 'ios'
+            ? [['Open your ', b('Settings'), ' app'], ['Tap ', b('Notifications'), ', then ', b('Elevenses')], ['Turn on ', b('Allow Notifications')], 'Come back here']
+            : os === 'android' && isStandalone()
+              ? [['Press and hold the Elevenses icon, then tap ', b('App info')], ['Tap ', b('Notifications'), ' and turn them on'], 'Come back here']
+              : [['Tap the icon beside the web address'], ['Tap ', b('Permissions'), ' or ', b('Site settings'), ', and allow ', b('Notifications')], 'Reload the page'],
+        ),
+        h('div', { class: 'notice-actions' }, button('primary big', 'Got it', close)),
+      );
+    } else if (isOn()) {
+      body.replaceChildren(
+        ...top('Your morning notification is on', `It arrives some time ${between(at)}. If you’ve already opened Elevenses that day, it won’t bother you.`),
+        hours((n) => run(async () => {
+          await setHour(n);
+          at = n;
+        })),
+        h('div', { class: 'notice-actions' },
+          button('primary big', 'Send one now', run(async () => {
+            await sendOne();
+            toast('Sent. It should appear in a few seconds.', { ms: 3000 });
+          })),
+          button('ghost', 'Turn off', run(async () => {
+            await turnOff();
+            toast('Notifications are off');
+          }))),
+      );
+    } else {
+      body.replaceChildren(
+        ...top('Puzzles with your morning brew?', 'Get one notification a day when the new puzzles are ready. Pick a time:'),
+        hours((n) => () => {
+          at = n;
+          draw();
+        }),
+        h('p', { class: 'fine' }, `It arrives some time ${between(at)}.`),
+        h('div', { class: 'notice-actions' },
+          // turnOn asks for permission straight away: iPhones only allow the question as part of the tap.
+          button('primary big', 'Turn on', run(async () => {
+            const answer = await turnOn(at);
+            if (answer === 'granted') toast('Notifications are on');
+          })),
+          button('ghost', 'Not now', close)),
+      );
+    }
+  }
+  draw();
+  // Back from the phone's own settings: show how things stand now.
+  const back = () => !document.hidden && !busy && draw();
+  document.addEventListener('visibilitychange', back);
+  modal(body, { label: 'Morning notification', cls: 'notice-sheet', onClose: () => document.removeEventListener('visibilitychange', back) });
 }
 
 /* ---------------- Share prompt ---------------- */
@@ -1178,6 +1298,11 @@ function settingsModal() {
             h('button', { class: 'btn primary sm', onclick: () => share(APP_PITCH), html: ICON.share + '<span>Share the link</span>' }),
           )
         : null,
+      appUrl() || canRing()
+        ? h('div', { class: 'setting toggle' },
+            h('div', null, h('strong', null, 'Morning notification'), h('small', null, isOn() ? `On. Arrives ${between(chosenHour())}.` : 'Know when the day’s puzzles are ready.')),
+            h('button', { class: `btn ${isOn() ? 'ghost' : 'primary'} sm`, onclick: bellSheet, html: ICON.bell + `<span>${isOn() ? 'Change' : 'Set up'}</span>` }))
+        : null,
       h('div', { class: 'setting' }, h('strong', null, 'Appearance'), seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])),
       toggle('inklingHard', 'Inkling hard mode', 'Any revealed hints must be used in later guesses.'),
       toggle('showTimer', 'Show crossword timer', 'The clock still runs in the background for your stats.'),
@@ -1206,7 +1331,7 @@ function settingsModal() {
         h('p', null, h('b', null, 'Android')),
         h('ol', null, h('li', null, 'Open the Elevenses link in Chrome.'), h('li', null, 'Tap Install on the home screen tip, or ⋮ → “Install app”.')),
         h('p', null, 'Then open Elevenses from its icon. It runs full-screen and works offline.')),
-      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “today’s Quartets was finished with one mistake”, “the Mini took 1–2 minutes” or “someone reached Yellow Jersey in Spokes” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). If you arrived by a link, the name of where it came from (such as Bluesky or WhatsApp) is counted too, as are the length of your daily streak as a range (such as “2–6 days”) and the name of any badge you earn. They are added to daily totals. No names, IDs, words, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.')),
+      h('details', { class: 'setting about' }, h('summary', null, h('strong', null, 'About')), h('p', null, 'Elevenses is a small daily puzzle collection made in Britain: two crosswords, word games, a pub quiz and picture puzzles. Puzzles are generated from original British clue and category banks. Word lists derive from SCOWL (© Kevin Atkinson) and are used under its permissive licence.'), h('p', null, 'Your progress and stats are stored only on this device, in this browser. There are no accounts.'), h('p', null, 'To see how many people play, Elevenses sends anonymous counts, such as “today’s Quartets was finished with one mistake”, “the Mini took 1–2 minutes” or “someone reached Yellow Jersey in Spokes” and, once a day, your country and the kind of device (iPhone, iPad, Android or computer). If you arrived by a link, the name of where it came from (such as Bluesky or WhatsApp) is counted too, as are the length of your daily streak as a range (such as “2–6 days”) and the name of any badge you earn. They are added to daily totals. No names, IDs, words, answers or IP addresses are stored, and nothing is used for advertising. You can switch this off above with “Share anonymous usage counts”.'), h('p', null, 'If you turn on the morning notification, Elevenses also saves what it needs to send it: the address your device’s notification service (Apple, Google, Mozilla or Microsoft) gives it, your time zone, the hour you chose and the last day you opened the app, so it can skip days you’ve already been in. None of this is linked to your scores or the counts above. Turning the notification off deletes it.')),
       h('button', {
         class: 'btn danger sm',
         onclick: (e) => {
@@ -1235,6 +1360,7 @@ unseen(badges(progress(ALL))); // first run after badges arrived: note those alr
 setStreakSource(() => streakBand(progress(ALL).current));
 route();
 trackOpen();
+keepOn();
 addEventListener('pointerdown', persistStorage, { once: true });
 // Refresh the home screen when the day ticks over while the app is open.
 let lastDay = today();
@@ -1245,6 +1371,7 @@ setInterval(() => {
   }
 }, 30000);
 document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) keepOn();
   if (!document.hidden && today() !== lastDay) {
     lastDay = today();
     if (!parse()[0]) route();
@@ -1265,6 +1392,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       });
     })
     .catch(() => {});
+  // The morning notification was tapped while the app was open.
+  navigator.serviceWorker.addEventListener('message', (e) => e.data?.to === 'today' && go(''));
   // A new version has taken over: reload into it now, or as soon as the current game is left.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || updateReady) return;
