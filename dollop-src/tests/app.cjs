@@ -328,7 +328,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await shot('someone');
       await page.click('[data-side=claude]');
       const c = await note();
-      check('Claude gets macros and micros for each meal', ['My meal plan for Monday', 'Tofu Ruby\n  Macros: protein', 'iron ', 'vitamin B12', 'Total: protein', 'AVERAGE FOR A PLANNED DAY (2 days)', 'one portion of each meal'].every((x) => c.includes(x)), c);
+      check('Claude gets macros and micros for each meal', ['My meal plan for Monday', 'Tofu Ruby (1 portion)\n  Macros: protein', 'iron ', 'vitamin B12', 'Total: protein', 'AVERAGE FOR A PLANNED DAY (2 days)', 'not everything I cook'].every((x) => c.includes(x)), c);
       check('but no calories', !/kcal/.test(c) && c.includes('rather not focus on calories'));
       await shot('claude');
       await page.click('[data-flip=energy]');
@@ -337,6 +337,43 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('[data-copy]');
       await page.waitForTimeout(100);
       check('copying puts it all on the clipboard', (await page.evaluate(() => navigator.clipboard.readText())) === c && /paste it into a chat/.test(await page.textContent('#toast')));
+    }),
+
+    group('cook and eat', {}, async ({ page, open, saved, shot }) => {
+      await open('/plan');
+      const day = await page.evaluate(() => {
+        const d = document.querySelector('[data-day]:not(.past)').dataset.day;
+        const s = JSON.parse(localStorage.getItem('dollop:v1') || '{}');
+        localStorage.setItem('dollop:v1', JSON.stringify({ ...s, plan: { [d]: [{ id: 'miso-butter-salmon', serves: 2 }, { id: 'garlic-naan', serves: 4 }] } }));
+        return d;
+      });
+      await page.reload();
+      const all = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'recipes.json'), 'utf8')).recipes;
+      const [fish, naan] = ['miso-butter-salmon', 'garlic-naan'].map((id) => all.find((x) => x.id === id));
+      const sum = () => page.textContent(`[data-day="${day}"] .sum`);
+      const tap = (i, kind, way) => page.click(`[data-day="${day}"] [data-i="${i}"] [data-stepper=${kind}] [data-step="${way}"]`);
+      check('a plan from before counts one portion of each', (await sum()).includes(`${fish.n[1] + naan.n[1]}g protein`), await sum());
+      await tap(0, 'serves', 1);
+      check('cooking more doesn’t change what you eat', (await sum()).includes(`${fish.n[1] + naan.n[1]}g protein`) && (await saved()).plan[day][0].serves === 3);
+      await tap(0, 'eat', 1);
+      await tap(1, 'eat', -1);
+      const want = [1, 2, 3].map((k) => Math.round(fish.n[k] * 1.5 + naan.n[k] * .5));
+      check('eating more or less does', (await sum()) === `What you’ll eat: ${want[0]}g protein · ${want[1]}g carbs · ${want[2]}g fat`, [await sum(), want]);
+      check('halves are shown', (await page.$$eval(`[data-day="${day}"] [data-stepper=eat] output`, (l) => l.map((x) => x.textContent))).join() === '1½,½');
+      await shot('plan');
+      for (let i = 0; i < 4; i++) await tap(1, 'serves', -1);
+      check('cooking none makes it leftovers', /Leftovers/.test(await page.textContent(`[data-day="${day}"] [data-i="1"]`)) && !(await page.$(`[data-day="${day}"] [data-together]`)));
+      await page.click('[data-shop]');
+      const { shop } = await saved();
+      check('the shopping list goes by what you cook, without the leftovers', JSON.stringify(shop.recipes) === JSON.stringify([{ id: 'miso-butter-salmon', serves: 3 }]), shop.recipes);
+      await page.click('[data-send]');
+      await page.click('[data-side=claude]');
+      const c = await page.textContent('.letter');
+      check('Claude hears what you eat', c.includes('(1½ portions)') && c.includes('(half a portion, leftovers)') && c.includes(`Total: protein ${want[0]}g`), c);
+      await page.keyboard.press('Escape');
+      await page.reload();
+      await tap(1, 'eat', -1);
+      check('and it can be none of it', (await sum()).includes(`${Math.round(fish.n[1] * 1.5)}g protein`), await sum());
     }),
 
     group('start', { started: false, reducedMotion: 'no-preference' }, async ({ page, open }) => {

@@ -1,5 +1,5 @@
 // Pieces used on more than one screen: icons, cards, sheets, messages.
-import { html, raw, state, save, duration, plural } from './core.js';
+import { html, raw, state, save, duration, plural, halves } from './core.js';
 import { thumb, full, dish } from './photos.js';
 import { WORDMARK, LETTER, GREEN, PINK } from './logo.js';
 
@@ -53,7 +53,7 @@ export const card = (r, { eager = false, meta } = {}) => html`<article class="ca
 export const grid = (list, opts) => html`<div class="grid">${list.map((r) => card(r, opts))}</div>`;
 export const rail = (title, list, href, meta) => (list.length ? html`<section class="rail-wrap"><header class="row-head"><h2>${title}</h2>${href ? html`<a class="more" href="${href}">See all</a>` : ''}</header><div class="rail">${list.map((r) => card(r, meta ? { meta: meta(r) } : {}))}</div></section>` : '');
 
-export const stepper = (n, label, name = 'serves') => html`<div class="stepper" data-stepper="${name}"><button data-step="-1" aria-label="Fewer ${label}" ${n <= 1 ? raw('disabled') : ''}>${icon('minus')}</button><output aria-live="polite">${n}</output><button data-step="1" aria-label="More ${label}" ${n >= 24 ? raw('disabled') : ''}>${icon('plus')}</button></div>`;
+export const stepper = (n, label, name = 'serves', least = 1) => html`<div class="stepper" data-stepper="${name}"><button data-step="-1" aria-label="Fewer ${label}" ${n <= least ? raw('disabled') : ''}>${icon('minus')}</button><output aria-live="polite">${halves(n)}</output><button data-step="1" aria-label="More ${label}" ${n >= 24 ? raw('disabled') : ''}>${icon('plus')}</button></div>`;
 
 /** The switch on lists that don't have the full filter. */
 export const plantPill = (on) => html`<button class="pill" type="button" data-plant aria-pressed="${on ? 'true' : 'false'}">${icon('leaf')} Plant-based</button>`;

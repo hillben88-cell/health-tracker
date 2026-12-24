@@ -69,9 +69,9 @@ export default function together() {
   };
   const body = () => {
     if (!s.dishes.length) {
-      const planned = Object.entries(state.plan).filter(([d, l]) => d >= today && l.filter((p) => recipe(p.id)).length > 1).sort()[0];
+      const planned = Object.entries(state.plan).filter(([d, l]) => d >= today && l.filter((p) => p.serves && recipe(p.id)).length > 1).sort()[0];
       return html`<button class="btn butter big wide-btn" data-add>${icon('plus')} Pick your dishes</button>
-        ${planned ? html`<h2 class="or">On your plan</h2><ul class="menus"><li><button data-plan="${planned[0]}"><span class="has">${planned[1].map((p) => recipe(p.id)).filter(Boolean).map((r) => html`<img src="${thumb(r.id)}" alt="" />`)}</span><b>${dayName(planned[0])}</b></button></li></ul>` : ''}
+        ${planned ? html`<h2 class="or">On your plan</h2><ul class="menus"><li><button data-plan="${planned[0]}"><span class="has">${planned[1].filter((p) => p.serves).map((p) => recipe(p.id)).filter(Boolean).map((r) => html`<img src="${thumb(r.id)}" alt="" />`)}</span><b>${dayName(planned[0])}</b></button></li></ul>` : ''}
         <h2 class="or">Or start with one of these</h2><ul class="menus">${MENUS.map(([name, ids], i) => html`<li><button data-menu="${i}"><span class="has">${ids.map((id) => html`<img src="${thumb(id)}" alt="" />`)}</span><span><b>${name}</b><small>${ids.map((id) => recipe(id).title.split(/ with |,/)[0]).join(', ')}</small></span></button></li>`)}</ul>`;
     }
     return html`<div class="picked">${s.dishes.map((d, i) => { const r = recipe(d.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span><b>${r.title}</b><small>${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}</small></span></a><div class="meal-row"><span data-i="${i}">${stepper(d.serves, 'servings')}</span><button class="round quiet" data-remove="${i}" aria-label="Take off ${r.title}">${icon('bin')}</button></div></article>`; })}
@@ -114,7 +114,7 @@ export default function together() {
         const d = b.dataset;
         if ('add' in d) pick();
         else if (d.menu) { s.dishes = MENUS[d.menu][1].map((id) => ({ id, serves: servesFor(recipe(id)) })); fresh(); draw(); scrollTo({ top: 0 }); }
-        else if (d.plan) { s.dishes = state.plan[d.plan].filter((p) => recipe(p.id)).map((p) => ({ ...p })); s.day = d.plan; fresh(); draw(); scrollTo({ top: 0 }); }
+        else if (d.plan) { s.dishes = state.plan[d.plan].filter((p) => p.serves && recipe(p.id)).map((p) => ({ ...p })); s.day = d.plan; fresh(); draw(); scrollTo({ top: 0 }); }
         else if (d.remove) { const old = JSON.stringify(s); s.dishes.splice(Number(d.remove), 1); fresh(); draw(); toast('Taken off', 'Undo', () => { Object.assign(s, JSON.parse(old)); save(); draw(); }); }
         else if (d.step) { const x = s.dishes[b.closest('[data-i]').dataset.i]; x.serves = Math.min(24, Math.max(1, x.serves + Number(d.step))); save(); draw(); }
         else if (d.tick) { if (s.done[d.tick]) delete s.done[d.tick]; else s.done[d.tick] = 1; save(); redo(); }

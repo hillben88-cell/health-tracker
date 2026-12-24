@@ -1,5 +1,5 @@
 // Send a week's plan to someone, or to Claude. One is a friendly list; the other has the figures to go with it.
-import { html, raw, state, fromIso, DAYS, MONTHS } from '../core.js';
+import { html, raw, state, fromIso, DAYS, MONTHS, eats, halves } from '../core.js';
 import { recipe } from '../data.js';
 import { facts } from '../nutrition.js';
 import { icon, sheet, share, toast } from '../ui.js';
@@ -29,7 +29,7 @@ export function forClaude(days, { energy = false } = {}) {
   const lines = [
     `My meal plan for ${full(days[0])} to ${full(days.at(-1))} ${year}, from Dollop, my recipe app.`, '',
     'Please keep this in mind when we talk about what I’m eating this week, and use it to keep track of my macros and nutrients.', '',
-    '- The figures are for one portion, and I’ll have one portion of each meal unless I tell you otherwise.',
+    '- The figures are for what I’ll eat myself, not everything I cook. I’ve said how much of each meal I’m having.',
     '- They’re estimates worked out from the ingredients. Salt added to taste isn’t counted.',
     '- Only the meals I’ve planned are here. Anything else I eat or drink isn’t, so ask me if it matters.',
     ...(energy ? [] : ['- I’d rather not focus on calories, so please leave them out unless I ask.']), '',
@@ -37,22 +37,24 @@ export function forClaude(days, { energy = false } = {}) {
   const week = [0, 0, 0, 0, 0];
   let counted = 0;
   for (const d of days) {
-    const list = meals(d);
+    const list = meals(d).filter((p) => eats(p) > 0);
     if (!list.length) continue;
     lines.push(full(d).toUpperCase());
     const day = [0, 0, 0, 0, 0];
     let known = 0;
-    for (const { r } of list) {
-      lines.push(r.title);
+    for (const p of list) {
+      const { r } = p;
+      const n = eats(p);
+      lines.push(`${r.title} (${n === .5 ? 'half a portion' : `${halves(n)} portion${n === 1 ? '' : 's'}`}${p.serves ? '' : ', leftovers'})`);
       if (!r.n) { lines.push('  No nutrition figures for this one. It’s made with: ' + r.ingredients.map((i) => i[2].split(',')[0]).slice(0, 12).join(', ')); continue; }
-      const { main, micro } = facts(r);
+      const { main, micro } = facts(r, n);
       const say = ([name, v]) => `${name.replace('of which ', '').toLowerCase()} ${v}`;
-      lines.push(`  Macros: ${main.map(say).join(', ')}${energy && r.n[0] ? `, energy ${r.n[0]} kcal` : ''}`);
+      lines.push(`  Macros: ${main.map(say).join(', ')}${energy && r.n[0] ? `, energy ${Math.round(r.n[0] * n)} kcal` : ''}`);
       if (micro.length) lines.push(`  Micros: ${micro.map(([name, v]) => `${name.replace(/^Vitamin/, 'vitamin').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} ${v}`).join(', ')}`);
-      r.n.forEach((v, i) => { day[i] += v; week[i] += v; });
+      r.n.forEach((v, i) => { day[i] += v * n; week[i] += v * n; });
       known += 1;
     }
-    const total = (t) => `protein ${t[1]}g, carbohydrate ${t[2]}g, fat ${t[3]}g, fibre ${t[4]}g${energy ? `, energy ${t[0]} kcal` : ''}`;
+    const total = (t) => `protein ${Math.round(t[1])}g, carbohydrate ${Math.round(t[2])}g, fat ${Math.round(t[3])}g, fibre ${Math.round(t[4])}g${energy ? `, energy ${Math.round(t[0])} kcal` : ''}`;
     if (known) counted += 1;
     if (known > 1) lines.push(`Total: ${total(day)}`);
     lines.push('');
@@ -66,7 +68,7 @@ export function sendSheet(days, when) {
   const on = { links: false, energy: false };
   const SIDES = {
     someone: { line: 'A simple list of what’s for dinner.', flip: ['links', 'Add links to the recipes'], text: (o) => forSomeone(days, { links: on.links, ...o }) },
-    claude: { line: 'The same week with the macros, vitamins and minerals in a portion of each meal. Copy it, then paste it into a chat with Claude.', flip: !state.settings.hideCalories && ['energy', 'Include calories'], text: () => forClaude(days, { energy: on.energy }) },
+    claude: { line: 'The same week with the macros, vitamins and minerals in what you’ll eat. Copy it, then paste it into a chat with Claude.', flip: !state.settings.hideCalories && ['energy', 'Include calories'], text: () => forClaude(days, { energy: on.energy }) },
   };
   const body = () => {
     const s = SIDES[last];
