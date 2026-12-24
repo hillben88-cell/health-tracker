@@ -165,7 +165,7 @@ const home = {};
 for (const [key, s] of Object.entries(skills)) {
   const bad = (m) => errors.push(`skills.json: ${key}: ${m}`);
   if (!s.name || !s.short || !s.line || s.how?.length !== 3) bad('needs a name, a short name, a line and three "how" tips');
-  if (!written.some(([id]) => id === s.cover)) bad(`cover "${s.cover}" isn't a recipe`);
+  if (!written.some(([id]) => id === s.cover) && !s.colour) bad(`cover "${s.cover}" isn't a recipe, so it needs a colour`);
   for (const w of s.notes) {
     if (!whys[w]) bad(`"${w}" isn't in whys.json`);
     if (home[w]) bad(`"${w}" is already in ${home[w]}`);

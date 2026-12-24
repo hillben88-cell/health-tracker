@@ -8,6 +8,7 @@ from scipy.interpolate import splprep, splev
 from concurrent.futures import ThreadPoolExecutor
 from masks import fill, round_outline, P
 PICK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pexels.json')))
+PICK.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers.json'))))  # only for headings, not a recipe's own photo
 HOW = {
     'pad-krapow': ('snap', .515, .37, .515, .345, -8, 3), 'banana-oat-pancakes': ('free',), 'moussaka': ('free',),
     'carbonara': ('round', 3), 'pizza-margherita': ('free',), 'moules': ('free',), 'tom-yum': ('free',), 'basque-cheesecake': ('free',),
@@ -19,6 +20,7 @@ HOW = {
     'gazpacho': ('snap', .49, .75, .415, .41, 0, 3), 'biryani': ('snap', .485, .275, .305, .265, 0, 3),
     'korean-fried-chicken': ('snap', .388, .365, .222, .222, 0, 3), 'spaghetti-meatballs': ('snap', .485, .40, .39, .235, 0, 3), 'borscht': ('snap', .345, .30, .255, .215, 0, 4),
     'garlic-naan': ('snap', .497, .365, .31, .31, 0, 14, 4.5), 
+    'pastel-de-nata': ('snap', .45, .57, .335, .34, 0, 14), 'tagine': ('snap', .487, 1.145, .425, .35, 0, 3), 'jerk-chicken': ('free',), 'adana': ('ovals', (.49, .36, .383, .247)), 'persian': ('ovals', (.5, .8, .42, .42)), 'crisp-skin': ('snap', .5, .845, .475, .41, 0, 3),
     'schnitzel': ('free',), 'mac-and-cheese': ('round', 3), 'soupe-a-loignon': ('snap', .49, .565, .295, .285, 0, 4), 'ratatouille': ('snap', .39, .42, .385, .39, 0, 3), 'madeleines': ('free',),
     'gambas-al-ajillo': ('free',), 'beef-shin-stout': ('free',), 'bistecca-rocket': ('free',), 'pots-de-creme': ('free',), 'thai-beef-salad': ('free',),
     'aloo-gobi': ('round', 3), 'poached-pears': ('round', 3), 'squash-sage-soup': ('round', 4), 'yakitori': ('snap', .52, .91, .53, .465, 0, 3), 'tarte-tatin': ('snap', .535, .455, .38, .325, 0, 3),

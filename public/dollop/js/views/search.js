@@ -1,7 +1,7 @@
 import { html, raw, plural } from '../core.js';
-import { FILTERS, SORTS, ALLERGENS, find, family, recipe } from '../data.js';
+import { FILTERS, SORTS, ALLERGENS, find, family, heading } from '../data.js';
 import { COLLECTIONS, collection } from '../collections.js';
-import { card, icon, sheet, thumb, letterhead, PINK_PAGE } from '../ui.js';
+import { card, icon, sheet, dish, letterhead, PINK_PAGE } from '../ui.js';
 import { tiles, cuisines } from './home.js';
 
 const PAGE = 24;
@@ -68,7 +68,7 @@ export default function search(params, key) {
   const quick = [['time', '30', '30 min'], ['diet', 'plant', 'Plant-based'], ['diet', 'vegetarian', 'Vegetarian'], ['macros', 'p40', '40g+ protein'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']]
     // In a collection, only the ones that would change something: no Chicken in Something sweet.
     .filter(([g, k]) => { if (!set || picks[g].includes(k)) return true; const n = find({ picks: { [g]: [k] }, only: set.has }).length; return n > 0 && n < order.size; });
-  const cover = set && recipe(set.cover);
+  const cover = set && heading(set);
 
   return {
     tab: set ? 'home' : 'search',
@@ -76,7 +76,7 @@ export default function search(params, key) {
     back: Boolean(set),
     ...(set ? { tint: cover.colour[0] } : PINK_PAGE),
     body: html`<div class="search">
-      ${set ? html`<header class="set-head" style="--bg:${cover.colour[1]};--top:${cover.colour[0]}" data-tone="${cover.dark ? 'dark' : 'light'}"><img src="${thumb(cover.id)}" alt="" /><div><h1>${set.name}</h1><p>${set.line}</p></div></header>` : html`${letterhead()}<h1 class="page-title">Search</h1>`}
+      ${set ? html`<header class="set-head" style="--bg:${cover.colour[1]};--top:${cover.colour[0]}" data-tone="${cover.dark ? 'dark' : 'light'}"><img src="${dish(cover.id)}" alt="" /><div><h1>${set.name}</h1><p>${set.line}</p></div></header>` : html`${letterhead()}<h1 class="page-title">Search</h1>`}
       <div class="bar ${set ? 'in-set' : ''}">
         ${set ? '' : html`<label class="field">${icon('search')}<input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Salmon, pad thai, chickpeas…" aria-label="Search recipes" value="${q}" /><button class="x" data-wipe aria-label="Clear search" ${q ? '' : raw('hidden')}>${icon('close')}</button></label>`}
         <div class="quick"><button class="pill solid" data-filter>${icon('filter')}<span data-filter-label>Filter</span></button>${quick.map(([g, k, name]) => html`<button class="pill" data-g="${g}" data-k="${k}">${name}</button>`)}</div>

@@ -3,6 +3,8 @@ import { state } from './core.js';
 
 export let RECIPES = [];
 const byId = new Map();
+/** What a collection or skill shows at the top: its cover dish, or its own colour when the photo isn't one of our recipes. */
+export const heading = (c) => recipe(c.cover) ?? { id: c.cover, colour: c.colour, dark: true };
 export const recipe = (id) => byId.get(id);
 /** The techniques on the Skills pages: { sear: { name, short, line, how, cover, notes } } */
 export let SKILLS = {};

@@ -129,6 +129,10 @@ backgrounds. Home, the collections and the start screen show those first.
 
 ### Real photos
 
+The collection, skill and place headings show the dish itself, cut out, from `public/dollop/img/cut`. To change one, pick a cover in
+`js/collections.js`, `skills.json` or `FACE` in `js/views/home.js`, then run `python3 photos/covers.py`. `photos/covers.json` lists the few photos that
+are only used there and don't belong to a recipe. The steps below make a recipe's own photo.
+
 Only use one that's clearly the right dish, with nothing in it the recipe doesn't have: check it against the recipe's
 `contains`, and keep plant-based dishes plant-based. Add the recipe and the Pexels photo number to `photos/pexels.json`, then:
 
