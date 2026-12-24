@@ -134,6 +134,7 @@ Only use one that's clearly the right dish, with nothing in it the recipe doesn'
 
 ```
 export PHOTOS=/tmp/photos; mkdir -p $PHOTOS/{big,cutout,final}   # save the photo as big/<number>.jpg, 2400 wide
+# if the dish is small in the photo, download it larger and crop to the dish first; `flip` in tune.json mirrors one that is cut off at the left
 node photos/cut.cjs $PHOTOS/big/<number>.jpg $PHOTOS/cutout/<number>.png   # needs @imgly/background-removal-node
 python3 photos/clean.py <recipe>      # needs numpy, scipy and opencv; first say how to find its edge, in HOW
 python3 photos/compose.py <recipe>    # puts it on its colour; adjust size and brightness in tune.json

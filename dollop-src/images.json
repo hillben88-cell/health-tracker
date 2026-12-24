@@ -16,7 +16,7 @@
 "#b0dcf3"
 ],
 "aloo-gobi": [
-"#d5c3f8",
+"#d4c2f7",
 "#d0bcf4"
 ],
 "apple-crumble": [
@@ -108,15 +108,15 @@
 "#b7edd0"
 ],
 "beef-shin-stout": [
-"#f9cd70",
-"#f5c555"
+"#f8cc6d",
+"#f5c557"
 ],
 "beetroot-yoghurt-dip": [
 "#c2f6dc",
 "#bbf1d4"
 ],
 "bibimbap": [
-"#c2f6dc",
+"#c1f5da",
 "#b7edd0"
 ],
 "bigos": [
@@ -128,8 +128,8 @@
 "#2c908e"
 ],
 "bistecca-rocket": [
-"#f86e5f",
-"#f45c47"
+"#f76c5c",
+"#f45d49"
 ],
 "black-bean-tortas": [
 "#f9b7be",
@@ -392,8 +392,8 @@
 "#f79478"
 ],
 "crema-catalana": [
-"#f86e5f",
-"#f15239"
+"#f76b5b",
+"#f1543c"
 ],
 "creme-caramel": [
 "#b6dff6",
@@ -412,8 +412,8 @@
 "#f45c47"
 ],
 "curried-lentil-soup": [
-"#488263",
-"#2b6949"
+"#457f60",
+"#2d6b4b"
 ],
 "curry-base": [
 "#5a77f4",
@@ -440,8 +440,8 @@
 "#319796"
 ],
 "dosa-sambar": [
-"#48acab",
-"#329796"
+"#46aaa9",
+"#339897"
 ],
 "duck-cherry-star-anise": [
 "#c2f6dc",
@@ -488,7 +488,7 @@
 "#3f65eb"
 ],
 "flourless-choc-cookies": [
-"#c2f6dc",
+"#c1f5db",
 "#bbf1d5"
 ],
 "focaccia": [
@@ -508,8 +508,8 @@
 "#316f4f"
 ],
 "gambas-al-ajillo": [
-"#5a77f4",
-"#4166ec"
+"#5775f3",
+"#4367ec"
 ],
 "garlic-naan": [
 "#5775f3",
@@ -652,8 +652,8 @@
 "#319796"
 ],
 "jollof-rice": [
-"#488263",
-"#316e4e"
+"#468061",
+"#326f4f"
 ],
 "katsu-sauce": [
 "#d5c3f8",
@@ -684,15 +684,15 @@
 "#b6edcf"
 ],
 "khachapuri": [
-"#5a77f4",
-"#4166ec"
+"#5775f3",
+"#4367ec"
 ],
 "khao-soi": [
 "#488263",
 "#2b6949"
 ],
 "kimchi-jjigae": [
-"#f8ead0",
+"#f7e9cf",
 "#f2e2c5"
 ],
 "kleftiko": [
@@ -752,8 +752,8 @@
 "#2e9594"
 ],
 "mac-and-cheese": [
-"#5a77f4",
-"#4065eb"
+"#5775f3",
+"#4266eb"
 ],
 "mackerel-beetroot": [
 "#f9cd70",
@@ -764,7 +764,7 @@
 "#f79479"
 ],
 "madeleines": [
-"#d5c3f8",
+"#d4c2f7",
 "#d0bcf4"
 ],
 "mango-kulfi": [
@@ -772,8 +772,8 @@
 "#f79378"
 ],
 "mango-sticky-rice": [
-"#48acac",
-"#319796"
+"#46aaaa",
+"#329897"
 ],
 "maple-tahini-cauliflower": [
 "#965478",
@@ -892,8 +892,8 @@
 "#2e9594"
 ],
 "orange-almond-cake": [
-"#48acab",
-"#309796"
+"#45aaa9",
+"#329897"
 ],
 "orecchiette-sausage": [
 "#f99e87",
@@ -964,7 +964,7 @@
 "#f79479"
 ],
 "parmigiana": [
-"#c2f6dc",
+"#c1f5db",
 "#baf1d4"
 ],
 "passionfruit-pavlova": [
@@ -1016,8 +1016,8 @@
 "#319796"
 ],
 "poached-pears": [
-"#f9cd70",
-"#f7c75c"
+"#f8cc6e",
+"#f7c75d"
 ],
 "polenta-cake": [
 "#5a77f4",
@@ -1040,8 +1040,8 @@
 "#4066ec"
 ],
 "pots-de-creme": [
-"#fa9e87",
-"#f58e71"
+"#f99c85",
+"#f58f72"
 ],
 "potted-shrimp": [
 "#488263",
@@ -1080,8 +1080,8 @@
 "#2b6949"
 ],
 "ratatouille": [
-"#f9cd70",
-"#f7c75d"
+"#f8cc6e",
+"#f7c75e"
 ],
 "red-curry-duck": [
 "#c2f6dc",
@@ -1132,8 +1132,8 @@
 "#f79479"
 ],
 "salmon-dill-potato-traybake": [
-"#f99e87",
-"#f79378"
+"#f89d85",
+"#f69378"
 ],
 "salt-baked-bass": [
 "#f86e5f",
@@ -1164,7 +1164,7 @@
 "#4367ec"
 ],
 "schnitzel": [
-"#b7e0f7",
+"#b6dff6",
 "#b0dcf3"
 ],
 "scones-cream-tea": [
@@ -1216,8 +1216,8 @@
 "#f79479"
 ],
 "soupe-a-loignon": [
-"#f9cc70",
-"#f5c252"
+"#f8cb6d",
+"#f5c254"
 ],
 "soupe-pistou": [
 "#f99e87",
@@ -1236,8 +1236,8 @@
 "#f5c451"
 ],
 "squash-sage-soup": [
-"#488263",
-"#2a6647"
+"#457f60",
+"#2c6849"
 ],
 "sri-lankan-fish-curry": [
 "#f8ead1",
@@ -1288,8 +1288,8 @@
 "#7f3a60"
 ],
 "tarte-tatin": [
-"#48acac",
-"#319796"
+"#46aaaa",
+"#329897"
 ],
 "tartiflette-greens": [
 "#965478",
@@ -1304,7 +1304,7 @@
 "#f59073"
 ],
 "thai-beef-salad": [
-"#f9b7be",
+"#f8b6bd",
 "#f7b0b6"
 ],
 "thai-fishcakes": [
@@ -1388,8 +1388,8 @@
 "#b0dcf3"
 ],
 "yakitori": [
-"#488263",
-"#316f4f"
+"#468061",
+"#327050"
 ],
 "zaatar-crackers": [
 "#c2f6dc",

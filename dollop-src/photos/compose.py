@@ -17,7 +17,7 @@ def shift(m, dx, dy, blur): return cv2.GaussianBlur(cv2.warpAffine(m, np.float32
 
 if len(sys.argv) > 1: LOOK = {k: LOOK[k] for k in sys.argv[1:]}
 for name, (a, b, width, mx, my, wb, bright, col) in LOOK.items():
-    im = cv2.imread(f'{P}clean-{name}.png', cv2.IMREAD_UNCHANGED); s = width * W / im.shape[1]
+    im = cv2.imread(f'{P}clean-{name}.png', cv2.IMREAD_UNCHANGED); im = im[:, ::-1] if T.get(name, {}).get('flip') else im; s = width * W / im.shape[1]
     im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); h, w = im.shape[:2]
     if h > .8 * H: f = .8 * H / h; im = cv2.resize(im, None, fx=f, fy=f, interpolation=cv2.INTER_AREA); h, w = im.shape[:2]
     c = im[:, :, :3].astype(np.float32) * np.array(wb[::-1], np.float32)
