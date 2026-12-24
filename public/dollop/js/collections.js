@@ -8,7 +8,7 @@ const main = (r) => r.course === 'main';
 const COURSES = ['main', 'snack', 'sweet'];
 
 export const COLLECTIONS = {
-  quick: { name: 'Ready in 30', line: 'Proper dinners, half an hour, no waiting around.', cover: 'pesto-pasta', ...rule((r) => main(r) && r.time <= 35 && !r.long, (a, b) => a.time - b.time) },
+  quick: { name: 'Ready in 30', line: 'Proper dinners, half an hour, no waiting around.', cover: 'carbonara', ...rule((r) => main(r) && r.time <= 35 && !r.long, (a, b) => a.time - b.time) },
   protein: { name: 'Big protein', line: '45g or more in every serving.', cover: 'korean-fried-chicken', ...rule((r) => main(r) && r.protein >= 45, (a, b) => b.protein - a.protein) },
   carbs: { name: 'Carb up', line: 'The night before a long one. 60g of carbs or more.', cover: 'pad-thai', ...rule((r) => main(r) && r.carbs >= 60, (a, b) => b.carbs - a.carbs) },
   veg: { name: 'Meat-free mains', short: 'No meat', line: 'Nothing missing. Every one is a full dinner.', cover: 'saag-paneer', ...rule((r) => main(r) && r.diet.includes('vegetarian')) },
@@ -20,7 +20,7 @@ export const COLLECTIONS = {
   weekend: { name: 'Weekend projects', line: 'Low, slow and worth the wait.', cover: 'lasagne', ...rule((r) => main(r) && r.time >= 170, (a, b) => a.time - b.time) },
   fish: { name: 'Fish and seafood', line: 'From a tin of sardines to a whole baked bass.', cover: 'moules', ...rule((r) => main(r) && (r.diet.includes('fish') || r.diet.includes('seafood'))) },
   guests: { name: 'People coming over', short: 'People over', line: 'Recipes that get a noise when they hit the table.', cover: 'biryani', ...ids('salt-baked-bass porchetta roast-beef-yorkshires rack-lamb-flageolet paella-marisco lamb-shoulder-anchovy jewelled-rice bouillabaisse musakhan duck-cherry-star-anise boeuf-bourguignon venison-blackberry kleftiko galbi-jjim biryani moussaka crab-fennel-risotto cochinita egg-yolk-ravioli choc-truffle-torte mushroom-bourguignon') },
-  bake: { name: 'Bake something', line: 'Bread, tarts, cakes and biscuits.', cover: 'basque-cheesecake', ...ids('focaccia garlic-naan basque-cheesecake rye-cookies orange-almond-cake khachapuri tahini-brownies bakewell-tart madeleines galette polenta-cake treacle-tart semolina-cake chocolate-torte scones-cream-tea sausage-rolls tarte-tatin pissaladiere gougeres quiche-lorraine baklava flourless-choc-cookies lahmacun zaatar-crackers clafoutis white-loaf chocolate-brownies pizza-margherita') },
+  bake: { name: 'Bake something', line: 'Bread, tarts, cakes and biscuits.', cover: 'tarte-tatin', ...ids('focaccia garlic-naan basque-cheesecake rye-cookies orange-almond-cake khachapuri tahini-brownies bakewell-tart madeleines galette polenta-cake treacle-tart semolina-cake chocolate-torte scones-cream-tea sausage-rolls tarte-tatin pissaladiere gougeres quiche-lorraine baklava flourless-choc-cookies lahmacun zaatar-crackers clafoutis white-loaf chocolate-brownies pizza-margherita') },
   sweet: { name: 'Something sweet', line: 'Puddings, cakes and freezer treats.', cover: 'chocolate-brownies', ...rule((r) => r.course === 'sweet') },
   bites: { name: 'Bites and sides', line: 'Dips, snacks and things for the middle of the table.', cover: 'samosas', ...rule((r) => r.course === 'snack') },
 };

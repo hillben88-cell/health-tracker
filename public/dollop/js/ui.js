@@ -1,6 +1,6 @@
 // Pieces used on more than one screen: icons, cards, sheets, messages.
 import { html, raw, state, save, duration, plural } from './core.js';
-import { thumb, full } from './photos.js';
+import { thumb, full, dish } from './photos.js';
 import { WORDMARK, LETTER, GREEN, PINK } from './logo.js';
 
 const P = {
@@ -23,7 +23,7 @@ const P = {
 };
 export const icon = (name, cls = '') => raw(`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[name]}</svg>`);
 
-export { thumb, full };
+export { thumb, full, dish };
 
 /** The logo at the top of each tab. Home has its own, as its heading. */
 export const letterhead = () => html`<header class="top"><a class="wordmark" href="#/" aria-label="Dollop, home">${raw(WORDMARK)}</a></header>`;

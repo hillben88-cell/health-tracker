@@ -50,5 +50,7 @@ export async function shrink(file) {
 
 /** No photo yet: a clean plate with a dollop on it. */
 const PLATE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><ellipse cx="206" cy="262" rx="150" ry="146" fill="#000" opacity=".12"/><circle cx="200" cy="246" r="146" fill="#fff"/><circle cx="200" cy="246" r="108" fill="#f3f3f5"/><path fill="' + RED + '" fill-rule="evenodd" transform="translate(121 166) scale(.32)" d="' + MARK + '"/></svg>');
+/** The see-through dish for a heading. Made by dollop-src/photos/covers.py from the real photos. */
+export const dish = (id) => `img/cut/${id}.webp`;
 export const thumb = (id) => (recipe(id)?.mine ? urls.get(id) ?? PLATE : `img/thumb/${id}.webp`);
 export const full = (id) => (recipe(id)?.mine ? urls.get(id) ?? PLATE : `img/full/${id}.webp`);

@@ -1,6 +1,6 @@
 {
   "sear": {
-    "name": "Searing and browning", "short": "Searing", "cover": "pad-krapow",
+    "name": "Searing and browning", "short": "Searing", "cover": "yakitori",
     "line": "Brown food tastes better than pale food. It’s the most useful thing you can learn at a stove.",
     "how": ["Pat the food dry, then get the pan hot before anything goes in.", "Leave gaps. If it hisses quietly instead of sizzling, the pan is too full.", "Don’t move it until it lifts easily. If it sticks, it isn’t ready."],
     "notes": ["brown-meat", "dry-sear", "leave-it", "hot-wok", "char", "deglaze", "butter-baste", "render-fat", "glaze-late"]
@@ -12,7 +12,7 @@
     "notes": ["salt-ahead", "brine", "marinade", "yoghurt-marinade", "fruit-enzyme", "thermometer", "carryover", "rest-meat", "across-grain", "poach-gentle", "thin-even", "velvet"]
   },
   "skin": {
-    "name": "Crisp skin", "short": "Crisp skin", "cover": "lemon-herb-chicken-traybake",
+    "name": "Crisp skin", "short": "Crisp skin", "cover": "crisp-skin", "colour": ["#3a9d9f", "#2c8f91"],
     "line": "Dry it, start it gently, and keep it out of the sauce.",
     "how": ["Dry the skin with kitchen paper. Overnight in the fridge is better still.", "Start skin-side down over medium heat, not high, so the fat has time to melt.", "Keep sauce underneath the skin, never on top."],
     "notes": ["chicken-skin", "duck-skin", "fish-skin", "dry-skin", "skin-up"]
@@ -30,7 +30,7 @@
     "notes": ["fry-temp", "double-fry", "crumb", "starch-coat", "steam-fry", "steam-dry", "press-tofu", "paneer"]
   },
   "slow": {
-    "name": "Slow cooking", "short": "Slow cooking", "cover": "bolognese",
+    "name": "Slow cooking", "short": "Slow cooking", "cover": "beef-shin-stout",
     "line": "Cheap cuts, low heat and a few hours. Most of the work is waiting.",
     "how": ["Look for a bubble or two at a time. If it’s properly boiling, turn it down.", "Go by feel. It’s ready when a fork twists easily, however long that takes.", "Make it a day early if you can. It’ll taste better, and the fat lifts off cold."],
     "notes": ["low-slow", "seal-steam", "gentle-stock", "blanch-meat", "better-rested"]
@@ -48,7 +48,7 @@
     "notes": ["soft-onions", "brown-onions", "onion-soak", "garlic-gentle", "garlic-acid"]
   },
   "sauce": {
-    "name": "Sauces that don’t split", "short": "Sauces", "cover": "carbonara",
+    "name": "Sauces that don’t split", "short": "Sauces", "cover": "mac-and-cheese",
     "line": "Glossy, thick and clinging. Mostly it’s about not letting things get too hot.",
     "how": ["Take the pan off the heat before butter, cheese or egg goes in.", "Drag a spoon through it. If the line holds for a second, it’s thick enough.", "Gone too thick? Whisk in hot water a splash at a time."],
     "notes": ["roux", "emulsify", "dressing", "butter-off-heat", "cheese-off-heat", "gentle-egg", "reduce-sauce", "reduce-wine", "reduce-tomato", "slurry", "brown-butter", "clarify", "tahini"]
@@ -60,7 +60,7 @@
     "notes": ["salt-draws", "salt-juice", "acid-end", "umami", "tomato-puree", "herbs-end", "quick-pickle", "warm-dress", "toast-nuts"]
   },
   "pasta": {
-    "name": "Pasta and noodles", "short": "Pasta, noodles", "cover": "pesto-pasta",
+    "name": "Pasta and noodles", "short": "Pasta, noodles", "cover": "spaghetti-meatballs",
     "line": "The water, the timing and the last two minutes in the pan.",
     "how": ["Salt the water until it tastes pleasantly seasoned.", "Drain pasta 1 to 2 minutes before the packet says.", "Always save a mug of the water before you drain it."],
     "notes": ["pasta-water", "finish-pasta", "rinse-noodles"]
@@ -72,13 +72,13 @@
     "notes": ["rinse-rice", "rest-rice", "dont-stir-rice", "toast-rice", "risotto", "rice-crust", "toasted-rice"]
   },
   "fish": {
-    "name": "Fish and shellfish", "short": "Fish", "cover": "moules",
+    "name": "Fish and shellfish", "short": "Fish", "cover": "gambas-al-ajillo",
     "line": "It cooks faster than you think, so stop sooner than you want to.",
     "how": ["Press the thickest part. When it just starts to flake, take it off.", "Look for prawns in a loose C, not a tight O.", "Throw away any mussels or clams that stay shut."],
     "notes": ["low-fish", "prawns", "shellfish", "shell-stock", "ceviche", "dashi"]
   },
   "eggs": {
-    "name": "Eggs and custards", "short": "Eggs", "cover": "tiramisu",
+    "name": "Eggs and custards", "short": "Eggs", "cover": "crema-catalana",
     "line": "A few degrees separate silky from scrambled.",
     "how": ["Use a timer for boiled eggs. Every minute counts.", "Take custards and cheesecakes out while the middle still wobbles.", "Make sure the bowl is spotless before you whisk whites."],
     "notes": ["boiled-egg", "poach-egg", "temper-eggs", "wobble", "water-bath", "eggs-air", "egg-whites", "meringue-sugar", "fold", "slow-cool"]
@@ -102,7 +102,7 @@
     "notes": ["caramel", "crisp-cools", "chocolate"]
   },
   "veg": {
-    "name": "Vegetables and beans", "short": "Veg and beans", "cover": "hummus-proper",
+    "name": "Vegetables and beans", "short": "Veg and beans", "cover": "ratatouille",
     "line": "Get the water out for crisp and golden, or use the starch for creamy.",
     "how": ["Use two trays instead of piling one high.", "Pull green veg out while it still has a bit of bite.", "Mash a few beans into the sauce when it looks thin."],
     "notes": ["roast-space", "separately", "blanch", "mushrooms", "char-aubergine", "char-peppers", "fluffy-mash", "crush-beans", "bicarb-beans", "whip-cheese"]

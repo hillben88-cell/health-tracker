@@ -1,9 +1,9 @@
 import { html, raw, state, save, iso } from '../core.js';
-import { RECIPES, SKILLS, recipe, toBuy } from '../data.js';
+import { RECIPES, SKILLS, recipe, heading, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
 import { freezable } from '../freezer.js';
 import { skillTiles } from './skills.js';
-import { rail, icon, heart, thumb, full, duration, about, PINK_PAGE } from '../ui.js';
+import { rail, icon, heart, thumb, dish, full, duration, about, PINK_PAGE } from '../ui.js';
 import { WORDMARK, PINK } from '../logo.js';
 
 const greeting = (h) => (h < 5 ? 'Up late?' : h < 11 ? 'Morning, chef.' : h < 16 ? 'What’s for dinner?' : h < 21 ? 'Right, dinner.' : 'Still hungry?');
@@ -18,14 +18,15 @@ const alike = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i])) < 60;
 /** Tonight's dish sits on top of a stack: these are the two showing behind it. */
 const behind = (r) => html`<span class="behind" style="--bg:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /></span>`;
 
-const tile = (key) => { const c = COLLECTIONS[key]; const r = recipe(c.cover); return html`<a class="tile" href="#/c/${key}" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.short ?? c.name}</h3><img src="${thumb(r.id)}" alt="" loading="lazy" width="400" height="500" /></a>`; };
+const tile = (key) => { const c = COLLECTIONS[key]; const r = heading(c); return html`<a class="tile" href="#/c/${key}" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.short ?? c.name}</h3><img src="${dish(r.id)}" alt="" loading="lazy" width="640" height="640" /></a>`; };
 export const tiles = (keys) => html`<div class="tiles">${keys.map(tile)}</div>`;
 
 export const cuisines = (min = 3) => {
   const n = new Map();
   for (const r of RECIPES) if (r.course === 'main' && !r.mine) n.set(r.cuisine, [...(n.get(r.cuisine) ?? []), r]);
-  const FACE = { British: 'roast-tomato-soup', Italian: 'pizza-margherita', French: 'moules', Indian: 'rogan-josh', Spanish: 'gazpacho', 'Middle Eastern': 'shakshuka', Thai: 'pad-krapow', Chinese: 'mapo-tofu', Japanese: 'shoyu-ramen', Greek: 'moussaka', Korean: 'bulgogi', Mexican: 'veggie-chilli', American: 'gumbo', Turkish: 'adana', Vietnamese: 'pho-bo', 'North African': 'harira', Caribbean: 'jerk-chicken', Persian: 'fesenjan', 'West African': 'jollof-rice', Ethiopian: 'doro-wat' };
-  return html`<div class="rail plates">${[...n].filter(([, l]) => l.length >= min).sort((a, b) => b[1].length - a[1].length).map(([c, l]) => { const r = recipe(FACE[c]) ?? l[0]; return html`<a class="plate" href="#/search?cuisine=${encodeURIComponent(c)}"><span style="background:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" loading="lazy" width="400" height="500" /></span>${c}</a>`; })}</div>`;
+  // A place shows here once it has a real photo in img/cut; the rest are still in the filter. Persian and Portuguese show a typical plate, not one of our recipes.
+  const FACE = { British: 'roast-tomato-soup', Italian: 'pizza-margherita', French: 'ratatouille', Indian: 'rogan-josh', Spanish: 'gambas-al-ajillo', 'Middle Eastern': 'shakshuka', Thai: 'mango-sticky-rice', Chinese: 'mapo-tofu', Japanese: 'shoyu-ramen', Greek: 'moussaka', Korean: 'bibimbap', Mexican: 'veggie-chilli', American: 'banana-oat-pancakes', Turkish: 'adana', Vietnamese: 'pho-bo', 'North African': 'tagine', Caribbean: 'jerk-chicken', Persian: 'persian', 'West African': 'jollof-rice', Polish: 'borscht', Portuguese: 'pastel-de-nata' };
+  return html`<div class="rail plates">${[...n].filter(([c, l]) => l.length >= min && FACE[c]).sort((a, b) => b[1].length - a[1].length).map(([c]) => html`<a class="plate" href="#/search?cuisine=${encodeURIComponent(c)}"><span><img src="${dish(FACE[c])}" alt="" loading="lazy" width="640" height="640" /></span>${c}</a>`)}</div>`;
 };
 
 function install() {

@@ -99,6 +99,12 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const ids = await page.$$eval('.home .rail .card, .home .feature', (l) => l.map((x) => x.dataset.id));
       const lost = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); return Object.entries(COLLECTIONS).filter(([, c]) => c.list().length < 8 || !c.list().some((r) => r.id === c.cover)).map(([k]) => k); });
       check('every collection has plenty in it, its cover included', !lost.length, lost);
+      const heads = await page.evaluate(async () => {
+        const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); const { SKILLS } = await import(new URL('js/data.js', location.href)); const { cuisines } = await import(new URL('js/views/home.js', location.href));
+        const all = [...Object.values(COLLECTIONS), ...Object.values(SKILLS)].map((c) => `img/cut/${c.cover}.webp`).concat([...String(cuisines(2)).matchAll(/src="([^"]+)"/g)].map((m) => m[1]));
+        const found = await Promise.all(all.map(async (u) => u.startsWith('img/cut/') && (await fetch(u, { method: 'HEAD' })).ok)); return { n: all.length, bad: all.filter((_, i) => !found[i]) };
+      });
+      check('every collection, skill and place heading is a real cut-out photo', heads.n > 45 && !heads.bad.length, heads);
       check('Home has a tile for the plant-based ones', Boolean(await page.$('.home .tile[href="#/c/plants"]')));
       check('no dish appears twice on Home', new Set(ids).size === ids.length, ids.filter((x, i) => ids.indexOf(x) !== i));
       await page.evaluate(() => scrollTo(0, 1500));
