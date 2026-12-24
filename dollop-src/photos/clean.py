@@ -20,6 +20,8 @@ HOW = {
     'gazpacho': ('snap', .49, .75, .415, .41, 0, 3), 'biryani': ('snap', .485, .275, .305, .265, 0, 3),
     'korean-fried-chicken': ('snap', .388, .365, .222, .222, 0, 3), 'spaghetti-meatballs': ('snap', .485, .40, .39, .235, 0, 3), 'borscht': ('snap', .345, .30, .255, .215, 0, 4),
     'garlic-naan': ('snap', .497, .365, .31, .31, 0, 14, 4.5), 
+    'thali': ('snap', .498, .478, .487, .48, 0, 3),
+    'fish-and-chips': ('line', None, [(.076, .205), (.12, .195), (.2, .155), (.26, .128), (.32, .105), (.4, .082), (.5, .073), (.6, .073), (.69, .074), (.76, .1), (.805, .133), (.82, .158), (.77, .178), (.73, .2), (.7, .24), (.76, .242), (.835, .232), (.85, .25), (.8, .272), (.765, .29), (.8, .3), (.83, .285), (.88, .267), (.902, .275), (.87, .32), (.845, .355), (.9, .385), (.918, .4), (.908, .425), (.873, .42), (.84, .455), (.855, .5), (.85, .56), (.82, .615), (.78, .645), (.72, .657), (.66, .645), (.635, .63), (.6, .69), (.55, .735), (.47, .747), (.4, .735), (.362, .69), (.38, .64), (.32, .647), (.25, .625), (.2, .565), (.187, .5), (.175, .478), (.19, .45), (.155, .435), (.13, .425), (.125, .405), (.085, .4), (.1, .375), (.135, .345), (.1, .32), (.075, .27)]),
     'pastel-de-nata': ('snap', .45, .57, .335, .34, 0, 14), 'tagine': ('snap', .487, 1.145, .425, .35, 0, 3), 'jerk-chicken': ('free',), 'adana': ('ovals', (.49, .36, .383, .247)), 'persian': ('ovals', (.5, .8, .42, .42)), 'crisp-skin': ('snap', .5, .845, .475, .41, 0, 3),
     'schnitzel': ('free',), 'mac-and-cheese': ('round', 3), 'soupe-a-loignon': ('snap', .49, .565, .295, .285, 0, 4), 'ratatouille': ('snap', .39, .42, .385, .39, 0, 3), 'madeleines': ('free',),
     'gambas-al-ajillo': ('free',), 'beef-shin-stout': ('free',), 'bistecca-rocket': ('free',), 'pots-de-creme': ('free',), 'thai-beef-salad': ('free',),
@@ -91,9 +93,13 @@ def one(name):
     elif how[0] == 'group': im, m = group(im, al[:, :, 3], *how[1:])
     elif how[0] == 'ovals': m = np.max([soft(im.shape, [(x + a * np.cos(t), y + b * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 400)], 3) for x, y, a, b in how[1:]], axis=0)
     elif how[0] == 'line':
-        m = soft(im.shape, np.column_stack(splev(np.linspace(0, 1, 500), splprep(np.array(how[2] + how[2][:1]).T, s=.0004, per=1)[0])))
+        m = soft(im.shape, np.column_stack(splev(np.linspace(0, 1, 500), splprep(np.array(how[2] + how[2][:1]).T, s=(.00005 if name == "fish-and-chips" else .0004), per=1)[0])))
         for h in how[3:]: m = np.minimum(m, 255 - soft(im.shape, h, 3))
         if how[1] is not None: m = (np.maximum if how[1] else np.minimum)(m, free(al[:, :, 3]))
+        if name == 'fish-and-chips':  # the automatic edge is better round the batter and chips, but not round the white pots
+            t = np.clip((al[:, :, 3].astype(np.float32) - 110) * 2.2, 0, 255).astype(np.uint8); w = im.shape[1]; inner = cv2.erode((m > 128).astype(np.uint8), np.ones((3, 3), np.uint8), iterations=70)
+            t[inner > 0] = 255; t[int(.43 * w):int(.67 * w)] = 255; m = np.minimum(m, t); keep = cv2.morphologyEx((m > 90).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+            n, lab, st, _ = cv2.connectedComponentsWithStats(keep); m = np.where(cv2.dilate((lab == 1 + st[1:, 4].argmax()).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0, m, 0).astype(np.uint8)
     else: m = fill(im.shape, round_outline(al[:, :, 3], 4, how[1])[0] if how[0] == 'round' else snap(im, *how[1:]), 1.1)
     big = f'{P}big2/{i}.jpg'
     if os.path.exists(big):
