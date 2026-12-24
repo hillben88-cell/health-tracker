@@ -19,7 +19,7 @@ export function contents(name) {
   return { codes: [...codes], unknown: rest.split(' ').filter((w) => w && w !== '|' && !safe.has(w)) };
 }
 
-export const ALLERGENS = ['gluten', 'milk', 'lactose', 'eggs', 'nuts', 'peanuts', 'sesame', 'soya', 'fish', 'crustaceans', 'molluscs', 'celery', 'mustard', 'sulphites', 'tomato', 'strawberry', 'pineapple'];
+export const ALLERGENS = ['gluten', 'milk', 'lactose', 'eggs', 'nuts', 'peanuts', 'sesame', 'soya', 'fish', 'crustaceans', 'molluscs', 'celery', 'mustard', 'sulphites', 'onion', 'tomato', 'strawberry', 'pineapple'];
 const FRESH = /\btomato(?:es)?\b/;
 const TINNED = /tinned (?:chopped|plum)|tomato (?:pur|sauce|ketchup|frito)/;
 /** Everything a recipe carries and which ingredient brings it: { gluten: 'soy sauce, flour' }. `bad` is told about anything it can't settle. */
@@ -30,6 +30,7 @@ export function allergensIn(r, bad) {
   for (const name of names) {
     const { codes, unknown } = contents(name);
     for (const c of codes) add(c, name);
+    if (ONION.test(plain(name)) || PASTE.test(plain(name))) add('onion', name);
     if (unknown.length) bad(`allergens.json doesn't know "${unknown.join('", "')}" (in "${name}"). Add it under "contains" with what it brings, or to "safeWords" if that's nothing`);
   }
   // Raw tomato upsets some people who are fine with it cooked, so a recipe with fresh ones has to say which it is.
@@ -76,6 +77,36 @@ export function withoutLactose(r) {
   if (leave.size) say.push(`Leave out the ${list([...leave])}.`);
   if (swap.check.size) say.push(`${say.length ? 'Check' : 'Yes, but check'} the label on the ${list([...swap.check])} for milk.`);
   return say.join(' ');
+}
+
+// Onion, and the rest of its family except garlic. PASTE is shop-bought things nearly always made with it, LABEL is things that often are.
+const KINDS = [['spring onion', /spring onion/], ['shallot', /shallot/], ['leek', /\bleek/], ['chive', /\bchive/], ['granules', /onion granules/], ['onion', /(?<!spring )\bonions?\b(?! granules)/]];
+const ONION = /onion|shallot|\bleek|\bchive/;
+const PASTE = /(?:red|green|massaman|panang) curry paste|kimchi/;
+const LABEL = /stock|sausage|kielbasa|meatball|curry powder|curry masala|sambar powder|tandoori masala|spice mix|achiote|adobo|chutney|hummus|worcestershire|brown sauce|tonkatsu|ketchup|gochujang|crispy chilli oil|hot sauce|black pudding|morcilla|(?:plant based|vegetarian) (?:mince|bacon|chicken)/;
+/** 'free', a sentence saying how to leave it out and what to check, or '' if the dish needs it. The recipe's own note is `swaps.onion`. */
+export function withoutOnion(r, bad) {
+  const say = r.swaps?.onion ?? '';
+  const names = [...r.ingredients.map((i) => i[1]), ...(r.also ?? [])];
+  const own = names.filter((n) => ONION.test(plain(n)));
+  if (say === 'free' && own.length) bad(`says it has no onion, but has "${own.join('", "')}"`);
+  if (!say) return '';
+  if (say !== 'free') {
+    if (/no version/i.test(say)) bad('"onion" should be null if the dish needs it, as a sentence puts it in the filter');
+    for (const [kind, re] of KINDS) if (own.some((n) => re.test(plain(n)) && !/ or /.test(n)) && !plain(say).includes(kind) && !/bed of|both onions/.test(say)) bad(`the "onion" note doesn't say what to do about the ${kind}`);
+  }
+  const told = plain(say.split(/check/i).slice(1).join(' '));
+  const buy = new Set(); const check = new Set();
+  for (const n of names) {
+    const short = n.replace(/\s*\(.*?\)/g, '').split(',')[0].split(' or ').find((c) => PASTE.test(plain(c)) || LABEL.test(plain(c)))?.trim();
+    if (!short || ONION.test(plain(n))) continue;
+    if (PASTE.test(plain(short))) { if (!/kimchi/.test(plain(say))) buy.add(/kimchi/.test(plain(short)) ? 'kimchi' : 'curry paste'); }
+    else { const item = /stock/.test(short) ? 'stock' : short.replace(/^(?:good|light|cooked|medium|roasted) /, '').replace(/^tonkatsu$/, 'tonkatsu sauce'); if (!told.includes(plain(item).split(' ').at(-1).replace(/s$/, ''))) check.add(item); }
+  }
+  const out = say === 'free' ? [] : [say];
+  if (buy.size) out.push(`Look for ${list([...buy])} made without onion or shallot, as most have it.`);
+  if (check.size) out.push(`${out.length ? 'Check' : 'None is added, but check'} the label on the ${list([...check])}.`);
+  return out.join(' ') || 'free';
 }
 
 const ANIMAL = ['fish', 'crustaceans', 'molluscs', 'milk', 'eggs'];

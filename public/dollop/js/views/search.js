@@ -11,12 +11,15 @@ const count = (picks) => Object.values(picks).reduce((n, l) => n + l.length, 0);
 /** ', without raw tomato, strawberries or pineapple', so nobody has to wonder whether the filter is still on. */
 const without = (keys) => { const l = keys.map((k) => ALLERGENS[k][1]); return l.length ? `, without ${l.length > 1 ? `${l.slice(0, -1).join(', ')} or ${l.at(-1)}` : l[0]}` : ''; };
 
+/** On a card, when they're leaving out onion: whether there's anything to do about it. */
+const onionNote = (r) => { const l = r.contains?.onion?.split(', '); return l && html`<b class="did">${l.every((x) => /paste|kimchi/.test(x)) ? 'Check the label for onion' : 'Leave the onion out'}</b>`; };
+
 /** A list of cards that adds more as you scroll. */
-function endless(el, list) {
+function endless(el, list, meta) {
   let shown = 0;
   const box = el.querySelector('[data-results]');
   const end = el.querySelector('[data-more]');
-  const more = () => { box.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map((r, i) => card(r, { eager: shown === 0 && i < 4 })).join('')); shown += PAGE; watch.disconnect(); if (shown < list.length) watch.observe(end); }; // watching afresh each time, so it carries on if the end is still in sight
+  const more = () => { box.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map((r, i) => card(r, { eager: shown === 0 && i < 4, meta: meta?.(r) })).join('')); shown += PAGE; watch.disconnect(); if (shown < list.length) watch.observe(end); }; // watching afresh each time, so it carries on if the end is still in sight
   const watch = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) more(); }, { rootMargin: '900px' });
   box.innerHTML = '';
   more();
@@ -98,7 +101,7 @@ export default function search(params, key) {
         el.querySelector('[data-wipe]')?.toggleAttribute('hidden', !q);
         stop();
         if (!b) {
-          stop = endless(el, l);
+          stop = endless(el, l, picks.free.includes('onion') ? onionNote : null);
           el.querySelector('[data-count]').innerHTML = l.length ? String(html`${plural(l.length, 'recipe')}${without(picks.free)}${sort === 'best' ? '' : html`, ${SORTS[sort][0].toLowerCase()} first`}`) : String(html`<b>Nothing for that yet.</b> Try one ingredient, or take a filter off.<button class="btn small" data-reset>Clear everything</button>`);
         }
         if (!first) {

@@ -58,7 +58,7 @@ const similar = (r) => {
 const SWAPS = [
   ['Gluten free', 'Yes, as it’s written.', 'Not this one. The flour is what makes it.'],
   ['Lactose free', 'Yes, as it’s written.', 'Not this one. The dairy is what makes it.'],
-  ['Without onion', 'Yes, none is added. Check stock, sausages and curry pastes, as many contain it.', 'Not this one. Onion is doing too much of the work.'],
+  ['Without onion', 'Yes, as it’s written.', 'Not this one. Onion is doing too much of the work.'],
   ['Peanut free', 'Yes, as it’s written.', 'No, it needs the peanuts.'],
   ['Plant-based', 'Yes, as it’s written.'],
 ];

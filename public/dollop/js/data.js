@@ -177,10 +177,11 @@ export function score(r, q) {
   return total;
 }
 
-/** What Dollop checks its own recipes for: [name on the filter, name in a sentence]. Most are the UK's allergens (lupin, the 14th, isn't in any recipe). */
+/** What Dollop checks its own recipes for: [name on the filter, name in a sentence]. Most are the UK's allergens (lupin, the 14th, isn't in any recipe).
+    Onion covers its whole family but garlic, and is the only one that also shows recipes with a note on leaving it out. */
 export const ALLERGENS = {
   gluten: ['Gluten', 'gluten'], milk: ['Milk', 'milk'], lactose: ['Lactose', 'lactose'], eggs: ['Eggs', 'eggs'], nuts: ['Nuts', 'nuts'], peanuts: ['Peanuts', 'peanuts'], sesame: ['Sesame', 'sesame'], soya: ['Soya', 'soya'],
-  fish: ['Fish', 'fish'], crustaceans: ['Prawns and crab', 'prawns or crab'], molluscs: ['Mussels and squid', 'mussels or squid'], celery: ['Celery', 'celery'], mustard: ['Mustard', 'mustard'], sulphites: ['Sulphites', 'sulphites'],
+  fish: ['Fish', 'fish'], crustaceans: ['Prawns and crab', 'prawns or crab'], molluscs: ['Mussels and squid', 'mussels or squid'], celery: ['Celery', 'celery'], mustard: ['Mustard', 'mustard'], sulphites: ['Sulphites', 'sulphites'], onion: ['Onion', 'onion'],
   tomato: ['Raw tomato', 'raw tomato'], strawberry: ['Strawberries', 'strawberries'], pineapple: ['Pineapple', 'pineapple'],
 };
 const has = (...ds) => (r) => ds.some((d) => r.diet.includes(d));
@@ -190,9 +191,9 @@ export const FILTERS = [
   { key: 'time', name: 'Ready in', pick: 'one', options: [['20', '20 min', (r) => r.time <= 20 && !r.long], ['30', '30 min', (r) => r.time <= 30 && !r.long], ['45', '45 min', (r) => r.time <= 45 && !r.long], ['60', '1 hour', (r) => r.time <= 60 && !r.long]] },
   { key: 'course', name: 'Course', pick: 'one', options: Object.entries(COURSE).map(([k, v]) => [k, v, (r) => r.course === k]) },
   { key: 'diet', name: 'What’s in it', pick: 'any', options: [['vegetarian', 'Vegetarian', has('vegetarian')], ['plant', 'Plant-based', isPlant], ['fish', 'Fish and seafood', has('fish', 'seafood')], ['chicken', 'Chicken', has('chicken')], ['beef', 'Beef', has('beef')], ['lamb', 'Lamb', has('lamb')], ['pork', 'Pork', has('pork')], ['duck', 'Duck and game', has('duck', 'game')]] },
-  { key: 'free', name: 'Free from', pick: 'all', note: 'Hides any recipe that lists it, even as an optional extra. Raw tomato also covers tomato that’s only lightly cooked. Lactose still shows mature hard cheeses like Parmesan and Cheddar, as they have next to none. For a milk allergy, pick Milk instead. Your own recipes are hidden, as Dollop can’t check them.', options: Object.entries(ALLERGENS).map(([k, [name]]) => [k, name, (r) => r.contains && !r.contains[k]]) },
+  { key: 'free', name: 'Free from', pick: 'all', note: 'Hides any recipe that lists it, even as an optional extra. Raw tomato also covers tomato that’s only lightly cooked. Lactose still shows mature hard cheeses like Parmesan and Cheddar, as they have next to none. For a milk allergy, pick Milk instead. Onion includes shallots, leeks, chives and spring onions, and still shows recipes that work without them. Open the recipe to see how. Your own recipes are hidden, as Dollop can’t check them.', options: Object.entries(ALLERGENS).map(([k, [name]]) => [k, name, (r) => r.contains && (k === 'onion' ? r.swaps[1] : !r.contains[k])]) },
   { key: 'macros', name: 'Per serving', pick: 'all', options: [['p30', '30g+ protein', (r) => r.protein >= 30], ['p40', '40g+ protein', (r) => r.protein >= 40], ['c60', '60g+ carbs', (r) => r.carbs >= 60], ['f10', '10g+ fibre', (r) => r.fibre >= 10], ['iron', 'Plenty of iron', (r) => r.m && r.m[4] >= 7]] },
-  { key: 'needs', name: 'Fine with a small swap', pick: 'all', note: 'Shows more recipes than Free from, as you may need to change something. The recipe tells you what.', options: [['gluten', 'Gluten free', (r) => r.swaps?.[0]], ['lactose', 'Lactose free', (r) => r.swaps?.[3]], ['onion', 'Without onion', (r) => r.swaps?.[1]], ['peanut', 'Peanut free', (r) => r.swaps?.[2]]] },
+  { key: 'needs', name: 'Fine with a small swap', pick: 'all', note: 'Shows more recipes than Free from, as you may need to change something. The recipe tells you what.', options: [['gluten', 'Gluten free', (r) => r.swaps?.[0]], ['lactose', 'Lactose free', (r) => r.swaps?.[3]], ['peanut', 'Peanut free', (r) => r.swaps?.[2]]] },
   { key: 'ahead', name: 'Make ahead', pick: 'any', options: [['freeze', 'Freezes well', (r) => r.freeze]] },
   { key: 'skill', name: 'Effort', pick: 'any', options: SKILL.map((s, i) => [String(i), s, (r) => r.skill === i]) },
   { key: 'cuisine', name: 'From', pick: 'any', options: [] },

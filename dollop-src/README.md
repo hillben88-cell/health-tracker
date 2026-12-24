@@ -46,6 +46,7 @@ syncing. There are two small server functions, both optional:
    - `also` lists anything the method uses that isn't an ingredient, such as flour to seal a lid.
    - `allergens.json` says what every food brings with it, and the build stops at a food it doesn't know. Go by what's
      usually in the supermarket version, and list it if in doubt. It feeds the "Free from" filter and "Contains" on a recipe.
+     Onion is the exception: the filter also shows a recipe whose `swaps.onion` says how to leave it out, so use `null` if the dish needs it. The build adds what to check the label on.
    - `eaten` is for things that mostly get left behind, such as frying oil, brine or a salt crust:
      `"eaten": { "groundnut oil": 0.25 }` counts a quarter of it. Oil marked "for frying" is dealt with already.
    - `from` credits the site a recipe came from, as a link.
