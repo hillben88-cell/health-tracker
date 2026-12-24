@@ -1,10 +1,10 @@
 // Pub Quiz: two quizzes of ten a day (three before 22 Dec 2026). Each quiz has one question from every round,
-// four medium to start and six hard to finish.
+// getting harder as it goes: two gentle, four medium, four hard (four medium, six hard before 26 Dec 2026).
 import { h, dayData, fetchJSON, hash, seeded, toast, clearToasts, statRow, distribution, streaks, puzzleNo, confetti, ICON, fadeIn } from '../core.js';
 
 const VERSION = 2; // v1 was a single 20-question quiz
 // Days before TWO_FROM had three quizzes, and a record keeps the number it was started with.
-// The data still holds three a day; from TWO_FROM only the first two are played.
+// The data holds three a day up to 25 Dec 2026; from TWO_FROM only the first two are played.
 const TWO_FROM = '2026-12-22';
 const quizzesFor = (date) => (date < TWO_FROM ? 3 : 2);
 const countOf = (r) => r?.q?.length || 2;
@@ -41,7 +41,7 @@ export default {
   name: 'Pub Quiz',
   short: 'Quiz',
   blurb: 'Two quizzes of ten, every round covered.',
-  tagline: 'Two quizzes of ten a day, medium to hard. No phones under the table.',
+  tagline: 'Two quizzes of ten a day, getting harder as you go. No phones under the table.',
   color: 'var(--quiz)',
   tint: 'var(--quiz-tint)',
   perfectLabel: '90% or more',
@@ -95,7 +95,7 @@ export default {
   },
   help() {
     return [
-      h('p', null, 'Two quizzes of ten every day. Each quiz has one question from every round: general knowledge, history, geography, science, music, TV and film, sport, books, food and drink, and Britain. Each starts with four medium questions and finishes with six hard ones.'),
+      h('p', null, 'Two quizzes of ten every day. Each quiz has one question from every round: general knowledge, history, geography, science, music, TV and film, sport, books, food and drink, and Britain. Each starts gently, with a couple of easier questions, and finishes with the hard ones.'),
       h('ul', null,
         h('li', null, 'Tap the answer you think is right. You can’t change it once it’s in.'),
         h('li', null, 'You have one ', h('b', null, '50:50'), ' per quiz, which removes two wrong answers.'),
@@ -231,10 +231,10 @@ export default {
     function finishDay() {
       r.score = dayTotal(r);
       r.win = true;
-      if (r.score >= 27) confetti();
+      if (r.score >= count * PER * 0.9) confetti();
       ctx.finish(r, {
         headline: rankOf(Math.round(r.score / count)),
-        sub: `${r.score} out of 30 today: ${r.q.map((x) => x.score).join(', ')}.`,
+        sub: `${r.score} out of ${count * PER} today: ${r.q.map((x) => x.score).join(', ')}.`,
         shareText: shareText(),
         delay: 700,
       });
@@ -247,7 +247,7 @@ export default {
         h('div', { class: 'qz-final' },
           h('div', { class: 'qz-big' }, q.score, h('small', null, '/10')),
           h('div', { class: 'qz-rank' }, rankOf(q.score)),
-          r.done ? h('p', { class: 'qz-day' }, `Today: ${dayTotal(r)} out of 30`) : null,
+          r.done ? h('p', { class: 'qz-day' }, `Today: ${dayTotal(r)} out of ${count * PER}`) : null,
           !r.done && nextOpen >= 0 ? h('button', { class: 'btn primary big qz-go', onclick: () => switchTo(nextOpen) }, `Start Quiz ${nextOpen + 1}`) : null),
         h('h3', { class: 'sub-head' }, `Quiz ${n + 1} answers`),
         h('ol', { class: 'qz-review' },

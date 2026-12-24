@@ -86,7 +86,7 @@ export function writeJSON(name, data) {
 // Days up to and including PUBLISHED_TO are kept exactly as already published: the Pub Quiz, Rebus
 // and Iconic builds read them back from data/ and only schedule the days after. When a bank grows or
 // the scheduling changes, move this forward to the day the change goes live (never back).
-export const PUBLISHED_TO = '2026-12-19';
+export const PUBLISHED_TO = '2026-12-25';
 // A question, puzzle or clue never comes back within this many days.
 export const REPEAT_GAP = 60;
 
