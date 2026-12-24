@@ -1,6 +1,6 @@
 import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural } from '../core.js';
-import { recipe, RECIPES, find, addToShop } from '../data.js';
-import { icon, sheet, stepper, thumb, toast, duration, about, letterhead, PINK_PAGE } from '../ui.js';
+import { recipe, RECIPES, find, matching, isPlant, addToShop } from '../data.js';
+import { icon, sheet, plantPill, stepper, thumb, toast, duration, about, letterhead, PINK_PAGE } from '../ui.js';
 import { servesFor } from './recipe.js';
 import { setTogether } from './together.js';
 import { sendSheet } from './send.js';
@@ -28,16 +28,24 @@ function fill(days) {
 
 function pickSheet(day, done) {
   const saved = Object.keys(state.saved).sort((a, b) => state.saved[b] - state.saved[a]).map(recipe).filter(Boolean);
-  const start = saved.length ? saved : RECIPES.filter((r) => r.course === 'main').slice(0, 30);
+  let plant = false;
+  const start = () => {
+    const own = plant ? saved.filter(isPlant) : saved;
+    return own.length ? [own, 'Your saved recipes'] : [matching((r) => r.course === 'main' && (!plant || isPlant(r))).slice(0, 30), 'A few ideas'];
+  };
   const rows = (l) => l.slice(0, 60).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${duration(r.time)} · ${about(r)}</small></span></button></li>`);
-  sheet(html`<h2>${dayName(day)}</h2><label class="field">${icon('search')}<input type="search" placeholder="Find a recipe" aria-label="Find a recipe" autocomplete="off" /></label><p class="note" data-what>${saved.length ? 'Your saved recipes' : 'A few ideas'}</p><ul class="pick" data-rows>${rows(start)}</ul>`, (el, close) => {
+  sheet(html`<h2>${dayName(day)}</h2><label class="field">${icon('search')}<input type="search" placeholder="Find a recipe" aria-label="Find a recipe" autocomplete="off" /></label><div class="pills only">${plantPill(false)}</div><p class="note" data-what>${start()[1]}</p><ul class="pick" data-rows>${rows(start()[0])}</ul>`, (el, close) => {
     const input = el.querySelector('input');
-    input.addEventListener('input', () => {
-      const l = input.value.trim() ? find({ q: input.value }) : start;
+    const show = () => {
+      const typed = input.value.trim();
+      const [l, what] = typed ? [find({ q: typed, picks: plant ? { diet: ['plant'] } : {} })] : start();
       el.querySelector('[data-rows]').innerHTML = rows(l).join('');
-      el.querySelector('[data-what]').textContent = !input.value.trim() ? (saved.length ? 'Your saved recipes' : 'A few ideas') : l.length ? plural(l.length, 'recipe') : 'Nothing for that. Try one ingredient.';
-    });
+      el.querySelector('[data-what]').textContent = what ?? (l.length ? plural(l.length, 'recipe') : 'Nothing for that. Try one ingredient.');
+    };
+    input.addEventListener('input', show);
     el.addEventListener('click', (e) => {
+      const p = e.target.closest('[data-plant]');
+      if (p) { plant = !plant; p.setAttribute('aria-pressed', String(plant)); show(); return; }
       const id = e.target.closest('[data-pick]')?.dataset.pick;
       if (!id) return;
       (state.plan[day] ??= []).push({ id, serves: servesFor(recipe(id)) });

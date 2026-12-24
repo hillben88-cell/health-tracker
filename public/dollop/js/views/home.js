@@ -70,7 +70,7 @@ export default function home() {
       ${install()}
       ${recent.length > 2 ? rail('Back to these', recent) : ''}
       ${rail('Ready in 30', deal('quick'), '#/c/quick')}
-      <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['protein', 'carbs', 'veg', 'onepan', 'curry', 'noodles'])}</section>
+      <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['carbs', 'veg', 'plants', 'onepan', 'curry', 'noodles'])}</section>
       ${rail('Big protein', deal('protein'), '#/c/protein')}
       ${rail('Cook once, freeze the rest', deal(freezable().slice(0, 30)), '#/freezer', (r) => html`<b class="did">Just add</b> ${r.freeze.add}`)}
       <section class="rail-wrap"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>

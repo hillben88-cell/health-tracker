@@ -1,5 +1,5 @@
 import { html, raw, plural } from '../core.js';
-import { FILTERS, SORTS, ALLERGENS, find, recipe } from '../data.js';
+import { FILTERS, SORTS, ALLERGENS, find, family, recipe } from '../data.js';
 import { COLLECTIONS, collection } from '../collections.js';
 import { card, icon, sheet, thumb, letterhead, PINK_PAGE } from '../ui.js';
 import { tiles, cuisines } from './home.js';
@@ -15,11 +15,11 @@ const without = (keys) => { const l = keys.map((k) => ALLERGENS[k][1]); return l
 function endless(el, list) {
   let shown = 0;
   const box = el.querySelector('[data-results]');
-  const more = () => { box.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map((r, i) => card(r, { eager: shown === 0 && i < 4 })).join('')); shown += PAGE; if (shown >= list.length) watch.disconnect(); };
+  const end = el.querySelector('[data-more]');
+  const more = () => { box.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map((r, i) => card(r, { eager: shown === 0 && i < 4 })).join('')); shown += PAGE; watch.disconnect(); if (shown < list.length) watch.observe(end); }; // watching afresh each time, so it carries on if the end is still in sight
   const watch = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) more(); }, { rootMargin: '900px' });
   box.innerHTML = '';
   more();
-  if (shown < list.length) watch.observe(el.querySelector('[data-more]'));
   return () => watch.disconnect();
 }
 
@@ -58,14 +58,16 @@ export default function search(params, key) {
   let q = params.get('q') ?? '';
   let picks = readPicks(params);
   let sort = SORTS[params.get('sort')] ? params.get('sort') : 'best';
-  const base = set ? new Set(set.list()) : null;
+  const order = set && new Map(set.list().map((r, i) => [family(r), i]));
   const all = params.has('all');
   const list = () => {
-    const l = find({ q, picks, sort, only: base ? (r) => base.has(r) : null });
-    return base && sort === 'best' && !q ? set.list().filter((r) => l.includes(r)) : l;
+    const l = find({ q, picks, sort, only: set?.has });
+    return set && sort === 'best' && !q ? l.sort((a, b) => order.get(family(a)) - order.get(family(b))) : l;
   };
   const browsing = () => !set && !all && !q.trim() && !count(picks) && sort === 'best';
-  const quick = [['time', '30', '30 min'], ['macros', 'p40', '40g+ protein'], ['diet', 'vegetarian', 'Vegetarian'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']];
+  const quick = [['time', '30', '30 min'], ['diet', 'plant', 'Plant-based'], ['diet', 'vegetarian', 'Vegetarian'], ['macros', 'p40', '40g+ protein'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']]
+    // In a collection, only the ones that would change something: no Chicken in Something sweet.
+    .filter(([g, k]) => { if (!set || picks[g].includes(k)) return true; const n = find({ picks: { [g]: [k] }, only: set.has }).length; return n > 0 && n < order.size; });
   const cover = set && recipe(set.cover);
 
   return {

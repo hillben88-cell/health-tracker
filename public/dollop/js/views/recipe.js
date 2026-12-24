@@ -60,6 +60,7 @@ const SWAPS = [
   ['Lactose free', 'Yes, as it’s written.', 'Not this one. The dairy is what makes it.'],
   ['Without onion', 'Yes, none is added. Check stock, sausages and curry pastes, as many contain it.', 'Not this one. Onion is doing too much of the work.'],
   ['Peanut free', 'Yes, as it’s written.', 'No, it needs the peanuts.'],
+  ['Plant-based', 'Yes, as it’s written.'],
 ];
 
 export default function view(params, id) {
@@ -95,7 +96,7 @@ export default function view(params, id) {
         ${r.freeze ? html`<section class="freeze" data-freezing>${freezeHtml(r, serves)}</section>` : ''}
         ${nutritionHtml(r)}
         ${r.contains ? html`<section class="contains"><h2>Contains</h2>${Object.keys(r.contains).length ? html`<ul>${Object.entries(r.contains).filter(([k, from]) => !(k === 'lactose' && from === r.contains.milk)).map(([k, from]) => html`<li><b>${ALLERGENS[k][0]}${k === 'milk' && from === r.contains.lactose ? ' and lactose' : ''}</b> ${from}</li>`)}</ul>` : html`<p>None of the ${Object.keys(ALLERGENS).length} things Dollop looks for.</p>`}<p class="note">This goes by what’s usually in the supermarket version. Brands differ, above all for stock, sauces, spice mixes and chocolate, so check the label if it matters.</p></section>` : ''}
-        ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${[0, 3, 1, 2].map((k, i) => { const [name, yes, no] = SWAPS[i]; const say = r.swaps[k]; return html`<div class="${say === 'free' ? 'yes' : say ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${say === 'free' ? yes : say || no}</dd></div>`; })}</dl></section>`}
+        ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${[4, 0, 3, 1, 2].map((k, i) => { const [name, yes, no] = SWAPS[(i + 4) % 5]; const say = r.swaps[k]; if (k === 4 && !say) return ''; return html`<div class="${say === 'free' ? 'yes' : say ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${say === 'free' ? yes : say || no}</dd></div>`; })}</dl></section>`}
         <section class="notes"><h2>Your notes</h2>${cooked.length ? html`<p class="note">You’ve cooked this ${cooked.length === 1 ? 'once' : cooked.length === 2 ? 'twice' : plural(cooked.length, 'time')}, last on ${shortDate(cooked.at(-1))}.</p>` : ''}<textarea rows="3" placeholder="More chilli next time, 5 minutes less in our oven…" aria-label="Your notes on ${r.title}">${state.notes[own] ?? ''}</textarea></section>
         ${rail('More like this', similar(r))}
       </div>

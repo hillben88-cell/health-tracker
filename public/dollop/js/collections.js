@@ -1,15 +1,18 @@
 // The themed sets of recipes on Home and Search. A set is either a rule or a list of ids; add one here and it appears.
-import { RECIPES, recipe, matching } from './data.js';
+import { RECIPES, recipe, matching, family, isPlant } from './data.js';
 
-const ids = (s) => { const list = s.split(' '); return { list: () => list.map(recipe).filter(Boolean) }; };
-const rule = (test, sort) => ({ list: () => { const l = matching(test); return sort ? l.sort(sort) : l; } });
+// list: what's in it, in order. has: whether this belongs, counting every version of a dish, so filters can find the tofu one.
+const ids = (s) => { const list = s.split(' '); return { list: () => list.map(recipe).filter(Boolean), has: (r) => list.includes(family(r)) }; };
+const rule = (test, sort) => ({ has: test, list: () => { const l = matching(test); return sort ? l.sort(sort) : l; } });
 const main = (r) => r.course === 'main';
+const COURSES = ['main', 'snack', 'sweet'];
 
 export const COLLECTIONS = {
   quick: { name: 'Ready in 30', line: 'Proper dinners, half an hour, no waiting around.', cover: 'miso-butter-salmon', ...rule((r) => main(r) && r.time <= 35 && !r.long, (a, b) => a.time - b.time) },
   protein: { name: 'Big protein', line: '45g or more in every serving.', cover: 'harissa-chicken-chickpeas', ...rule((r) => main(r) && r.protein >= 45, (a, b) => b.protein - a.protein) },
   carbs: { name: 'Carb up', line: 'The night before a long one. 60g of carbs or more.', cover: 'pad-thai', ...rule((r) => main(r) && r.carbs >= 60, (a, b) => b.carbs - a.carbs) },
   veg: { name: 'Meat-free mains', short: 'No meat', line: 'Nothing missing. Every one is a full dinner.', cover: 'green-shakshuka', ...rule((r) => main(r) && r.diet.includes('vegetarian')) },
+  plants: { name: 'Plant-based', line: 'Nothing from an animal in any of them. Dinners first, then bites and puddings.', cover: 'laab-tofu', ...rule(isPlant, (a, b) => COURSES.indexOf(a.course) - COURSES.indexOf(b.course)) },
   onepan: { name: 'One pan dinners', line: 'Trays, pans and pots that do the lot. Less washing up.', cover: 'baked-feta-tomato-chickpea', ...ids('lemon-herb-chicken-traybake salmon-dill-potato-traybake harissa-chicken-chickpeas baked-feta-tomato-chickpea greek-lemon-chicken arroz-pollo paella-marisco shakshuka green-shakshuka pisto-huevos chorizo-butterbean-spinach pork-chops-apple-cider cod-white-beans-chorizo poulet-basquaise pollo-cacciatore jambalaya kleftiko toad-in-the-hole dakgalbi tagine halloumi-beans sausage-lentils-grapes coconut-chickpea-curry veggie-chilli') },
   curry: { name: 'Curry night', line: 'Pastes, masalas and coconut milk.', cover: 'butter-chicken', ...ids('butter-chicken cauliflower-korma paneer-ruby black-daal garlic-naan mint-raita green-curry goan-prawn rogan-josh saag-paneer massaman tarka-dal chana-masala red-curry-duck prawn-malai lamb-dhansak chettinad beef-madras panang-beef keema-matar fish-moilee sri-lankan-fish-curry paneer-makhani japanese-curry khao-soi curry-goat rendang coconut-dal-spinach aloo-gobi baingan-bharta halloumi-curry masoor-dal coconut-chickpea-curry curried-lentil-soup') },
   noodles: { name: 'Pasta and noodles', short: 'Pasta, noodles', line: 'Twirl, slurp, repeat.', cover: 'prawn-courgette-linguine', ...ids('carbonara cacio-e-pepe prawn-courgette-linguine bolognese vongole puttanesca pesto-trofie orecchiette-sausage sarde-finocchio gnocchi-sage-butter lasagne mac-and-cheese pad-thai dan-dan chilli-tofu-noodles sesame-tuna-noodles japchae shoyu-ramen pho-bo khao-soi prawn-laksa pasta-e-fagioli charred-cabbage-udon plant-carbonara spaghetti-meatballs veggie-bolognese pesto-pasta egg-yolk-ravioli mushroom-lasagne cabbage-lentil-lasagne') },

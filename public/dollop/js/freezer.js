@@ -1,5 +1,5 @@
 // What freezes well, how much of the tray it fills, and what's left to add on the night.
-import { RECIPES } from './data.js';
+import { matching } from './data.js';
 
 export const GROUPS = { soup: 'Soups', curry: 'Curries', stew: 'Stews and chillies', sauce: 'Sauces', bake: 'Bakes' };
 
@@ -7,8 +7,8 @@ const CARB = /\b(rice|peas|naan|chapatis|flatbreads?|bread|rye|stale|pasta|vermi
 /** Nothing to add but the rice, pasta or bread. */
 export const justCarb = (r) => Boolean(r.freeze) && !r.freeze.add.replace(CARB, '').trim();
 
-/** Everything that freezes well, the least work on the night first. */
-export const freezable = () => RECIPES.filter((r) => r.freeze).sort((a, b) => justCarb(b) - justCarb(a) || a.time - b.time);
+/** Everything that freezes well (and passes ok, if there is one), the least work on the night first. */
+export const freezable = (ok = () => true) => matching((r) => r.freeze && ok(r)).sort((a, b) => justCarb(b) - justCarb(a) || a.time - b.time);
 
 /** How to fill a silicone tray with it. A portion of 200 ml goes in a 250 ml cube, one each. */
 export function cubes({ as, ml }, serves) {

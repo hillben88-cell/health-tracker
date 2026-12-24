@@ -44,11 +44,11 @@ const often = (name) => {
   if (!counts) { counts = new Map(); for (const r of RECIPES) for (const i of r.ingredients) { const k = headOf(i[2])[0].join(' '); counts.set(k, (counts.get(k) ?? 0) + 1); } }
   return counts.get(headOf(name)[0].join(' ')) ?? 0;
 };
-/** Recipes that use what they have: the most of it first, then the fewest things still to buy. */
-export function useUp(have) {
+/** Recipes that use what they have (and pass ok, if there is one): the most of it first, then the fewest things still to buy. */
+export function useUp(have, ok = () => true) {
   const tests = have.map((h) => [h, test(h)]);
   const seen = new Set();
-  return RECIPES.flatMap((r) => r.kinds ?? [r]).map((r) => {
+  return RECIPES.flatMap((r) => r.kinds ?? [r]).filter(ok).map((r) => {
     const uses = new Set();
     const need = [];
     for (const i of r.ingredients) {
