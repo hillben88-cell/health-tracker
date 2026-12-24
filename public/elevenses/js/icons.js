@@ -9,6 +9,9 @@ export const LOGO = `<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden
 </svg>`;
 
 export const GAME_ICONS = {
+  christmas: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="5" fill="#a82420"/>
+    <path d="M20 8.5l6.2 8h-2.9l5 6.4h-3.4l5.4 6.8H9.7l5.4-6.800h-3.400l5-6.400h-2.900z" fill="#fff"/><rect x="18.2" y="29.7" width="3.6" height="3.6" fill="#fff"/>
+    <circle cx="20" cy="8.3" r="2.3" fill="#f4c542"/><circle cx="17.6" cy="20" r="1.4" fill="#d0312d"/><circle cx="22.8" cy="23.3" r="1.4" fill="#1f6b4a"/><circle cx="16.6" cy="26.6" r="1.4" fill="#f4c542"/></svg>`,
   mini: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="5" fill="var(--icon-bg)"/>
     <g fill="#fff">${[0, 1, 2, 3, 4].flatMap((r) => [0, 1, 2, 3, 4].map((c) => ((r === 0 && c === 0) || (r === 4 && c === 4) || (r === 0 && c === 1) || (r === 4 && c === 3) ? '' : `<rect x="${6.2 + c * 5.8}" y="${6.2 + r * 5.8}" width="4.9" height="4.9" rx=".8"/>`))).join('')}</g></svg>`,
   midi: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="5" fill="var(--icon-bg)"/>

@@ -93,9 +93,12 @@ export function badges(p) {
 }
 
 /* ---------------- Progress ---------------- */
-/** The daily streak, rest days, totals and everything the badges need, from the saved scores. */
+/** The daily streak, rest days, totals and everything the badges need, from the saved scores.
+ *  A `special` one-off (the Christmas quiz) counts as a finished puzzle, but not towards the badges for
+ *  playing all eleven games. */
 export function progress(games) {
   const t = today();
+  const daily = games.filter((g) => !g.special);
   const days = new Map(); // activity day -> { n, games }
   const tried = new Set();
   let total = 0, perfect = 0, early = 0, elevenses = 0, owl = 0;
@@ -108,10 +111,10 @@ export function progress(games) {
       if (day > t) day = t; // a clock that has been changed
       const e = days.get(day) || { n: 0, games: new Set() };
       e.n++;
-      e.games.add(g.id);
+      if (!g.special) e.games.add(g.id);
       days.set(day, e);
       total++;
-      tried.add(g.id);
+      if (!g.special) tried.add(g.id);
       try {
         if (r.done && g.perfect?.(r)) perfect++;
       } catch {} // an unreadable old record just doesn't count as perfect
@@ -142,7 +145,7 @@ export function progress(games) {
         if (back && current >= 3) (comebacks++, (back = false));
         if (e.n >= 5) fiveCurrent++;
         else if (d !== t) fiveCurrent = 0; // today may yet reach five
-        if (e.games.size >= games.length) fullHouses++;
+        if (e.games.size >= daily.length) fullHouses++;
       } else if (d !== t) {
         gap++;
         if (current > 0 && rests > 0) {
@@ -162,7 +165,7 @@ export function progress(games) {
   return {
     current, best, prevBest, rests, total, perfect, fiveCurrent, fiveBest, fullHouses, comebacks, early, elevenses, owl,
     gamesTried: tried.size,
-    gameCount: games.length,
+    gameCount: daily.length,
     activeDays: days.size,
     playedToday: days.has(t),
     todayCount: days.get(t)?.n || 0,

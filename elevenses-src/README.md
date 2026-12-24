@@ -27,6 +27,12 @@ The app itself lives in [`public/elevenses/`](../public/elevenses). This folder
 (`elevenses-src/`) holds the puzzle content and the scripts that turn it into daily
 puzzle data.
 
+**Christmas 2026** (`js/festive.js`, `js/games/christmas.js`): the home screen is dressed up from 25 to
+27 December. On Christmas Day a greeting pops up once, leading to the *12 Questions of Christmas*, a one-off
+quiz that can only be played that day. It counts towards the daily streak but isn't one of the eleven
+games, so it's left out of the archive, stats and the Full House and Explorer badges. The dates are at
+the top of `festive.js`; it all switches on and off by the date on the player's phone.
+
 ## Putting it on your iPhone
 
 The app is plain static files, so any static host works. It sits in Vite's `public/`
