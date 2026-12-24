@@ -590,7 +590,7 @@ img.missing { visibility: hidden; }
   .home > .feature .card-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
   .home > .feature .pic { aspect-ratio: 1; } .home > .feature .pic::after { display: none; } .home > .feature .pic img { object-position: 50% 30%; }
   .welcome { display: grid; grid-template: 'hello deck' auto 'ways deck' 1fr / minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 56px; padding: 30px 0 34px; }
-  .hello { grid-area: hello; align-self: end; margin: 26px 0 34px; font-size: clamp(76px, 11vw, 132px); } .deck { grid-area: deck; margin: 0 22px 0 0; } .ways { grid-area: ways; align-self: start; }
+  .hello { grid-area: hello; align-self: end; margin: 26px 0 34px; font-size: clamp(74px, 10vw, 124px); } .deck { grid-area: deck; margin: 0 22px 0 0; } .ways { grid-area: ways; align-self: start; }
   .deck .feature-text { margin-top: -3%; padding: 0 26px 28px; } .deck .feature h2 { font-size: clamp(32px, 4vw, 46px); }
   .band .tiles { grid-template-columns: repeat(4, 1fr); } .band .tile h3 { width: 88%; font-size: 20px; }
   .band { margin-top: 64px; border-radius: 48px; padding-top: 44px; padding-bottom: 48px; } .finale { height: 780px; margin-top: 76px; } .finale .dishes { top: 322px; }

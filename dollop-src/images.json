@@ -56,12 +56,12 @@
 "#319796"
 ],
 "baklava": [
-"#488263",
-"#306e4e"
+"#458061",
+"#326f4f"
 ],
 "banana-oat-pancakes": [
-"#5a77f4",
-"#4065eb"
+"#5775f3",
+"#4266eb"
 ],
 "bang-bang-chicken": [
 "#f86e5f",
@@ -76,7 +76,7 @@
 "#4367ec"
 ],
 "basque-cheesecake": [
-"#b7e0f7",
+"#b6dff6",
 "#afdaf2"
 ],
 "bbq-brisket": [
@@ -124,8 +124,8 @@
 "#b6ecce"
 ],
 "biryani": [
-"#48acab",
-"#2a8e8c"
+"#45a9a8",
+"#2c908e"
 ],
 "bistecca-rocket": [
 "#f86e5f",
@@ -152,12 +152,12 @@
 "#f5c452"
 ],
 "bolognese": [
-"#b7e0f7",
+"#b6dff6",
 "#b0dbf3"
 ],
 "borscht": [
-"#facd71",
-"#f5c353"
+"#f9cc6e",
+"#f5c355"
 ],
 "bouillabaisse": [
 "#5a77f4",
@@ -172,16 +172,16 @@
 "#f79478"
 ],
 "bulgogi": [
-"#f9cd70",
-"#f7c75c"
+"#f8cc6e",
+"#f7c75d"
 ],
 "bun-cha": [
 "#f9b7be",
 "#f5acb3"
 ],
 "butter-chicken": [
-"#488263",
-"#2c6c4b"
+"#458060",
+"#2e6d4c"
 ],
 "buttermilk-chicken": [
 "#f86e5f",
@@ -208,12 +208,12 @@
 "#abd7ee"
 ],
 "carbonara": [
-"#5a77f4",
-"#4166eb"
+"#f7cc6d",
+"#f4c258"
 ],
 "carrot-coriander-soup": [
-"#48acac",
-"#2a908c"
+"#45a9a9",
+"#2c928e"
 ],
 "cassoulet": [
 "#b7e0f7",
@@ -332,7 +332,7 @@
 "#f5e6ca"
 ],
 "chocolate-brownies": [
-"#f9b7be",
+"#f8b6bd",
 "#f6afb6"
 ],
 "chocolate-torte": [
@@ -396,7 +396,7 @@
 "#f15239"
 ],
 "creme-caramel": [
-"#b7e0f7",
+"#b6dff6",
 "#b0dcf3"
 ],
 "crispy-chilli-beef": [
@@ -512,11 +512,11 @@
 "#4166ec"
 ],
 "garlic-naan": [
-"#5a77f4",
-"#4066ec"
+"#5775f3",
+"#4267ec"
 ],
 "gazpacho": [
-"#c2f6dc",
+"#c1f5da",
 "#b7eed0"
 ],
 "ghormeh-sabzi": [
@@ -616,8 +616,8 @@
 "#cdb9f0"
 ],
 "hummus-proper": [
-"#f86e5f",
-"#f45b46"
+"#f76c5c",
+"#f45c48"
 ],
 "imam-bayildi": [
 "#f9cd70",
@@ -700,8 +700,8 @@
 "#afdbf2"
 ],
 "korean-fried-chicken": [
-"#48acab",
-"#2e9594"
+"#45aaa9",
+"#309695"
 ],
 "kung-pao": [
 "#b7e0f7",
@@ -732,8 +732,8 @@
 "#d6eea9"
 ],
 "lasagne": [
-"#488263",
-"#306e4e"
+"#458061",
+"#326f4f"
 ],
 "leek-potato-soup": [
 "#965478",
@@ -780,8 +780,8 @@
 "#833e64"
 ],
 "mapo-tofu": [
-"#f9cd70",
-"#f5c555"
+"#f8cc6d",
+"#f5c557"
 ],
 "masoor-dal": [
 "#b7e0f7",
@@ -840,20 +840,20 @@
 "#f79479"
 ],
 "momos": [
-"#f86e5f",
-"#f45c47"
+"#f76c5c",
+"#f45d49"
 ],
 "moqueca": [
 "#ddf5b4",
 "#d0e8a3"
 ],
 "moules": [
-"#f9cd70",
-"#f4c34f"
+"#f7cb6a",
+"#f4c353"
 ],
 "moussaka": [
-"#48acab",
-"#2f9695"
+"#45aaa9",
+"#319796"
 ],
 "muhammara": [
 "#c2f6dc",
@@ -904,12 +904,12 @@
 "#316f4f"
 ],
 "pad-krapow": [
-"#f9cd70",
-"#f7c75c"
+"#f7cb6c",
+"#f7c75e"
 ],
 "pad-thai": [
-"#5a77f4",
-"#4267ec"
+"#5775f3",
+"#4468ec"
 ],
 "padron": [
 "#f99e87",
@@ -924,7 +924,7 @@
 "#f5c555"
 ],
 "paneer-makhani": [
-"#b7e0f7",
+"#b6dff6",
 "#add8ef"
 ],
 "paneer-ruby": [
@@ -984,16 +984,16 @@
 "#3b61e4"
 ],
 "pesto-pasta": [
-"#f99e87",
-"#f79478"
+"#f89d85",
+"#f79479"
 ],
 "pesto-trofie": [
 "#f9b7be",
 "#f7b0b6"
 ],
 "pho-bo": [
-"#f86e5f",
-"#f3563e"
+"#f76b5c",
+"#f35840"
 ],
 "pissaladiere": [
 "#5a77f4",
@@ -1004,8 +1004,8 @@
 "#4166ec"
 ],
 "pizza-margherita": [
-"#48acac",
-"#319796"
+"#46aaaa",
+"#329897"
 ],
 "plant-carbonara": [
 "#f99e86",
@@ -1112,20 +1112,20 @@
 "#316f4f"
 ],
 "roast-tomato-soup": [
-"#b7e0f7",
+"#b6dff6",
 "#acd7ee"
 ],
 "rogan-josh": [
-"#ddf5b4",
-"#d3eaa5"
+"#dcf4b2",
+"#d3eaa6"
 ],
 "rye-cookies": [
 "#b7e0f7",
 "#b0dcf3"
 ],
 "saag-paneer": [
-"#facc71",
-"#f5c458"
+"#f9cb6e",
+"#f5c45a"
 ],
 "salade-nicoise": [
 "#f99e86",
@@ -1148,8 +1148,8 @@
 "#319796"
 ],
 "samosas": [
-"#5a77f4",
-"#3f65eb"
+"#5775f3",
+"#4166eb"
 ],
 "sarde-finocchio": [
 "#b7e0f7",
@@ -1184,16 +1184,16 @@
 "#f7c75d"
 ],
 "shakshuka": [
-"#f9cd70",
-"#f7c75d"
+"#f8cc6e",
+"#f7c75e"
 ],
 "shepherds-pie": [
 "#c2f6dc",
 "#bbf1d4"
 ],
 "shoyu-ramen": [
-"#f86e5e",
-"#f2543c"
+"#f76b5b",
+"#f2563e"
 ],
 "smoky-aubergine-chickpea-bowl": [
 "#f9cd70",
@@ -1224,7 +1224,7 @@
 "#f69074"
 ],
 "spaghetti-meatballs": [
-"#c2f6dc",
+"#c1f5db",
 "#baf0d3"
 ],
 "spiced-nut-seed-mix": [
@@ -1284,8 +1284,8 @@
 "#baf0d3"
 ],
 "tarka-dal": [
-"#975478",
-"#7d385e"
+"#945175",
+"#7f3a60"
 ],
 "tarte-tatin": [
 "#48acac",
@@ -1316,7 +1316,7 @@
 "#f7c75c"
 ],
 "tiramisu": [
-"#f9b7be",
+"#f8b6bd",
 "#f6afb6"
 ],
 "toad-in-the-hole": [
@@ -1328,7 +1328,7 @@
 "#2b6849"
 ],
 "tom-yum": [
-"#b7e0f7",
+"#b6dff6",
 "#add8ef"
 ],
 "tomato-sauce": [
@@ -1360,8 +1360,8 @@
 "#f7c75d"
 ],
 "veggie-chilli": [
-"#48acac",
-"#319796"
+"#46aaaa",
+"#329897"
 ],
 "venison-blackberry": [
 "#f9cd70",

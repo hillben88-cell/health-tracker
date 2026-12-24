@@ -24,6 +24,7 @@ const errors = [];
 const notes = [];
 const files = fs.readdirSync(path.join(SRC, 'recipes')).filter((f) => f.endsWith('.json')).sort();
 const images = fs.existsSync(path.join(SRC, 'images.json')) ? read(path.join(SRC, 'images.json')) : {};
+const photos = read(path.join(SRC, 'photos/pexels.json')); // dishes with a real photo, and which one
 
 const whys = read(path.join(SRC, 'whys.json'));
 const skills = read(path.join(SRC, 'skills.json')); // the Skills pages: every note in whys.json belongs to one of these
@@ -154,10 +155,12 @@ const recipes = [...written, ...versions].map(([id, r]) => {
     ...(r.from ? { from: r.from } : {}),
     ...(r.protein ? { uses: r.protein } : {}),
     ...(r.of ? { of: r.of } : {}),
+    ...(photos[id] ? { photo: 1 } : {}),
     colour: images[id] ?? ['#f4f4f5', '#f4f4f5'],
   };
 }).filter(Boolean);
 
+for (const id of Object.keys(photos)) if (!written.some(([x]) => x === id)) errors.push(`photos/pexels.json: "${id}" isn't a recipe`);
 const home = {};
 for (const [key, s] of Object.entries(skills)) {
   const bad = (m) => errors.push(`skills.json: ${key}: ${m}`);
