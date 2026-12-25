@@ -7,7 +7,7 @@
 // FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
 // in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
 // FILES:START
-const VERSION = 'elevenses-74ba7066b6b1';
+const VERSION = 'elevenses-cd5f7d1ed7f9';
 const FILES = {
   'css/app.css': 'adb9b3d08e59',
   'data/clues-mini.json': 'b897d199e051',
@@ -48,12 +48,12 @@ const FILES = {
   'data/quartets/2028.json': '072ecf8f1bcb',
   'data/quartets/2029.json': 'cf0ed22ccf2e',
   'data/quartets/2030.json': '4a145e70626d',
-  'data/quiz/2026.json': 'ab74f9593596',
-  'data/quiz/2027.json': '77bbdf052569',
-  'data/quiz/2028.json': 'f86be44fa899',
-  'data/quiz/2029.json': 'b51e6c6750dc',
-  'data/quiz/2030.json': 'b99740338c09',
-  'data/quiz/bank.json': '0cface5383a7',
+  'data/quiz/2026.json': '2b5b83828edf',
+  'data/quiz/2027.json': '8238549ef1da',
+  'data/quiz/2028.json': 'dcc91b727363',
+  'data/quiz/2029.json': '40cb9ad6a74b',
+  'data/quiz/2030.json': '2be3f80464a3',
+  'data/quiz/bank.json': '1ff51aeca1fc',
   'data/ramble/2026.json': '0e0499e27261',
   'data/ramble/2027.json': 'bb418c9decbd',
   'data/ramble/2028.json': '9938b9bb773b',
@@ -95,7 +95,7 @@ const FILES = {
   'js/games/mini.js': '165224d66fd7',
   'js/games/picture-play.js': '9af2a4e5429a',
   'js/games/quartets.js': '962afe41f037',
-  'js/games/quiz.js': 'a167fa4ae691',
+  'js/games/quiz.js': 'cca31206ab32',
   'js/games/ramble.js': '77e0d6fccb1a',
   'js/games/rebus-scene.js': 'b4ab2f110709',
   'js/games/rebus.js': 'c11f61c60f8f',

@@ -11,7 +11,7 @@ Screen and runs full-screen and offline). It has nine games:
 | **Spokes** | A seven-letter word wheel: make words of four or more letters that use the hub letter. Letters can be reused. Every wheel has at least one *Full Circle* word using all seven letters (+10 points). Ranks run from *Stabilisers* to *Yellow Jersey* and *Hors Catégorie* (every counted word). Less common words are accepted as bonus words. **Hints** show words left by first letter and length, two-letter starts, and can reveal the start of a word. |
 | **Quartets** | Sixteen words, four hidden groups of four, four lives. Categories are British-flavoured. **Hints** reveal a group's theme (easiest first), then mark its words. |
 | **Ramble** | A themed word trail: every letter of the 6×7 grid belongs to one theme word. Find bonus words to earn hints. |
-| **Pub Quiz** | Two quizzes of ten a day (three before 22 Dec 2026). Each quiz has one multiple-choice question from every round (general knowledge, history, geography, science, music, TV & film, sport, books, food & drink, Britain): two gentle, four medium, then four hard (four medium and six hard before 26 Dec 2026). One 50:50 per quiz; each quiz earns a title from *Wooden Spoon* (0–2) to *Perfect Pint* (10). |
+| **Pub Quiz** | Two quizzes of ten a day (three before 22 Dec 2026). Each quiz has one multiple-choice question from every round (general knowledge, history, geography, science, music, TV & film, sport, books, food & drink, Britain): six gentle, three medium, then one hard (four medium and six hard before 26 Dec 2026). One 50:50 per quiz; each quiz earns a title from *Wooden Spoon* (0–2) to *Perfect Pint* (10). |
 | **Conundrum** | Five seven-letter anagrams a day, easiest first. Tap the scrambled tiles (or type) to spell each word; every one has a single answer. Hints lock in the next letter; Reveal gives up on a word. Timed, with a perfect day for five without hints. |
 | **Crossings** | A criss-cross grid whose 10–13 interlocking words are all spelled from one wheel of eight letters, against a five-minute clock (drag across the wheel, or tap or type; a clue costs 15 seconds). Then a seven-letter conundrum with 30 seconds on the clock. Stars for each part (★★★ for 2:00 left on the grid, 20 seconds left on the conundrum) make a bronze, silver or gold medal. |
 | **Rebus** | Nine picture puzzles a day (three easy, three medium, three hard): words, emoji and arrangements on a card stand for a phrase, place, film or saying (MIND over MATTER). The category and letter counts are shown; type the answer and it's checked when every box is full. A hint locks in a letter; Give up shows the answer. Scored out of nine. |
@@ -262,7 +262,8 @@ The generators:
 - **Spokes word lists** — the letters are chosen from a tight vocabulary; the counted list then
   adds everyday words and inflections, and anything else in the dictionary is a bonus word.
 - **Pub Quiz** — two quizzes of ten a day (three before 22 Dec 2026; the data holds three up to 25 Dec 2026, and the app plays the first two). Each quiz takes one question from every round:
-  two rounds give a gentle question, four a medium one and four a hard one, in that order. About
+  six rounds give a gentle question, three a medium one and one a hard one, in that order, aiming
+  for an average score of 7 to 8. About
   2,400 questions across the four `pubquiz*.txt` files, and no question comes back
   within 60 days. Answer order is shuffled per day.
 - **No repeats within 60 days** (Pub Quiz, Rebus, Iconic) — the builders keep every day up to
