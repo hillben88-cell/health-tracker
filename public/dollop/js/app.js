@@ -144,6 +144,13 @@ let shown = location.hash;
 let ticking = false;
 function onScroll() {
   shown = location.hash;
+  // The pink at the top of a tab goes once its header has. On Search the search box stays, so that turns white instead.
+  if (view?.look === 'pink') {
+    const bar = app.querySelector('.bar');
+    const past = bar ? bar.getBoundingClientRect().top <= 0 : app.querySelector('.pink-head, .deck').getBoundingClientRect().bottom <= 0;
+    root.classList.toggle('pink-off', past);
+    if (!starting()) theme.content = past ? '#ffffff' : view.tint;
+  }
   root.classList.toggle('scrolled', scrollY > (view?.bare ? Math.min(innerWidth, 520) * 0.9 : 8));
   ticking = false;
 }

@@ -1,6 +1,6 @@
 // The pink start screen: shown when the app is opened on Home. It asks where to go: cooking, the weekly plan or the shopping
 // list. Then the dishes drop away, the logo glides to its place at the top, and the page comes up from below. The five tabs
-// are the same pink, so it all happens in one place. Its markup and styles are in index.html, so it's there before anything
+// open on the same pink, so it all happens in one place. Its markup and styles are in index.html, so it's there before anything
 // else has loaded.
 import { state, iso } from './core.js';
 import { recipe, toBuy } from './data.js';
@@ -40,7 +40,7 @@ export async function curtainUp({ now = false, open } = {}) {
   const move = (el, frames, duration, delay = 0) => el.animate(frames, { duration: calm ? 180 : duration, delay: calm ? 0 : delay, easing: ease, fill: 'both' }).finished;
   const logo = start.querySelector('svg');
   const home = document.querySelector('.top .wordmark svg');
-  const all = [move(start.querySelector('.pink'), [{ opacity: 1 }, { opacity: 0 }], 160)];
+  const all = [move(start.querySelector('.pink'), [{ opacity: 1 }, { opacity: 0 }], 320)];
   for (const el of start.querySelectorAll('p, .choices, .fade')) all.push(move(el, [{ opacity: 1 }, { opacity: 0 }], 160));
   if (calm || !home) all.push(move(start, [{ opacity: 1 }, { opacity: 0 }], 200));
   else {
@@ -55,7 +55,7 @@ export async function curtainUp({ now = false, open } = {}) {
       all.push(document.querySelector('.hello').animate([{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }], { duration: 380, delay: 400, easing: 'ease-out', fill: 'backwards' }).finished);
       [...document.querySelectorAll('.deck > *')].reverse().forEach((el, i) => up(el, '90vh', 180 + i * 90));
       up(document.querySelector('.ways'), '90vh', 420);
-    } else up(document.querySelector('.top + *'), `${scrollY + innerHeight * 0.9}px`, 180);
+    } else up(document.querySelector('.pink-head + *'), `${scrollY + innerHeight * 0.9}px`, 180);
   }
   await Promise.all(all).catch(() => {});
   if (home) home.style.visibility = '';

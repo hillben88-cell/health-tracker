@@ -1,6 +1,6 @@
 import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural, eats } from '../core.js';
 import { recipe, RECIPES, find, matching, isPlant, addToShop } from '../data.js';
-import { icon, sheet, plantPill, stepper, thumb, toast, duration, about, letterhead, PINK_PAGE } from '../ui.js';
+import { icon, sheet, plantPill, stepper, thumb, toast, duration, about, pinkHead, PINK_PAGE } from '../ui.js';
 import { servesFor } from './recipe.js';
 import { setTogether } from './together.js';
 import { sendSheet } from './send.js';
@@ -83,8 +83,8 @@ export default function plan(params) {
     title: 'Plan',
     ...PINK_PAGE,
     live: true,
-    body: html`${letterhead()}<div class="plan"><header class="week"><h1 class="page-title">${title}</h1><nav><a class="round quiet" href="${link(-1)}" data-swap aria-label="Week before">${icon('back')}</a><a class="round quiet" href="${link(1)}" data-swap aria-label="Week after">${icon('next')}</a></nav></header>
-      <div class="two"><button class="btn line" data-fill ${days[6] < today ? 'hidden' : ''}>${icon('shuffle')} Fill the gaps</button><button class="btn line" data-shop>${icon('shop')} Shop for it</button><button class="btn line all" data-send>${icon('share')} Share the week</button></div>
+    body: html`${pinkHead(html`<div class="week"><h1 class="page-title">${title}</h1><nav><a class="round quiet" href="${link(-1)}" data-swap aria-label="Week before">${icon('back')}</a><a class="round quiet" href="${link(1)}" data-swap aria-label="Week after">${icon('next')}</a></nav></div>
+      <div class="two"><button class="btn line" data-fill ${days[6] < today ? 'hidden' : ''}>${icon('shuffle')} Fill the gaps</button><button class="btn line" data-shop>${icon('shop')} Shop for it</button><button class="btn line all" data-send>${icon('share')} Share the week</button></div>`, 'narrow')}<div class="plan">
       <div data-days>${days.map(day)}</div></div>`,
     mount(el, go) {
       const draw = () => { el.querySelector('[data-days]').innerHTML = days.map(day).join(''); };
