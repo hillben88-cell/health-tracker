@@ -1,7 +1,7 @@
 import { html, raw, plural } from '../core.js';
 import { FILTERS, SORTS, ALLERGENS, find, family, heading } from '../data.js';
 import { COLLECTIONS, collection } from '../collections.js';
-import { card, icon, sheet, dish, letterhead, PINK_PAGE } from '../ui.js';
+import { card, icon, sheet, dish, pinkHead, PINK_PAGE } from '../ui.js';
 import { tiles, cuisines } from './home.js';
 
 const PAGE = 24;
@@ -79,12 +79,12 @@ export default function search(params, key) {
     back: Boolean(set),
     ...(set ? { tint: cover.colour[0] } : PINK_PAGE),
     body: html`<div class="search">
-      ${set ? html`<header class="set-head" style="--bg:${cover.colour[1]};--top:${cover.colour[0]}" data-tone="${cover.dark ? 'dark' : 'light'}"><img src="${dish(cover.id)}" alt="" /><div><h1>${set.name}</h1><p>${set.line}</p></div></header>` : html`${letterhead()}<h1 class="page-title">Search</h1>`}
+      ${set ? html`<header class="set-head" style="--bg:${cover.colour[1]};--top:${cover.colour[0]}" data-tone="${cover.dark ? 'dark' : 'light'}"><img src="${dish(cover.id)}" alt="" /><div><h1>${set.name}</h1><p>${set.line}</p></div></header>` : pinkHead(html`<h1 class="page-title">Search</h1>`)}
       <div class="bar ${set ? 'in-set' : ''}">
         ${set ? '' : html`<label class="field">${icon('search')}<input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Salmon, pad thai, chickpeas…" aria-label="Search recipes" value="${q}" /><button class="x" data-wipe aria-label="Clear search" ${q ? '' : raw('hidden')}>${icon('close')}</button></label>`}
         <div class="quick"><button class="pill solid" data-filter>${icon('filter')}<span data-filter-label>Filter</span></button>${quick.map(([g, k, name]) => html`<button class="pill" data-g="${g}" data-k="${k}">${name}</button>`)}</div>
       </div>
-      ${set ? '' : html`<div data-browse><a class="use-up" href="#/fridge">${icon('fridge')}<span><b>Use it up</b>Say what’s in the fridge, see what it could be</span>${icon('next')}</a><a class="use-up" href="#/freezer">${icon('snow')}<span><b>Fill the freezer</b>Soups and sauces to make now and eat later</span>${icon('next')}</a><section class="rail-wrap"><header class="row-head"><h2>Places</h2></header>${cuisines(2)}</section><section><header class="row-head"><h2>Collections</h2></header>${tiles(Object.keys(COLLECTIONS))}</section></div>`}
+      ${set ? '' : html`<div data-browse><a class="use-up mint" href="#/fridge">${icon('fridge')}<span><b>Use it up</b>Say what’s in the fridge, see what it could be</span>${icon('next')}</a><a class="use-up ice" href="#/freezer">${icon('snow')}<span><b>Fill the freezer</b>Soups and sauces to make now and eat later</span>${icon('next')}</a><section class="band ice"><header class="row-head"><h2>Places</h2></header>${cuisines(2)}</section><section><header class="row-head"><h2>Collections</h2></header>${tiles(Object.keys(COLLECTIONS))}</section></div>`}
       <section data-found><p class="found" role="status" data-count></p><div class="grid" data-results></div><div data-more></div></section>
     </div>`,
     mount(el, go) {

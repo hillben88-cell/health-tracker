@@ -1,6 +1,6 @@
 import { html, raw, state, plural, shortDate } from '../core.js';
 import { recipe, RECIPES } from '../data.js';
-import { card, grid, empty, icon, letterhead, PINK_PAGE } from '../ui.js';
+import { card, grid, empty, icon, pinkHead, PINK_PAGE } from '../ui.js';
 import { status } from '../sync.js';
 
 const TABS = [['saved', 'Saved'], ['cooked', 'Cooked'], ['mine', 'Mine']];
@@ -23,6 +23,6 @@ export default function saved(params) {
     title: 'Yours',
     ...PINK_PAGE,
     live: true,
-    body: html`${letterhead()}<div class="saved"><header class="week"><h1 class="page-title">Yours</h1><nav><a class="round quiet ${status.on ? 'on' : ''}" href="#/sync" aria-label="Keep in sync with other devices">${icon('sync')}</a><a class="round quiet" href="#/settings" aria-label="Settings">${icon('cog')}</a></nav></header><nav class="seg links">${TABS.map(link)}</nav>${show[tab]()}</div>`,
+    body: html`${pinkHead(html`<div class="week"><h1 class="page-title">Yours</h1><nav><a class="round quiet ${status.on ? 'on' : ''}" href="#/sync" aria-label="Keep in sync with other devices">${icon('sync')}</a><a class="round quiet" href="#/settings" aria-label="Settings">${icon('cog')}</a></nav></div><nav class="seg links">${TABS.map(link)}</nav>`)}<div class="saved">${show[tab]()}</div>`,
   };
 }
