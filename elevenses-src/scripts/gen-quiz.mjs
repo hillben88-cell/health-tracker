@@ -1,13 +1,13 @@
-// Pub Quiz: two quizzes of ten a day. Each quiz has one question from every round: two gentle, four
-// medium, then four hard. No question comes back within REPEAT_GAP days, and days already published
+// Pub Quiz: two quizzes of ten a day. Each quiz has one question from every round: six gentle, three
+// medium, then one hard, aiming for an average score of 7 to 8. No question comes back within REPEAT_GAP days, and days already published
 // are kept as they were (those up to 25 Dec 2026 hold three quizzes of four medium and six hard).
 import fs from 'node:fs';
 import path from 'node:path';
 import { CONTENT, rng, hash, shuffle, freshPicker, publishedDays, readPublished } from './lib/util.mjs';
 
 export const QUIZZES = 2;
-export const GENTLE = 2; // per quiz
-export const MEDIUM = 4; // per quiz; the other four are hard
+export const GENTLE = 6; // per quiz
+export const MEDIUM = 3; // per quiz; the last one is hard
 // Question ids are positions in these files (level 0 lines skipped), so new questions go at the end of
 // the last file, or in a new file added to the end of this list.
 const FILES = ['pubquiz.txt', 'pubquiz-more.txt', 'pubquiz-2027.txt', 'pubquiz-gentle.txt'];
@@ -63,20 +63,24 @@ export function genQuiz(N) {
   days.forEach((d, day) => d.flat().forEach((id) => use(id, day)));
 
   let late = 0;
+  let answers = new Set(); // the day's answers so far, so that no answer comes up twice in a day
+  const fresh = (ids) => ids.filter((id) => !answers.has(bank.q[id][3].toLowerCase()));
   const take = (cat, want, day, rand) => {
     const levels = { 1: [1, 2, 3], 2: [2, 3, 1], 3: [3, 2, 1] }[want]; // nearest level first
     let id = null;
-    for (const d of levels) id ??= picker.pick(pools[cat][d], day, rand);
+    for (const d of levels) id ??= picker.pick(fresh(pools[cat][d]), day, rand);
     if (id == null) {
       late++; // nothing free in this round: fall back to its longest-unused question
       id = levels.flatMap((d) => pools[cat][d]).sort((a, b) => picker.last.get(a) - picker.last.get(b))[0];
     }
     use(id, day);
+    answers.add(bank.q[id][3].toLowerCase());
     return id;
   };
   for (let day = days.length; day < N; day++) {
     const rand = rng(hash('quiz3-day') + day * 2654435761);
     const quizzes = [];
+    answers = new Set();
     for (let n = 0; n < QUIZZES; n++) {
       // Each level's slots go to the rounds with the most questions of that level free, so every
       // level in every round is used at the rate it can sustain.
