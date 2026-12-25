@@ -53,7 +53,8 @@ export const card = (r, { eager = false, meta } = {}) => html`<article class="ca
   <a href="#/r/${r.id}" class="card-link"><span class="pic" style="background:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" ${eager ? '' : raw('loading="lazy"')} decoding="async" /><span class="tag">${duration(r.time)}</span></span>
   <h3>${r.title}</h3><p class="meta">${meta ?? about(r)}</p></a>${heart(r)}</article>`;
 export const grid = (list, opts) => html`<div class="grid">${list.map((r) => card(r, opts))}</div>`;
-export const rail = (title, list, href, meta) => (list.length ? html`<section class="rail-wrap"><header class="row-head"><h2>${title}</h2>${href ? html`<a class="more" href="${href}">See all</a>` : ''}</header><div class="rail">${list.map((r) => card(r, meta ? { meta: meta(r) } : {}))}</div></section>` : '');
+/** A row of cards to swipe through. `band` sets it on a colour, from edge to edge. */
+export const rail = (title, list, href, meta, band = '') => (list.length ? html`<section class="rail-wrap ${band}"><header class="row-head"><h2>${title}</h2>${href ? html`<a class="more" href="${href}">See all</a>` : ''}</header><div class="rail">${list.map((r) => card(r, meta ? { meta: meta(r) } : {}))}</div></section>` : '');
 
 export const stepper = (n, label, name = 'serves', least = 1) => html`<div class="stepper" data-stepper="${name}"><button data-step="-1" aria-label="Fewer ${label}" ${n <= least ? raw('disabled') : ''}>${icon('minus')}</button><output aria-live="polite">${halves(n)}</output><button data-step="1" aria-label="More ${label}" ${n >= 24 ? raw('disabled') : ''}>${icon('plus')}</button></div>`;
 

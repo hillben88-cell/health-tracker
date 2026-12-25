@@ -453,6 +453,16 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
         white.push(await page.evaluate(() => { const bg = (el) => getComputedStyle(el).backgroundColor; const bar = document.querySelector('.bar'); return [bg(document.documentElement), bg(document.getElementById('app')), bar ? bg(bar) : 'rgb(255, 255, 255)', getComputedStyle(document.documentElement).opacity].join(' '); }));
       }
       check('and turn white further down, search box and all', white.every((w) => w === 'rgb(255, 255, 255) rgb(255, 255, 255) rgb(255, 255, 255) 1'), white);
+      for (const id of ['pad-thai', 'shakshuka', 'butter-chicken', 'bibimbap']) { await open(`/r/${id}`); await appears(`.recipe`); await page.waitForTimeout(350); }
+      await open('/');
+      await appears('.home .finale');
+      const bands = await page.$$eval('.home > section, .home > article', (l) => l.map((x) => (/band|finale|feature/.test(x.className) ? 'colour' : 'white')).join(' '));
+      check('Home never has more than one white section in a row', !/white white/.test(bands) && (await page.$$eval('.home h2', (l) => l.some((x) => x.textContent === 'Back to these'))), bands);
+      await open('/search');
+      await appears('.search .band');
+      const shown = await page.$$eval('.search .tile', (l) => l.map((x) => x.getAttribute('href')));
+      const every = await page.evaluate(async () => Object.keys((await import('./js/collections.js')).COLLECTIONS).map((k) => `#/c/${k}`));
+      check('Search has every collection, once', shown.length === every.length && every.every((h) => shown.includes(h)), shown);
       await open('/r/pad-thai');
       await appears('.recipe');
       check('a recipe is still on white, in its dish’s colour', (await page_()) === 'rgb(255, 255, 255)' && (await tint()) !== '#ffb3d4', [await page_(), await tint()]);
