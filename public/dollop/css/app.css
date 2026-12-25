@@ -1,11 +1,11 @@
-/* Dollop. The five tabs open on pink, like the start screen, then it's loud food on cream or white. Inside a recipe the dish brings its own colour, on white so it's easy to read. */
+/* Dollop. The five tabs open on pink, like the start screen, then it's loud food on white. Inside a recipe the dish brings its own colour, on white so it's easy to read. */
 @font-face { font-family: Parkinsans; src: url(../fonts/parkinsans.woff2) format('woff2'); font-weight: 300 800; font-display: block; unicode-range: U+20-2C, U+2E-24F, U+2010-2027; /* its hyphen sits badly: Figtree's is used instead */ }
 @font-face { font-family: Figtree; src: url(../fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
 
 :root {
   color-scheme: light;
   --ink: #141416; --soft: #5b5b61; --line: #e7e7ea; --wash: #f4f4f6; --paper: #fff;
-  --butter: #ffd640; --butter-press: #f7c614; --cobalt: #2c46ee; --tomato: #f0432c; --pink: #ffb3d4; --green: #12694a; --ice: #e2f0fb; --mint: #d6f5e4; --custard: #ffe483; --blush: #ffe0ec; --leaf: #1c7a4d;
+  --butter: #ffd640; --butter-press: #f7c614; --cobalt: #2c46ee; --tomato: #f0432c; --pink: #ffb3d4; --green: #12694a; --ice: #e2f0fb; --mint: #d6f5e4; --cream: #fff0b3; --blush: #ffe0ec; --leaf: #1c7a4d;
   --gap: 20px; --r-card: 20px; --r-big: 28px;
   --display: Parkinsans, Figtree, system-ui, sans-serif; --body: Figtree, system-ui, -apple-system, sans-serif;
   --top-safe: env(safe-area-inset-top, 0px); --bottom-safe: env(safe-area-inset-bottom, 0px);
@@ -14,8 +14,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--paper); -webkit-tap-highlight-color: transparent; }
 html:not([data-look]), html[data-look='pink']:not(.pink-off) { background: var(--pink); } /* what shows when the page is pulled down */
-html[data-look='pink'].pink-off, [data-look='pink'] #app { background: var(--below); }
-[data-look='pink'] #app { min-height: 100vh; min-height: 100dvh; }
+[data-look='pink'] #app { min-height: 100vh; min-height: 100dvh; background: #fff; }
 html.locked { overflow: hidden; }
 body { margin: 0; font: 400 16px/1.5 var(--body); color: var(--ink); overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
@@ -158,7 +157,7 @@ img.missing { visibility: hidden; }
 .install p { font-size: 15px; line-height: 1.35; margin-top: 3px; color: var(--soft); }
 .install img { border-radius: 14px; flex: none; }
 .install .x { position: absolute; top: 4px; right: 4px; }
-.feature + .rail-wrap .row-head { margin-top: 36px; }
+.feature + .rail-wrap:not(.band) .row-head { margin-top: 36px; }
 .home > .feature { margin-top: 44px; }
 .hello { margin: 18px 0 30px; font-size: clamp(54px, 16.4vw, 84px); line-height: .92; letter-spacing: -.055em; }
 .deck { position: relative; margin: 0 18px 44px; }
@@ -174,14 +173,14 @@ img.missing { visibility: hidden; }
 .band .row-head { margin-top: 0; }
 .band:not(.soft) h2 { color: var(--butter); }
 .band .tile { color: var(--ink); } .band .tile[data-tone='dark'] { color: #fff; }
-.band.soft { color: var(--ink); } .band.ice { background: var(--ice); } .band.mint { background: var(--mint); }
+.band.soft { color: var(--ink); --soft: #4b4b52; } .band.mint { --leaf: #14643c; background: #c5f1db; } .band.ice { background: #cfe8f9; } .band.lilac { background: #e2d8fb; }
 .finale { position: relative; height: 604px; margin: 56px calc(50% - 50vw) calc((var(--tabs-h) + 32px) * -1); padding: 0 var(--gap); overflow: hidden; text-align: center; padding-top: 44px; border-radius: 36px 36px 0 0; background: var(--butter); }
 .finale h2 { margin-bottom: 20px; font-size: clamp(44px, 12.4vw, 76px); line-height: .95; letter-spacing: -.05em; }
 .finale .dishes { position: absolute; left: -7vw; top: 280px; display: flex; gap: 3.4vw; transform: rotate(-6deg); transform-origin: 0 0; }
 .finale img { width: 37vw; max-width: none; height: auto; }
 .finale img:nth-child(2) { margin-top: -9vw; } .finale img:nth-child(3) { margin-top: -4vw; }
 
-/* The top of the five tabs, on pink. Below it they're cream (Home and Search) or white. */
+/* The top of the five tabs, on pink. Below it they're white. */
 .pink-head, .pink-head + .bar { margin-inline: calc(50% - 50vw); background: var(--pink); }
 .pink-head { display: flow-root; margin-top: calc(var(--top-safe) * -1 - 8px); margin-bottom: 22px; padding: calc(var(--top-safe) + 8px) var(--gap) 24px; border-radius: 0 0 var(--r-big) var(--r-big); }
 .pink-head, .pink-head + .bar { --soft: #5e2843; --wash: #fff; }
@@ -189,9 +188,8 @@ img.missing { visibility: hidden; }
 .pink-head .seg.links { margin: 0; } .pink-head .seg .on { background: var(--ink); color: #fff; box-shadow: none; } .pink-head .seg .on small { color: #fff; }
 .search .pink-head { margin-bottom: 0; padding-bottom: 0; border-radius: 0; }
 .pink-head + .bar { padding-bottom: 22px; border-radius: 0 0 var(--r-big) var(--r-big); transition: background .2s; }
-.pink-off .pink-head + .bar { --soft: #5b5b61; padding-bottom: 10px; margin-bottom: 12px; border-radius: 0; background: var(--below); box-shadow: 0 1px 0 rgb(20 20 22 / .08); }
-.home, .search .pink-head ~ * { --wash: #fff; } /* what's grey on white is white on cream */
-.home > .top { position: relative; z-index: 1; }
+.pink-off .pink-head + .bar { --soft: #5b5b61; --wash: #f4f4f6; padding-bottom: 10px; margin-bottom: 12px; border-radius: 0; background: #fff; box-shadow: 0 1px 0 var(--line); }
+.home > .top { position: relative; z-index: 1; } .home > .top .chip { background: #fff; }
 .welcome { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; isolation: isolate; }
 .hello { grid-area: 1 / 1; } .deck { grid-area: 2 / 1; } .ways { grid-area: 3 / 1; }
 .welcome::before { content: ''; z-index: -1; grid-area: 1 / 1 / 3 / 2; margin: -200px calc(50% - 50vw) 0; border-radius: 0 0 36px 36px; background: var(--pink); }
@@ -210,7 +208,6 @@ img.missing { visibility: hidden; }
 .found { margin: 8px 0 16px; font-weight: 600; color: var(--soft); }
 .found b { display: block; font: 800 24px/1.1 var(--display); letter-spacing: -.03em; color: var(--ink); margin: 24px 0 6px; }
 .found .btn { display: flex; margin-top: 16px; }
-.search .row-head { margin-top: 24px; }
 .set-head { position: relative; margin: calc(var(--top-safe) * -1 - 8px) calc(var(--gap) * -1) 0; min-height: calc(var(--top-safe) + 250px); padding: calc(var(--top-safe) + 92px) var(--gap) 24px; background: linear-gradient(var(--top), var(--bg)); overflow: hidden; display: flex; align-items: flex-end; }
 .set-head img { position: absolute; right: -24%; top: calc(var(--top-safe) - 6px); width: 74%; max-width: 380px; }
 .set-head div { position: relative; max-width: 53%; }
@@ -331,7 +328,7 @@ img.missing { visibility: hidden; }
 .ways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0 6px; }
 .ways a { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 104px; padding: 15px 12px 14px 15px; border-radius: 24px; background: var(--wash); font: 700 15.5px/1.18 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 .use-up, .with { display: flex; align-items: center; gap: 13px; width: 100%; padding: 15px 14px 15px 17px; border-radius: 24px; background: var(--wash); text-align: left; font-size: 15px; line-height: 1.35; color: var(--soft); }
-.ways { --a: var(--ice); --b: var(--mint); --c: var(--custard); --d: var(--blush); } .ways a:nth-child(1) { background: var(--a); } .ways a:nth-child(2) { background: var(--b); } .ways a:nth-child(3) { background: var(--c); } .ways a:nth-child(4) { background: var(--d); }
+.ways { --a: var(--ice); --b: var(--mint); --c: var(--cream); --d: var(--blush); } .ways a:nth-child(1) { background: var(--a); } .ways a:nth-child(2) { background: var(--b); } .ways a:nth-child(3) { background: var(--c); } .ways a:nth-child(4) { background: var(--d); }
 .use-up.mint { background: var(--mint); } .use-up.ice { background: var(--ice); }
 .use-up { margin: 14px 0 4px; } .use-up span, .with span { flex: 1; } .use-up b, .with b { display: block; font: 800 17px/1.25 var(--display); letter-spacing: -.02em; color: var(--ink); }
 .use-up .i, .with .i { flex: none; color: var(--ink); } .use-up .i:last-child, .with .i:last-child { width: 20px; height: 20px; }
@@ -604,6 +601,7 @@ img.missing { visibility: hidden; }
   .hello { grid-area: hello; align-self: end; margin: 26px 0 34px; font-size: clamp(74px, 10vw, 124px); } .deck { grid-area: deck; margin: 0 22px 0 0; } .ways { grid-area: ways; align-self: start; }
   .deck .feature-text { margin-top: -3%; padding: 0 26px 28px; } .deck .feature h2 { font-size: clamp(32px, 4vw, 46px); }
   .band .tiles { grid-template-columns: repeat(4, 1fr); } .band .tile h3 { width: 88%; font-size: 20px; }
+  .tiles:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); } .tiles:has(> :nth-child(5):last-child) > .tile { grid-column: span 2; } .tiles:has(> :nth-child(5):last-child) > .tile:nth-child(-n + 2) { grid-column: span 3; }
   .band { margin-top: 64px; border-radius: 48px; padding-top: 44px; padding-bottom: 48px; } .finale { height: 830px; margin-top: 76px; padding-top: 60px; border-radius: 48px 48px 0 0; } .finale .dishes { top: 378px; }
   .feature-text { margin: 0; padding: 32px; } .feature h2 { font-size: clamp(34px, 4.6vw, 54px); }
   .green-head { margin: calc(var(--top-safe) + 56px) 0 28px; padding: 34px 32px; border-radius: var(--r-big); }

@@ -3,7 +3,7 @@ import { RECIPES, SKILLS, recipe, heading, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
 import { freezable } from '../freezer.js';
 import { skillTiles } from './skills.js';
-import { rail, icon, heart, thumb, dish, full, duration, about, CREAM_PAGE } from '../ui.js';
+import { rail, icon, heart, thumb, dish, full, duration, about, PINK_PAGE } from '../ui.js';
 import { WORDMARK, PINK } from '../logo.js';
 
 const greeting = (h) => (h < 5 ? 'Up late?' : h < 11 ? 'Morning, chef.' : h < 16 ? 'What’s for dinner?' : h < 21 ? 'Right, dinner.' : 'Still hungry?');
@@ -15,6 +15,7 @@ const feature = (r, kicker, shuffle) => html`<article class="feature" data-id="$
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const alike = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i])) < 60;
+const BANDS = { mint: '#c5f1db', lilac: '#e2d8fb' }; // as in app.css
 /** Tonight's dish sits on top of a stack: these are the two showing behind it. */
 const behind = (r) => html`<span class="behind" style="--bg:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /></span>`;
 
@@ -63,24 +64,25 @@ export default function home() {
   return {
     tab: 'home',
     title: 'Dollop',
-    ...CREAM_PAGE,
+    ...PINK_PAGE,
     body: html`<div class="home">
       <header class="top"><h1 class="wordmark" aria-label="Dollop">${raw(WORDMARK)}</h1>${left ? html`<a class="chip" href="#/shop">${icon('shop')} ${left} to buy</a>` : ''}</header>
       <div class="welcome"><h2 class="hello">${greeting(new Date().getHours())}</h2>
       <div class="deck">${under.map(behind)}${feature(pick, planned.length ? 'On tonight’s plan' : 'Tonight’s pick', !planned.length)}</div>
       ${ways()}</div>
       ${install()}
-      ${recent.length > 2 ? rail('Back to these', recent) : ''}
+      ${recent.length > 2 ? rail('Back to these', recent, null, null, 'band soft lilac') : ''}
+      ${/* White and colour take turns all the way down. A dish the same colour as its band would get lost on it. */''}
       ${rail('Ready in 30', deal('quick'), '#/c/quick')}
+      ${rail('Cook once, freeze the rest', deal(freezable().slice(0, 40).filter((r) => !alike(r.colour[1], BANDS.mint))), '#/freezer', (r) => html`<b class="did">Just add</b> ${r.freeze.add}`, 'band soft mint')}
       <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['carbs', 'veg', 'plants', 'onepan', 'curry', 'noodles'])}</section>
-      ${rail('Big protein', deal('protein'), '#/c/protein')}
-      ${rail('Cook once, freeze the rest', deal(freezable().slice(0, 30)), '#/freezer', (r) => html`<b class="did">Just add</b> ${r.freeze.add}`, 'rail-wrap band soft mint')}
       <section class="band soft ice"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>
+      ${rail('Big protein', deal('protein'), '#/c/protein')}
+      <section class="band"><header class="row-head"><h2>Get better at it</h2><a class="more" href="#/skills">All ${Object.keys(SKILLS).length} skills</a></header>${skillTiles(learn(today))}</section>
       ${rail('Meat-free mains', deal('veg'), '#/c/veg')}
       ${feature(big, 'Got the whole afternoon?')}
-      <section class="band"><header class="row-head"><h2>Get better at it</h2><a class="more" href="#/skills">All ${Object.keys(SKILLS).length} skills</a></header>${skillTiles(learn(today))}</section>
+      ${rail('Something sweet', deal(COLLECTIONS.sweet.list().filter((r) => !alike(r.colour[1], BANDS.lilac))), '#/c/sweet', null, 'band soft lilac')}
       <section><header class="row-head"><h2>And then there’s</h2></header>${tiles(['light', 'fish', 'guests', 'weekend', 'bake', 'bites'])}</section>
-      ${rail('Something sweet', deal('sweet'), '#/c/sweet')}
       <section class="finale"><h2>Still looking?</h2><a class="btn big" href="#/search?all=1">See all ${RECIPES.length} recipes</a><div class="dishes" aria-hidden="true">${[1, 2, 3].map((n) => html`<img src="img/start/${n}.webp" alt="" loading="lazy" />`)}</div></section>
     </div>`,
     mount(el, go) {
