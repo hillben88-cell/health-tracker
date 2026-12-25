@@ -443,16 +443,19 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const pink = [];
       for (const [hash, sel] of [['/', '.home'], ['/search', '.search'], ['/plan', '.plan'], ['/shop', '.shop'], ['/saved', '.saved']]) { await open(hash); await appears(sel); pink.push(`${await page_()} ${await tint()}`); }
       check('the five tabs open on pink like the start screen', pink.every((p) => p === 'rgb(255, 179, 212) #ffb3d4'), pink);
-      const white = [];
+      const cream = [];
       for (const [hash, sel] of [['/', '.home'], ['/search?all=1', '.search .card']]) {
         await open(hash);
         await appears(sel);
         await page.evaluate(() => scrollTo(0, 900));
-        await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === '#ffffff', null, { timeout: 2000 }).catch(() => {});
+        await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === '#fff5d9', null, { timeout: 2000 }).catch(() => {});
         await page.waitForTimeout(260);
-        white.push(await page.evaluate(() => { const bg = (el) => getComputedStyle(el).backgroundColor; const bar = document.querySelector('.bar'); return [bg(document.documentElement), bg(document.getElementById('app')), bar ? bg(bar) : 'rgb(255, 255, 255)', getComputedStyle(document.documentElement).opacity].join(' '); }));
+        cream.push(await page.evaluate(() => { const bg = (el) => getComputedStyle(el).backgroundColor; const bar = document.querySelector('.bar'); return [bg(document.documentElement), bg(document.getElementById('app')), bar ? bg(bar) : 'rgb(255, 245, 217)', getComputedStyle(document.documentElement).opacity].join(' '); }));
       }
-      check('and turn white further down, search box and all', white.every((w) => w === 'rgb(255, 255, 255) rgb(255, 255, 255) rgb(255, 255, 255) 1'), white);
+      check('Home and Search turn cream further down, search box and all', cream.every((w) => w === 'rgb(255, 245, 217) rgb(255, 245, 217) rgb(255, 245, 217) 1'), cream);
+      await open('/shop');
+      await appears('.shop');
+      check('lists to read and tick off are on white', (await page.$eval('#app', (el) => getComputedStyle(el).backgroundColor)) === 'rgb(255, 255, 255)');
       await open('/r/pad-thai');
       await appears('.recipe');
       check('a recipe is still on white, in its dish’s colour', (await page_()) === 'rgb(255, 255, 255)' && (await tint()) !== '#ffb3d4', [await page_(), await tint()]);

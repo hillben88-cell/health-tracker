@@ -29,8 +29,9 @@ export { thumb, full, dish };
 const letterhead = () => html`<header class="top"><a class="wordmark" href="#/" aria-label="Dollop, home">${raw(WORDMARK)}</a></header>`;
 /** The round pink d. On the inner pages it goes to Home. */
 export const badge = () => html`<a class="d-badge" href="#/" aria-label="Dollop, home">${raw(LETTER(.72))}</a>`;
-/** The five tabs open on pink, like the start screen, and turn white below their header. Spread this into the view. */
+/** The five tabs open on pink, like the start screen, and turn white below their header, or cream on the two for browsing. Spread this into the view. */
 export const PINK_PAGE = { tint: PINK, look: 'pink' };
+export const CREAM_PAGE = { ...PINK_PAGE, below: '#fff5d9' };
 /** That header: the logo, then the page's title and buttons. `narrow` lines them up with a narrow page. */
 export const pinkHead = (body, cls = '') => html`<header class="pink-head ${cls}">${letterhead()}${body}</header>`;
 /** The secondary pages (Skills, Use it up and so on) open on the logo's other colours. Spread GREEN_PAGE into the view as well. */
@@ -53,7 +54,7 @@ export const card = (r, { eager = false, meta } = {}) => html`<article class="ca
   <a href="#/r/${r.id}" class="card-link"><span class="pic" style="background:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" ${eager ? '' : raw('loading="lazy"')} decoding="async" /><span class="tag">${duration(r.time)}</span></span>
   <h3>${r.title}</h3><p class="meta">${meta ?? about(r)}</p></a>${heart(r)}</article>`;
 export const grid = (list, opts) => html`<div class="grid">${list.map((r) => card(r, opts))}</div>`;
-export const rail = (title, list, href, meta) => (list.length ? html`<section class="rail-wrap"><header class="row-head"><h2>${title}</h2>${href ? html`<a class="more" href="${href}">See all</a>` : ''}</header><div class="rail">${list.map((r) => card(r, meta ? { meta: meta(r) } : {}))}</div></section>` : '');
+export const rail = (title, list, href, meta, cls = 'rail-wrap') => (list.length ? html`<section class="${cls}"><header class="row-head"><h2>${title}</h2>${href ? html`<a class="more" href="${href}">See all</a>` : ''}</header><div class="rail">${list.map((r) => card(r, meta ? { meta: meta(r) } : {}))}</div></section>` : '');
 
 export const stepper = (n, label, name = 'serves', least = 1) => html`<div class="stepper" data-stepper="${name}"><button data-step="-1" aria-label="Fewer ${label}" ${n <= least ? raw('disabled') : ''}>${icon('minus')}</button><output aria-live="polite">${halves(n)}</output><button data-step="1" aria-label="More ${label}" ${n >= 24 ? raw('disabled') : ''}>${icon('plus')}</button></div>`;
 

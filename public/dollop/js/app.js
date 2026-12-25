@@ -77,6 +77,7 @@ function render({ keep = false, y } = {}) {
   root.dataset.frame = view.full ? 'full' : view.bare ? 'bare' : 'tabs';
   root.dataset.tone = view.tone ?? '';
   root.dataset.look = view.look ?? '';
+  root.style.setProperty('--below', view.below ?? '#ffffff');
   if (!starting()) theme.content = view.tint ?? '#ffffff';
   go.restored = y != null;
   app.innerHTML = String(html`${view.back ? html`<header class="nav"><button class="round" data-back aria-label="Back">${icon('back')}</button>${dBadge()}<b class="nav-title">${view.title}</b>${view.actions ?? html`<span></span>`}</header>` : ''}<div class="screen">${view.body}</div>`);
@@ -144,12 +145,12 @@ let shown = location.hash;
 let ticking = false;
 function onScroll() {
   shown = location.hash;
-  // The pink at the top of a tab goes once its header has. On Search the search box stays, so that turns white instead.
+  // The pink at the top of a tab goes once its header has. On Search the search box stays, so that turns the colour of the page instead.
   if (view?.look === 'pink') {
     const bar = app.querySelector('.bar');
     const past = bar ? bar.getBoundingClientRect().top <= 0 : app.querySelector('.pink-head, .deck').getBoundingClientRect().bottom <= 0;
     root.classList.toggle('pink-off', past);
-    if (!starting()) theme.content = past ? '#ffffff' : view.tint;
+    if (!starting()) theme.content = past ? view.below ?? '#ffffff' : view.tint;
   }
   root.classList.toggle('scrolled', scrollY > (view?.bare ? Math.min(innerWidth, 520) * 0.9 : 8));
   ticking = false;

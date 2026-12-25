@@ -3,7 +3,7 @@ import { RECIPES, SKILLS, recipe, heading, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
 import { freezable } from '../freezer.js';
 import { skillTiles } from './skills.js';
-import { rail, icon, heart, thumb, dish, full, duration, about, PINK_PAGE } from '../ui.js';
+import { rail, icon, heart, thumb, dish, full, duration, about, CREAM_PAGE } from '../ui.js';
 import { WORDMARK, PINK } from '../logo.js';
 
 const greeting = (h) => (h < 5 ? 'Up late?' : h < 11 ? 'Morning, chef.' : h < 16 ? 'What’s for dinner?' : h < 21 ? 'Right, dinner.' : 'Still hungry?');
@@ -63,7 +63,7 @@ export default function home() {
   return {
     tab: 'home',
     title: 'Dollop',
-    ...PINK_PAGE,
+    ...CREAM_PAGE,
     body: html`<div class="home">
       <header class="top"><h1 class="wordmark" aria-label="Dollop">${raw(WORDMARK)}</h1>${left ? html`<a class="chip" href="#/shop">${icon('shop')} ${left} to buy</a>` : ''}</header>
       <div class="welcome"><h2 class="hello">${greeting(new Date().getHours())}</h2>
@@ -74,8 +74,8 @@ export default function home() {
       ${rail('Ready in 30', deal('quick'), '#/c/quick')}
       <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['carbs', 'veg', 'plants', 'onepan', 'curry', 'noodles'])}</section>
       ${rail('Big protein', deal('protein'), '#/c/protein')}
-      ${rail('Cook once, freeze the rest', deal(freezable().slice(0, 30)), '#/freezer', (r) => html`<b class="did">Just add</b> ${r.freeze.add}`)}
-      <section class="band ice"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>
+      ${rail('Cook once, freeze the rest', deal(freezable().slice(0, 30)), '#/freezer', (r) => html`<b class="did">Just add</b> ${r.freeze.add}`, 'rail-wrap band soft mint')}
+      <section class="band soft ice"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>
       ${rail('Meat-free mains', deal('veg'), '#/c/veg')}
       ${feature(big, 'Got the whole afternoon?')}
       <section class="band"><header class="row-head"><h2>Get better at it</h2><a class="more" href="#/skills">All ${Object.keys(SKILLS).length} skills</a></header>${skillTiles(learn(today))}</section>
