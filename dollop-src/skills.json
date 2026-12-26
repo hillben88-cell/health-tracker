@@ -63,7 +63,7 @@
     "name": "Pasta and noodles", "short": "Pasta, noodles", "cover": "spaghetti-meatballs",
     "line": "The water, the timing and the last two minutes in the pan.",
     "how": ["Salt the water until it tastes pleasantly seasoned.", "Drain pasta 1 to 2 minutes before the packet says.", "Always save a mug of the water before you drain it."],
-    "notes": ["pasta-water", "finish-pasta", "rinse-noodles"]
+    "notes": ["weigh-eggs", "pasta-water", "finish-pasta", "rinse-noodles"]
   },
   "rice": {
     "name": "Rice", "short": "Rice", "cover": "bulgogi",
@@ -93,7 +93,7 @@
     "name": "Pastry, cakes and batters", "short": "Pastry, cakes", "cover": "chocolate-brownies",
     "line": "Cold butter for pastry, soft butter for cake, and a light hand for both.",
     "how": ["If pastry gets soft and sticky, put it back in the fridge.", "Stop mixing as soon as you can’t see any dry flour.", "Give the oven a full 20 minutes to heat up."],
-    "notes": ["cold-butter", "chill-pastry", "blind-bake", "cream-butter", "dont-overmix", "rest-batter", "yorkshire", "soft-middle", "rest-bake"]
+    "notes": ["cold-butter", "chill-pastry", "blind-bake", "cream-butter", "dont-overmix", "rest-batter", "yorkshire", "cornflour-batter", "soft-middle", "rest-bake"]
   },
   "sugar": {
     "name": "Caramel and chocolate", "short": "Caramel, choc", "cover": "creme-caramel",

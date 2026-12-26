@@ -1,0 +1,47 @@
+{
+  "title": "Fresh Egg Tagliatelle al Limone",
+  "blurb": "Silky handmade ribbons, from a dough that’s weighed and not guessed, in a glossy lemon, cream and Parmesan sauce.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 45,
+  "cook": 10,
+  "ahead": "30 min resting",
+  "ingredients": [
+    ["3", "eggs", "Dairy & eggs"],
+    ["2", "egg yolks", "Dairy & eggs"],
+    ["300 g", "00 flour, plus extra", "Bakery & baking"],
+    ["3 tbsp", "fine semolina, for dusting", "Bakery & baking"],
+    ["40 g", "butter", "Dairy & eggs"],
+    ["1", "large unwaxed lemon", "Fruit & veg"],
+    ["150 ml", "double cream", "Dairy & eggs"],
+    ["80 g", "Parmesan or a vegetarian hard cheese, finely grated", "Dairy & eggs"],
+    ["10 g", "basil leaves", "Fruit & veg"],
+    ["1 tbsp", "chives, snipped (optional)", "Fruit & veg"]
+  ],
+  "method": [
+    "Put a bowl on the scales and set it to zero. Crack in the {3} eggs, then add the {2} yolks a little at a time, stopping at {175 g}. If the eggs weigh more than that on their own, beat them and spoon some out. Beat with a fork.",
+    "Tip the {300 g} flour onto the worktop, make a wide well and pour in the egg. Stir with the fork, pulling in flour from the inside edge, until it’s too thick to stir. Bring it together with your hands, then brush away any dry crumbs that won’t go in.",
+    "Knead for 8 to 10 minutes, until smooth and springy. If the dough cracks, wet your hands and carry on. If it sticks to them, dust it with just a pinch of flour.",
+    "Wrap it tightly and rest it at room temperature for 30 minutes. It’ll be noticeably softer afterwards.",
+    "Cut off a quarter of the dough and keep the rest wrapped. Flatten it and run it through the widest setting of a pasta machine, fold it in three like a letter, and repeat twice. Then roll it once through each setting until it’s about 1mm thick and you can see the shadow of your hand through it. Repeat with the rest. A long rolling pin works too.",
+    "Leave the sheets for 5 to 10 minutes, until they feel like soft leather. Dust with some of the {3 tbsp} semolina, fold them up loosely and cut into ribbons 7mm wide. Shake them out onto a tray scattered with the rest.",
+    "Melt the {40 g} butter in a wide pan with the finely grated zest of the {1} lemon. Add the {150 ml} cream, bring it to a gentle bubble, then take it off the heat.",
+    "Boil the tagliatelle in plenty of well-salted water for 2 minutes, until tender with a little bite. Lift it straight into the cream, still dripping, and save a mug of the water.",
+    "Off the heat, add the {80 g} Parmesan a handful at a time, tossing hard. Squeeze in half the lemon and loosen with splashes of pasta water until the sauce is glossy and coats every strand. Taste, add more lemon if it needs it, and finish with black pepper, the {10 g} basil and the {1 tbsp} chives. Serve straight away in warm bowls."
+  ],
+  "why": {
+    "1": "weigh-eggs",
+    "4": "rest-dough",
+    "9": "cheese-off-heat"
+  },
+  "tip": "The same ribbons are perfect with bolognese. You can freeze them raw in loose nests on the tray, then bag them up and boil from frozen for about 3 minutes.",
+  "swaps": {
+    "gluten": null,
+    "onion": "Leave the chives out.",
+    "peanut": "free"
+  },
+  "added": "2026-12-26"
+}

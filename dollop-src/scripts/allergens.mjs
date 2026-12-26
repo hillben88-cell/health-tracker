@@ -14,8 +14,10 @@ const safe = new Set(data.safeWords.split(' ').map(stem));
 /** 'dark soy sauce' → { codes: ['gluten', 'soya'], unknown: [] } */
 export function contents(name) {
   let rest = ` ${stems(name.replace(/,? for .*/, ''))} `; // 'egg yolks, for the custard'
+  const gf = rest.includes(' gluten free '); rest = rest.replace(' gluten free ', ' '); // 'gluten-free pork sausages'
   const codes = new Set();
   for (const [p, c] of phrases) while (rest.includes(` ${p} `)) { rest = rest.replace(` ${p} `, ' | '); for (const x of c) codes.add(x); if (c.includes('milk') && !HARD.has(p)) codes.add('lactose'); }
+  if (gf) codes.delete('gluten');
   return { codes: [...codes], unknown: rest.split(' ').filter((w) => w && w !== '|' && !safe.has(w)) };
 }
 
