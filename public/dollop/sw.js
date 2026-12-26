@@ -4,10 +4,10 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-1ec7e25772';
+const VERSION = 'dollop-980b878013';
 const FILES = {
   'css/app.css': '18877934c5',
-  'data/recipes.json': '407318ac5f',
+  'data/recipes.json': '1305ea4732',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
   'icons/d-180.png': '29ed449074',
@@ -191,6 +191,8 @@ const FILES = {
   'img/full/gazpacho.webp': '9d1148dc7d',
   'img/full/ghormeh-sabzi.webp': '2d9ef6a955',
   'img/full/gigantes.webp': '20120d6e89',
+  'img/full/gluten-free-cheese-scones.webp': '46d4727336',
+  'img/full/gluten-free-yorkshire-puddings.webp': '62cbab45f6',
   'img/full/gnocchi-sage-butter.webp': 'e44375017b',
   'img/full/goan-prawn.webp': '8378491aa5',
   'img/full/goats-cheese-salad.webp': '2086ad4cda',
@@ -543,6 +545,8 @@ const FILES = {
   'img/thumb/gazpacho.webp': 'b162e8e202',
   'img/thumb/ghormeh-sabzi.webp': 'bf27028813',
   'img/thumb/gigantes.webp': 'd63a7b7e07',
+  'img/thumb/gluten-free-cheese-scones.webp': '54495e5561',
+  'img/thumb/gluten-free-yorkshire-puddings.webp': 'b25e233753',
   'img/thumb/gnocchi-sage-butter.webp': '2930e3108c',
   'img/thumb/goan-prawn.webp': 'acf0471045',
   'img/thumb/goats-cheese-salad.webp': '46d3da03e7',
@@ -763,7 +767,7 @@ const FILES = {
   'index.html': '3c179c950e',
   'js/app.js': 'e064fcb045',
   'js/awake.js': '608b682cd4',
-  'js/collections.js': '1915481b2e',
+  'js/collections.js': '143c96a972',
   'js/core.js': 'c7ba5244d7',
   'js/data.js': 'f75b11406c',
   'js/freezer.js': '74e257aae1',

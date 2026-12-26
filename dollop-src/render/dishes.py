@@ -303,6 +303,8 @@ D['sticky-toffee'] = dish('oat', 'blueglaze', 'pasta', sauce('8a3a0a', 'b05a18',
 D['apple-crumble'] = dish('cobalt', 'enamel', 'oval', bake('dba452', 'c98a34', '8a4c16', bump=.05), 'crumb*900 s1.7; almond*20; blackberry*13 z.02; applewedge*5 s.8 z.04', side('bowl', 'glaze', .27, (-.8, -1.26), 'f5cf6a', ''))
 D['eton-mess'] = dish('sky', 'glass', 'coupe', dip('fff6f0', 'ffffff', h=.1), 'meringuebit*9 s1.05; strawberry*8 s1.1; mint*3', drizzle('c4142c', 2, .022, .55))
 D['treacle-tart'] = pl_('mint', 'glaze', tart('crust', bake('c97a1e', 'a8560f', '6a2f08', bump=.018, gloss=1, up=0), .95, .2), 'cream @.05,.05 s1.3; salt*16')
+D['gluten-free-yorkshire-puddings'] = pl_('cobalt', 'glaze', 'yorkie @-.42,.36 a20 s1.02; yorkie @.3,.46 a140 s1; yorkie @.6,-.1 a260 s.96; yorkie @-.62,-.2 a80 s.95; yorkie @.12,-.5 a200 s1.04; yorkie @-.02,-.02 a310 s.98 >.17')
+D['gluten-free-cheese-scones'] = pl_('pink', 'glaze', 'scone*5 r.6 s1.6; herbbit*30 r.6')
 D['scones-cream-tea'] = pl_('cobalt', 'pinkglaze', 'sconesplit*4 r.6 s1.25', props('strawberry*3 @-.78,-1.3 r.2'))
 D['bakewell-tart'] = pl_('teal', 'glaze', tart('crust', bake('e8b356', 'cf8c30', '94541a', bump=.02, up=0), .95, .2), 'almond*80 r.84; raspberry*6 @.05,.05 r.3; sugar*500')
 D['tiramisu'] = dish('pink', 'enamel', 'dish', tira(), 'chocshave*16; coffeebean*7 r.5')
