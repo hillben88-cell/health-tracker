@@ -4,10 +4,10 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-a5858c56a5';
+const VERSION = 'dollop-06e922ae1f';
 const FILES = {
   'css/app.css': '18877934c5',
-  'data/recipes.json': '6cc43b9de5',
+  'data/recipes.json': '6c3f28a422',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
   'icons/d-180.png': '29ed449074',
@@ -191,7 +191,7 @@ const FILES = {
   'img/full/gazpacho.webp': '9d1148dc7d',
   'img/full/ghormeh-sabzi.webp': '2d9ef6a955',
   'img/full/gigantes.webp': '20120d6e89',
-  'img/full/gluten-free-cheese-scones.webp': '46d4727336',
+  'img/full/gluten-free-cheese-scones.webp': '56397eb2de',
   'img/full/gluten-free-toad-in-the-hole.webp': 'aba50e3f0a',
   'img/full/gluten-free-yorkshire-puddings.webp': '62cbab45f6',
   'img/full/gnocchi-sage-butter.webp': 'e44375017b',
@@ -381,7 +381,7 @@ const FILES = {
   'img/full/suya.webp': 'e68fe8a39d',
   'img/full/sweet-potato-enchiladas.webp': '4e7afbd0fd',
   'img/full/tagine.webp': '6957f0fe54',
-  'img/full/tagliatelle-al-limone.webp': 'ba92160a2b',
+  'img/full/tagliatelle-al-limone.webp': '7acf398cea',
   'img/full/tahini-brownies.webp': 'b67ff073de',
   'img/full/tandoori-chicken-burgers.webp': '5b95e95507',
   'img/full/tarka-dal.webp': '4c5f62e718',
@@ -547,7 +547,7 @@ const FILES = {
   'img/thumb/gazpacho.webp': 'b162e8e202',
   'img/thumb/ghormeh-sabzi.webp': 'bf27028813',
   'img/thumb/gigantes.webp': 'd63a7b7e07',
-  'img/thumb/gluten-free-cheese-scones.webp': '54495e5561',
+  'img/thumb/gluten-free-cheese-scones.webp': 'b55b3e364c',
   'img/thumb/gluten-free-toad-in-the-hole.webp': 'fa05f61628',
   'img/thumb/gluten-free-yorkshire-puddings.webp': 'b25e233753',
   'img/thumb/gnocchi-sage-butter.webp': '2930e3108c',
@@ -737,7 +737,7 @@ const FILES = {
   'img/thumb/suya.webp': 'b08878d262',
   'img/thumb/sweet-potato-enchiladas.webp': 'f13bd10b71',
   'img/thumb/tagine.webp': '2d356cd6d5',
-  'img/thumb/tagliatelle-al-limone.webp': '366426493a',
+  'img/thumb/tagliatelle-al-limone.webp': '1abaf1a937',
   'img/thumb/tahini-brownies.webp': 'd38d0b43e3',
   'img/thumb/tandoori-chicken-burgers.webp': '1877bca371',
   'img/thumb/tarka-dal.webp': '40c8acee0e',
