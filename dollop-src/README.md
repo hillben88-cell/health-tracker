@@ -57,6 +57,8 @@ syncing. There are two small server functions, both optional:
 
 ## The same dish with something else in it
 
+`usedIn` is for basics such as pasta dough: a list of recipe ids, shown under it as "Make something with it".
+
 `proteins` gives a recipe a "Make it with" choice, for dishes that work with several things (not ones that are about one
 thing, like saag paneer). `protein` is the name of what it uses as written. Each choice says only what changes:
 

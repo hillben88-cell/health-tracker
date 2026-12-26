@@ -90,3 +90,13 @@ def yorkie(rng):
     inner = np.tile(np.arange(len(P)) < 30, 132); brown = np.where(inner, .05 + .95 * up ** 2.2, .34 + .6 * up ** 1.5) + fbm(V * 5, 1.5, 3, k) * .35
     return [lump(lump([V, p[1], p[2], np.clip(brown, 0, 1), p[4]], .15, 2.6, k), .03, 7, k + 5)]
 ing('yorkie', r=.33, tilt=.1)(yorkie)
+def batter(rise=.3):
+    """Toad in the hole: soft and pale in the middle, climbing up the tin and browning at the edge."""
+    def f(pl):
+        sq, ay, R = pl.sq, pl.ay, pl.fillr * 1.03; s = int(pl.rng.integers(0, 99))
+        def g(x, y):
+            k = (np.hypot(x, y / ay) if not sq else (np.abs(x) ** sq + np.abs(y / ay) ** sq) ** (1 / sq)) / R; a = np.arctan2(y / ay, x)
+            n = fbm(np.stack([x, y, 0 * x + s], 1), 2.6, 4, s); crown = fbm(np.stack([np.cos(a) * 1.6, np.sin(a), 0 * a + s], 1), 2.2, 3, s)
+            e = np.clip((k - .68) / .25, 0, 1); e = e * e * (3 - 2 * e); return (.05 + .13 * n + e * rise * (1 + crown)) * (1 - .45 * np.clip((k - .95) / .05, 0, 1) ** 2)
+        _surface(pl, R, pl.level, g, 'yorkie', sq, ay, rings=170, seg=460, amp=0, tfn=lambda d: .1 + np.clip(d / rise, 0, 2) ** 1.3 * .72)
+    return f

@@ -604,6 +604,10 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('.why a');
       await page.waitForSelector('.science');
       check('a why note leads to its skill', page.url().includes('#/skills/'), page.url());
+      await open('/r/fresh-egg-pasta-dough');
+      const rails = await page.$$eval('.rail-wrap', (l) => l.map((x) => [x.querySelector('h2').textContent, [...x.querySelectorAll('a[href^="#/r/"]')].map((a) => a.hash)]));
+      const [use, more] = ['Make something with it', 'More like this'].map((t) => new Set(rails.find((x) => x[0] === t)?.[1]));
+      check('a basic shows what to make with it', use.has('#/r/tagliatelle-al-limone') && use.has('#/r/lasagne') && more.size > 3 && ![...more].some((x) => use.has(x)), JSON.stringify(rails));
     }),
 
     group('fridge', {}, async ({ page, open, saved, shot }) => {

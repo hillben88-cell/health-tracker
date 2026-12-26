@@ -257,7 +257,10 @@ D['coronation-chicken'] = pl_('teal', 'glaze', 'gem*8 r.66 s1.1', puddle('efb43a
 D['lamb-chops-cannellini'] = pl_('sky', 'glaze', 'whitebean*90 r.62; wilted*7 r.55; lambchop*4 r.72 s1.1; caper*14; rosemary*2 r.5; anchovy*3 r.4; parsley*8; lemon @-.72,-.36; flake*20')
 D['roast-beef-yorkshires'] = pl_('forest', 'glaze', puddle('4a1e0a', '6e3414', .6, h=.02), 'steakslice*4 @-.2,-.2 a20 >.6 s1.7; york*2 @.36,.32 r.24 s1.05; potato*5 @-.5,.4 r.24 s1.25; carrotchunk*4 @.6,-.2 r.18; broccoli*3 @.38,-.5 r.18 s.85; quenelle @-.7,-.12 s.6')
 D['bubble-squeak'] = pl_('coral', 'blueglaze', 'potatocake*3 r.52 s1.25; wilted*4 r.4 s.6; friedegg @.02,.04 s1.35; chives*60 r.66; pepper*40 r.5')
-D['toad-in-the-hole'] = dish('sky', 'enamel', 'dish', bake('eebc58', 'c98228', '86440f', bump=.1, scale=2.6, up=.04), 'sausage*5 @0,0 a82 >1.35 s1.08 z.1 dry; thyme*3 r.6', side('bowl', 'glaze', .27, (-.8, -1.26), '5a2408', 'onion_gold*4 s.7'))
+D['toad-in-the-hole'] = dish('sky', 'enamel', 'dish', batter(), 'sausage*6 @0,0 a3 >1.2 s1.08 z.09 dry', side('bowl', 'glaze', .27, (-.8, -1.26), '5a2408', 'onion_gold*4 s.7'))
+D['gluten-free-toad-in-the-hole'] = dish('teal', 'enamel', 'dish', batter(), 'sausage*6 @0,0 a3 >1.2 s1.08 z.09 dry', side('bowl', 'glaze', .27, (-.8, -1.26), '5a2408', 'onion_gold*4 s.7'))
+D['fresh-egg-pasta-dough'] = ['lilac', ('board', 'wood'), nest('pasta', 120, h=.3, w=.04, flat=.22)]
+D['tagliatelle-al-limone'] = dish('tomato', 'glaze', 'pasta', nest('pasta_cream', 120, h=.28, w=.04, flat=.22), 'parmgrate*120 r.5; basil*4 @.03,.05 r.14; pepper*30')
 D['gravadlax'] = ['teal', ('board', 'wood'), 'rye*4 @0,.04 r.6 s1.05', 'curedslice*13 r.62; dill*13 r.62; cucumber*9 r.6 s.62; pepper*40', drizzle('d9a42a', 1, .014, .6), props('lemonhalf @-.8,-1.28')]
 D['devilled-eggs'] = pl_('tomato', 'glaze', 'devilled*9 r.76 s1.15; spice*170; chives*70; caper*14')
 D['mackerel-pate'] = dish('coral', 'wood', 'board', side('ramekin', 'glaze', .5, (.14, .1), dip('ecd8b4', 'f8ecd2', h=.05), 'dill*3 s.8; caper*7; pepper*14 s.8'), 'rye*3 @-.64,.16 a80 >.5 s.85; cucumber*9 @.7,-.42 r.2 s.9; lemon @-.4,-.54; dill*3 @-.7,-.5 r.12')

@@ -1,0 +1,49 @@
+{
+  "title": "Gluten-Free Toad in the Hole with Onion Gravy",
+  "blurb": "Fat sausages in a cornflour batter that climbs up the sides of the tin, with a sticky red wine and onion gravy.",
+  "cuisine": "British",
+  "course": "main",
+  "diet": ["pork"],
+  "skill": "Practised",
+  "serves": 3,
+  "prep": 15,
+  "cook": 50,
+  "ingredients": [
+    ["2", "onions, finely sliced", "Fruit & veg"],
+    ["20 g", "butter", "Dairy & eggs"],
+    ["1 tsp", "caster sugar", "Cupboard"],
+    ["6", "gluten-free pork sausages", "Meat & fish"],
+    ["1 tbsp", "vegetable oil", "Cupboard"],
+    ["100 g", "cornflour", "Cupboard"],
+    ["3", "eggs", "Dairy & eggs"],
+    ["150 ml", "semi-skimmed milk", "Dairy & eggs"],
+    ["75 ml", "red wine", "Cupboard"],
+    ["300 ml", "gluten-free beef stock", "Cupboard"],
+    ["1 tsp", "Dijon mustard", "Cupboard"],
+    ["2 tsp", "cornflour, for the gravy", "Cupboard"],
+    ["450 g", "greens and carrots", "Fruit & veg"]
+  ],
+  "method": [
+    "Cook the {2} onions in the {20 g} butter with the {1 tsp} sugar and a pinch of salt over low heat for 30 minutes, stirring now and then, until deep brown and jammy.",
+    "Meanwhile, heat the oven to 200°C fan. Put the {6} sausages and {1 tbsp} oil in a metal tin or ovenproof dish, about 25 by 21cm, and roast for 10 minutes until lightly browned.",
+    "While they roast, whisk the {3} eggs into the {100 g} cornflour until smooth. Whisk in the {150 ml} milk a little at a time, season with salt and pepper, and pour into a jug.",
+    "Give the batter a last stir, as cornflour sinks. Take the tin out, pour the batter round the sausages and get it straight back in the oven. It should sizzle as it hits the oil.",
+    "Bake for 25 minutes, until golden and well risen. Keep the door shut the whole time and check it through the glass.",
+    "Turn up the heat under the onions, add the {75 ml} wine and let it bubble until nearly gone. Stir in the {300 ml} stock and {1 tsp} mustard and simmer for 10 minutes. Mix the {2 tsp} gravy cornflour with a splash of cold water, stir it in and bubble for 1 minute until glossy.",
+    "Steam the {450 g} vegetables until just tender. Bring the tin to the table and serve straight away, with the gravy."
+  ],
+  "why": {
+    "1": "brown-onions",
+    "3": "cornflour-batter",
+    "4": "yorkshire"
+  },
+  "tip": "Stick to this size of tin. A deeper layer of batter turns stodgy, so use two tins if you’re feeding six.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the onions out of the gravy and stir in a teaspoon of redcurrant jelly instead.",
+    "peanut": "free",
+    "lactose": "Use lactose-free milk and butter. A thin dairy-free milk works too, but the batter will be paler."
+  },
+  "from": "https://glutenfreecuppatea.co.uk/2015/05/13/recipe-gluten-free-toad-in-the-hole-dairy-free-option/",
+  "added": "2026-12-26"
+}
