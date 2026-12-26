@@ -74,5 +74,14 @@
  },
  "gluten-free-cheese-scones": {
   "w": 0.86
+ },
+ "fresh-egg-pasta-dough": {
+  "w": 0.8,
+  "wb": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "b": 1.18
  }
 }

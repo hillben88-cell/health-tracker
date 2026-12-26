@@ -63,7 +63,7 @@
     "name": "Pasta and noodles", "short": "Pasta, noodles", "cover": "spaghetti-meatballs",
     "line": "The water, the timing and the last two minutes in the pan.",
     "how": ["Salt the water until it tastes pleasantly seasoned.", "Drain pasta 1 to 2 minutes before the packet says.", "Always save a mug of the water before you drain it."],
-    "notes": ["weigh-eggs", "pasta-water", "finish-pasta", "rinse-noodles"]
+    "notes": ["weigh-eggs", "knead-pasta", "pasta-water", "finish-pasta", "rinse-noodles"]
   },
   "rice": {
     "name": "Rice", "short": "Rice", "cover": "bulgogi",

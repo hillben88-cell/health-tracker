@@ -1,0 +1,41 @@
+{
+  "title": "Fresh Egg Pasta Dough",
+  "blurb": "The one to learn by heart: smooth, golden and never crumbly, because you weigh the eggs. Cut it for ribbons, lasagne or ravioli.",
+  "cuisine": "Italian",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 45,
+  "cook": 2,
+  "ahead": "30 min resting",
+  "ingredients": [
+    ["3", "eggs", "Dairy & eggs"],
+    ["2", "egg yolks", "Dairy & eggs"],
+    ["300 g", "00 flour, plus extra", "Bakery & baking"],
+    ["3 tbsp", "fine semolina, for dusting", "Bakery & baking"]
+  ],
+  "method": [
+    "Put a bowl on the scales and set it to zero. Crack in the {3} eggs, then add the {2} yolks a little at a time, stopping at {175 g}. If the eggs weigh more than that on their own, beat them and spoon some out. Beat with a fork.",
+    "Tip the {300 g} flour onto the worktop, make a wide well and pour in the egg. Stir with the fork, pulling in flour from the inside edge, until it’s too thick to stir. Bring it together with your hands, then brush away any dry crumbs that won’t go in.",
+    "Knead for 8 to 10 minutes, pushing the dough away with the heel of your hand and folding it back. It’s ready when it’s smooth and springs back from a poke. If it cracks, wet your hands and carry on. If it sticks to them, dust it with just a pinch of flour.",
+    "Wrap it tightly and rest it at room temperature for 30 minutes. It’ll be noticeably softer afterwards.",
+    "Cut off a quarter of the dough and keep the rest wrapped. Flatten it and run it through the widest setting of a pasta machine, fold it in three like a letter, and repeat twice. Then roll it once through each setting until it’s as thin as you need. Repeat with the rest. A long rolling pin works too.",
+    "For tagliatelle or pappardelle, stop at about 1mm. Leave the sheets for 5 to 10 minutes, until they feel like soft leather, then dust with some of the {3 tbsp} semolina, fold loosely and cut 7mm wide for tagliatelle or 2cm for pappardelle. Shake them out onto a tray scattered with the rest.",
+    "For lasagne, stop at about 1mm and trim the sheets to fit your dish. For ravioli, go a setting or two thinner, until you can clearly see your hand through it, and fill it straight away while it’s still soft enough to seal.",
+    "Cook it in plenty of well-salted boiling water. Ribbons take about 2 minutes and ravioli about 3. Lasagne sheets only need 30 seconds, as they finish in the oven."
+  ],
+  "why": {
+    "1": "weigh-eggs",
+    "3": "knead-pasta",
+    "4": "rest-dough"
+  },
+  "tip": "Wrapped tightly, the dough keeps in the fridge until the next day. You can also freeze ribbons raw in loose nests, then boil them from frozen for about 3 minutes.",
+  "usedIn": ["tagliatelle-al-limone", "bolognese", "egg-yolk-ravioli", "lasagne", "mushroom-lasagne"],
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  },
+  "added": "2026-12-26"
+}

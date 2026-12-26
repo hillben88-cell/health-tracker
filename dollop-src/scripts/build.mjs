@@ -117,6 +117,9 @@ const recipes = [...written, ...versions].map(([id, r]) => {
     if (/freez/i.test(r.tip ?? '')) bad('the tip talks about freezing, which "freeze" already covers');
   }
 
+  // Dishes a basic like pasta dough goes into, shown under it.
+  for (const x of r.usedIn ?? []) if (!fs.existsSync(path.join(SRC, 'recipes', `${x}.json`))) bad(`usedIn names ${x}, which isn't a recipe`);
+
   // What's in it for anyone avoiding something, worked out from allergens.json.
   const contains = allergensIn(r, bad);
 
@@ -151,6 +154,7 @@ const recipes = [...written, ...versions].map(([id, r]) => {
     swaps: [r.swaps?.gluten ?? '', withoutOnion(r, bad), r.swaps?.peanut ?? '', contains.lactose ? r.swaps?.lactose ?? withoutLactose(r) : 'free', staysPlantBased(r)],
     contains,
     ...(fz ? { freeze: { as: fz.as, after: fz.after, ml: fz.ml, add: fz.add, what: fz.what } } : {}),
+    ...(r.usedIn ? { usedIn: r.usedIn } : {}),
     added: r.added ?? '',
     ...(r.from ? { from: r.from } : {}),
     ...(r.protein ? { uses: r.protein } : {}),

@@ -259,6 +259,7 @@ D['roast-beef-yorkshires'] = pl_('forest', 'glaze', puddle('4a1e0a', '6e3414', .
 D['bubble-squeak'] = pl_('coral', 'blueglaze', 'potatocake*3 r.52 s1.25; wilted*4 r.4 s.6; friedegg @.02,.04 s1.35; chives*60 r.66; pepper*40 r.5')
 D['toad-in-the-hole'] = dish('sky', 'enamel', 'dish', batter(), 'sausage*6 @0,0 a3 >1.2 s1.08 z.09 dry', side('bowl', 'glaze', .27, (-.8, -1.26), '5a2408', 'onion_gold*4 s.7'))
 D['gluten-free-toad-in-the-hole'] = dish('teal', 'enamel', 'dish', batter(), 'sausage*6 @0,0 a3 >1.2 s1.08 z.09 dry', side('bowl', 'glaze', .27, (-.8, -1.26), '5a2408', 'onion_gold*4 s.7'))
+D['fresh-egg-pasta-dough'] = ['lilac', ('board', 'wood'), nest('pasta', 120, h=.3, w=.04, flat=.22)]
 D['tagliatelle-al-limone'] = dish('tomato', 'glaze', 'pasta', nest('pasta_cream', 120, h=.28, w=.04, flat=.22), 'parmgrate*120 r.5; basil*4 @.03,.05 r.14; pepper*30')
 D['gravadlax'] = ['teal', ('board', 'wood'), 'rye*4 @0,.04 r.6 s1.05', 'curedslice*13 r.62; dill*13 r.62; cucumber*9 r.6 s.62; pepper*40', drizzle('d9a42a', 1, .014, .6), props('lemonhalf @-.8,-1.28')]
 D['devilled-eggs'] = pl_('tomato', 'glaze', 'devilled*9 r.76 s1.15; spice*170; chives*70; caper*14')

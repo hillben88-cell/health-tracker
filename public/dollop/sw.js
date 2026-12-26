@@ -4,10 +4,10 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-06e922ae1f';
+const VERSION = 'dollop-9c8146896d';
 const FILES = {
   'css/app.css': '18877934c5',
-  'data/recipes.json': '6c3f28a422',
+  'data/recipes.json': '2251fedd8f',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
   'icons/d-180.png': '29ed449074',
@@ -183,6 +183,7 @@ const FILES = {
   'img/full/fish-pie.webp': 'd33aa457dc',
   'img/full/flourless-choc-cookies.webp': 'f416a01fda',
   'img/full/focaccia.webp': 'c1a4f9693c',
+  'img/full/fresh-egg-pasta-dough.webp': 'aef839aa0f',
   'img/full/frozen-choc-banana.webp': '99a9ef854e',
   'img/full/galbi-jjim.webp': 'e56baf9bb3',
   'img/full/galette.webp': 'c1a499c1ae',
@@ -539,6 +540,7 @@ const FILES = {
   'img/thumb/fish-pie.webp': 'f7317dbc33',
   'img/thumb/flourless-choc-cookies.webp': '8e8aaa6ded',
   'img/thumb/focaccia.webp': 'f2cee70f33',
+  'img/thumb/fresh-egg-pasta-dough.webp': 'dac96d7b36',
   'img/thumb/frozen-choc-banana.webp': '5e2dfc37a6',
   'img/thumb/galbi-jjim.webp': '5245928f5e',
   'img/thumb/galette.webp': 'c312b6d841',
@@ -771,7 +773,7 @@ const FILES = {
   'index.html': '3c179c950e',
   'js/app.js': 'e064fcb045',
   'js/awake.js': '608b682cd4',
-  'js/collections.js': 'fe3ab343e9',
+  'js/collections.js': '24ed34d6ed',
   'js/core.js': 'c7ba5244d7',
   'js/data.js': 'f75b11406c',
   'js/freezer.js': '74e257aae1',
@@ -792,7 +794,7 @@ const FILES = {
   'js/views/fridge.js': 'ccfb58d713',
   'js/views/home.js': '54afa692d4',
   'js/views/plan.js': '537a8b918d',
-  'js/views/recipe.js': '536c339480',
+  'js/views/recipe.js': '5535a76628',
   'js/views/saved.js': 'cdee1ad117',
   'js/views/search.js': 'd43c055397',
   'js/views/send.js': '1e03402ce2',
