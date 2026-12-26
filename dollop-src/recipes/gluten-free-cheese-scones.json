@@ -1,0 +1,45 @@
+{
+  "title": "Gluten-Free Cheese Scones",
+  "blurb": "Crisp and golden outside, fluffy inside, with extra mature Cheddar in the dough and melted over the top.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 8,
+  "prep": 15,
+  "cook": 15,
+  "ingredients": [
+    ["340 g", "gluten-free self-raising flour, plus extra for dusting", "Bakery & baking"],
+    ["1 tsp", "gluten-free baking powder", "Bakery & baking"],
+    ["0.25 tsp", "xanthan gum", "Bakery & baking"],
+    ["85 g", "cold butter, cubed", "Dairy & eggs"],
+    ["200 g", "extra mature Cheddar, grated", "Dairy & eggs"],
+    ["2 tbsp", "chives, finely chopped (optional)", "Fruit & veg"],
+    ["1.5 tbsp", "English mustard powder (optional)", "Cupboard"],
+    ["180 ml", "semi-skimmed milk", "Dairy & eggs"],
+    ["1", "egg, beaten", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Line a baking tray with baking paper and put it in the oven to get hot.",
+    "Mix the {340 g} flour, {1 tsp} baking powder and {0.25 tsp} xanthan gum in a large bowl.",
+    "Rub in the {85 g} cold butter with your fingertips until it looks like breadcrumbs. Stir in two-thirds of the {200 g} Cheddar, the {2 tbsp} chives, the {1.5 tbsp} mustard powder and a pinch of salt and pepper.",
+    "Make a well in the middle and pour in the {180 ml} milk. Work it in with a table knife until you have a slightly sticky dough, then bring it together into a ball with your hands.",
+    "Tip it onto a lightly floured surface and fold it over a few times, just until smooth. Pat it into a round 3.5 to 4cm thick. Scones don’t rise much, so start tall.",
+    "Cut out the scones with a 5cm cutter, pushing straight down. Press the offcuts back together by hand and cut again.",
+    "Brush the tops with the {1} beaten egg and scatter over the rest of the Cheddar.",
+    "Move the scones onto the hot tray and bake for 12 to 15 minutes, until golden on top and underneath. Cool on a wire rack and eat them warm, with butter."
+  ],
+  "why": {
+    "1": ["Why heat the tray?", "A hot tray starts cooking the bases straight away, so they turn crisp and golden while the middles stay fluffy."],
+    "2": ["Why xanthan gum?", "Gluten is what normally holds a dough together. Xanthan gum does the same job here, so the scones don’t crumble."],
+    "3": ["Why keep the butter cold?", "Small bits of solid butter melt in the oven and leave gaps behind, which makes the scones light. Warm butter just turns the dough greasy."]
+  },
+  "tip": "For no dairy at all, use a hard baking block, a dairy-free milk and a dairy-free cheese. A smoky one has the most flavour.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "Leave the chives out.",
+    "peanut": "free"
+  },
+  "from": "https://glutenfreecuppatea.co.uk/2014/08/25/recipe-gluten-free-cheese-scones-dairy-free-adaptable/",
+  "added": "2026-12-26"
+}

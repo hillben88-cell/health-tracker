@@ -79,3 +79,14 @@ ing('bunlid', r=.4, tilt=.0)(lambda rng: [with_t(lump(ball(.37, 24, 'bun', 1, 1,
 defmat('pennegreen', 'c3cc74', rough=.24, coat=.7, var=.08, spots=('5c8a24', 9, .4, .3)); ing('pennegreen', r=.12, tilt=.5)(lambda rng: [_tubepasta(rng, 'pennegreen', .13, .045)])
 defmat('goldchick', [(0, 'fbe8cc'), (.6, 'f3d3a0'), (1, 'b5651e')], rough=.34, coat=.4, sss=.1, var=.04); ing('chickengold', r=.18, tilt=.12)(slab(.24, .11, .04, 'goldchick', lambda P: edge(P) ** 5, .03))
 defmat('charcab', [(0, 'a85a8a'), (.5, '6e2458'), (1, '2a0f1e')], rough=.34, coat=.4, var=.1); ing('charcab', r=.2, tilt=.12)(lambda rng: [with_t(xf(lump(leaf(.46, .3, .1 + .1 * i, .2, 14, 9, 'charcab', .6, .05, I(rng)), .1, 2, I(rng)), rotz(.12 * i), 1, (-.2, 0, .03 * i)), lambda V: np.abs(V[:, 1]) * 5 + V[:, 0]) for i in range(4)])
+
+# A Yorkshire pudding: a deep pale well, a ragged crown browned at the top, and a narrow foot from the tin.
+defmat('yorkie', [(0, 'fbdf98'), (.4, 'f2be5e'), (.72, 'da9a42'), (1, 'a56420')], rough=.5, coat=.18, var=.14, spots=('c27a2c', 5, .3, .6), bump=(.9, 16))
+def yorkie(rng):
+    k = I(rng); P = smooth_prof([(.0005, .1), (.09, .1), (.16, .15), (.2, .27), (.235, .39), (.3, .46), (.375, .42), (.37, .3), (.29, .19), (.235, .08), (.215, .01), (.0005, 0)], 7)
+    p = lathe(P, 132, 'yorkie'); V = p[0]; a = np.arctan2(V[:, 1], V[:, 0]); ring = np.c_[np.cos(a), np.sin(a), a * 0]
+    up = np.clip(V[:, 2] / .45, 0, 1); crown = fbm(ring + k, 1.3, 2, k); flare = fbm(ring + k * 2, 1.1, 2, k + 1)
+    V = V * np.c_[1 + flare * .5 * up, 1 + flare * .5 * up, 1 + crown * .8 * up]
+    inner = np.tile(np.arange(len(P)) < 30, 132); brown = np.where(inner, .05 + .95 * up ** 2.2, .34 + .6 * up ** 1.5) + fbm(V * 5, 1.5, 3, k) * .35
+    return [lump(lump([V, p[1], p[2], np.clip(brown, 0, 1), p[4]], .15, 2.6, k), .03, 7, k + 5)]
+ing('yorkie', r=.33, tilt=.1)(yorkie)

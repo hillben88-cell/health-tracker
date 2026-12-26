@@ -1,0 +1,36 @@
+{
+  "title": "Gluten-Free Yorkshire Puddings",
+  "blurb": "Tall, golden and crisp, and made with nothing but cornflour, eggs and milk. No flour blend, no resting, and nobody will guess.",
+  "cuisine": "British",
+  "course": "snack",
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 14,
+  "prep": 10,
+  "cook": 25,
+  "ingredients": [
+    ["50 ml", "vegetable oil", "Cupboard"],
+    ["200 g", "cornflour", "Cupboard"],
+    ["6", "eggs", "Dairy & eggs"],
+    ["300 ml", "semi-skimmed milk", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Put about 1 teaspoon of the {50 ml} oil into each hole of a muffin tin and heat it in the oven for 10 to 15 minutes, until it’s almost spitting. This makes about 14, so use a second tin or bake the last couple afterwards.",
+    "Meanwhile, whisk the {6} eggs into the {200 g} cornflour until smooth. Whisk in the {300 ml} milk a little at a time, then pour the batter into a jug.",
+    "Stir the batter again, as cornflour sinks. Working quickly, take the tin out and fill each hole just under three-quarters full, or a bit less than half for smaller ones. It should sizzle as it goes in.",
+    "Put the tin straight back in the oven and bake for 15 to 20 minutes, until tall, golden and crisp. Keep the door shut the whole time and check them through the glass. Serve straight away, with plenty of gravy."
+  ],
+  "why": {
+    "2": ["Why cornflour?", "It’s pure starch with no gluten, so there’s nothing to relax and no need to rest the batter. The eggs hold the puddings up, and the starch sets light and crisp."],
+    "3": "yorkshire"
+  },
+  "tip": "One portion is one pudding, so allow a couple each. Freeze any extras once they’re cold, for up to 2 months. They crisp up from frozen in a hot oven in about 10 minutes.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "free",
+    "lactose": "Use lactose-free milk. A thin dairy-free one such as rice milk works too, but they’ll be paler."
+  },
+  "from": "https://glutenfreecuppatea.co.uk/2017/10/01/gluten-free-yorkshire-pudding-recipe-dairy-free-low-fodmap/",
+  "added": "2026-12-26"
+}
