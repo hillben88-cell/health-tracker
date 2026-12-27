@@ -1309,7 +1309,9 @@ html[data-nav='up']::view-transition-new(root) { animation-name: vt-in, vt-from-
 .rbx-r90 { writing-mode: vertical-rl; }
 .rbx-r-90 { writing-mode: vertical-rl; transform: rotate(180deg); }
 .rbx-pic { font-size: 1.22em; }
-.rbx-sil { color: transparent !important; text-shadow: 0 0 0 var(--sil); }
+.rbx-sil { position: relative; }
+.rbx-sil-space { opacity: 0; }
+.rbx-sil-ink { position: absolute; max-width: none; pointer-events: none; }
 .rbx-grid { display: grid; grid-template-columns: repeat(var(--gw), 1.02em); grid-auto-rows: 1.02em; gap: 0.06em; }
 .rbx-cell { display: grid; place-items: center; font-size: 0.82em; }
 

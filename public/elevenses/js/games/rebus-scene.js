@@ -114,6 +114,37 @@ function letters(text, mods) {
   return box;
 }
 
+/**
+ * Repaint a picture (emoji) in one flat colour. It's drawn on a canvas laid exactly over the emoji, which
+ * stays in place unseen to hold the space. Don't do this with a text-shadow on transparent text: some
+ * versions of Safari (WebKit bug 282068) leave out the shadow of a see-through emoji, so the card is blank.
+ */
+function silhouette(inner, colour) {
+  const PX = 256; // drawn at this size, then scaled to fit
+  const PAD = 0.25; // room around the letter box, in ems, for pictures that spill out of it
+  const text = inner.textContent;
+  const cv = document.createElement('canvas');
+  const g = cv.getContext('2d');
+  const font = `750 ${PX}px ${getComputedStyle(document.documentElement).getPropertyValue('--sans') || 'sans-serif'}`;
+  g.font = font;
+  const m = g.measureText(text);
+  const w = m.width / PX;
+  cv.width = Math.ceil((w + PAD * 2) * PX);
+  cv.height = Math.ceil((1 + PAD * 2) * PX);
+  g.font = font; // resizing a canvas resets it
+  // The baseline of a line one em high, as the page lays it out.
+  const base = PX / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+  g.fillText(text, PAD * PX, PAD * PX + base);
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = colour;
+  g.fillRect(0, 0, cv.width, cv.height);
+  cv.className = 'rbx-sil-ink';
+  cv.style.cssText = `left: ${-PAD}em; top: ${-PAD}em; width: ${cv.width / PX}em; height: ${cv.height / PX}em`;
+  cv.setAttribute('aria-hidden', 'true');
+  inner.classList.add('rbx-sil');
+  inner.replaceChildren(el('span', 'rbx-sil-space', text), cv);
+}
+
 function renderPart({ mods, text }) {
   const rep = mods.find((m) => /^[xv][2-9]$/.test(m));
   if (rep) {
@@ -135,8 +166,7 @@ function renderPart({ mods, text }) {
     // white-on-black) picture becomes a silhouette in that colour.
     inner.classList.add('rbx-pic');
     if (colour || mods.includes('inv')) {
-      inner.classList.add('rbx-sil');
-      inner.style.setProperty('--sil', colour ? COLOUR_MODS[colour] : '#fff');
+      silhouette(inner, colour ? COLOUR_MODS[colour] : '#fff');
     }
   }
   for (const m of mods) if (STYLE_MODS.includes(m)) outer.classList.add(`rbx-${m}`);
