@@ -77,6 +77,14 @@ export default {
     p.g.forEach((g, i) => g.m.forEach((m) => groupOf.set(m, i)));
     const r = ctx.rec || { solved: [], guesses: [], mistakes: 0, order: p.o.slice() };
     r.order ||= p.o.slice();
+    // A word corrected since this game was started: put the new one where the old one was, so it can still be solved.
+    const stale = r.order.filter((w) => !groupOf.has(w));
+    const fresh = p.o.filter((w) => !r.order.includes(w));
+    if (stale.length) {
+      const fix = (w) => (stale.includes(w) ? fresh[stale.indexOf(w)] : w);
+      r.order = r.order.map(fix);
+      r.guesses = r.guesses.map((g) => g.map(fix).sort());
+    }
     r.hinted ||= {}; // group index -> hint level (1 = theme shown, 2-4 = that many minus one words marked)
     let selected = new Set();
     let busy = false;
