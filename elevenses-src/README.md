@@ -224,7 +224,10 @@ The generators:
   letter that gives 20–75 valid words. Letter sets don't repeat for nearly four years.
 - **Quartets** — picks one category per difficulty band. Categories sharing a tag never
   appear together, and any word that belongs to two chosen categories is kept off the
-  board, so each puzzle has one solution. Recently used categories are rested.
+  board, so each puzzle has one solution. The same four words never make a group twice. A category
+  rests for at least 55 days, and a group sharing three words with an earlier one waits at least a
+  year. Days up to `KEEP_TO` (in `gen-quartets.mjs`) stay as published; move it forward before
+  rebuilding. The build stops if it can't avoid a repeat, which means `quartets.txt` needs more words.
 - **Ramble** — chooses theme words totalling 42 letters, then tiles the grid with
   paths that never cross, either another word's trail or their own (a diagonal step can't cut
   across an earlier one). A partition check keeps the remaining space fillable.
