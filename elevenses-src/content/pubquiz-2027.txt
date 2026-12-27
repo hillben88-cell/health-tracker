@@ -4,51 +4,51 @@
 # Question ids follow file order, so add new questions at the END of this file only.
 
 ## gk | General Knowledge
-2 | What is the collective noun for a group of crows? | A murder | A mischief | A clamour | A kindle
-2 | What name is given to a word that reads the same backwards, such as 'level'? | A palindrome | An anagram | A homophone | An oxymoron
+1 | What is the collective noun for a group of crows? | A murder | A mischief | A clamour | A kindle
+1 | What name is given to a word that reads the same backwards, such as 'level'? | A palindrome | An anagram | A homophone | An oxymoron
 2 | In which city is the Little Mermaid statue? | Copenhagen | Oslo | Stockholm | Helsinki
-2 | How many squares are there on a chessboard? | 64 | 32 | 81 | 100
-2 | In the NATO phonetic alphabet, which word stands for the letter Q? | Quebec | Queen | Quest | Quiver
-2 | What colour is a female blackbird? | Brown | Black | Grey | Olive green
+1 | How many squares are there on a chessboard? | 64 | 32 | 81 | 100
+1 | In the NATO phonetic alphabet, which word stands for the letter Q? | Quebec | Queen | Quest | Quiver
+3 | What colour is a female blackbird? | Brown | Black | Grey | Olive green
 2 | Which London skyscraper is nicknamed 'the Walkie-Talkie'? | 20 Fenchurch Street | 30 St Mary Axe | The Shard | One Canada Square
-2 | What does a sommelier specialise in? | Wine | Cheese | Coffee | Perfume
+1 | What does a sommelier specialise in? | Wine | Cheese | Coffee | Perfume
 2 | Which pre-decimal coin was nicknamed a 'bob'? | The shilling | The florin | The sixpence | The half crown
-2 | Which wedding anniversary is traditionally marked with tin? | 10th | 5th | 15th | 20th
-2 | In UK Monopoly, which is the most expensive property? | Mayfair | Park Lane | Bond Street | Oxford Street
+3 | Which wedding anniversary is traditionally marked with tin? | 10th | 5th | 15th | 20th
+1 | In UK Monopoly, which is the most expensive property? | Mayfair | Park Lane | Bond Street | Oxford Street
 2 | What colour is the Victoria line on the Tube map? | Light blue | Dark blue | Green | Purple
 2 | Which Tube line is coloured brown on the map? | Bakerloo | Northern | Central | District
-2 | What is the plural of 'mongoose'? | Mongooses | Mongeese | Mongoosen | Mongoosi
-2 | What is the name for a person who collects stamps? | A philatelist | A numismatist | A lepidopterist | A cartophilist
+3 | What is the plural of 'mongoose'? | Mongooses | Mongeese | Mongoosen | Mongoosi
+1 | What is the name for a person who collects stamps? | A philatelist | A numismatist | A lepidopterist | A cartophilist
 2 | How many feet are there in a fathom? | Six | Eight | Four | Ten
-2 | What is the maximum score with three darts? | 180 | 150 | 170 | 160
-2 | In poker, what is the best possible hand? | Royal flush | Straight flush | Four aces | Full house
+1 | What is the maximum score with three darts? | 180 | 150 | 170 | 160
+1 | In poker, what is the best possible hand? | Royal flush | Straight flush | Four aces | Full house
 2 | Which bird is the emblem of the RSPB? | Avocet | Puffin | Kingfisher | Robin
-2 | In Morse code, what is SOS? | Three dots, three dashes, three dots | Three dashes, three dots, three dashes | One dot, one dash, one dot | Two dots, two dashes, two dots
-2 | Which tie knot, named after a duke, is wide and triangular? | Windsor | Kelvin | Oxford | Cambridge
-2 | What does a horologist make or study? | Clocks and watches | Maps | Bells | Horoscopes
+1 | In Morse code, what is SOS? | Three dots, three dashes, three dots | Three dashes, three dots, three dashes | One dot, one dash, one dot | Two dots, two dashes, two dots
+1 | Which tie knot, named after a duke, is wide and triangular? | Windsor | Kelvin | Oxford | Cambridge
+1 | What does a horologist make or study? | Clocks and watches | Maps | Bells | Horoscopes
 2 | What was a fletcher's trade? | Making arrows | Making barrels | Thatching roofs | Making saddles
 2 | What is a group of rhinoceroses called? | A crash | A clatter | A clash | A crumble
-2 | What is a female fox called? | A vixen | A jill | A doe | A sow
-2 | What is a male goose called? | A gander | A drake | A cob | A tom
+1 | What is a female fox called? | A vixen | A jill | A doe | A sow
+1 | What is a male goose called? | A gander | A drake | A cob | A tom
 2 | How many letters are there in the Greek alphabet? | 24 | 26 | 22 | 28
 2 | Which country's flag features a cedar tree? | Lebanon | Canada | Cyprus | Israel
 2 | Which country has the only national flag that isn't a rectangle or square? | Nepal | Bhutan | Sri Lanka | Brunei
 2 | What colour is the cross on the flag of Finland? | Blue | Red | White | Yellow
 2 | Whose head appears on the Penny Black stamp? | Queen Victoria | William IV | George IV | Edward VII
 2 | What does NATO stand for? | North Atlantic Treaty Organisation | North American Trade Organisation | Northern Allied Treaty Office | National Atlantic Territorial Organisation
-2 | What does PAYE stand for? | Pay As You Earn | Pay All Your Expenses | Payment After Yearly Earnings | Paid Annually, Yearly Estimated
+1 | What does PAYE stand for? | Pay As You Earn | Pay All Your Expenses | Payment After Yearly Earnings | Paid Annually, Yearly Estimated
 2 | On what date is St Andrew's Day? | 30 November | 1 March | 23 April | 17 March
-2 | What is celebrated in Scotland on 25 January? | Burns Night | St Andrew's Day | Hogmanay | Up Helly Aa
-2 | Shrove Tuesday is the day before which day? | Ash Wednesday | Good Friday | Palm Sunday | Maundy Thursday
+1 | What is celebrated in Scotland on 25 January? | Burns Night | St Andrew's Day | Hogmanay | Up Helly Aa
+1 | Shrove Tuesday is the day before which day? | Ash Wednesday | Good Friday | Palm Sunday | Maundy Thursday
 2 | What colour is cerulean? | Sky blue | Deep red | Olive green | Pale yellow
 2 | What does the abbreviation 'a.m.' stand for? | Ante meridiem | After morning | Ad meridiem | Ante matutinum
 2 | Which language has the most native speakers in the world? | Mandarin Chinese | English | Spanish | Hindi
 2 | What is the currency of Poland? | Zloty | Forint | Koruna | Lev
-2 | Which month is named after Julius Caesar? | July | August | June | March
+1 | Which month is named after Julius Caesar? | July | August | June | March
 2 | What is the name of the line in darts behind which the thrower stands? | The oche | The baulk | The crease | The rake
-2 | How many years are marked by a diamond wedding anniversary? | 60 | 50 | 75 | 40
+1 | How many years are marked by a diamond wedding anniversary? | 60 | 50 | 75 | 40
 2 | What do the letters 'e.g.' stand for? | Exempli gratia | Ergo gratis | Et genus | Exemplum generale
-3 | What is the name of the marking on a ship's hull that shows its legal loading limit? | The Plimsoll line | The Davy line | The Lloyd mark | The Beaufort line
+2 | What is the name of the marking on a ship's hull that shows its legal loading limit? | The Plimsoll line | The Davy line | The Lloyd mark | The Beaufort line
 3 | How many points is the letter K worth in English Scrabble? | 5 | 4 | 3 | 8
 3 | What is the international dialling code for France? | +33 | +34 | +31 | +32
 3 | Which Platonic solid has twelve faces? | Dodecahedron | Icosahedron | Octahedron | Tetrahedron
@@ -64,146 +64,146 @@
 3 | What is the highest possible checkout in darts? | 170 | 180 | 160 | 167
 3 | What is the highest possible score for a single hand in cribbage? | 29 | 28 | 31 | 24
 3 | Which playing card is nicknamed 'the Curse of Scotland'? | Nine of diamonds | Ace of spades | Queen of hearts | Two of clubs
-3 | What did a chandler traditionally make and sell? | Candles | Shoes | Rope | Hats
+2 | What did a chandler traditionally make and sell? | Candles | Shoes | Rope | Hats
 3 | What is a group of ferrets called? | A business | A gaggle | A murmuration | A parcel
 3 | What is a group of larks called? | An exaltation | A charm | A murmuration | A tiding
 3 | What is a young eel called? | An elver | A smolt | A fry | A parr
-3 | What does SCUBA stand for? | Self-Contained Underwater Breathing Apparatus | Submerged Cylinder Underwater Breathing Aid | Sub-Coastal Underwater Buoyancy Apparatus | Self-Controlled Undersea Breathing Assembly
+2 | What does SCUBA stand for? | Self-Contained Underwater Breathing Apparatus | Submerged Cylinder Underwater Breathing Aid | Sub-Coastal Underwater Buoyancy Apparatus | Self-Controlled Undersea Breathing Assembly
 3 | What do the letters QED at the end of a proof stand for? | Quod erat demonstrandum | Quid est dictum | Quod est datum | Quo erat dicendum
-3 | What is the currency of Hungary? | Forint | Zloty | Lev | Kuna
-3 | What name is given to the Thursday before Easter? | Maundy Thursday | Shrove Thursday | Ascension Thursday | Ember Thursday
+2 | What is the currency of Hungary? | Forint | Zloty | Lev | Kuna
+2 | What name is given to the Thursday before Easter? | Maundy Thursday | Shrove Thursday | Ascension Thursday | Ember Thursday
 3 | Which wedding anniversary is traditionally marked with crystal? | 15th | 12th | 18th | 35th
-3 | In the NATO phonetic alphabet, which word stands for the letter X? | X-ray | Xylophone | Xenon | Xerxes
+2 | In the NATO phonetic alphabet, which word stands for the letter X? | X-ray | Xylophone | Xenon | Xerxes
 3 | How many pecks are there in a bushel? | Four | Two | Eight | Six
 3 | How many chains are there in a furlong? | Ten | Eight | Twelve | Twenty
 3 | What is the Japanese art of flower arranging called? | Ikebana | Origami | Kintsugi | Wabi-sabi
 3 | What is the name for the Japanese art of mending pottery with gold? | Kintsugi | Ikebana | Raku | Kirigami
 3 | In which year did Selfridges open on Oxford Street? | 1909 | 1889 | 1925 | 1901
-3 | What is the national animal of Wales? | The red dragon | The unicorn | The lion | The goat
-3 | Which saint is the patron saint of lost things? | St Anthony | St Christopher | St Jude | St Francis
-3 | Which saint is the patron saint of travellers? | St Christopher | St Anthony | St Benedict | St Nicholas
+1 | What is the national animal of Wales? | The red dragon | The unicorn | The lion | The goat
+2 | Which saint is the patron saint of lost things? | St Anthony | St Christopher | St Jude | St Francis
+2 | Which saint is the patron saint of travellers? | St Christopher | St Anthony | St Benedict | St Nicholas
 3 | What is the name of the ceremonial mace-bearing official of the House of Commons? | Serjeant at Arms | Black Rod | Lord Chamberlain | Clerk of the House
 3 | What is a 'quire' of paper? | 24 or 25 sheets | 100 sheets | 500 sheets | 12 sheets
-3 | How many sheets of paper are there in a ream? | 500 | 480 | 250 | 1,000
+2 | How many sheets of paper are there in a ream? | 500 | 480 | 250 | 1,000
 3 | Which number is opposite 20 at the bottom of a standard dartboard? | 3 | 1 | 6 | 19
 3 | What is the only number whose letters, spelled in English, are in alphabetical order? | Forty | Fifty | Eight | Thirty
 3 | What is the fear of long words called? | Hippopotomonstrosesquipedaliophobia | Logophobia | Verbophobia | Glossophobia
 3 | What is glossophobia the fear of? | Public speaking | The tongue | Shiny surfaces | Languages
 3 | What is a pangram? | A sentence using every letter of the alphabet | A word with no vowels | A poem in one line | A word that sounds like its meaning
-3 | Which instrument measures atmospheric pressure? | Barometer | Hygrometer | Anemometer | Hydrometer
-3 | Which instrument measures wind speed? | Anemometer | Barometer | Hygrometer | Odometer
-2 | Which paper size measures 210 by 297 millimetres? | A4 | A3 | A5 | B4
+2 | Which instrument measures atmospheric pressure? | Barometer | Hygrometer | Anemometer | Hydrometer
+2 | Which instrument measures wind speed? | Anemometer | Barometer | Hygrometer | Odometer
+1 | Which paper size measures 210 by 297 millimetres? | A4 | A3 | A5 | B4
 3 | How many A4 sheets fit on a single A0 sheet? | 16 | 8 | 32 | 12
 3 | What is an interrobang? | A question mark and exclamation mark combined | A double hyphen | A raised full stop | A backwards comma
-3 | Which decimal coin, introduced in 1971, was withdrawn in 1984? | The halfpenny | The farthing | The threepence | The crown
+2 | Which decimal coin, introduced in 1971, was withdrawn in 1984? | The halfpenny | The farthing | The threepence | The crown
 3 | In which year did the round £1 coin enter circulation? | 1983 | 1971 | 1987 | 1979
 3 | Which Greek letter is the symbol for the golden ratio? | Phi | Pi | Psi | Theta
 3 | Which Greek letter's name has come to mean 'a tiny amount'? | Iota | Omega | Delta | Epsilon
 2 | How many items make a gross? | 144 | 100 | 120 | 1,000
-2 | What is a sextant used for? | Navigating by measuring the angle of the sun or stars | Measuring rainfall | Surveying the height of hills | Timing the tides
+1 | What is a sextant used for? | Navigating by measuring the angle of the sun or stars | Measuring rainfall | Surveying the height of hills | Timing the tides
 3 | Where does the distress call 'Mayday' come from? | The French 'm'aider', help me | The May Day holiday | A ship called the Mayday | Morse code shorthand
-2 | What does RNLI stand for? | Royal National Lifeboat Institution | Royal Naval Lighthouse Institute | Royal National Life Insurance | Royal Northern Lifeguard Institution
-2 | How many stars are there on the flag of the European Union? | 12 | 15 | 27 | 10
+1 | What does RNLI stand for? | Royal National Lifeboat Institution | Royal Naval Lighthouse Institute | Royal National Life Insurance | Royal Northern Lifeguard Institution
+1 | How many stars are there on the flag of the European Union? | 12 | 15 | 27 | 10
 3 | Apart from Wales, which country's national flag features a dragon? | Bhutan | Nepal | China | Vietnam
 3 | Which livery company comes first in the City of London's order of precedence? | The Mercers | The Grocers | The Drapers | The Fishmongers
-2 | What is the art of decorative handwriting called? | Calligraphy | Graphology | Lithography | Typography
+1 | What is the art of decorative handwriting called? | Calligraphy | Graphology | Lithography | Typography
 3 | What did Lloyd's of London begin as in the 1680s? | A coffee house | A shipyard | A tavern | A bank
 3 | Which London street was the first to be lit by gas, in 1807? | Pall Mall | The Strand | Oxford Street | Piccadilly
-3 | What is the large post at the bottom of a staircase called? | Newel post | Baluster | Stringer | Riser
-2 | Which sign of the zodiac is represented by a goat? | Capricorn | Aries | Taurus | Sagittarius
-3 | What is the birthstone for April? | Diamond | Emerald | Ruby | Sapphire
+2 | What is the large post at the bottom of a staircase called? | Newel post | Baluster | Stringer | Riser
+1 | Which sign of the zodiac is represented by a goat? | Capricorn | Aries | Taurus | Sagittarius
+2 | What is the birthstone for April? | Diamond | Emerald | Ruby | Sapphire
 3 | What is a 'hapax legomenon'? | A word recorded only once in a language or text | A word with no vowels | A sentence that reads the same backwards | A phrase borrowed from Latin
 3 | Which unit of length is equal to 22 yards? | A chain | A rod | A furlong | A league
 3 | What does the term 'sotto voce' mean? | In a quiet voice | With great feeling | Very quickly | At full volume
 
 ## hist | History
-2 | In which London street did the Great Fire of 1666 begin? | Pudding Lane | Fish Street Hill | Bread Street | Cheapside
-2 | In which year did the Berlin Wall fall? | 1989 | 1991 | 1987 | 1990
-2 | Who was the second man to walk on the Moon? | Buzz Aldrin | Michael Collins | Pete Conrad | Alan Shepard
+1 | In which London street did the Great Fire of 1666 begin? | Pudding Lane | Fish Street Hill | Bread Street | Cheapside
+1 | In which year did the Berlin Wall fall? | 1989 | 1991 | 1987 | 1990
+1 | Who was the second man to walk on the Moon? | Buzz Aldrin | Michael Collins | Pete Conrad | Alan Shepard
 2 | In which year did the Roman invasion of Britain under Emperor Claudius begin? | AD 43 | 55 BC | AD 60 | AD 122
 2 | Which Roman general led raids on Britain in 55 and 54 BC? | Julius Caesar | Agricola | Claudius | Vespasian
 2 | Who was the last Tudor monarch? | Elizabeth I | Mary I | Edward VI | Henry VIII
 2 | Who was the first Stuart king of England? | James I | Charles I | James II | Henry IX
-2 | Which ship carried the Pilgrim Fathers to America in 1620? | Mayflower | Speedwell | Discovery | Endeavour
-2 | In which year was the monarchy restored under Charles II? | 1660 | 1649 | 1666 | 1688
-2 | Which Dutch prince became King William III of England? | William of Orange | Maurice of Nassau | Frederick of Hanover | Philip of Burgundy
-2 | To which island was Napoleon finally exiled? | St Helena | Elba | Corsica | Ascension Island
-2 | In which year was the Battle of Waterloo fought? | 1815 | 1805 | 1812 | 1821
-3 | Which Jamaican-born nurse ran the 'British Hotel' during the Crimean War? | Mary Seacole | Florence Nightingale | Edith Cavell | Elsie Inglis
+1 | Which ship carried the Pilgrim Fathers to America in 1620? | Mayflower | Speedwell | Discovery | Endeavour
+3 | In which year was the monarchy restored under Charles II? | 1660 | 1649 | 1666 | 1688
+1 | Which Dutch prince became King William III of England? | William of Orange | Maurice of Nassau | Frederick of Hanover | Philip of Burgundy
+1 | To which island was Napoleon finally exiled? | St Helena | Elba | Corsica | Ascension Island
+1 | In which year was the Battle of Waterloo fought? | 1815 | 1805 | 1812 | 1821
+2 | Which Jamaican-born nurse ran the 'British Hotel' during the Crimean War? | Mary Seacole | Florence Nightingale | Edith Cavell | Elsie Inglis
 2 | In which year did Queen Victoria die? | 1901 | 1899 | 1910 | 1897
 3 | In 1917, George V changed the royal family's name to Windsor from what? | Saxe-Coburg and Gotha | Hanover | Battenberg | Brunswick
 2 | Which ocean liner was sunk by a German U-boat off Ireland in 1915? | Lusitania | Mauretania | Britannic | Aquitania
-3 | Who replaced H. H. Asquith as Prime Minister in 1916? | David Lloyd George | Andrew Bonar Law | Arthur Balfour | Winston Churchill
+2 | Who replaced H. H. Asquith as Prime Minister in 1916? | David Lloyd George | Andrew Bonar Law | Arthur Balfour | Winston Churchill
 3 | In which year did women in the UK win the vote on equal terms with men? | 1928 | 1918 | 1945 | 1919
 2 | What was the nine-day stoppage of May 1926 called? | The General Strike | The Winter of Discontent | The Great Lockout | The Jarrow March
-2 | On what date is VE Day? | 8 May | 6 June | 15 August | 11 November
+1 | On what date is VE Day? | 8 May | 6 June | 15 August | 11 November
 2 | What was the code name for Germany's 1941 invasion of the Soviet Union? | Operation Barbarossa | Operation Sea Lion | Operation Torch | Operation Market Garden
 3 | After which victory did Churchill say it was 'perhaps the end of the beginning'? | El Alamein | Stalingrad | Midway | Dunkirk
 2 | In which year did India gain independence from Britain? | 1947 | 1945 | 1950 | 1939
-2 | Who was the 16th President of the United States? | Abraham Lincoln | Andrew Johnson | Ulysses S. Grant | James Buchanan
-2 | In which year did the Cuban Missile Crisis take place? | 1962 | 1959 | 1965 | 1961
-2 | Which US President resigned over the Watergate scandal? | Richard Nixon | Gerald Ford | Lyndon Johnson | Jimmy Carter
+1 | Who was the 16th President of the United States? | Abraham Lincoln | Andrew Johnson | Ulysses S. Grant | James Buchanan
+3 | In which year did the Cuban Missile Crisis take place? | 1962 | 1959 | 1965 | 1961
+1 | Which US President resigned over the Watergate scandal? | Richard Nixon | Gerald Ford | Lyndon Johnson | Jimmy Carter
 2 | Who was the Soviet leader during the Cuban Missile Crisis? | Nikita Khrushchev | Leonid Brezhnev | Joseph Stalin | Yuri Andropov
-2 | Who was the last leader of the Soviet Union? | Mikhail Gorbachev | Boris Yeltsin | Konstantin Chernenko | Yuri Andropov
-2 | On which island was Nelson Mandela imprisoned for 18 years? | Robben Island | Ellis Island | St Helena | Devil's Island
-2 | What was the name of Christopher Columbus's flagship in 1492? | Santa María | Niña | Pinta | San Salvador
+1 | Who was the last leader of the Soviet Union? | Mikhail Gorbachev | Boris Yeltsin | Konstantin Chernenko | Yuri Andropov
+1 | On which island was Nelson Mandela imprisoned for 18 years? | Robben Island | Ellis Island | St Helena | Devil's Island
+3 | What was the name of Christopher Columbus's flagship in 1492? | Santa María | Niña | Pinta | San Salvador
 3 | Which Portuguese explorer first sailed from Europe to India around Africa? | Vasco da Gama | Bartolomeu Dias | Ferdinand Magellan | Henry the Navigator
 2 | Whose expedition was the first to sail around the world, though he died on the way? | Ferdinand Magellan | Francis Drake | James Cook | Amerigo Vespucci
 2 | Which Archbishop of Canterbury was murdered in his cathedral in 1170? | Thomas Becket | Thomas Cranmer | Anselm | Lanfranc
-2 | At which battle in 1415 did Henry V defeat a much larger French army? | Agincourt | Crécy | Poitiers | Formigny
-3 | Which of Henry VIII's chief ministers oversaw the dissolution of the monasteries? | Thomas Cromwell | Thomas Wolsey | Thomas More | Thomas Cranmer
+1 | At which battle in 1415 did Henry V defeat a much larger French army? | Agincourt | Crécy | Poitiers | Formigny
+2 | Which of Henry VIII's chief ministers oversaw the dissolution of the monasteries? | Thomas Cromwell | Thomas Wolsey | Thomas More | Thomas Cranmer
 2 | Which of Henry VIII's wives was the mother of Edward VI? | Jane Seymour | Catherine of Aragon | Anne of Cleves | Catherine Howard
 2 | Which of Henry VIII's wives did he call 'the Flanders Mare'? | Anne of Cleves | Catherine Howard | Jane Seymour | Catherine Parr
 2 | In which year did the Spanish Armada sail against England? | 1588 | 1558 | 1603 | 1571
 2 | What name is given to the period without a monarch, from 1649 to 1660? | The Interregnum | The Restoration | The Protectorate Wars | The Long Parliament
 2 | Who led the Jacobite rising of 1745? | Charles Edward Stuart | James Francis Edward Stuart | Lord George Murray | Rob Roy MacGregor
 3 | What financial crash of 1720 ruined many British investors? | The South Sea Bubble | The Tulip Mania | The Darien Scheme | The Railway Mania
-3 | What name was given to the cavalry charge on a peaceful crowd in Manchester in 1819? | The Peterloo Massacre | The Bloody Sunday Charge | The Manchester Riot | The St Peter's Rising
-3 | Which Dorset farm labourers were transported to Australia in 1834 for forming a union? | The Tolpuddle Martyrs | The Rochdale Pioneers | The Chartists | The Swing Rioters
+2 | What name was given to the cavalry charge on a peaceful crowd in Manchester in 1819? | The Peterloo Massacre | The Bloody Sunday Charge | The Manchester Riot | The St Peter's Rising
+2 | Which Dorset farm labourers were transported to Australia in 1834 for forming a union? | The Tolpuddle Martyrs | The Rochdale Pioneers | The Chartists | The Swing Rioters
 2 | Which Victorian Prime Minister was nicknamed 'the Grand Old Man'? | William Gladstone | Benjamin Disraeli | Lord Palmerston | Lord Salisbury
-2 | Who founded the Scout movement? | Robert Baden-Powell | Cecil Rhodes | Lord Kitchener | William Booth
+1 | Who founded the Scout movement? | Robert Baden-Powell | Cecil Rhodes | Lord Kitchener | William Booth
 2 | What was the 1936 march from the north-east of England to London called? | The Jarrow Crusade | The Hunger March | The Tyneside Walk | The Long March
-2 | For whom did Edward VIII give up the throne in 1936? | Wallis Simpson | Thelma Furness | Freda Dudley Ward | Lily Langtry
+1 | For whom did Edward VIII give up the throne in 1936? | Wallis Simpson | Thelma Furness | Freda Dudley Ward | Lily Langtry
 2 | Which German battleship was sunk in May 1941, days after it sank HMS Hood? | Bismarck | Tirpitz | Scharnhorst | Graf Spee
-2 | Which ship brought hundreds of Caribbean migrants to Tilbury in 1948? | Empire Windrush | Queen Mary | Empire Star | Canberra
-3 | Who was Prime Minister during the Suez Crisis of 1956? | Anthony Eden | Harold Macmillan | Clement Attlee | Winston Churchill
+1 | Which ship brought hundreds of Caribbean migrants to Tilbury in 1948? | Empire Windrush | Queen Mary | Empire Star | Canberra
+2 | Who was Prime Minister during the Suez Crisis of 1956? | Anthony Eden | Harold Macmillan | Clement Attlee | Winston Churchill
 3 | In which year did the UK join the European Economic Community? | 1973 | 1975 | 1967 | 1979
-3 | Who led the National Union of Mineworkers during the 1984 to 1985 strike? | Arthur Scargill | Joe Gormley | Mick McGahey | Len McCluskey
+2 | Who led the National Union of Mineworkers during the 1984 to 1985 strike? | Arthur Scargill | Joe Gormley | Mick McGahey | Len McCluskey
 2 | In which year was the Good Friday Agreement signed? | 1998 | 1994 | 2001 | 1996
 2 | Who was the last active ruler of Ptolemaic Egypt? | Cleopatra VII | Nefertiti | Hatshepsut | Berenice II
-2 | Which ancient city was said to have had Hanging Gardens? | Babylon | Nineveh | Ur | Persepolis
-2 | Which Greek city-state's soldiers held the pass at Thermopylae under King Leonidas? | Sparta | Athens | Thebes | Corinth
-2 | At which battle in 490 BC did the Athenians defeat the Persians? | Marathon | Salamis | Plataea | Thermopylae
-2 | Who was Alexander the Great's tutor? | Aristotle | Plato | Socrates | Pythagoras
-2 | On which day was Julius Caesar assassinated? | The Ides of March | The Kalends of April | The Nones of May | The Ides of September
+1 | Which ancient city was said to have had Hanging Gardens? | Babylon | Nineveh | Ur | Persepolis
+1 | Which Greek city-state's soldiers held the pass at Thermopylae under King Leonidas? | Sparta | Athens | Thebes | Corinth
+1 | At which battle in 490 BC did the Athenians defeat the Persians? | Marathon | Salamis | Plataea | Thermopylae
+3 | Who was Alexander the Great's tutor? | Aristotle | Plato | Socrates | Pythagoras
+1 | On which day was Julius Caesar assassinated? | The Ides of March | The Kalends of April | The Nones of May | The Ides of September
 3 | Who was crowned emperor in Rome on Christmas Day in the year 800? | Charlemagne | Otto the Great | Charles Martel | Pepin the Short
-2 | Which Mongol leader founded the largest land empire in history? | Genghis Khan | Kublai Khan | Tamerlane | Attila
-2 | Which Venetian merchant described the court of Kublai Khan? | Marco Polo | Niccolò Machiavelli | Christopher Columbus | John Cabot
-2 | Which French heroine was burned at the stake in Rouen in 1431? | Joan of Arc | Catherine de' Medici | Charlotte Corday | Marie Antoinette
+1 | Which Mongol leader founded the largest land empire in history? | Genghis Khan | Kublai Khan | Tamerlane | Attila
+1 | Which Venetian merchant described the court of Kublai Khan? | Marco Polo | Niccolò Machiavelli | Christopher Columbus | John Cabot
+1 | Which French heroine was burned at the stake in Rouen in 1431? | Joan of Arc | Catherine de' Medici | Charlotte Corday | Marie Antoinette
 2 | Which French king was executed in 1793? | Louis XVI | Louis XV | Louis XIV | Charles X
-2 | Who led the Bolsheviks to power in Russia in 1917? | Vladimir Lenin | Joseph Stalin | Leon Trotsky | Alexander Kerensky
-3 | Which Spanish conquistador conquered the Aztec Empire? | Hernán Cortés | Francisco Pizarro | Hernando de Soto | Vasco Núñez de Balboa
+1 | Who led the Bolsheviks to power in Russia in 1917? | Vladimir Lenin | Joseph Stalin | Leon Trotsky | Alexander Kerensky
+2 | Which Spanish conquistador conquered the Aztec Empire? | Hernán Cortés | Francisco Pizarro | Hernando de Soto | Vasco Núñez de Balboa
 2 | Which 1863 battle is seen as the turning point of the American Civil War? | Gettysburg | Bull Run | Antietam | Shiloh
 2 | What was the Boston Tea Party of 1773 protesting against? | A British tax on tea | A ban on coffee | British troops in Boston | The price of sugar
 2 | Which Chinese leader launched the 'Great Leap Forward'? | Mao Zedong | Deng Xiaoping | Chiang Kai-shek | Zhou Enlai
-2 | Which Japanese city was hit by the second atomic bomb? | Nagasaki | Hiroshima | Kokura | Osaka
+1 | Which Japanese city was hit by the second atomic bomb? | Nagasaki | Hiroshima | Kokura | Osaka
 3 | Which country was led by Marshal Tito? | Yugoslavia | Albania | Romania | Bulgaria
-2 | What was the name of the first artificial satellite, launched in 1957? | Sputnik 1 | Vostok 1 | Explorer 1 | Luna 1
-2 | Who was the first person to travel into space? | Yuri Gagarin | Alan Shepard | Valentina Tereshkova | John Glenn
+1 | What was the name of the first artificial satellite, launched in 1957? | Sputnik 1 | Vostok 1 | Explorer 1 | Luna 1
+1 | Who was the first person to travel into space? | Yuri Gagarin | Alan Shepard | Valentina Tereshkova | John Glenn
 2 | Who was the first woman to travel into space? | Valentina Tereshkova | Sally Ride | Svetlana Savitskaya | Helen Sharman
 3 | In which year did construction of Hadrian's Wall begin? | AD 122 | AD 43 | AD 200 | AD 84
 3 | Which Roman governor of Britain was the subject of a biography by his son-in-law Tacitus? | Agricola | Suetonius Paulinus | Aulus Plautius | Ostorius Scapula
-3 | Who led the Gunpowder Plot of 1605? | Robert Catesby | Guy Fawkes | Thomas Percy | Francis Tresham
+2 | Who led the Gunpowder Plot of 1605? | Robert Catesby | Guy Fawkes | Thomas Percy | Francis Tresham
 3 | In which year did the 'Glorious Revolution' take place? | 1688 | 1660 | 1715 | 1649
 3 | Who was the first woman elected to the House of Commons, though she never took her seat? | Constance Markievicz | Nancy Astor | Margaret Bondfield | Ellen Wilkinson
-3 | What was the code name for Germany's planned invasion of Britain? | Operation Sea Lion | Operation Barbarossa | Operation Eagle | Operation Citadel
+2 | What was the code name for Germany's planned invasion of Britain? | Operation Sea Lion | Operation Barbarossa | Operation Eagle | Operation Citadel
 3 | What was the code name for the Allied landings in North Africa in 1942? | Operation Torch | Operation Husky | Operation Avalanche | Operation Crusader
 3 | Which king is regarded as the first King of all England, from 927? | Æthelstan | Alfred the Great | Edgar the Peaceful | Edward the Elder
 3 | Strictly speaking, what is the Bayeux Tapestry? | An embroidery | A woven tapestry | A painted cloth | A quilt
 3 | Which son of William the Conqueror was killed by an arrow in the New Forest in 1100? | William II | Robert Curthose | Henry I | Richard of Normandy
 3 | Who fought King Stephen for the English crown during 'the Anarchy'? | Empress Matilda | Eleanor of Aquitaine | Adela of Normandy | Isabella of France
-3 | Which English king spent only about six months of his ten-year reign in England? | Richard I | John | Henry II | Edward II
-3 | Which nobleman was known as 'the Kingmaker' during the Wars of the Roses? | Richard Neville, Earl of Warwick | Edmund Beaufort, Duke of Somerset | Richard, Duke of York | Henry Stafford, Duke of Buckingham
+2 | Which English king spent only about six months of his ten-year reign in England? | Richard I | John | Henry II | Edward II
+2 | Which nobleman was known as 'the Kingmaker' during the Wars of the Roses? | Richard Neville, Earl of Warwick | Edmund Beaufort, Duke of Somerset | Richard, Duke of York | Henry Stafford, Duke of Buckingham
 3 | Which boy king was the elder of the 'Princes in the Tower'? | Edward V | Edward VI | Richard IV | Henry VI
 3 | Which pretender claimed to be Richard of Shrewsbury, the younger Prince in the Tower? | Perkin Warbeck | Lambert Simnel | Jack Cade | Owain Glyndŵr
 3 | Which pretender was crowned in Dublin as 'Edward VI' in 1487? | Lambert Simnel | Perkin Warbeck | Edward of Warwick | John de la Pole
@@ -216,7 +216,7 @@
 3 | Which battle of 1685 is often called the last pitched battle on English soil? | Sedgemoor | Naseby | Worcester | Preston
 3 | Which year's Jacobite rising is known as 'the Fifteen'? | 1715 | 1745 | 1689 | 1719
 3 | Who was Prime Minister at the time of the Battle of Waterloo? | Lord Liverpool | William Pitt the Younger | George Canning | Lord Grenville
-3 | The repeal of which laws split the Conservative Party under Robert Peel in 1846? | The Corn Laws | The Poor Laws | The Navigation Acts | The Combination Acts
+2 | The repeal of which laws split the Conservative Party under Robert Peel in 1846? | The Corn Laws | The Poor Laws | The Navigation Acts | The Combination Acts
 3 | In which year did the Indian Rebellion, once called the Indian Mutiny, begin? | 1857 | 1847 | 1867 | 1876
 3 | Which Prime Minister bought Britain a large stake in the Suez Canal in 1875? | Benjamin Disraeli | William Gladstone | Lord Palmerston | Lord Salisbury
 3 | At which battle of 1879 was a British force overwhelmed by the Zulu army? | Isandlwana | Rorke's Drift | Ulundi | Majuba Hill
@@ -237,16 +237,16 @@
 3 | Which 1957 treaty created the European Economic Community? | Treaty of Rome | Treaty of Paris | Treaty of Maastricht | Treaty of Brussels
 
 ## geo | Geography
-2 | What is the capital of Norway? | Oslo | Bergen | Trondheim | Stavanger
-2 | What is the capital of Finland? | Helsinki | Turku | Tampere | Oulu
-3 | What is the capital of Croatia? | Zagreb | Split | Dubrovnik | Zadar
+1 | What is the capital of Norway? | Oslo | Bergen | Trondheim | Stavanger
+1 | What is the capital of Finland? | Helsinki | Turku | Tampere | Oulu
+2 | What is the capital of Croatia? | Zagreb | Split | Dubrovnik | Zadar
 2 | What is the capital of Romania? | Bucharest | Cluj-Napoca | Timișoara | Iași
 2 | What is the capital of Bulgaria? | Sofia | Plovdiv | Varna | Burgas
-2 | What is the capital of Ukraine? | Kyiv | Lviv | Odesa | Kharkiv
+1 | What is the capital of Ukraine? | Kyiv | Lviv | Odesa | Kharkiv
 2 | What is the capital of Colombia? | Bogotá | Medellín | Cali | Cartagena
 3 | What is the capital of Venezuela? | Caracas | Maracaibo | Valencia | Barquisimeto
 3 | What is the capital of Uruguay? | Montevideo | Punta del Este | Salto | Asunción
-2 | What is the capital of Cuba? | Havana | Santiago de Cuba | Camagüey | Varadero
+1 | What is the capital of Cuba? | Havana | Santiago de Cuba | Camagüey | Varadero
 2 | What is the capital of Saudi Arabia? | Riyadh | Jeddah | Mecca | Dammam
 2 | What is the capital of Iran? | Tehran | Isfahan | Shiraz | Tabriz
 2 | What is the capital of Syria? | Damascus | Aleppo | Homs | Latakia
@@ -256,32 +256,32 @@
 2 | What is the capital of Malaysia? | Kuala Lumpur | Penang | Johor Bahru | Kota Kinabalu
 2 | What is the capital of Nepal? | Kathmandu | Pokhara | Lhasa | Thimphu
 3 | What is the capital of Bangladesh? | Dhaka | Chittagong | Kolkata | Sylhet
-2 | What is the longest river in the United Kingdom? | Severn | Thames | Trent | Wye
-3 | Which river flows through Cologne? | Rhine | Elbe | Main | Moselle
+1 | What is the longest river in the United Kingdom? | Severn | Thames | Trent | Wye
+2 | Which river flows through Cologne? | Rhine | Elbe | Main | Moselle
 3 | What is the world's highest uninterrupted waterfall? | Angel Falls | Victoria Falls | Niagara Falls | Iguazu Falls
 3 | What is the highest mountain in South America? | Aconcagua | Chimborazo | Huascarán | Cotopaxi
 2 | What is the highest mountain in North America? | Denali | Mount Logan | Mount Whitney | Mount Rainier
-2 | What is the highest mountain in the Alps? | Mont Blanc | The Matterhorn | Monte Rosa | The Eiger
+1 | What is the highest mountain in the Alps? | Mont Blanc | The Matterhorn | Monte Rosa | The Eiger
 2 | What is the world's second-highest mountain? | K2 | Kangchenjunga | Lhotse | Makalu
-2 | Which mountain range separates Spain from France? | The Pyrenees | The Alps | The Cantabrians | The Sierra Nevada
+1 | Which mountain range separates Spain from France? | The Pyrenees | The Alps | The Cantabrians | The Sierra Nevada
 3 | Which mountain range runs down the length of Italy? | The Apennines | The Dolomites | The Alps | The Carpathians
 2 | In which country are most of the Atlas Mountains? | Morocco | Egypt | Kenya | Ethiopia
 2 | Which of the Great Lakes is the largest by area? | Lake Superior | Lake Michigan | Lake Huron | Lake Erie
-2 | Which sea separates Saudi Arabia from north-east Africa? | The Red Sea | The Arabian Sea | The Persian Gulf | The Gulf of Aden
+1 | Which sea separates Saudi Arabia from north-east Africa? | The Red Sea | The Arabian Sea | The Persian Gulf | The Gulf of Aden
 2 | Which strait separates Asia from North America? | The Bering Strait | The Davis Strait | The Strait of Malacca | The Cook Strait
-2 | Which canal links the Mediterranean to the Red Sea? | Suez Canal | Panama Canal | Corinth Canal | Kiel Canal
-2 | What is the deepest known part of the world's oceans? | The Mariana Trench | The Puerto Rico Trench | The Java Trench | The Tonga Trench
+1 | Which canal links the Mediterranean to the Red Sea? | Suez Canal | Panama Canal | Corinth Canal | Kiel Canal
+1 | What is the deepest known part of the world's oceans? | The Mariana Trench | The Puerto Rico Trench | The Java Trench | The Tonga Trench
 2 | What is the largest island in the Caribbean? | Cuba | Jamaica | Hispaniola | Puerto Rico
 2 | Which of these South American countries is landlocked? | Paraguay | Uruguay | Ecuador | Guyana
 3 | Which South American country's name means 'little Venice'? | Venezuela | Colombia | Suriname | Guyana
-2 | Which US state is nicknamed the Sunshine State? | Florida | California | Hawaii | Arizona
-3 | What is the state capital of Texas? | Austin | Houston | Dallas | San Antonio
-2 | In which US state is the Grand Canyon? | Arizona | Nevada | Utah | Colorado
+1 | Which US state is nicknamed the Sunshine State? | Florida | California | Hawaii | Arizona
+2 | What is the state capital of Texas? | Austin | Houston | Dallas | San Antonio
+1 | In which US state is the Grand Canyon? | Arizona | Nevada | Utah | Colorado
 2 | In which Canadian province is Vancouver? | British Columbia | Alberta | Ontario | Manitoba
-3 | Which city is the state capital of Queensland? | Brisbane | Cairns | Gold Coast | Townsville
-2 | Which American city is nicknamed 'the Windy City'? | Chicago | Boston | Detroit | Seattle
-2 | In which country is Transylvania? | Romania | Hungary | Bulgaria | Slovakia
-2 | In which country is the Algarve? | Portugal | Spain | Morocco | Italy
+2 | Which city is the state capital of Queensland? | Brisbane | Cairns | Gold Coast | Townsville
+1 | Which American city is nicknamed 'the Windy City'? | Chicago | Boston | Detroit | Seattle
+1 | In which country is Transylvania? | Romania | Hungary | Bulgaria | Slovakia
+1 | In which country is the Algarve? | Portugal | Spain | Morocco | Italy
 2 | In which country is the region of Flanders? | Belgium | France | Luxembourg | Denmark
 2 | In which country is the ancient city of Petra? | Jordan | Egypt | Syria | Lebanon
 2 | In which country is the temple complex of Angkor Wat? | Cambodia | Thailand | Laos | Myanmar
@@ -289,18 +289,18 @@
 2 | Which two countries share the island of Hispaniola? | Haiti and the Dominican Republic | Cuba and Jamaica | Haiti and Cuba | Puerto Rico and the Dominican Republic
 2 | Which country is completely surrounded by South Africa? | Lesotho | Eswatini | Botswana | Namibia
 2 | Apart from the Vatican, which country is completely surrounded by Italy? | San Marino | Monaco | Malta | Liechtenstein
-2 | What is the largest city in Canada by population? | Toronto | Montreal | Vancouver | Ottawa
+1 | What is the largest city in Canada by population? | Toronto | Montreal | Vancouver | Ottawa
 2 | What is the largest city in Switzerland? | Zürich | Geneva | Bern | Basel
 2 | What is the largest city in Brazil? | São Paulo | Rio de Janeiro | Brasília | Salvador
 2 | Which line of latitude lies about 23.4 degrees north of the equator? | The Tropic of Cancer | The Tropic of Capricorn | The Arctic Circle | The Equator
 2 | Which line roughly follows 180 degrees longitude? | The International Date Line | The Prime Meridian | The Antimeridian Belt | The Wallace Line
-2 | What is a fjord? | A long, narrow sea inlet carved by a glacier | A volcanic crater lake | A sandbank at a river mouth | A flat-topped hill
+1 | What is a fjord? | A long, narrow sea inlet carved by a glacier | A volcanic crater lake | A sandbank at a river mouth | A flat-topped hill
 2 | What is an oxbow lake? | A curved lake left when a river meander is cut off | A lake in a volcanic crater | A lake formed behind a glacier | A saltwater lagoon
-2 | In the Lake District, what is a tarn? | A small mountain lake | A narrow valley | A stone wall | A waterfall
-3 | Which warm ocean current keeps the British Isles mild? | The North Atlantic Drift | The Humboldt Current | The Labrador Current | The Canary Current
-3 | Which capital city stands on the River Spree? | Berlin | Vienna | Prague | Bratislava
-3 | Which capital city stands on the Potomac River? | Washington, D.C. | Ottawa | Philadelphia | Richmond
-3 | What is the capital of Slovakia? | Bratislava | Košice | Brno | Ljubljana
+1 | In the Lake District, what is a tarn? | A small mountain lake | A narrow valley | A stone wall | A waterfall
+2 | Which warm ocean current keeps the British Isles mild? | The North Atlantic Drift | The Humboldt Current | The Labrador Current | The Canary Current
+2 | Which capital city stands on the River Spree? | Berlin | Vienna | Prague | Bratislava
+2 | Which capital city stands on the Potomac River? | Washington, D.C. | Ottawa | Philadelphia | Richmond
+2 | What is the capital of Slovakia? | Bratislava | Košice | Brno | Ljubljana
 3 | Which capital city stands on the River Daugava? | Riga | Vilnius | Tallinn | Minsk
 3 | What is the capital of Lithuania? | Vilnius | Kaunas | Riga | Klaipėda
 3 | What is the capital of Estonia? | Tallinn | Tartu | Riga | Narva
@@ -317,7 +317,7 @@
 3 | What is the capital of Uzbekistan? | Tashkent | Samarkand | Bukhara | Bishkek
 3 | What is the capital of Fiji? | Suva | Nadi | Apia | Nukuʻalofa
 3 | What is the state capital of New York? | Albany | New York City | Buffalo | Syracuse
-3 | What is the capital of Tasmania? | Hobart | Launceston | Devonport | Burnie
+2 | What is the capital of Tasmania? | Hobart | Launceston | Devonport | Burnie
 3 | Which river flows through Lisbon? | Tagus | Douro | Guadiana | Minho
 3 | Which river flows through Seville? | Guadalquivir | Ebro | Tagus | Guadiana
 3 | Which river flows through Dresden? | Elbe | Oder | Spree | Main
@@ -337,43 +337,43 @@
 3 | What is a drumlin? | An oval hill shaped by a glacier | A deep sea trench | A volcanic plug | A river island
 3 | Which country was formerly called Dahomey? | Benin | Togo | Burkina Faso | Ghana
 3 | Which African country was formerly called Upper Volta? | Burkina Faso | Niger | Mali | Chad
-3 | Which country was formerly known as Persia? | Iran | Iraq | Afghanistan | Turkey
-2 | What is the world's largest hot desert? | The Sahara | The Arabian | The Kalahari | The Gobi
-3 | Which sea is bordered by Kazakhstan, Russia, Azerbaijan, Iran and Turkmenistan? | The Caspian Sea | The Black Sea | The Aral Sea | The Sea of Azov
+1 | Which country was formerly known as Persia? | Iran | Iraq | Afghanistan | Turkey
+1 | What is the world's largest hot desert? | The Sahara | The Arabian | The Kalahari | The Gobi
+2 | Which sea is bordered by Kazakhstan, Russia, Azerbaijan, Iran and Turkmenistan? | The Caspian Sea | The Black Sea | The Aral Sea | The Sea of Azov
 2 | Which European country has the city of Gdańsk? | Poland | Germany | Lithuania | Latvia
-2 | The Ganges rises in which mountain range? | The Himalayas | The Hindu Kush | The Karakoram | The Western Ghats
-2 | Which country is home to the Mekong Delta? | Vietnam | Cambodia | Thailand | Laos
+1 | The Ganges rises in which mountain range? | The Himalayas | The Hindu Kush | The Karakoram | The Western Ghats
+1 | Which country is home to the Mekong Delta? | Vietnam | Cambodia | Thailand | Laos
 
 ## sci | Science & Nature
 2 | Which element has the chemical symbol Na? | Sodium | Nitrogen | Nickel | Neon
 2 | Which element has the chemical symbol Cu? | Copper | Cobalt | Calcium | Curium
 2 | What is the chemical symbol for zinc? | Zn | Zi | Z | Zc
-2 | Which element has the atomic number 6? | Carbon | Oxygen | Nitrogen | Boron
-2 | What is the green pigment in plants that captures light? | Chlorophyll | Carotene | Melanin | Keratin
+3 | Which element has the atomic number 6? | Carbon | Oxygen | Nitrogen | Boron
+1 | What is the green pigment in plants that captures light? | Chlorophyll | Carotene | Melanin | Keratin
 3 | What is the name for the loss of water vapour through a plant's leaves? | Transpiration | Respiration | Osmosis | Condensation
-2 | What is the largest organ of the human body? | The skin | The liver | The brain | The lungs
+1 | What is the largest organ of the human body? | The skin | The liver | The brain | The lungs
 2 | How many bones are there in the adult human body? | 206 | 212 | 198 | 230
-2 | Which blood cells fight infection? | White blood cells | Red blood cells | Platelets | Plasma cells
+1 | Which blood cells fight infection? | White blood cells | Red blood cells | Platelets | Plasma cells
 2 | What is the largest artery in the human body? | The aorta | The carotid artery | The femoral artery | The pulmonary artery
-2 | A lack of which vitamin causes scurvy? | Vitamin C | Vitamin A | Vitamin B12 | Vitamin K
-2 | How many chambers does the human heart have? | Four | Two | Three | Six
+1 | A lack of which vitamin causes scurvy? | Vitamin C | Vitamin A | Vitamin B12 | Vitamin K
+1 | How many chambers does the human heart have? | Four | Two | Three | Six
 2 | What is the nearest large galaxy to the Milky Way? | Andromeda | Triangulum | The Large Magellanic Cloud | Sombrero
-2 | What is the name for the huge explosion of a dying star? | Supernova | Nebula | Quasar | Pulsar
-2 | Which former planet was reclassified as a dwarf planet in 2006? | Pluto | Ceres | Eris | Neptune
+1 | What is the name for the huge explosion of a dying star? | Supernova | Nebula | Quasar | Pulsar
+1 | Which former planet was reclassified as a dwarf planet in 2006? | Pluto | Ceres | Eris | Neptune
 2 | What is the SI unit of electric current? | Ampere | Volt | Ohm | Watt
 2 | What is the SI unit of frequency? | Hertz | Joule | Pascal | Tesla
 2 | What is the SI unit of energy? | Joule | Watt | Newton | Coulomb
 2 | What is the SI base unit of temperature? | Kelvin | Celsius | Fahrenheit | Rankine
-2 | What does a Geiger counter detect? | Radiation | Earthquakes | Humidity | Magnetism
+1 | What does a Geiger counter detect? | Radiation | Earthquakes | Humidity | Magnetism
 2 | What does the Beaufort scale measure? | Wind speed | Earthquake strength | Rainfall | Sea depth
 2 | Which scale measures the hardness of minerals? | The Mohs scale | The Richter scale | The Kelvin scale | The Brix scale
 2 | What type of rock is marble? | Metamorphic | Igneous | Sedimentary | Volcanic
 2 | What name is given to the supercontinent that existed about 300 million years ago? | Pangaea | Gondwana | Laurasia | Rodinia
 3 | In which layer of the atmosphere is the ozone layer? | The stratosphere | The troposphere | The mesosphere | The thermosphere
 2 | What is the chemical formula for table salt? | NaCl | KCl | NaOH | CaCl2
-2 | What is the common name for sodium bicarbonate? | Baking soda | Washing soda | Caustic soda | Cream of tartar
-2 | What is the common name for nitrous oxide? | Laughing gas | Marsh gas | Tear gas | Town gas
-2 | What is dry ice? | Solid carbon dioxide | Frozen nitrogen | Ice made without water | Freeze-dried water
+1 | What is the common name for sodium bicarbonate? | Baking soda | Washing soda | Caustic soda | Cream of tartar
+1 | What is the common name for nitrous oxide? | Laughing gas | Marsh gas | Tear gas | Town gas
+1 | What is dry ice? | Solid carbon dioxide | Frozen nitrogen | Ice made without water | Freeze-dried water
 3 | What is herpetology the study of? | Reptiles and amphibians | Insects | Herbs | Skin diseases
 2 | Which land animal has the longest pregnancy? | The African elephant | The giraffe | The rhinoceros | The hippopotamus
 2 | What is the largest species of fish? | The whale shark | The great white shark | The basking shark | The blue marlin
@@ -382,40 +382,40 @@
 3 | Which Swedish botanist devised the two-part Latin naming system for species? | Carl Linnaeus | Anders Celsius | Alfred Nobel | Gregor Mendel
 2 | Which monk is known as the father of genetics for his work on pea plants? | Gregor Mendel | Carl Linnaeus | Roger Bacon | Thomas Malthus
 2 | Which two scientists published the double helix structure of DNA in 1953? | Watson and Crick | Wilkins and Franklin | Pauling and Corey | Crick and Wilkins
-2 | Who invented the World Wide Web? | Tim Berners-Lee | Alan Turing | Bill Gates | Vint Cerf
+1 | Who invented the World Wide Web? | Tim Berners-Lee | Alan Turing | Bill Gates | Vint Cerf
 2 | Which RAF engineer invented the jet engine? | Frank Whittle | Barnes Wallis | R. J. Mitchell | Geoffrey de Havilland
-2 | Who gave the first public demonstration of television in 1926? | John Logie Baird | Guglielmo Marconi | Alexander Graham Bell | Thomas Edison
+1 | Who gave the first public demonstration of television in 1926? | John Logie Baird | Guglielmo Marconi | Alexander Graham Bell | Thomas Edison
 2 | Who built the locomotive 'Rocket' with his son Robert? | George Stephenson | Richard Trevithick | Isambard Kingdom Brunel | Timothy Hackworth
-2 | Which Scottish engineer's improvements to the steam engine gave his name to a unit of power? | James Watt | Thomas Newcomen | William Murdoch | John Rennie
-3 | Who drew up the first widely recognised periodic table of the elements? | Dmitri Mendeleev | John Dalton | Antoine Lavoisier | Robert Boyle
+1 | Which Scottish engineer's improvements to the steam engine gave his name to a unit of power? | James Watt | Thomas Newcomen | William Murdoch | John Rennie
+2 | Who drew up the first widely recognised periodic table of the elements? | Dmitri Mendeleev | John Dalton | Antoine Lavoisier | Robert Boyle
 3 | Which New Zealand-born scientist discovered the atomic nucleus? | Ernest Rutherford | Niels Bohr | J. J. Thomson | Max Planck
 2 | Which physicist imagined a cat that is both alive and dead? | Erwin Schrödinger | Werner Heisenberg | Albert Einstein | Niels Bohr
-2 | Who wrote 'A Brief History of Time'? | Stephen Hawking | Carl Sagan | Brian Cox | Richard Dawkins
-2 | In which country was Dolly the sheep, the first mammal cloned from an adult cell, created? | Scotland | England | The USA | New Zealand
-3 | Which protein makes up hair and nails? | Keratin | Collagen | Melanin | Elastin
-2 | What is the common name for the clavicle? | The collarbone | The shoulder blade | The breastbone | The kneecap
-3 | Which gland in the neck regulates the body's metabolism? | The thyroid | The pituitary | The adrenal | The thymus
-2 | What is normal human body temperature, roughly, in degrees Celsius? | 37 | 35 | 39 | 36
-3 | What is the medical name for the windpipe? | Trachea | Larynx | Oesophagus | Pharynx
-2 | What is myopia? | Short-sightedness | Long-sightedness | Colour blindness | Night blindness
-2 | Which disease is spread by Anopheles mosquitoes? | Malaria | Dengue | Yellow fever | Zika
+1 | Who wrote 'A Brief History of Time'? | Stephen Hawking | Carl Sagan | Brian Cox | Richard Dawkins
+1 | In which country was Dolly the sheep, the first mammal cloned from an adult cell, created? | Scotland | England | The USA | New Zealand
+2 | Which protein makes up hair and nails? | Keratin | Collagen | Melanin | Elastin
+1 | What is the common name for the clavicle? | The collarbone | The shoulder blade | The breastbone | The kneecap
+2 | Which gland in the neck regulates the body's metabolism? | The thyroid | The pituitary | The adrenal | The thymus
+1 | What is normal human body temperature, roughly, in degrees Celsius? | 37 | 35 | 39 | 36
+2 | What is the medical name for the windpipe? | Trachea | Larynx | Oesophagus | Pharynx
+1 | What is myopia? | Short-sightedness | Long-sightedness | Colour blindness | Night blindness
+1 | Which disease is spread by Anopheles mosquitoes? | Malaria | Dengue | Yellow fever | Zika
 2 | Which disease was declared eradicated worldwide in 1980? | Smallpox | Polio | Measles | Leprosy
 2 | At what temperature does water freeze on the Fahrenheit scale? | 32 degrees | 0 degrees | 12 degrees | 40 degrees
 2 | What name is given to the energy an object has because it's moving? | Kinetic energy | Potential energy | Thermal energy | Elastic energy
-2 | What is rust, chemically? | Iron oxide | Iron sulphate | Iron carbonate | Copper oxide
+1 | What is rust, chemically? | Iron oxide | Iron sulphate | Iron carbonate | Copper oxide
 2 | Which acid does the stomach produce? | Hydrochloric acid | Sulphuric acid | Citric acid | Nitric acid
-2 | What is amber? | Fossilised tree resin | Hardened volcanic ash | A type of quartz | Polished bone
-2 | What is a scientist who studies fossils called? | A palaeontologist | An archaeologist | A geologist | An anthropologist
+1 | What is amber? | Fossilised tree resin | Hardened volcanic ash | A type of quartz | Polished bone
+1 | What is a scientist who studies fossils called? | A palaeontologist | An archaeologist | A geologist | An anthropologist
 3 | Which fossil hunter from Lyme Regis found the first correctly identified ichthyosaur skeleton? | Mary Anning | Mary Leakey | Dorothy Hodgkin | Caroline Herschel
-2 | Which seabird is nicknamed the 'sea parrot'? | The puffin | The gannet | The guillemot | The razorbill
+1 | Which seabird is nicknamed the 'sea parrot'? | The puffin | The gannet | The guillemot | The razorbill
 3 | Which is the UK's smallest bird? | The goldcrest | The wren | The blue tit | The long-tailed tit
-2 | Which British bird of prey is often seen hovering over roadside verges? | The kestrel | The buzzard | The red kite | The sparrowhawk
-2 | What is the UK's largest native land mammal? | The red deer | The badger | The roe deer | The fallow deer
+1 | Which British bird of prey is often seen hovering over roadside verges? | The kestrel | The buzzard | The red kite | The sparrowhawk
+1 | What is the UK's largest native land mammal? | The red deer | The badger | The roe deer | The fallow deer
 3 | Which tree species is the tallest in the world? | Coast redwood | Giant sequoia | Douglas fir | Mountain ash
-2 | What is the main food of koalas? | Eucalyptus leaves | Bamboo | Acacia pods | Banksia flowers
+1 | What is the main food of koalas? | Eucalyptus leaves | Bamboo | Acacia pods | Banksia flowers
 3 | Which part of a flower produces pollen? | The anther | The stigma | The ovary | The sepal
-2 | What is the name for the change from caterpillar to butterfly? | Metamorphosis | Mitosis | Moulting | Germination
-3 | What is the lightest metal? | Lithium | Aluminium | Magnesium | Sodium
+1 | What is the name for the change from caterpillar to butterfly? | Metamorphosis | Mitosis | Moulting | Germination
+2 | What is the lightest metal? | Lithium | Aluminium | Magnesium | Sodium
 3 | Which astronomer set out three laws of planetary motion? | Johannes Kepler | Galileo Galilei | Tycho Brahe | Edmond Halley
 3 | Who discovered the planet Uranus in 1781? | William Herschel | Edmond Halley | Johann Galle | Clyde Tombaugh
 3 | In which year did Einstein publish his special theory of relativity? | 1905 | 1915 | 1895 | 1921
@@ -425,24 +425,24 @@
 3 | Who discovered X-rays? | Wilhelm Röntgen | Henri Becquerel | Max Planck | Heinrich Hertz
 3 | Which physicist is known for the uncertainty principle? | Werner Heisenberg | Paul Dirac | Max Born | Wolfgang Pauli
 3 | Which Scottish physicist showed that light is an electromagnetic wave? | James Clerk Maxwell | Lord Kelvin | Peter Higgs | David Brewster
-3 | Which surgeon pioneered antiseptic surgery using carbolic acid? | Joseph Lister | John Hunter | James Simpson | Joseph Bell
+2 | Which surgeon pioneered antiseptic surgery using carbolic acid? | Joseph Lister | John Hunter | James Simpson | Joseph Bell
 3 | Who first described the circulation of the blood in 1628? | William Harvey | Andreas Vesalius | Galen | Thomas Sydenham
-3 | What is the scientific name for the shoulder blade? | Scapula | Clavicle | Sternum | Humerus
+2 | What is the scientific name for the shoulder blade? | Scapula | Clavicle | Sternum | Humerus
 3 | How many lobes do a person's two lungs have in total? | Five | Four | Six | Three
 3 | Roughly how fast does sound travel through air at room temperature? | 343 metres per second | 34 metres per second | 3,430 metres per second | 1,234 metres per second
 3 | What is a positively charged ion called? | A cation | An anion | An isotope | A proton
 3 | What are atoms of the same element with different numbers of neutrons called? | Isotopes | Isomers | Ions | Allotropes
 3 | Which law says the volume of a gas is inversely proportional to its pressure, at constant temperature? | Boyle's law | Charles's law | Hooke's law | Avogadro's law
-3 | Which acid is the main acid in vinegar? | Acetic acid | Citric acid | Lactic acid | Malic acid
+2 | Which acid is the main acid in vinegar? | Acetic acid | Citric acid | Lactic acid | Malic acid
 3 | Which acid is injected by stinging nettles and ants? | Formic acid | Acetic acid | Oxalic acid | Tartaric acid
 3 | Which red gemstone is a form of the mineral corundum? | Ruby | Garnet | Spinel | Topaz
 3 | Strictly speaking, what was a pterosaur? | A flying reptile, not a dinosaur | A flying dinosaur | An early bird | A gliding mammal
-3 | In which geological period did Tyrannosaurus rex live? | Cretaceous | Jurassic | Triassic | Permian
+2 | In which geological period did Tyrannosaurus rex live? | Cretaceous | Jurassic | Triassic | Permian
 3 | What is a monotreme? | A mammal that lays eggs | A single-celled organism | A fish without scales | A plant with one seed leaf
 3 | What is the larva of a dragonfly called? | A nymph | A grub | A maggot | A pupa
 3 | Which tree species includes some of the oldest living trees, at nearly 5,000 years old? | Great Basin bristlecone pine | English yew | Coast redwood | Baobab
-3 | Which compound gives chilli peppers their heat? | Capsaicin | Piperine | Allicin | Gingerol
-3 | What name is given to plants that live for more than two years? | Perennials | Annuals | Biennials | Ephemerals
+2 | Which compound gives chilli peppers their heat? | Capsaicin | Piperine | Allicin | Gingerol
+2 | What name is given to plants that live for more than two years? | Perennials | Annuals | Biennials | Ephemerals
 3 | What is ichthyology the study of? | Fish | Insects | Fossils | Skin
 3 | Which element has the highest melting point of any metal? | Tungsten | Titanium | Iron | Osmium
 3 | Which planet has the shortest day in the solar system? | Jupiter | Saturn | Mercury | Earth
@@ -452,73 +452,73 @@
 3 | At what altitude is the Kármán line, the conventional edge of space? | 100 km | 50 km | 400 km | 1,000 km
 3 | What is the name for a dying star that has collapsed into a city-sized, spinning ball? | A neutron star | A red giant | A brown dwarf | A white dwarf
 3 | What is the name for the point in its orbit where the Moon is closest to Earth? | Perigee | Apogee | Aphelion | Zenith
-3 | What type of creature is a pipistrelle? | A bat | A moth | A shrew | A newt
+2 | What type of creature is a pipistrelle? | A bat | A moth | A shrew | A newt
 3 | What type of creature is a lamprey? | A jawless fish | An eel | A sea snail | A leech
 3 | Which is the only British snake that lays eggs? | The grass snake | The adder | The smooth snake | The slow worm
 3 | Which vein carries blood from the intestines to the liver? | The hepatic portal vein | The vena cava | The jugular vein | The renal vein
-2 | What is the scientific name for the human species? | Homo sapiens | Homo erectus | Homo habilis | Homo neanderthalensis
+1 | What is the scientific name for the human species? | Homo sapiens | Homo erectus | Homo habilis | Homo neanderthalensis
 3 | Which part of the cell makes proteins? | Ribosomes | Mitochondria | Lysosomes | Vacuoles
-2 | What is the name for a substance that speeds up a chemical reaction without being used up? | A catalyst | A reagent | A solvent | An inhibitor
+1 | What is the name for a substance that speeds up a chemical reaction without being used up? | A catalyst | A reagent | A solvent | An inhibitor
 
 ## music | Music
 2 | Which Liverpool band had a 1964 hit with 'Ferry Cross the Mersey'? | Gerry and the Pacemakers | The Searchers | The Merseybeats | The Swinging Blue Jeans
-2 | Which Queen song mentions Scaramouche and the fandango? | Bohemian Rhapsody | Killer Queen | Don't Stop Me Now | Somebody to Love
-2 | Who composed 'The Four Seasons'? | Antonio Vivaldi | Johann Sebastian Bach | Arcangelo Corelli | Tomaso Albinoni
-2 | Who composed the 'Moonlight' Sonata? | Ludwig van Beethoven | Wolfgang Amadeus Mozart | Frédéric Chopin | Franz Schubert
+1 | Which Queen song mentions Scaramouche and the fandango? | Bohemian Rhapsody | Killer Queen | Don't Stop Me Now | Somebody to Love
+1 | Who composed 'The Four Seasons'? | Antonio Vivaldi | Johann Sebastian Bach | Arcangelo Corelli | Tomaso Albinoni
+1 | Who composed the 'Moonlight' Sonata? | Ludwig van Beethoven | Wolfgang Amadeus Mozart | Frédéric Chopin | Franz Schubert
 2 | Who composed 'The Marriage of Figaro'? | Wolfgang Amadeus Mozart | Gioachino Rossini | Joseph Haydn | Giuseppe Verdi
 2 | Who composed 'Boléro'? | Maurice Ravel | Claude Debussy | Erik Satie | Georges Bizet
 2 | Who composed 'Clair de lune'? | Claude Debussy | Maurice Ravel | Gabriel Fauré | Erik Satie
 2 | Who composed the opera 'La traviata'? | Giuseppe Verdi | Giacomo Puccini | Gaetano Donizetti | Vincenzo Bellini
 2 | Who composed the four-opera 'Ring' cycle? | Richard Wagner | Richard Strauss | Gustav Mahler | Anton Bruckner
 2 | Which instrument does Nicola Benedetti play? | Violin | Cello | Piano | Flute
-2 | What does 'pianissimo' mean? | Very quietly | Very quickly | Smoothly | Very loudly
+1 | What does 'pianissimo' mean? | Very quietly | Very quickly | Smoothly | Very loudly
 2 | What does 'allegro' mean? | Fast and lively | Slow and stately | Very quietly | Getting louder
 2 | How many lines are there on a musical stave? | Five | Four | Six | Seven
-2 | What is the lowest standard male singing voice? | Bass | Baritone | Tenor | Alto
-2 | Which musical includes the song 'I Dreamed a Dream'? | Les Misérables | Miss Saigon | The Phantom of the Opera | Evita
-2 | Which musical includes 'Don't Cry for Me Argentina'? | Evita | Chess | Cats | Sunset Boulevard
-2 | Who wrote the music for 'The Phantom of the Opera'? | Andrew Lloyd Webber | Claude-Michel Schönberg | Stephen Sondheim | Tim Rice
-2 | With which song did ABBA win Eurovision in 1974? | Waterloo | Mamma Mia | Ring Ring | Dancing Queen
-2 | Which band did Phil Collins drum for and later front? | Genesis | Yes | Pink Floyd | Supertramp
-2 | Which band did Ozzy Osbourne front? | Black Sabbath | Deep Purple | Iron Maiden | Judas Priest
+1 | What is the lowest standard male singing voice? | Bass | Baritone | Tenor | Alto
+1 | Which musical includes the song 'I Dreamed a Dream'? | Les Misérables | Miss Saigon | The Phantom of the Opera | Evita
+1 | Which musical includes 'Don't Cry for Me Argentina'? | Evita | Chess | Cats | Sunset Boulevard
+1 | Who wrote the music for 'The Phantom of the Opera'? | Andrew Lloyd Webber | Claude-Michel Schönberg | Stephen Sondheim | Tim Rice
+1 | With which song did ABBA win Eurovision in 1974? | Waterloo | Mamma Mia | Ring Ring | Dancing Queen
+1 | Which band did Phil Collins drum for and later front? | Genesis | Yes | Pink Floyd | Supertramp
+1 | Which band did Ozzy Osbourne front? | Black Sabbath | Deep Purple | Iron Maiden | Judas Priest
 2 | Which band was Robert Plant the singer of? | Led Zeppelin | Deep Purple | The Who | Free
-2 | Which band had a hit with 'Smells Like Teen Spirit'? | Nirvana | Pearl Jam | Soundgarden | Foo Fighters
-2 | What was Elton John's birth name? | Reginald Dwight | Harry Webb | Gordon Sumner | David Jones
-2 | Which band is fronted by Chris Martin? | Coldplay | Keane | Travis | Snow Patrol
+1 | Which band had a hit with 'Smells Like Teen Spirit'? | Nirvana | Pearl Jam | Soundgarden | Foo Fighters
+1 | What was Elton John's birth name? | Reginald Dwight | Harry Webb | Gordon Sumner | David Jones
+1 | Which band is fronted by Chris Martin? | Coldplay | Keane | Travis | Snow Patrol
 2 | Which band had a hit with 'Mr. Blue Sky'? | Electric Light Orchestra | 10cc | Supertramp | Wizzard
-2 | Which band had a 1982 hit with 'Come On Eileen'? | Dexys Midnight Runners | Madness | The Specials | Bananarama
+1 | Which band had a 1982 hit with 'Come On Eileen'? | Dexys Midnight Runners | Madness | The Specials | Bananarama
 2 | Which duo had a 1981 hit with 'Tainted Love'? | Soft Cell | Pet Shop Boys | Erasure | Yazoo
 2 | Which band released 'Bitter Sweet Symphony'? | The Verve | Embrace | Suede | Ocean Colour Scene
-2 | Which band released 'Mr. Brightside'? | The Killers | The Strokes | Kings of Leon | Kaiser Chiefs
-2 | Which band released 'I Bet You Look Good on the Dancefloor'? | Arctic Monkeys | The Libertines | Kasabian | The Fratellis
+1 | Which band released 'Mr. Brightside'? | The Killers | The Strokes | Kings of Leon | Kaiser Chiefs
+1 | Which band released 'I Bet You Look Good on the Dancefloor'? | Arctic Monkeys | The Libertines | Kasabian | The Fratellis
 2 | Which Scottish band had a hit with 'Take Me Out'? | Franz Ferdinand | Biffy Clyro | Travis | Belle and Sebastian
-2 | Which band released 'Chasing Cars'? | Snow Patrol | Keane | Starsailor | Elbow
-2 | Who organised Live Aid with Midge Ure? | Bob Geldof | Bono | Sting | Paul McCartney
-2 | Which Wham! song has been a Christmas hit for decades? | Last Christmas | Club Tropicana | Freedom | Careless Whisper
-2 | Which band recorded 'Merry Xmas Everybody'? | Slade | Wizzard | Mud | The Darkness
-2 | Who sang 'Fairytale of New York' with The Pogues? | Kirsty MacColl | Sinéad O'Connor | Dolores O'Riordan | Siouxsie Sioux
+1 | Which band released 'Chasing Cars'? | Snow Patrol | Keane | Starsailor | Elbow
+1 | Who organised Live Aid with Midge Ure? | Bob Geldof | Bono | Sting | Paul McCartney
+1 | Which Wham! song has been a Christmas hit for decades? | Last Christmas | Club Tropicana | Freedom | Careless Whisper
+1 | Which band recorded 'Merry Xmas Everybody'? | Slade | Wizzard | Mud | The Darkness
+1 | Who sang 'Fairytale of New York' with The Pogues? | Kirsty MacColl | Sinéad O'Connor | Dolores O'Riordan | Siouxsie Sioux
 2 | What does 'pizzicato' tell a string player to do? | Pluck the strings | Play with the bow's wood | Play very softly | Slide between notes
 2 | How many semitones are there in an octave? | 12 | 8 | 7 | 10
-2 | Which brass instrument uses a slide to change pitch? | Trombone | Trumpet | French horn | Tuba
-2 | Which Indian stringed instrument did Ravi Shankar make famous in the West? | Sitar | Tabla | Sarod | Veena
+1 | Which brass instrument uses a slide to change pitch? | Trombone | Trumpet | French horn | Tuba
+1 | Which Indian stringed instrument did Ravi Shankar make famous in the West? | Sitar | Tabla | Sarod | Veena
 2 | What is a bodhrán? | An Irish frame drum | A Scottish bagpipe | A Welsh harp | A Breton flute
 2 | What was the Beatles' first UK single? | Love Me Do | Please Please Me | She Loves You | Twist and Shout
 2 | Who was the Beatles' manager? | Brian Epstein | George Martin | Allen Klein | Larry Parnes
 2 | Who produced most of the Beatles' records? | George Martin | Phil Spector | Joe Meek | Brian Epstein
 2 | Who was the Rolling Stones' drummer for more than 50 years? | Charlie Watts | Bill Wyman | Ronnie Wood | Ian Stewart
-2 | Which punk band released 'London Calling'? | The Clash | The Jam | The Damned | Buzzcocks
-2 | Which band had a hit with 'Hotel California'? | The Eagles | The Doobie Brothers | Fleetwood Mac | Steely Dan
-2 | Which Motown group was led by Diana Ross? | The Supremes | The Ronettes | The Marvelettes | Martha and the Vandellas
+1 | Which punk band released 'London Calling'? | The Clash | The Jam | The Damned | Buzzcocks
+1 | Which band had a hit with 'Hotel California'? | The Eagles | The Doobie Brothers | Fleetwood Mac | Steely Dan
+1 | Which Motown group was led by Diana Ross? | The Supremes | The Ronettes | The Marvelettes | Martha and the Vandellas
 2 | In which city was Motown Records founded? | Detroit | Chicago | Memphis | Philadelphia
-2 | Who was known as 'the Godfather of Soul'? | James Brown | Ray Charles | Marvin Gaye | Sam Cooke
-2 | Who was known as 'the Queen of Soul'? | Aretha Franklin | Diana Ross | Gladys Knight | Tina Turner
-2 | What is the name of Elvis Presley's home in Memphis? | Graceland | Neverland | Paisley Park | Sun Studio
-2 | Which country singer was known as 'the Man in Black'? | Johnny Cash | Willie Nelson | Kris Kristofferson | Merle Haggard
-2 | Who sang 'Jolene'? | Dolly Parton | Tammy Wynette | Loretta Lynn | Patsy Cline
-2 | Who sang the Bond theme 'No Time to Die'? | Billie Eilish | Sam Smith | Adele | Lana Del Rey
+1 | Who was known as 'the Godfather of Soul'? | James Brown | Ray Charles | Marvin Gaye | Sam Cooke
+1 | Who was known as 'the Queen of Soul'? | Aretha Franklin | Diana Ross | Gladys Knight | Tina Turner
+1 | What is the name of Elvis Presley's home in Memphis? | Graceland | Neverland | Paisley Park | Sun Studio
+1 | Which country singer was known as 'the Man in Black'? | Johnny Cash | Willie Nelson | Kris Kristofferson | Merle Haggard
+1 | Who sang 'Jolene'? | Dolly Parton | Tammy Wynette | Loretta Lynn | Patsy Cline
+1 | Who sang the Bond theme 'No Time to Die'? | Billie Eilish | Sam Smith | Adele | Lana Del Rey
 2 | Who composed the scores for 'Gladiator' and 'Inception'? | Hans Zimmer | James Horner | Howard Shore | John Barry
 2 | Which farmer founded the Glastonbury Festival? | Michael Eavis | Emily Eavis | Harvey Goldsmith | Melvin Benn
-2 | Which concert season fills the Royal Albert Hall every summer? | The Proms | The Three Choirs | The Aldeburgh Festival | The Brits
+1 | Which concert season fills the Royal Albert Hall every summer? | The Proms | The Three Choirs | The Aldeburgh Festival | The Brits
 3 | Which saxophone did Charlie Parker play? | Alto | Tenor | Soprano | Baritone
 3 | Which trumpeter recorded the 1959 album 'Kind of Blue'? | Miles Davis | Chet Baker | Dizzy Gillespie | Wynton Marsalis
 3 | Who wrote the jazz standard 'Take Five'? | Paul Desmond | Dave Brubeck | Thelonious Monk | Duke Ellington
@@ -528,7 +528,7 @@
 3 | Who composed 'Carmina Burana'? | Carl Orff | Richard Strauss | Paul Hindemith | Kurt Weill
 3 | Who composed 'Night on Bald Mountain'? | Modest Mussorgsky | Alexander Borodin | Mikhail Glinka | Nikolai Rimsky-Korsakov
 3 | Who composed 'Finlandia'? | Jean Sibelius | Edvard Grieg | Carl Nielsen | Edward Elgar
-3 | Who composed 'In the Hall of the Mountain King'? | Edvard Grieg | Jean Sibelius | Bedřich Smetana | Antonín Dvořák
+2 | Who composed 'In the Hall of the Mountain King'? | Edvard Grieg | Jean Sibelius | Bedřich Smetana | Antonín Dvořák
 3 | Who composed 'The Hebrides' overture, also called 'Fingal's Cave'? | Felix Mendelssohn | Robert Schumann | Johannes Brahms | Hamish MacCunn
 3 | Which Tudor composer wrote the 40-part motet 'Spem in alium'? | Thomas Tallis | William Byrd | John Taverner | Orlando Gibbons
 3 | Which British composer wrote the opera 'Peter Grimes'? | Benjamin Britten | Michael Tippett | William Walton | Ralph Vaughan Williams
@@ -546,7 +546,7 @@
 3 | What was a sackbut? | An early trombone | An early bagpipe | A kind of drum | A medieval harp
 3 | What is the Japanese three-stringed instrument played with a large plectrum? | Shamisen | Koto | Shakuhachi | Biwa
 3 | Which Beatles song was the first single released on Apple Records? | Hey Jude | Get Back | Lady Madonna | Revolution
-3 | Who was the Beatles' drummer before Ringo Starr? | Pete Best | Stuart Sutcliffe | Jimmie Nicol | Tommy Moore
+2 | Who was the Beatles' drummer before Ringo Starr? | Pete Best | Stuart Sutcliffe | Jimmie Nicol | Tommy Moore
 3 | Which founding Rolling Stone drowned in 1969? | Brian Jones | Mick Taylor | Ian Stewart | Bill Wyman
 3 | Who managed the Sex Pistols? | Malcolm McLaren | Tony Wilson | Bernard Rhodes | Andrew Loog Oldham
 3 | Who was the guitarist in The Smiths? | Johnny Marr | Bernard Sumner | Peter Hook | John Squire
@@ -555,120 +555,120 @@
 3 | Which Bristol group released 'Unfinished Sympathy'? | Massive Attack | Portishead | Tricky | Roni Size
 3 | Which Bristol group released the 1994 album 'Dummy'? | Portishead | Massive Attack | Morcheeba | Lamb
 3 | Who was the singer in Talking Heads? | David Byrne | Tom Verlaine | Michael Stipe | Ric Ocasek
-3 | Which Irish band released 'Linger' and 'Zombie'? | The Cranberries | The Corrs | Ash | Therapy?
+2 | Which Irish band released 'Linger' and 'Zombie'? | The Cranberries | The Corrs | Ash | Therapy?
 3 | Who founded Motown Records? | Berry Gordy | Smokey Robinson | Quincy Jones | Ahmet Ertegun
 3 | Who sang '(Sittin' On) The Dock of the Bay'? | Otis Redding | Sam Cooke | Wilson Pickett | Percy Sledge
 3 | What was Prince's surname? | Nelson | Rogers | Jackson | Williams
 3 | What was Bob Dylan's birth name? | Robert Zimmerman | Robert Allen | Bobby Dylan Jones | Robert Hammond
-3 | What was Elvis Presley's middle name? | Aaron | Allen | Andrew | Arthur
+2 | What was Elvis Presley's middle name? | Aaron | Allen | Andrew | Arthur
 3 | What was Cliff Richard's birth name? | Harry Webb | Reginald Dwight | Terence Perkins | Ronald Wycherley
-3 | Which band sang the Bond theme 'A View to a Kill'? | Duran Duran | a-ha | Spandau Ballet | Simple Minds
+2 | Which band sang the Bond theme 'A View to a Kill'? | Duran Duran | a-ha | Spandau Ballet | Simple Minds
 3 | Who sang the Bond theme 'Nobody Does It Better'? | Carly Simon | Shirley Bassey | Sheena Easton | Rita Coolidge
 3 | Who wrote the 'James Bond Theme'? | Monty Norman | John Barry | David Arnold | George Martin
 3 | Who composed the theme for 'Chariots of Fire'? | Vangelis | Jean-Michel Jarre | Mike Oldfield | Ennio Morricone
 3 | Who composed the scores for 'The Lord of the Rings' films? | Howard Shore | Hans Zimmer | James Horner | Danny Elfman
 3 | Who founded the Proms in 1895? | Henry Wood | Thomas Beecham | Malcolm Sargent | Arthur Sullivan
 3 | What was the Beach Boys' acclaimed 1966 album? | Pet Sounds | Smiley Smile | Surfin' Safari | Holland
-3 | Whose 1973 album 'Tubular Bells' launched Virgin Records? | Mike Oldfield | Rick Wakeman | Jean-Michel Jarre | Brian Eno
+2 | Whose 1973 album 'Tubular Bells' launched Virgin Records? | Mike Oldfield | Rick Wakeman | Jean-Michel Jarre | Brian Eno
 3 | Which singer-songwriter recorded the 1971 album 'Blue'? | Joni Mitchell | Carole King | Carly Simon | Judy Collins
 3 | Who recorded the 1971 album 'Tapestry'? | Carole King | Joni Mitchell | Carly Simon | Laura Nyro
 3 | Which band was fronted by Ian Anderson, known for playing the flute? | Jethro Tull | Genesis | King Crimson | Traffic
-3 | Which Northern Irish singer released 'Brown Eyed Girl'? | Van Morrison | Gary Moore | Feargal Sharkey | Rory Gallagher
+2 | Which Northern Irish singer released 'Brown Eyed Girl'? | Van Morrison | Gary Moore | Feargal Sharkey | Rory Gallagher
 
 ## tv | TV & Film
-2 | In 'Only Fools and Horses', what is Del Boy's surname? | Trotter | Boycott | Butcher | Tyler
-2 | What is the name of the pub in 'EastEnders'? | The Queen Victoria | The Rovers Return | The Woolpack | The Bull
-2 | What is the name of the pub in 'Coronation Street'? | The Rovers Return | The Queen Victoria | The Dog in the Pond | The Nag's Head
-2 | In which fictional London borough is 'EastEnders' set? | Walford | Weatherfield | Holby | Hollyoaks
-2 | In which seaside town is 'Fawlty Towers' set? | Torquay | Brighton | Eastbourne | Weymouth
-2 | In 'Blackadder', what is the name of Blackadder's dim servant? | Baldrick | Percy | George | Bob
-2 | In 'The Office', who is the manager of the Slough branch? | David Brent | Gareth Keenan | Tim Canterbury | Neil Godwin
-2 | Which two actors created and wrote 'Gavin & Stacey'? | James Corden and Ruth Jones | Rob Brydon and Ruth Jones | James Corden and Mathew Horne | Rob Brydon and Joanna Page
-2 | In which Welsh town is much of 'Gavin & Stacey' set? | Barry | Swansea | Porthcawl | Newport
+1 | In 'Only Fools and Horses', what is Del Boy's surname? | Trotter | Boycott | Butcher | Tyler
+1 | What is the name of the pub in 'EastEnders'? | The Queen Victoria | The Rovers Return | The Woolpack | The Bull
+1 | What is the name of the pub in 'Coronation Street'? | The Rovers Return | The Queen Victoria | The Dog in the Pond | The Nag's Head
+1 | In which fictional London borough is 'EastEnders' set? | Walford | Weatherfield | Holby | Hollyoaks
+1 | In which seaside town is 'Fawlty Towers' set? | Torquay | Brighton | Eastbourne | Weymouth
+1 | In 'Blackadder', what is the name of Blackadder's dim servant? | Baldrick | Percy | George | Bob
+1 | In 'The Office', who is the manager of the Slough branch? | David Brent | Gareth Keenan | Tim Canterbury | Neil Godwin
+1 | Which two actors created and wrote 'Gavin & Stacey'? | James Corden and Ruth Jones | Rob Brydon and Ruth Jones | James Corden and Mathew Horne | Rob Brydon and Joanna Page
+1 | In which Welsh town is much of 'Gavin & Stacey' set? | Barry | Swansea | Porthcawl | Newport
 2 | In 'Red Dwarf', what is the name of the ship's computer? | Holly | Kryten | Zen | Orac
-2 | What is Wallace's favourite cheese? | Wensleydale | Cheddar | Stilton | Red Leicester
+1 | What is Wallace's favourite cheese? | Wensleydale | Cheddar | Stilton | Red Leicester
 2 | What does TARDIS stand for? | Time And Relative Dimension In Space | Temporal Assembly for Rapid Dimensional Inter-Space | Time And Reality Distortion In Space | Transport Across Relative Dimensions In Space
 2 | From which planet does the Doctor come? | Gallifrey | Skaro | Mondas | Trenzalore
-2 | Who was the first woman to play the Doctor in 'Doctor Who'? | Jodie Whittaker | Michelle Gomez | Jo Martin | Catherine Tate
-2 | In 'Line of Duty', what does AC-12 investigate? | Police corruption | Organised crime | Terrorism | Cold cases
+1 | Who was the first woman to play the Doctor in 'Doctor Who'? | Jodie Whittaker | Michelle Gomez | Jo Martin | Catherine Tate
+1 | In 'Line of Duty', what does AC-12 investigate? | Police corruption | Organised crime | Terrorism | Cold cases
 2 | Which quiz show was hosted by Bob Holness? | Blockbusters | Countdown | Fifteen to One | Bullseye
-2 | Which game show urged contestants to 'come on down'? | The Price Is Right | Play Your Cards Right | Bullseye | The Generation Game
+1 | Which game show urged contestants to 'come on down'? | The Price Is Right | Play Your Cards Right | Bullseye | The Generation Game
 2 | What is the name of the hospital in 'Casualty'? | Holby City Hospital | St Mary's | Walford General | Weatherfield Infirmary
-2 | What is the family name of the aristocrats in 'Downton Abbey'? | Crawley | Grantham | Bellamy | Marchmain
+1 | What is the family name of the aristocrats in 'Downton Abbey'? | Crawley | Grantham | Bellamy | Marchmain
 2 | Who created and wrote 'Downton Abbey'? | Julian Fellowes | Andrew Davies | Sally Wainwright | Russell T Davies
-2 | Who plays Tommy Shelby in 'Peaky Blinders'? | Cillian Murphy | Tom Hardy | Paul Anderson | Joe Cole
-2 | Who wrote and starred in 'Fleabag'? | Phoebe Waller-Bridge | Michaela Coel | Sharon Horgan | Daisy May Cooper
-3 | Which drama is set around Nonnatus House in Poplar? | Call the Midwife | The Bill | Ripper Street | Holby City
-2 | Who directed 'Jaws'? | Steven Spielberg | George Lucas | Brian De Palma | John Carpenter
-2 | Who directed 'Pulp Fiction'? | Quentin Tarantino | Robert Rodriguez | Guy Ritchie | Martin Scorsese
+1 | Who plays Tommy Shelby in 'Peaky Blinders'? | Cillian Murphy | Tom Hardy | Paul Anderson | Joe Cole
+1 | Who wrote and starred in 'Fleabag'? | Phoebe Waller-Bridge | Michaela Coel | Sharon Horgan | Daisy May Cooper
+2 | Which drama is set around Nonnatus House in Poplar? | Call the Midwife | The Bill | Ripper Street | Holby City
+1 | Who directed 'Jaws'? | Steven Spielberg | George Lucas | Brian De Palma | John Carpenter
+1 | Who directed 'Pulp Fiction'? | Quentin Tarantino | Robert Rodriguez | Guy Ritchie | Martin Scorsese
 2 | Who directed 'The Godfather'? | Francis Ford Coppola | Martin Scorsese | Sergio Leone | Brian De Palma
 2 | Who played Vito Corleone in 'The Godfather'? | Marlon Brando | Al Pacino | Robert De Niro | James Caan
 2 | Who directed '2001: A Space Odyssey'? | Stanley Kubrick | Ridley Scott | George Lucas | Andrei Tarkovsky
 2 | Who directed the 'Dark Knight' trilogy? | Christopher Nolan | Tim Burton | Zack Snyder | Sam Raimi
-2 | Who directed both 'Titanic' and 'Avatar'? | James Cameron | Steven Spielberg | Peter Jackson | Ridley Scott
-2 | Which film features the line 'I'll be back'? | The Terminator | Predator | Total Recall | RoboCop
-2 | Which film ends with 'Frankly, my dear, I don't give a damn'? | Gone with the Wind | Casablanca | Rebecca | The Philadelphia Story
-2 | Which film features the line 'Nobody puts Baby in a corner'? | Dirty Dancing | Grease | Footloose | Flashdance
-2 | Which actor played Professor Snape in the Harry Potter films? | Alan Rickman | Gary Oldman | Ralph Fiennes | Jason Isaacs
-2 | Who played Bridget Jones? | Renée Zellweger | Emma Thompson | Kate Winslet | Gwyneth Paltrow
-2 | In 'Notting Hill', what kind of shop does Hugh Grant's character run? | A travel bookshop | A record shop | An antiques shop | A café
-2 | Which actor played James Bond in the most official films? | Roger Moore | Sean Connery | Daniel Craig | Pierce Brosnan
+1 | Who directed both 'Titanic' and 'Avatar'? | James Cameron | Steven Spielberg | Peter Jackson | Ridley Scott
+1 | Which film features the line 'I'll be back'? | The Terminator | Predator | Total Recall | RoboCop
+1 | Which film ends with 'Frankly, my dear, I don't give a damn'? | Gone with the Wind | Casablanca | Rebecca | The Philadelphia Story
+1 | Which film features the line 'Nobody puts Baby in a corner'? | Dirty Dancing | Grease | Footloose | Flashdance
+1 | Which actor played Professor Snape in the Harry Potter films? | Alan Rickman | Gary Oldman | Ralph Fiennes | Jason Isaacs
+1 | Who played Bridget Jones? | Renée Zellweger | Emma Thompson | Kate Winslet | Gwyneth Paltrow
+1 | In 'Notting Hill', what kind of shop does Hugh Grant's character run? | A travel bookshop | A record shop | An antiques shop | A café
+1 | Which actor played James Bond in the most official films? | Roger Moore | Sean Connery | Daniel Craig | Pierce Brosnan
 2 | Which actor played James Bond only once, in 'On Her Majesty's Secret Service'? | George Lazenby | Timothy Dalton | Roger Moore | David Niven
 2 | In which Bond film does Oddjob appear? | Goldfinger | Dr. No | Thunderball | From Russia with Love
-2 | Which Bond villain strokes a white cat? | Ernst Stavro Blofeld | Auric Goldfinger | Dr. No | Hugo Drax
-2 | In 'Keeping Up Appearances', how does Hyacinth insist her surname is said? | Bouquet | Bucket | Boquette | Buckay
-2 | On which island is the parochial house in 'Father Ted'? | Craggy Island | Rugged Island | Inis Mór | Funland Island
-2 | In 'Gavin & Stacey', what is Nessa's catchphrase? | What's occurring? | Lovely jubbly | Oh my days | I don't believe it
+1 | Which Bond villain strokes a white cat? | Ernst Stavro Blofeld | Auric Goldfinger | Dr. No | Hugo Drax
+1 | In 'Keeping Up Appearances', how does Hyacinth insist her surname is said? | Bouquet | Bucket | Boquette | Buckay
+1 | On which island is the parochial house in 'Father Ted'? | Craggy Island | Rugged Island | Inis Mór | Funland Island
+1 | In 'Gavin & Stacey', what is Nessa's catchphrase? | What's occurring? | Lovely jubbly | Oh my days | I don't believe it
 2 | In which city was the soap 'Brookside' set? | Liverpool | Manchester | Leeds | Newcastle
-2 | What is the name of the street in 'Neighbours'? | Ramsay Street | Summer Bay | Erinsborough Close | Pinoak Court
-2 | Which puppet was Matthew Corbett's sidekick? | Sooty | Basil Brush | Gordon the Gopher | Orville
-3 | Which Beatle narrated the 1984 TV series of 'Thomas the Tank Engine'? | Ringo Starr | Paul McCartney | George Harrison | John Lennon
-3 | In which Welsh village is 'Fireman Sam' set? | Pontypandy | Llareggub | Llanddewi | Pontypridd
-2 | What is the name of Postman Pat's cat? | Jess | Tom | Ginger | Mog
+1 | What is the name of the street in 'Neighbours'? | Ramsay Street | Summer Bay | Erinsborough Close | Pinoak Court
+1 | Which puppet was Matthew Corbett's sidekick? | Sooty | Basil Brush | Gordon the Gopher | Orville
+2 | Which Beatle narrated the 1984 TV series of 'Thomas the Tank Engine'? | Ringo Starr | Paul McCartney | George Harrison | John Lennon
+2 | In which Welsh village is 'Fireman Sam' set? | Pontypandy | Llareggub | Llanddewi | Pontypridd
+1 | What is the name of Postman Pat's cat? | Jess | Tom | Ginger | Mog
 2 | What is Charles Foster Kane's dying word? | Rosebud | Xanadu | Mother | Kane
-2 | Which film studio's logo features a roaring lion? | MGM | Paramount | Universal | Columbia
+1 | Which film studio's logo features a roaring lion? | MGM | Paramount | Universal | Columbia
 2 | Which Hammer horror star played Dracula in many films? | Christopher Lee | Peter Cushing | Vincent Price | Boris Karloff
 2 | Who directed 'Blade Runner'? | Ridley Scott | James Cameron | Terry Gilliam | David Lynch
 2 | Who directed 'Taxi Driver'? | Martin Scorsese | Francis Ford Coppola | Sidney Lumet | Brian De Palma
 2 | Which film won Best Picture in 2020, the first not in English to do so? | Parasite | Roma | Amélie | Crouching Tiger, Hidden Dragon
-2 | What was Pixar's first feature film? | Toy Story | A Bug's Life | Monsters, Inc. | Finding Nemo
-2 | What was Disney's first full-length animated feature? | Snow White and the Seven Dwarfs | Pinocchio | Fantasia | Bambi
-2 | What is the name of Simba's villainous uncle in 'The Lion King'? | Scar | Mufasa | Rafiki | Zazu
-2 | Who played Princess Leia in the original 'Star Wars' films? | Carrie Fisher | Sigourney Weaver | Karen Allen | Natalie Portman
-2 | What is the name of Han Solo's ship? | Millennium Falcon | X-wing | Star Destroyer | Slave I
-2 | In the 1939 film of 'The Wizard of Oz', what colour are Dorothy's slippers? | Ruby red | Silver | Gold | Emerald green
-2 | In 'Back to the Future', what speed must the DeLorean reach to travel in time? | 88 mph | 100 mph | 77 mph | 121 mph
-2 | Of what is Indiana Jones famously afraid? | Snakes | Spiders | Rats | Heights
-2 | Who plays Red in 'The Shawshank Redemption'? | Morgan Freeman | Tim Robbins | Denzel Washington | Samuel L. Jackson
+1 | What was Pixar's first feature film? | Toy Story | A Bug's Life | Monsters, Inc. | Finding Nemo
+1 | What was Disney's first full-length animated feature? | Snow White and the Seven Dwarfs | Pinocchio | Fantasia | Bambi
+1 | What is the name of Simba's villainous uncle in 'The Lion King'? | Scar | Mufasa | Rafiki | Zazu
+1 | Who played Princess Leia in the original 'Star Wars' films? | Carrie Fisher | Sigourney Weaver | Karen Allen | Natalie Portman
+1 | What is the name of Han Solo's ship? | Millennium Falcon | X-wing | Star Destroyer | Slave I
+1 | In the 1939 film of 'The Wizard of Oz', what colour are Dorothy's slippers? | Ruby red | Silver | Gold | Emerald green
+1 | In 'Back to the Future', what speed must the DeLorean reach to travel in time? | 88 mph | 100 mph | 77 mph | 121 mph
+1 | Of what is Indiana Jones famously afraid? | Snakes | Spiders | Rats | Heights
+1 | Who plays Red in 'The Shawshank Redemption'? | Morgan Freeman | Tim Robbins | Denzel Washington | Samuel L. Jackson
 2 | What is the name of Russell Crowe's character in 'Gladiator'? | Maximus | Commodus | Spartacus | Marcus
-2 | What is Bert's job in the rooftop dance in 'Mary Poppins'? | Chimney sweep | Window cleaner | Lamplighter | Postman
-2 | What is the family name in 'The Sound of Music'? | Von Trapp | Von Braun | Von Stauffenberg | Von Richter
-2 | Which Python performed the 'Ministry of Silly Walks' sketch? | John Cleese | Michael Palin | Eric Idle | Terry Jones
-2 | Which Monty Python film follows a man mistaken for the messiah? | Life of Brian | The Meaning of Life | Holy Grail | Jabberwocky
+1 | What is Bert's job in the rooftop dance in 'Mary Poppins'? | Chimney sweep | Window cleaner | Lamplighter | Postman
+1 | What is the family name in 'The Sound of Music'? | Von Trapp | Von Braun | Von Stauffenberg | Von Richter
+1 | Which Python performed the 'Ministry of Silly Walks' sketch? | John Cleese | Michael Palin | Eric Idle | Terry Jones
+1 | Which Monty Python film follows a man mistaken for the messiah? | Life of Brian | The Meaning of Life | Holy Grail | Jabberwocky
 3 | What car did Inspector Morse drive? | A Jaguar Mark 2 | A Rover P5 | A Ford Granada | A Bentley
-2 | Who played Inspector Morse on television? | John Thaw | Kevin Whately | Dennis Waterman | John Nettles
+1 | Who played Inspector Morse on television? | John Thaw | Kevin Whately | Dennis Waterman | John Nettles
 2 | Who played DCI Jane Tennison in 'Prime Suspect'? | Helen Mirren | Judi Dench | Amanda Burton | Sarah Lancashire
 2 | In which city was the detective drama 'Taggart' set? | Glasgow | Edinburgh | Aberdeen | Dundee
-2 | Who played the title role in 'Luther'? | Idris Elba | Chiwetel Ejiofor | David Oyelowo | Adrian Lester
+1 | Who played the title role in 'Luther'? | Idris Elba | Chiwetel Ejiofor | David Oyelowo | Adrian Lester
 2 | Who played DI Alec Hardy in 'Broadchurch'? | David Tennant | David Morrissey | Martin Freeman | Matt Smith
-2 | Who played Dr Watson in the BBC's 'Sherlock'? | Martin Freeman | Rupert Graves | Andrew Scott | Mark Gatiss
+1 | Who played Dr Watson in the BBC's 'Sherlock'? | Martin Freeman | Rupert Graves | Andrew Scott | Mark Gatiss
 3 | In 'Porridge', what is Fletcher's first name? | Norman | Stanley | Leonard | Harold
 3 | What is the name of the Trotters' tower block in 'Only Fools and Horses'? | Nelson Mandela House | Desmond Tutu Court | Martin Luther King Tower | Gandhi Heights
 3 | What is Rodney Trotter's middle name? | Charlton | Bobby | Kenneth | Derek
-3 | Who played General Melchett in 'Blackadder Goes Forth'? | Stephen Fry | Hugh Laurie | Tim McInnerny | Rik Mayall
+2 | Who played General Melchett in 'Blackadder Goes Forth'? | Stephen Fry | Hugh Laurie | Tim McInnerny | Rik Mayall
 3 | How many episodes of 'Fawlty Towers' were made? | 12 | 6 | 18 | 24
-3 | What is the name of the minister in 'Yes, Minister'? | Jim Hacker | Bernard Woolley | Humphrey Appleby | Arnold Robinson
-3 | What is the shopkeeper's surname in 'Open All Hours'? | Arkwright | Granville | Clegg | Foggy
+2 | What is the name of the minister in 'Yes, Minister'? | Jim Hacker | Bernard Woolley | Humphrey Appleby | Arnold Robinson
+2 | What is the shopkeeper's surname in 'Open All Hours'? | Arkwright | Granville | Clegg | Foggy
 3 | In which Yorkshire town was 'Last of the Summer Wine' filmed? | Holmfirth | Hebden Bridge | Haworth | Hawes
 3 | What is the name of the 2009 film spin-off from 'The Thick of It'? | In the Loop | Veep | The Ministry | Spin Doctor
-3 | Who played Jim Royle in 'The Royle Family'? | Ricky Tomlinson | Ralf Little | Ricky Gervais | Geoffrey Hughes
-3 | What is the holiday camp called in 'Hi-de-Hi!'? | Maplins | Butlins | Pontins | Warners
+2 | Who played Jim Royle in 'The Royle Family'? | Ricky Tomlinson | Ralf Little | Ricky Gervais | Geoffrey Hughes
+2 | What is the holiday camp called in 'Hi-de-Hi!'? | Maplins | Butlins | Pontins | Warners
 3 | In 'Allo 'Allo!', in which French town is René's café? | Nouvion | Nancy | Nantes | Nevers
 3 | Who created the electronic arrangement of the 'Doctor Who' theme at the BBC Radiophonic Workshop? | Delia Derbyshire | Ron Grainer | Daphne Oram | Brian Hodgson
 3 | Which 'Doctor Who' companion was played by Elisabeth Sladen? | Sarah Jane Smith | Jo Grant | Leela | Romana
 3 | Who created the Daleks? | Terry Nation | Sydney Newman | Verity Lambert | Robert Holmes
 3 | In 'The Prisoner', what number is Patrick McGoohan's character? | Number Six | Number Two | Number One | Number Twelve
-3 | Which soap opera was set in a motel near Birmingham? | Crossroads | Emmerdale Farm | Howards' Way | Families
+2 | Which soap opera was set in a motel near Birmingham? | Crossroads | Emmerdale Farm | Howards' Way | Families
 3 | Which programme was the first to be shown on BBC Two, in 1964? | Play School | Jackanory | Blue Peter | Newsnight
 3 | What was the name of the first Blue Peter dog? | Petra | Shep | Goldie | Patch
 3 | In 'Bagpuss', what was the name of the little girl who owned the shop? | Emily | Polly | Jane | Rosie
@@ -678,14 +678,14 @@
 3 | In which Ealing comedy are stolen gold bars smuggled out as Eiffel Tower paperweights? | The Lavender Hill Mob | The Ladykillers | The Titfield Thunderbolt | Passport to Pimlico
 3 | Who played Harry Lime in 'The Third Man'? | Orson Welles | Joseph Cotten | Trevor Howard | James Mason
 3 | Which actor played Van Helsing opposite Christopher Lee's Dracula? | Peter Cushing | Vincent Price | Herbert Lom | Michael Gough
-3 | Who played Travis Bickle in 'Taxi Driver'? | Robert De Niro | Harvey Keitel | Al Pacino | Joe Pesci
+2 | Who played Travis Bickle in 'Taxi Driver'? | Robert De Niro | Harvey Keitel | Al Pacino | Joe Pesci
 3 | Who was the first woman to win the Oscar for Best Director? | Kathryn Bigelow | Sofia Coppola | Jane Campion | Greta Gerwig
 3 | Who directed 'Lost in Translation'? | Sofia Coppola | Wes Anderson | Spike Jonze | Greta Gerwig
 3 | Which was the first film to win 11 Oscars? | Ben-Hur | Titanic | Gone with the Wind | West Side Story
 3 | Which Studio Ghibli film won the Oscar for Best Animated Feature in 2003? | Spirited Away | My Neighbour Totoro | Princess Mononoke | Howl's Moving Castle
 3 | Who co-founded Studio Ghibli with Isao Takahata? | Hayao Miyazaki | Akira Kurosawa | Satoshi Kon | Mamoru Oshii
 3 | Who played Q in most of the Bond films from 1963 to 1999? | Desmond Llewelyn | John Cleese | Bernard Lee | Ben Whishaw
-3 | Who played Jack Frost in 'A Touch of Frost'? | David Jason | John Thaw | Robbie Coltrane | Kevin Whately
+2 | Who played Jack Frost in 'A Touch of Frost'? | David Jason | John Thaw | Robbie Coltrane | Kevin Whately
 3 | Who plays DI Jimmy Perez in 'Shetland'? | Douglas Henshall | Peter Capaldi | Ken Stott | Brian Cox
 3 | Who co-created the BBC's 'Sherlock' with Mark Gatiss? | Steven Moffat | Russell T Davies | Chris Chibnall | Paul Abbott
 3 | Which director made 'Kes', 'Cathy Come Home' and 'I, Daniel Blake'? | Ken Loach | Mike Leigh | Alan Clarke | Shane Meadows
@@ -695,124 +695,124 @@
 3 | Who played Begbie in 'Trainspotting'? | Robert Carlyle | Ewan McGregor | Jonny Lee Miller | Ewen Bremner
 3 | Who played Mrs Brown in the first two 'Paddington' films? | Sally Hawkins | Julie Walters | Olivia Colman | Kelly Macdonald
 3 | Who voiced Paddington in the films? | Ben Whishaw | Colin Firth | Hugh Bonneville | Jim Broadbent
-3 | Which actor played Mr Darcy in the BBC's 1995 'Pride and Prejudice'? | Colin Firth | Matthew Macfadyen | Rupert Penry-Jones | Hugh Grant
+2 | Which actor played Mr Darcy in the BBC's 1995 'Pride and Prejudice'? | Colin Firth | Matthew Macfadyen | Rupert Penry-Jones | Hugh Grant
 3 | Which actress played Elizabeth Bennet in the BBC's 1995 'Pride and Prejudice'? | Jennifer Ehle | Keira Knightley | Emma Thompson | Kate Beckinsale
 3 | Which writer adapted 'Pride and Prejudice' for the BBC in 1995? | Andrew Davies | Julian Fellowes | Emma Thompson | Russell T Davies
-3 | Which actor played Winston Churchill in 'Darkest Hour'? | Gary Oldman | Brian Cox | Timothy Spall | Albert Finney
+2 | Which actor played Winston Churchill in 'Darkest Hour'? | Gary Oldman | Brian Cox | Timothy Spall | Albert Finney
 3 | Which film tells the story of the Dagenham sewing machinists' strike of 1968? | Made in Dagenham | Pride | Brassed Off | Calendar Girls
 3 | Which 1996 film follows a colliery brass band in Yorkshire? | Brassed Off | The Full Monty | Kes | Billy Elliot
 3 | Which 2014 film follows gay and lesbian activists supporting striking Welsh miners? | Pride | Made in Dagenham | Brassed Off | Billy Elliot
 
 ## sport | Sport
 2 | How many players are there in a rugby league team? | 13 | 15 | 11 | 12
-2 | How many points is a try worth in rugby union? | Five | Four | Three | Six
-2 | What is the maximum break in snooker, without a free ball? | 147 | 155 | 140 | 167
-2 | Which snooker ball is worth five points? | Blue | Pink | Brown | Green
+1 | How many points is a try worth in rugby union? | Five | Four | Three | Six
+1 | What is the maximum break in snooker, without a free ball? | 147 | 155 | 140 | 167
+1 | Which snooker ball is worth five points? | Blue | Pink | Brown | Green
 2 | Which football club is nicknamed 'the Canaries'? | Norwich City | Watford | Ipswich Town | Oxford United
 2 | Which football club is nicknamed 'the Potters'? | Stoke City | Port Vale | Burslem Town | Crewe Alexandra
 3 | Which football club is nicknamed 'the Baggies'? | West Bromwich Albion | Wolverhampton Wanderers | Walsall | Birmingham City
 2 | Which football club is nicknamed 'the Owls'? | Sheffield Wednesday | Sheffield United | Barnsley | Oldham Athletic
-2 | Which ground is nicknamed 'the Theatre of Dreams'? | Old Trafford | Anfield | Highbury | Villa Park
-2 | Which ground is the home of English rugby union? | Twickenham | Wembley | Murrayfield | Kingsholm
-2 | Which ground is the home of Scottish rugby? | Murrayfield | Hampden Park | Ibrox | Pittodrie
-2 | What does the team that loses every Six Nations match 'win'? | The wooden spoon | The booby prize | The tin cup | The golden duck
-2 | In cricket, what does LBW stand for? | Leg before wicket | Last ball wide | Long boundary wide | Leg bye wicket
+1 | Which ground is nicknamed 'the Theatre of Dreams'? | Old Trafford | Anfield | Highbury | Villa Park
+1 | Which ground is the home of English rugby union? | Twickenham | Wembley | Murrayfield | Kingsholm
+1 | Which ground is the home of Scottish rugby? | Murrayfield | Hampden Park | Ibrox | Pittodrie
+1 | What does the team that loses every Six Nations match 'win'? | The wooden spoon | The booby prize | The tin cup | The golden duck
+1 | In cricket, what does LBW stand for? | Leg before wicket | Last ball wide | Long boundary wide | Leg bye wicket
 2 | In cricket, what is a maiden over? | An over in which the bowler concedes no runs | A bowler's first over | An over with a wicket in it | An over bowled by a debutant
 2 | Which county cricket club plays at The Oval? | Surrey | Middlesex | Kent | Essex
-2 | Which county cricket club plays at Headingley? | Yorkshire | Durham | Derbyshire | Lancashire
-2 | In tennis, what is a score of 40–40 called? | Deuce | Love-all | Advantage | Parity
-2 | Which Grand Slam tournament is played at Flushing Meadows? | US Open | Australian Open | French Open | Wimbledon
+3 | Which county cricket club plays at Headingley? | Yorkshire | Durham | Derbyshire | Lancashire
+1 | In tennis, what is a score of 40–40 called? | Deuce | Love-all | Advantage | Parity
+1 | Which Grand Slam tournament is played at Flushing Meadows? | US Open | Australian Open | French Open | Wimbledon
 2 | Who was the last British man to win the Wimbledon singles before Andy Murray? | Fred Perry | Bunny Austin | Tim Henman | Roger Taylor
-2 | Which British woman won the Wimbledon singles in its centenary year, 1977? | Virginia Wade | Sue Barker | Ann Jones | Angela Mortimer
-2 | Who won the 2021 US Open as a qualifier? | Emma Raducanu | Heather Watson | Johanna Konta | Katie Boulter
-2 | In golf, what is a score of one under par on a hole called? | Birdie | Bogey | Eagle | Condor
-2 | What does the winner of the US Masters golf receive? | A green jacket | A claret jug | A silver salver | A red blazer
-2 | Which is the oldest of golf's major championships? | The Open | The Masters | The US Open | The PGA Championship
-3 | What is the trophy for winning The Open called? | The Claret Jug | The Wanamaker Trophy | The Silver Salver | The Calcutta Cup
+3 | Which British woman won the Wimbledon singles in its centenary year, 1977? | Virginia Wade | Sue Barker | Ann Jones | Angela Mortimer
+1 | Who won the 2021 US Open as a qualifier? | Emma Raducanu | Heather Watson | Johanna Konta | Katie Boulter
+1 | In golf, what is a score of one under par on a hole called? | Birdie | Bogey | Eagle | Condor
+1 | What does the winner of the US Masters golf receive? | A green jacket | A claret jug | A silver salver | A red blazer
+1 | Which is the oldest of golf's major championships? | The Open | The Masters | The US Open | The PGA Championship
+2 | What is the trophy for winning The Open called? | The Claret Jug | The Wanamaker Trophy | The Silver Salver | The Calcutta Cup
 2 | Which British driver won the Formula One world title in 1992? | Nigel Mansell | Damon Hill | James Hunt | Jenson Button
-3 | Which Scottish driver won three Formula One world titles? | Jackie Stewart | Jim Clark | David Coulthard | Paul di Resta
-2 | At which racecourse is the Grand National run? | Aintree | Haydock | Cheltenham | Doncaster
+2 | Which Scottish driver won three Formula One world titles? | Jackie Stewart | Jim Clark | David Coulthard | Paul di Resta
+1 | At which racecourse is the Grand National run? | Aintree | Haydock | Cheltenham | Doncaster
 2 | At which racecourse is the Derby run? | Epsom Downs | Newmarket | Ascot | York
-2 | At which racecourse is the Gold Cup run each March? | Cheltenham | Kempton | Sandown | Aintree
+1 | At which racecourse is the Gold Cup run each March? | Cheltenham | Kempton | Sandown | Aintree
 2 | Who was the first woman to ride the winner of the Grand National? | Rachael Blackmore | Katie Walsh | Hollie Doyle | Bryony Frost
-2 | What is the bullseye worth in darts? | 50 | 25 | 60 | 100
-2 | What is the national sport of Japan? | Sumo wrestling | Judo | Baseball | Karate
-2 | In which sport is the America's Cup contested? | Sailing | Rowing | Polo | Golf
+1 | What is the bullseye worth in darts? | 50 | 25 | 60 | 100
+1 | What is the national sport of Japan? | Sumo wrestling | Judo | Baseball | Karate
+1 | In which sport is the America's Cup contested? | Sailing | Rowing | Polo | Golf
 2 | Which martial art's name means 'the gentle way'? | Judo | Karate | Aikido | Taekwondo
 2 | What is the King of the Mountains jersey at the Tour de France like? | White with red polka dots | Green | Yellow | White with blue stripes
-2 | What colour is the race leader's jersey in the Giro d'Italia? | Pink | Yellow | Red | Blue
+1 | What colour is the race leader's jersey in the Giro d'Italia? | Pink | Yellow | Red | Blue
 2 | In triathlon, what is T1? | The swim-to-bike transition | The first lap of the bike | The bike-to-run transition | The start line
 2 | How far is the swim in an Olympic-distance triathlon? | 1.5 km | 750 metres | 1 mile | 3.8 km
 2 | Which runner broke two hours for a marathon in a special event in Vienna in 2019? | Eliud Kipchoge | Kenenisa Bekele | Mo Farah | Haile Gebrselassie
-2 | Which British athlete won Olympic gold in the 800m and 1500m at Athens in 2004? | Kelly Holmes | Paula Radcliffe | Denise Lewis | Christine Ohuruogu
+1 | Which British athlete won Olympic gold in the 800m and 1500m at Athens in 2004? | Kelly Holmes | Paula Radcliffe | Denise Lewis | Christine Ohuruogu
 2 | Which British athlete set the triple jump world record in 1995? | Jonathan Edwards | Phillips Idowu | Steve Backley | Colin Jackson
 2 | Which British sprinter won 100m gold at the 1992 Barcelona Olympics? | Linford Christie | Allan Wells | Darren Campbell | Colin Jackson
-3 | Which British athlete won 400m hurdles gold at the 1992 Olympics? | Sally Gunnell | Kriss Akabusi | Tessa Sanderson | Liz McColgan
-2 | Which boxer is nicknamed 'the Gypsy King'? | Tyson Fury | Anthony Joshua | Billy Joe Saunders | Dereck Chisora
-2 | What was Muhammad Ali's birth name? | Cassius Clay | Joe Louis Barrow | Sonny Liston | Marvin Hagler
-2 | How many rounds is a world title fight in men's professional boxing? | 12 | 15 | 10 | 8
+2 | Which British athlete won 400m hurdles gold at the 1992 Olympics? | Sally Gunnell | Kriss Akabusi | Tessa Sanderson | Liz McColgan
+1 | Which boxer is nicknamed 'the Gypsy King'? | Tyson Fury | Anthony Joshua | Billy Joe Saunders | Dereck Chisora
+1 | What was Muhammad Ali's birth name? | Cassius Clay | Joe Louis Barrow | Sonny Liston | Marvin Hagler
+1 | How many rounds is a world title fight in men's professional boxing? | 12 | 15 | 10 | 8
 2 | How many players from each side make up a full scrum in rugby union? | Eight | Six | Seven | Ten
-2 | Which touring rugby side is picked from England, Ireland, Scotland and Wales? | The British and Irish Lions | The Barbarians | The Home Nations XV | The Crusaders
+1 | Which touring rugby side is picked from England, Ireland, Scotland and Wales? | The British and Irish Lions | The Barbarians | The Home Nations XV | The Crusaders
 2 | Which country's rugby union team is nicknamed the Pumas? | Argentina | Uruguay | Chile | Fiji
-2 | Which country's rugby union team is nicknamed the Springboks? | South Africa | Namibia | Australia | Zimbabwe
-3 | Where is rugby league's Challenge Cup final traditionally played? | Wembley | Old Trafford | Headingley | Murrayfield
+1 | Which country's rugby union team is nicknamed the Springboks? | South Africa | Namibia | Australia | Zimbabwe
+2 | Where is rugby league's Challenge Cup final traditionally played? | Wembley | Old Trafford | Headingley | Murrayfield
 3 | What is the stick used in hurling called? | A hurley | A caman | A shillelagh | A crosse
-2 | Which England player scored a famous volley against Scotland at Euro 96? | Paul Gascoigne | Alan Shearer | Teddy Sheringham | Darren Anderton
+1 | Which England player scored a famous volley against Scotland at Euro 96? | Paul Gascoigne | Alan Shearer | Teddy Sheringham | Darren Anderton
 2 | Who scored a hat-trick in England's 5–1 win over Germany in 2001? | Michael Owen | Emile Heskey | Steven Gerrard | David Beckham
-2 | Who managed England to victory in the 1966 World Cup? | Alf Ramsey | Walter Winterbottom | Don Revie | Bobby Robson
-2 | Which club won the first Premier League title in 1992–93? | Manchester United | Blackburn Rovers | Arsenal | Aston Villa
-2 | Which club went unbeaten through the 2003–04 Premier League season? | Arsenal | Chelsea | Manchester United | Liverpool
-2 | Which club won the Premier League in 2015–16 as 5,000–1 outsiders? | Leicester City | Burnley | Southampton | West Ham United
-2 | Which Scottish club won the European Cup in 1967? | Celtic | Rangers | Aberdeen | Dundee United
+1 | Who managed England to victory in the 1966 World Cup? | Alf Ramsey | Walter Winterbottom | Don Revie | Bobby Robson
+1 | Which club won the first Premier League title in 1992–93? | Manchester United | Blackburn Rovers | Arsenal | Aston Villa
+1 | Which club went unbeaten through the 2003–04 Premier League season? | Arsenal | Chelsea | Manchester United | Liverpool
+1 | Which club won the Premier League in 2015–16 as 5,000–1 outsiders? | Leicester City | Burnley | Southampton | West Ham United
+1 | Which Scottish club won the European Cup in 1967? | Celtic | Rangers | Aberdeen | Dundee United
 2 | Which club won the European Cup in both 1979 and 1980? | Nottingham Forest | Liverpool | Aston Villa | Leeds United
-2 | Which British diver won Olympic gold in synchronised diving in 2021? | Tom Daley | Jack Laugher | Chris Mears | Leon Taylor
-2 | In which sport did Torvill and Dean compete? | Ice dancing | Ballroom dancing | Pairs gymnastics | Synchronised swimming
-2 | To which piece of music did Torvill and Dean skate their perfect routine in 1984? | Boléro | Swan Lake | The Blue Danube | Carmen
-2 | In which sport did Eddie 'the Eagle' Edwards compete at the 1988 Winter Olympics? | Ski jumping | Bobsleigh | Downhill skiing | Luge
+1 | Which British diver won Olympic gold in synchronised diving in 2021? | Tom Daley | Jack Laugher | Chris Mears | Leon Taylor
+1 | In which sport did Torvill and Dean compete? | Ice dancing | Ballroom dancing | Pairs gymnastics | Synchronised swimming
+1 | To which piece of music did Torvill and Dean skate their perfect routine in 1984? | Boléro | Swan Lake | The Blue Danube | Carmen
+1 | In which sport did Eddie 'the Eagle' Edwards compete at the 1988 Winter Olympics? | Ski jumping | Bobsleigh | Downhill skiing | Luge
 3 | In which sport did Lizzy Yarnold win two Olympic golds? | Skeleton | Luge | Bobsleigh | Curling
-2 | Which city hosted the 2014 Commonwealth Games? | Glasgow | Manchester | Edinburgh | Birmingham
-2 | Which city hosted the 2022 Commonwealth Games? | Birmingham | Glasgow | Gold Coast | Manchester
+1 | Which city hosted the 2014 Commonwealth Games? | Glasgow | Manchester | Edinburgh | Birmingham
+1 | Which city hosted the 2022 Commonwealth Games? | Birmingham | Glasgow | Gold Coast | Manchester
 3 | Which football club is nicknamed 'the Hatters'? | Luton Town | Reading | Bury | Oxford United
-3 | Which London football club is nicknamed 'the Cottagers'? | Fulham | Brentford | Queens Park Rangers | Crystal Palace
+2 | Which London football club is nicknamed 'the Cottagers'? | Fulham | Brentford | Queens Park Rangers | Crystal Palace
 3 | Which Scottish football club is nicknamed 'the Jambos'? | Heart of Midlothian | Hibernian | St Mirren | Kilmarnock
 3 | Which Scottish football club plays at Easter Road? | Hibernian | Heart of Midlothian | Dundee | St Johnstone
 3 | In the Six Nations, what is the Triple Crown? | A home nation beating the other three home nations | Winning three titles in a row | Beating England, France and Italy | Winning every home match
 3 | In cricket, what score is known as a 'Nelson'? | 111 | 100 | 99 | 87
 3 | Which county cricket club plays at Trent Bridge? | Nottinghamshire | Leicestershire | Derbyshire | Northamptonshire
-3 | In which year did Andy Murray first win the Wimbledon singles? | 2013 | 2012 | 2016 | 2011
-3 | In golf, what is a score of two over par on a hole called? | Double bogey | Albatross | Triple bogey | Buzzard
+2 | In which year did Andy Murray first win the Wimbledon singles? | 2013 | 2012 | 2016 | 2011
+2 | In golf, what is a score of two over par on a hole called? | Double bogey | Albatross | Triple bogey | Buzzard
 3 | Which team golf competition is between Europe and the USA's women? | The Solheim Cup | The Curtis Cup | The Walker Cup | The Wightman Cup
 3 | In Formula One, what does a waved blue flag tell a driver? | Let a faster car lap you | The track is wet | There is debris ahead | Return to the pits
 3 | Who was the first British Formula One world champion, in 1958? | Mike Hawthorn | Stirling Moss | Graham Hill | Jim Clark
 3 | Which Italian circuit is known as 'the Temple of Speed'? | Monza | Imola | Mugello | Misano
 3 | How many fences are jumped in the Grand National? | 30 | 16 | 40 | 24
-3 | Which Royal race meeting is held each June in Berkshire? | Royal Ascot | Glorious Goodwood | The Ebor | Newbury Festival
+2 | Which Royal race meeting is held each June in Berkshire? | Royal Ascot | Glorious Goodwood | The Ebor | Newbury Festival
 3 | In curling, what is the target area called? | The house | The button ring | The pen | The bullseye
 3 | In which sport is the Thomas Cup contested? | Badminton | Squash | Table tennis | Bowls
 3 | What colour is the race leader's jersey in the Vuelta a España? | Red | Yellow | Pink | Gold
-3 | How far is the bike leg in an Olympic-distance triathlon? | 40 km | 20 km | 90 km | 60 km
+2 | How far is the bike leg in an Olympic-distance triathlon? | 40 km | 20 km | 90 km | 60 km
 3 | At which Olympics did triathlon make its debut? | Sydney 2000 | Atlanta 1996 | Barcelona 1992 | Athens 2004
 3 | Over what distance is the Olympic steeplechase run? | 3,000 metres | 1,500 metres | 5,000 metres | 2,000 metres
 3 | What is the final event in the decathlon? | 1,500 metres | 400 metres | Javelin | Pole vault
 3 | Which British athlete won 800m gold at the 1980 Moscow Olympics? | Steve Ovett | Sebastian Coe | Steve Cram | Peter Elliott
-3 | Which British boxer was affectionately known as 'Our 'Enry'? | Henry Cooper | Henry Armstrong | Henry Akinwande | Henry Wharton
+2 | Which British boxer was affectionately known as 'Our 'Enry'? | Henry Cooper | Henry Armstrong | Henry Akinwande | Henry Wharton
 3 | In which city was the 'Rumble in the Jungle' fought? | Kinshasa | Lagos | Nairobi | Kampala
-3 | Whom did Muhammad Ali fight in the 'Thrilla in Manila'? | Joe Frazier | George Foreman | Ken Norton | Sonny Liston
+2 | Whom did Muhammad Ali fight in the 'Thrilla in Manila'? | Joe Frazier | George Foreman | Ken Norton | Sonny Liston
 3 | What is the name of the haka most often performed by the All Blacks? | Ka Mate | Kapa o Pango | Te Rauparaha | Tū Kaha
 3 | What is the ball used in hurling called? | A sliotar | A camogie | A hurley | A bodhrán
 3 | Which was the first English club to win the European Cup? | Manchester United | Liverpool | Tottenham Hotspur | Leeds United
 3 | Which Scottish club won the 1983 European Cup Winners' Cup under Alex Ferguson? | Aberdeen | Dundee United | Rangers | Celtic
-3 | Which darts player was nicknamed 'the Crafty Cockney'? | Eric Bristow | Jocky Wilson | John Lowe | Bobby George
-3 | Which snooker player was nicknamed 'the Whirlwind'? | Jimmy White | Alex Higgins | Steve Davis | John Parrott
-3 | Who won six snooker world titles in the 1980s? | Steve Davis | Stephen Hendry | Ray Reardon | Dennis Taylor
+2 | Which darts player was nicknamed 'the Crafty Cockney'? | Eric Bristow | Jocky Wilson | John Lowe | Bobby George
+2 | Which snooker player was nicknamed 'the Whirlwind'? | Jimmy White | Alex Higgins | Steve Davis | John Parrott
+2 | Who won six snooker world titles in the 1980s? | Steve Davis | Stephen Hendry | Ray Reardon | Dennis Taylor
 3 | Which Welsh snooker player won the world title in 1979? | Terry Griffiths | Ray Reardon | Doug Mountjoy | Mark Williams
 3 | Which Scottish swimmer won 200m breaststroke gold at the 1976 Olympics? | David Wilkie | Duncan Goodhew | Adrian Moorhouse | Nick Gillingham
 3 | In which year did London first host the Olympic Games? | 1908 | 1896 | 1924 | 1948
 3 | Which snooker player won the 1985 world final on the last black against Steve Davis? | Dennis Taylor | Joe Johnson | Cliff Thorburn | Alex Higgins
 3 | Which horse mysteriously collapsed on the run-in of the 1956 Grand National, yards from victory? | Devon Loch | Foinavon | Crisp | Aldaniti
 3 | Which 100–1 outsider won the 1967 Grand National after a pile-up at the 23rd fence? | Foinavon | Devon Loch | Red Alligator | Gay Trip
-3 | Which British athlete won the 1984 and 1988 Olympic decathlon? | Daley Thompson | Dean Macey | Alan Pascoe | Geoff Capes
-2 | Which tennis player was known as 'the Swiss Maestro'? | Roger Federer | Stan Wawrinka | Martina Hingis | Marc Rosset
+2 | Which British athlete won the 1984 and 1988 Olympic decathlon? | Daley Thompson | Dean Macey | Alan Pascoe | Geoff Capes
+1 | Which tennis player was known as 'the Swiss Maestro'? | Roger Federer | Stan Wawrinka | Martina Hingis | Marc Rosset
 3 | What is the name of the trophy for rugby matches between England and Ireland? | The Millennium Trophy | The Centenary Quaich | The Giuseppe Garibaldi Trophy | The Auld Alliance Trophy
 3 | Between which two nations is the Centenary Quaich contested in rugby? | Scotland and Ireland | Scotland and England | Ireland and Wales | Scotland and Wales
 3 | Which trophy have Scotland and Wales contested in rugby since 2018? | The Doddie Weir Cup | The Centenary Quaich | The Calcutta Cup | The Triple Crown
@@ -824,40 +824,40 @@
 3 | Which bowler took 8 for 15 against Australia at Trent Bridge in 2015? | Stuart Broad | James Anderson | Steven Finn | Mark Wood
 
 ## lit | Books & Words
-2 | Who wrote 'Frankenstein'? | Mary Shelley | Bram Stoker | Ann Radcliffe | Emily Brontë
-2 | Who wrote 'Dracula'? | Bram Stoker | Sheridan Le Fanu | Robert Louis Stevenson | Mary Shelley
-2 | Who wrote 'The Wind in the Willows'? | Kenneth Grahame | A. A. Milne | Beatrix Potter | J. M. Barrie
-2 | Who wrote 'Peter Pan'? | J. M. Barrie | Lewis Carroll | Kenneth Grahame | E. Nesbit
+1 | Who wrote 'Frankenstein'? | Mary Shelley | Bram Stoker | Ann Radcliffe | Emily Brontë
+1 | Who wrote 'Dracula'? | Bram Stoker | Sheridan Le Fanu | Robert Louis Stevenson | Mary Shelley
+1 | Who wrote 'The Wind in the Willows'? | Kenneth Grahame | A. A. Milne | Beatrix Potter | J. M. Barrie
+1 | Who wrote 'Peter Pan'? | J. M. Barrie | Lewis Carroll | Kenneth Grahame | E. Nesbit
 2 | What is the name of Bilbo Baggins's home? | Bag End | Rivendell | Bree | Crickhollow
-2 | Who wrote 'The Gruffalo'? | Julia Donaldson | Jacqueline Wilson | Michael Morpurgo | Judith Kerr
+1 | Who wrote 'The Gruffalo'? | Julia Donaldson | Jacqueline Wilson | Michael Morpurgo | Judith Kerr
 2 | What was George Orwell's real name? | Eric Blair | Eric Arthur | George Blair | Edward Orwell
 2 | Who wrote 'To Kill a Mockingbird'? | Harper Lee | Truman Capote | Carson McCullers | Flannery O'Connor
 2 | Who wrote 'The Great Gatsby'? | F. Scott Fitzgerald | Ernest Hemingway | John Steinbeck | William Faulkner
 2 | Who wrote 'The Catcher in the Rye'? | J. D. Salinger | Jack Kerouac | Philip Roth | John Updike
 2 | Who wrote 'Crime and Punishment'? | Fyodor Dostoevsky | Leo Tolstoy | Ivan Turgenev | Nikolai Gogol
-2 | Who wrote 'Don Quixote'? | Miguel de Cervantes | Lope de Vega | Federico García Lorca | Gabriel García Márquez
+1 | Who wrote 'Don Quixote'? | Miguel de Cervantes | Lope de Vega | Federico García Lorca | Gabriel García Márquez
 2 | Who wrote 'The Three Musketeers'? | Alexandre Dumas | Victor Hugo | Jules Verne | Honoré de Balzac
-2 | In Harry Potter, what is the name of Harry's owl? | Hedwig | Errol | Pigwidgeon | Hermes
-2 | Who wrote 'Atonement'? | Ian McEwan | Julian Barnes | Kazuo Ishiguro | Martin Amis
+1 | In Harry Potter, what is the name of Harry's owl? | Hedwig | Errol | Pigwidgeon | Hermes
+3 | Who wrote 'Atonement'? | Ian McEwan | Julian Barnes | Kazuo Ishiguro | Martin Amis
 2 | Who wrote 'The Curious Incident of the Dog in the Night-Time'? | Mark Haddon | Nick Hornby | David Nicholls | Jon McGregor
 2 | Who wrote the novel 'Trainspotting'? | Irvine Welsh | Iain Banks | James Kelman | Alasdair Gray
 2 | Who wrote 'The Day of the Triffids'? | John Wyndham | H. G. Wells | Arthur C. Clarke | Aldous Huxley
 2 | Who wrote 'Robinson Crusoe'? | Daniel Defoe | Jonathan Swift | Henry Fielding | Samuel Richardson
-2 | How many Bennet daughters are there in 'Pride and Prejudice'? | Five | Four | Three | Six
-2 | In 'Great Expectations', who is the jilted bride who stopped all the clocks? | Miss Havisham | Estella | Mrs Joe | Biddy
-2 | In 'A Christmas Carol', who was Scrooge's dead business partner? | Jacob Marley | Bob Cratchit | Mr Fezziwig | Fred
-2 | Which Shakespeare play contains the line 'Out, damned spot'? | Macbeth | Hamlet | King Lear | Othello
-2 | Which Shakespeare play contains the speech beginning 'Friends, Romans, countrymen'? | Julius Caesar | Antony and Cleopatra | Coriolanus | Titus Andronicus
+1 | How many Bennet daughters are there in 'Pride and Prejudice'? | Five | Four | Three | Six
+1 | In 'Great Expectations', who is the jilted bride who stopped all the clocks? | Miss Havisham | Estella | Mrs Joe | Biddy
+1 | In 'A Christmas Carol', who was Scrooge's dead business partner? | Jacob Marley | Bob Cratchit | Mr Fezziwig | Fred
+1 | Which Shakespeare play contains the line 'Out, damned spot'? | Macbeth | Hamlet | King Lear | Othello
+1 | Which Shakespeare play contains the speech beginning 'Friends, Romans, countrymen'? | Julius Caesar | Antony and Cleopatra | Coriolanus | Titus Andronicus
 2 | In which Shakespeare play is Iago the villain? | Othello | Macbeth | King Lear | Much Ado About Nothing
 2 | In 'King Lear', which daughter stays loyal to her father? | Cordelia | Goneril | Regan | Rosalind
-2 | What was the name of the theatre built by Shakespeare's company in 1599? | The Globe | The Rose | The Swan | The Curtain
+1 | What was the name of the theatre built by Shakespeare's company in 1599? | The Globe | The Rose | The Swan | The Curtain
 2 | Who wrote 'Ozymandias'? | Percy Bysshe Shelley | John Keats | Lord Byron | William Wordsworth
 2 | Who wrote the poem 'She Walks in Beauty'? | Lord Byron | Percy Bysshe Shelley | Robert Burns | John Clare
-2 | Which First World War poet wrote 'The Soldier', beginning 'If I should die, think only this of me'? | Rupert Brooke | Siegfried Sassoon | Isaac Rosenberg | Edward Thomas
+3 | Which First World War poet wrote 'The Soldier', beginning 'If I should die, think only this of me'? | Rupert Brooke | Siegfried Sassoon | Isaac Rosenberg | Edward Thomas
 2 | Which poet wrote 'Funeral Blues', which begins 'Stop all the clocks'? | W. H. Auden | Philip Larkin | Louis MacNeice | John Betjeman
 2 | Who was the first woman to be Poet Laureate? | Carol Ann Duffy | Wendy Cope | Sylvia Plath | Simon Armitage
-2 | What name is given to a word that imitates the sound it describes, such as 'buzz'? | Onomatopoeia | Alliteration | Assonance | Metonymy
-2 | What name is given to swapping the first sounds of two words, as in 'tease my ears'? | A spoonerism | A malapropism | A pun | An anagram
+1 | What name is given to a word that imitates the sound it describes, such as 'buzz'? | Onomatopoeia | Alliteration | Assonance | Metonymy
+1 | What name is given to swapping the first sounds of two words, as in 'tease my ears'? | A spoonerism | A malapropism | A pun | An anagram
 3 | Who wrote 'Vanity Fair'? | William Makepeace Thackeray | Anthony Trollope | Elizabeth Gaskell | Wilkie Collins
 3 | Who created the aristocratic detective Lord Peter Wimsey? | Dorothy L. Sayers | Margery Allingham | Ngaio Marsh | Josephine Tey
 3 | Who wrote 'Small Island', about Jamaican migrants in post-war London? | Andrea Levy | Zadie Smith | Bernardine Evaristo | Monica Ali
@@ -866,7 +866,7 @@
 3 | Who wrote 'Tristram Shandy'? | Laurence Sterne | Henry Fielding | Tobias Smollett | Daniel Defoe
 3 | Who wrote 'Clarissa', one of the longest novels in English? | Samuel Richardson | Henry Fielding | Fanny Burney | Laurence Sterne
 3 | Who wrote 'Ivanhoe'? | Walter Scott | Robert Louis Stevenson | James Hogg | John Galt
-3 | In Jane Austen's 'Emma', what is Emma's surname? | Woodhouse | Woodville | Knightley | Weston
+2 | In Jane Austen's 'Emma', what is Emma's surname? | Woodhouse | Woodville | Knightley | Weston
 3 | In 'Wuthering Heights', what is the name of the Lintons' house? | Thrushcross Grange | Thornfield Hall | Lowood | Gimmerton Hall
 3 | What is the Artful Dodger's real name in 'Oliver Twist'? | Jack Dawkins | Charley Bates | Noah Claypole | Tom Chitling
 3 | In which Dickens novel does Little Nell appear? | The Old Curiosity Shop | Dombey and Son | Little Dorrit | Barnaby Rudge
@@ -874,8 +874,8 @@
 3 | What is the name of the endless lawsuit in 'Bleak House'? | Jarndyce and Jarndyce | Dombey and Son | Dedlock v Dedlock | Chuzzlewit and Co.
 3 | Which Shakespeare play contains the stage direction 'Exit, pursued by a bear'? | The Winter's Tale | The Tempest | As You Like It | Cymbeline
 3 | In 'The Merchant of Venice', who disguises herself as a young lawyer? | Portia | Nerissa | Jessica | Viola
-3 | What was the name of Shakespeare's wife? | Anne Hathaway | Mary Arden | Judith Quiney | Susanna Hall
-3 | Who wrote 'Paradise Lost'? | John Milton | John Donne | Andrew Marvell | John Dryden
+2 | What was the name of Shakespeare's wife? | Anne Hathaway | Mary Arden | Judith Quiney | Susanna Hall
+2 | Who wrote 'Paradise Lost'? | John Milton | John Donne | Andrew Marvell | John Dryden
 3 | Who wrote 'The Faerie Queene'? | Edmund Spenser | Philip Sidney | Christopher Marlowe | Thomas Wyatt
 3 | Who wrote 'Sonnets from the Portuguese'? | Elizabeth Barrett Browning | Christina Rossetti | Emily Dickinson | Robert Browning
 3 | Who wrote the dramatic monologue 'My Last Duchess'? | Robert Browning | Alfred, Lord Tennyson | Matthew Arnold | Gerard Manley Hopkins
@@ -888,7 +888,7 @@
 3 | Which Poet Laureate wrote 'Birthday Letters' about his marriage to Sylvia Plath? | Ted Hughes | John Betjeman | Andrew Motion | Cecil Day-Lewis
 3 | Who wrote 'A Shropshire Lad'? | A. E. Housman | John Clare | Thomas Hardy | Edward Thomas
 3 | Who wrote 'The Lake Isle of Innisfree'? | W. B. Yeats | Seamus Heaney | Patrick Kavanagh | Oscar Wilde
-3 | Who wrote the poem 'Jabberwocky'? | Lewis Carroll | Edward Lear | Hilaire Belloc | Spike Milligan
+2 | Who wrote the poem 'Jabberwocky'? | Lewis Carroll | Edward Lear | Hilaire Belloc | Spike Milligan
 3 | What is a clerihew? | A four-line comic poem about a person | A Japanese verse form | A Welsh song | A poem with no rhymes
 3 | In which play does Mrs Malaprop, who gave her name to the malapropism, appear? | The Rivals | The School for Scandal | She Stoops to Conquer | The Beaux' Stratagem
 3 | What is bathos? | A sudden slide from the lofty to the ridiculous | Excessive sentimentality | Deliberate understatement | A long, sad lament
@@ -896,14 +896,14 @@
 3 | What does '[sic]' tell the reader? | The original was quoted exactly, errors and all | The passage has been shortened | The words are emphasised | The quote is translated
 3 | From which language does the word 'bungalow' come? | Hindi | Arabic | Malay | Portuguese
 3 | From which language does the word 'robot' come? | Czech | Russian | German | Japanese
-3 | What colour were the covers of Penguin's classic fiction paperbacks? | Orange | Green | Blue | Black
+2 | What colour were the covers of Penguin's classic fiction paperbacks? | Orange | Green | Blue | Black
 3 | What is a 'roman à clef'? | A novel about real people under invented names | A crime novel | A novel in letters | A short novel
 3 | What is an epistolary novel written in? | Letters | Verse | The second person | Diary dates only
 3 | Which novel begins 'The past is a foreign country: they do things differently there'? | The Go-Between | Brideshead Revisited | Atonement | The Remains of the Day
 3 | Which novel begins 'Happy families are all alike; every unhappy family is unhappy in its own way'? | Anna Karenina | War and Peace | Madame Bovary | Middlemarch
-2 | Which novel begins 'Marley was dead: to begin with'? | A Christmas Carol | Bleak House | Great Expectations | Oliver Twist
-2 | Which book begins 'In a hole in the ground there lived a hobbit'? | The Hobbit | The Fellowship of the Ring | The Silmarillion | Farmer Giles of Ham
-3 | Which novel begins 'All children, except one, grow up'? | Peter Pan and Wendy | Alice's Adventures in Wonderland | The Secret Garden | Mary Poppins
+1 | Which novel begins 'Marley was dead: to begin with'? | A Christmas Carol | Bleak House | Great Expectations | Oliver Twist
+1 | Which book begins 'In a hole in the ground there lived a hobbit'? | The Hobbit | The Fellowship of the Ring | The Silmarillion | Farmer Giles of Ham
+2 | Which novel begins 'All children, except one, grow up'? | Peter Pan and Wendy | Alice's Adventures in Wonderland | The Secret Garden | Mary Poppins
 3 | Who wrote 'Brighton Rock'? | Graham Greene | Evelyn Waugh | Patrick Hamilton | George Orwell
 3 | Who wrote 'Cold Comfort Farm'? | Stella Gibbons | Nancy Mitford | Rose Macaulay | Barbara Pym
 3 | Who wrote 'The Prime of Miss Jean Brodie'? | Muriel Spark | Iris Murdoch | A. L. Kennedy | Elspeth Barker
@@ -911,81 +911,81 @@
 3 | Who wrote 'Sunset Song'? | Lewis Grassic Gibbon | Neil Gunn | George Mackay Brown | Compton Mackenzie
 3 | Who wrote 'How Green Was My Valley'? | Richard Llewellyn | Dylan Thomas | R. S. Thomas | Emlyn Williams
 3 | Who wrote 'The Water-Babies'? | Charles Kingsley | George MacDonald | Charles Dodgson | Edith Nesbit
-3 | Who wrote 'The Railway Children'? | E. Nesbit | Frances Hodgson Burnett | Arthur Ransome | Noel Streatfeild
-3 | Who wrote 'Swallows and Amazons'? | Arthur Ransome | Enid Blyton | Malcolm Saville | Noel Streatfeild
+2 | Who wrote 'The Railway Children'? | E. Nesbit | Frances Hodgson Burnett | Arthur Ransome | Noel Streatfeild
+2 | Who wrote 'Swallows and Amazons'? | Arthur Ransome | Enid Blyton | Malcolm Saville | Noel Streatfeild
 3 | Who wrote 'Ballet Shoes'? | Noel Streatfeild | Enid Blyton | E. Nesbit | Elinor Brent-Dyer
-3 | Who wrote 'Watership Down'? | Richard Adams | Henry Williamson | William Horwood | Kenneth Grahame
+2 | Who wrote 'Watership Down'? | Richard Adams | Henry Williamson | William Horwood | Kenneth Grahame
 2 | Who wrote 'The Secret Garden'? | Frances Hodgson Burnett | Louisa May Alcott | E. Nesbit | L. M. Montgomery
 3 | Who wrote 'Anne of Green Gables'? | L. M. Montgomery | Louisa May Alcott | Laura Ingalls Wilder | Frances Hodgson Burnett
 3 | Who wrote 'Goodnight Mister Tom'? | Michelle Magorian | Nina Bawden | Judith Kerr | Michael Morpurgo
-2 | Who wrote 'War Horse'? | Michael Morpurgo | Michelle Magorian | Anthony Horowitz | Philip Pullman
-2 | Who wrote 'The Lion, the Witch and the Wardrobe'? | C. S. Lewis | J. R. R. Tolkien | Philip Pullman | George MacDonald
-2 | Who wrote 'Winnie-the-Pooh'? | A. A. Milne | Kenneth Grahame | Beatrix Potter | Arthur Ransome
-2 | Who wrote 'The Tale of Peter Rabbit'? | Beatrix Potter | Alison Uttley | Kenneth Grahame | Jill Barklem
-2 | Who wrote 'The Hound of the Baskervilles'? | Arthur Conan Doyle | Wilkie Collins | G. K. Chesterton | Agatha Christie
-3 | Which author created the detective Father Brown? | G. K. Chesterton | Arthur Conan Doyle | Dorothy L. Sayers | E. C. Bentley
+1 | Who wrote 'War Horse'? | Michael Morpurgo | Michelle Magorian | Anthony Horowitz | Philip Pullman
+1 | Who wrote 'The Lion, the Witch and the Wardrobe'? | C. S. Lewis | J. R. R. Tolkien | Philip Pullman | George MacDonald
+1 | Who wrote 'Winnie-the-Pooh'? | A. A. Milne | Kenneth Grahame | Beatrix Potter | Arthur Ransome
+1 | Who wrote 'The Tale of Peter Rabbit'? | Beatrix Potter | Alison Uttley | Kenneth Grahame | Jill Barklem
+1 | Who wrote 'The Hound of the Baskervilles'? | Arthur Conan Doyle | Wilkie Collins | G. K. Chesterton | Agatha Christie
+2 | Which author created the detective Father Brown? | G. K. Chesterton | Arthur Conan Doyle | Dorothy L. Sayers | E. C. Bentley
 3 | Who wrote 'The Moonstone', often called the first English detective novel? | Wilkie Collins | Charles Dickens | Edgar Allan Poe | Arthur Conan Doyle
-3 | Who wrote the first Jack Reacher novel? | Lee Child | Ian Rankin | Harlan Coben | Michael Connelly
-3 | Under what pen name has J. K. Rowling written crime novels? | Robert Galbraith | Richard Bachman | Mary Westmacott | Nicci French
+2 | Who wrote the first Jack Reacher novel? | Lee Child | Ian Rankin | Harlan Coben | Michael Connelly
+2 | Under what pen name has J. K. Rowling written crime novels? | Robert Galbraith | Richard Bachman | Mary Westmacott | Nicci French
 
 ## food | Food & Drink
-2 | Which cheese is traditionally used in a Greek salad? | Feta | Halloumi | Ricotta | Manouri
-2 | What is the main ingredient of hummus? | Chickpeas | Broad beans | Lentils | Cannellini beans
-2 | What is tahini made from? | Sesame seeds | Pine nuts | Chickpeas | Sunflower seeds
-2 | Besides basil, which nuts go into a classic pesto alla genovese? | Pine nuts | Walnuts | Almonds | Pistachios
+1 | Which cheese is traditionally used in a Greek salad? | Feta | Halloumi | Ricotta | Manouri
+1 | What is the main ingredient of hummus? | Chickpeas | Broad beans | Lentils | Cannellini beans
+1 | What is tahini made from? | Sesame seeds | Pine nuts | Chickpeas | Sunflower seeds
+1 | Besides basil, which nuts go into a classic pesto alla genovese? | Pine nuts | Walnuts | Almonds | Pistachios
 2 | Which pasta's name means 'butterflies'? | Farfalle | Fusilli | Conchiglie | Orecchiette
-2 | What is the Spanish chilled tomato soup called? | Gazpacho | Fabada | Sopa de ajo | Cocido
+1 | What is the Spanish chilled tomato soup called? | Gazpacho | Fabada | Sopa de ajo | Cocido
 2 | With which French port city is bouillabaisse most associated? | Marseille | Bordeaux | Brest | Nice
 2 | What is a roux? | Flour cooked in butter, used to thicken sauces | A spiced stock | A slow-cooked stew | A whipped egg sauce
 2 | What does the kitchen term 'mise en place' mean? | Having everything prepared before you cook | Cooking in a water bath | Plating the food | Letting meat rest
 2 | What is a bain-marie? | A water bath for gentle cooking | A type of grill | A copper pan for jam | A steamer basket
 2 | What does it mean to bake pastry 'blind'? | To bake the case before adding the filling | To bake it covered in foil | To bake it at a low heat overnight | To bake it without a recipe
-2 | Which pastry is used for profiteroles and éclairs? | Choux | Filo | Puff | Shortcrust
-2 | Which cake has a pink and yellow chequered sponge wrapped in marzipan? | Battenberg | Dundee cake | Simnel cake | Madeira cake
+1 | Which pastry is used for profiteroles and éclairs? | Choux | Filo | Puff | Shortcrust
+1 | Which cake has a pink and yellow chequered sponge wrapped in marzipan? | Battenberg | Dundee cake | Simnel cake | Madeira cake
 2 | What fills a Garibaldi biscuit? | Currants | Dates | Jam | Chocolate
 2 | Which crumbly white cheese originated in Wales? | Caerphilly | Lancashire | Wensleydale | Cheshire
-2 | Which Italian blue cheese comes from near Milan? | Gorgonzola | Taleggio | Fontina | Asiago
+3 | Which Italian blue cheese comes from near Milan? | Gorgonzola | Taleggio | Fontina | Asiago
 2 | Which soft Normandy cheese is named after a village? | Camembert | Brie | Reblochon | Comté
-2 | Which Swiss cheese is famous for its holes? | Emmental | Gruyère | Raclette | Appenzeller
-2 | Which Dutch cheese is traditionally coated in red wax? | Edam | Gouda | Leerdammer | Maasdam
-2 | What is the Japanese dish of seafood or vegetables in light, crisp batter? | Tempura | Tonkatsu | Teriyaki | Yakitori
+1 | Which Swiss cheese is famous for its holes? | Emmental | Gruyère | Raclette | Appenzeller
+1 | Which Dutch cheese is traditionally coated in red wax? | Edam | Gouda | Leerdammer | Maasdam
+1 | What is the Japanese dish of seafood or vegetables in light, crisp batter? | Tempura | Tonkatsu | Teriyaki | Yakitori
 2 | What is miso made from? | Fermented soybeans | Fermented rice wine | Dried seaweed | Pickled plums
-2 | What is the Korean dish of spicy fermented cabbage called? | Kimchi | Bulgogi | Bibimbap | Gochujang
-2 | What is paneer? | A fresh Indian cheese | A flatbread | A lentil stew | A spice blend
-2 | Which herb is muddled into a classic mojito? | Mint | Basil | Coriander | Lemon balm
-2 | Which spirit is the base of a caipirinha? | Cachaça | White rum | Pisco | Tequila
+1 | What is the Korean dish of spicy fermented cabbage called? | Kimchi | Bulgogi | Bibimbap | Gochujang
+1 | What is paneer? | A fresh Indian cheese | A flatbread | A lentil stew | A spice blend
+1 | Which herb is muddled into a classic mojito? | Mint | Basil | Coriander | Lemon balm
+3 | Which spirit is the base of a caipirinha? | Cachaça | White rum | Pisco | Tequila
 2 | Which spirit is the base of a Manhattan? | Whiskey | Gin | Brandy | Dark rum
 2 | What is a Kir royale? | Champagne with blackcurrant liqueur | Champagne with peach purée | White wine with elderflower | Prosecco with Aperol
-2 | What is perry made from? | Pears | Plums | Apples | Quinces
+1 | What is perry made from? | Pears | Plums | Apples | Quinces
 2 | Which country is most famous for Malbec wine? | Argentina | Chile | Spain | South Africa
 2 | In which country is the Marlborough wine region? | New Zealand | Australia | South Africa | Chile
 2 | The pilsner style of beer is named after a city in which country? | Czech Republic | Germany | Austria | Poland
 2 | What is a Trappist beer? | One brewed at a monastery | A dark wheat beer | A beer aged in whisky casks | A low-alcohol lager
-2 | Which citrus fruit flavours Earl Grey tea? | Bergamot | Lemon | Yuzu | Lime
-2 | What is matcha? | Powdered green tea | Roasted barley tea | Fermented black tea | Smoked oolong
+1 | Which citrus fruit flavours Earl Grey tea? | Bergamot | Lemon | Yuzu | Lime
+1 | What is matcha? | Powdered green tea | Roasted barley tea | Fermented black tea | Smoked oolong
 2 | What is an affogato? | Ice cream 'drowned' in espresso | Espresso with steamed milk | Coffee with brandy | Iced coffee with cream
-2 | Which nut is ground to make marzipan? | Almond | Hazelnut | Cashew | Pistachio
-2 | What is toad in the hole? | Sausages baked in Yorkshire pudding batter | A fried egg in toast | Black pudding in pastry | Bacon wrapped dates
+1 | Which nut is ground to make marzipan? | Almond | Hazelnut | Cashew | Pistachio
+1 | What is toad in the hole? | Sausages baked in Yorkshire pudding batter | A fried egg in toast | Black pudding in pastry | Bacon wrapped dates
 2 | What is cock-a-leekie? | A Scottish chicken and leek soup | A Welsh lamb stew | A Cornish fish pie | An Irish potato bread
-2 | What is haggis traditionally cooked in? | A sheep's stomach | A pig's bladder | Muslin cloth | A clay pot
-2 | Which dessert is named after a Russian ballerina? | Pavlova | Charlotte russe | Bombe Alaska | Crêpe Suzette
+1 | What is haggis traditionally cooked in? | A sheep's stomach | A pig's bladder | Muslin cloth | A clay pot
+1 | Which dessert is named after a Russian ballerina? | Pavlova | Charlotte russe | Bombe Alaska | Crêpe Suzette
 2 | Which dessert is named after an Australian opera singer? | Peach Melba | Pavlova | Lamington | Anzac pudding
-2 | Who wrote 'How to Be a Domestic Goddess'? | Nigella Lawson | Delia Smith | Mary Berry | Prue Leith
-2 | Which Victorian writer is known for her 'Book of Household Management'? | Mrs Beeton | Eliza Acton | Hannah Glasse | Mrs Marshall
-2 | Which Italian city is regarded as the home of pizza? | Naples | Rome | Milan | Genoa
-2 | What is a calzone? | A folded, sealed pizza | A deep-pan pizza | A pizza with no tomato | A square Roman pizza
+1 | Who wrote 'How to Be a Domestic Goddess'? | Nigella Lawson | Delia Smith | Mary Berry | Prue Leith
+1 | Which Victorian writer is known for her 'Book of Household Management'? | Mrs Beeton | Eliza Acton | Hannah Glasse | Mrs Marshall
+1 | Which Italian city is regarded as the home of pizza? | Naples | Rome | Milan | Genoa
+1 | What is a calzone? | A folded, sealed pizza | A deep-pan pizza | A pizza with no tomato | A square Roman pizza
 2 | Which gas makes bread dough rise? | Carbon dioxide | Oxygen | Nitrogen | Hydrogen
-2 | How many calories are there in one gram of fat? | 9 | 4 | 7 | 12
-2 | Bananas are famously rich in which mineral? | Potassium | Iron | Calcium | Magnesium
+3 | How many calories are there in one gram of fat? | 9 | 4 | 7 | 12
+1 | Bananas are famously rich in which mineral? | Potassium | Iron | Calcium | Magnesium
 2 | What is samphire? | A salty plant that grows by the sea | A type of seaweed jelly | A smoked fish | A wild mushroom
 2 | What is celeriac? | The swollen root of a type of celery | A kind of turnip | A leafy salad | A bitter chicory
-2 | What do Americans call courgettes? | Zucchini | Squash | Cucumbers | Eggplants
-2 | Which fruit is used to make traditional bitter marmalade? | Seville oranges | Blood oranges | Lemons | Clementines
+1 | What do Americans call courgettes? | Zucchini | Squash | Cucumbers | Eggplants
+1 | Which fruit is used to make traditional bitter marmalade? | Seville oranges | Blood oranges | Lemons | Clementines
 2 | What kind of fruit is a Conference? | A pear | An apple | A plum | A cherry
-2 | What is a Jersey Royal? | A potato | A tomato | A cow | A strawberry
+1 | What is a Jersey Royal? | A potato | A tomato | A cow | A strawberry
 3 | Which cured pork cheek is traditionally used in carbonara? | Guanciale | Pancetta | Lardo | Speck
 3 | Which pasta's name means 'little ears'? | Orecchiette | Farfalle | Conchiglie | Cavatelli
-3 | What is the topping that turns a croque monsieur into a croque madame? | A fried egg | Béchamel sauce | Gruyère | A slice of tomato
+2 | What is the topping that turns a croque monsieur into a croque madame? | A fried egg | Béchamel sauce | Gruyère | A slice of tomato
 3 | What is beurre noisette? | Butter cooked until nutty and brown | Butter whipped with herbs | Butter mixed with flour | Butter emulsified with wine
 3 | What is crème pâtissière? | A thick custard used to fill pastries | Whipped double cream | A caramel sauce | A sweet butter icing
 3 | What is the technique of folding butter into dough many times, as for croissants? | Laminating | Kneading | Creaming | Rubbing in
@@ -993,11 +993,11 @@
 3 | Which grape is Sancerre made from? | Sauvignon Blanc | Chenin Blanc | Chardonnay | Muscadet
 3 | Which grape is the main variety in red Rioja? | Tempranillo | Garnacha | Monastrell | Graciano
 3 | In which French wine region is Châteauneuf-du-Pape made? | The Rhône | Burgundy | Bordeaux | The Loire
-3 | What does 'brut' mean on a bottle of Champagne? | Dry | Sweet | Rosé | Vintage
+2 | What does 'brut' mean on a bottle of Champagne? | Dry | Sweet | Rosé | Vintage
 3 | How many standard bottles does a Methuselah hold? | Eight | Four | Six | Twelve
 3 | What is Armagnac? | A brandy from Gascony | A Normandy apple spirit | A Basque cherry liqueur | A Cognac aged in sherry casks
 3 | What is a 'stargazy pie' made with? | Pilchards, with their heads poking through the crust | Pigeons | Eels and parsley | Starfish
-3 | What is pease pudding made from? | Split peas | Garden peas and mint | Chickpeas | Butter beans
+2 | What is pease pudding made from? | Split peas | Garden peas and mint | Chickpeas | Butter beans
 3 | What is a stottie? | A flat, round bread from north-east England | A Cornish fish stew | A Scottish oat biscuit | A Welsh cake
 3 | What is a singing hinny? | A griddle scone from Northumberland | A Durham sausage | A Cumbrian toffee | A Yorkshire curd tart
 3 | What are faggots? | Meatballs made from offal | Bundles of herbs | Fried bread rolls | Pickled eggs
@@ -1018,24 +1018,24 @@
 3 | What is a Jerusalem artichoke? | The tuber of a type of sunflower | The bud of a thistle | A kind of yam | A sweet potato
 3 | What is romanesco? | A pale green brassica with spiral cones | A Roman lettuce | A sheep's cheese | A cured sausage
 3 | Which Worcestershire town is famous for its plums? | Pershore | Kidderminster | Malvern | Droitwich
-3 | What is the durian fruit notorious for? | Its strong smell | Its poisonous seeds | Its blue flesh | Its extreme sourness
-3 | What is the main flavouring of the Italian liqueur amaretto? | Almond or apricot kernel | Hazelnut | Coffee | Aniseed
-2 | Which spirit is flavoured with juniper? | Gin | Aquavit | Vodka | Ouzo
-3 | Which aniseed-flavoured spirit is drunk in Greece? | Ouzo | Raki | Pastis | Sambuca
+2 | What is the durian fruit notorious for? | Its strong smell | Its poisonous seeds | Its blue flesh | Its extreme sourness
+2 | What is the main flavouring of the Italian liqueur amaretto? | Almond or apricot kernel | Hazelnut | Coffee | Aniseed
+1 | Which spirit is flavoured with juniper? | Gin | Aquavit | Vodka | Ouzo
+2 | Which aniseed-flavoured spirit is drunk in Greece? | Ouzo | Raki | Pastis | Sambuca
 3 | What is the Peruvian national brandy called? | Pisco | Cachaça | Mezcal | Aguardiente
 3 | Which agave spirit often has a smoky flavour from roasting in pits? | Mezcal | Tequila | Pulque | Sotol
 3 | What gives Worcestershire sauce its fishy depth? | Anchovies | Oysters | Shrimp paste | Mackerel
-3 | Which sauce is made of egg yolks, butter and lemon juice? | Hollandaise | Mayonnaise | Aioli | Velouté
+2 | Which sauce is made of egg yolks, butter and lemon juice? | Hollandaise | Mayonnaise | Aioli | Velouté
 3 | What is the French name for a stock made from roasted bones, reduced until syrupy? | Demi-glace | Velouté | Consommé | Court-bouillon
 3 | What is a consommé? | A clarified, intensely flavoured broth | A thick cream soup | A cold fruit soup | A puréed vegetable soup
 3 | What is the name for a raw egg yolk and oil emulsion with garlic, from Provence? | Aioli | Rouille | Pistou | Tapenade
 3 | What is tapenade mainly made from? | Olives, capers and anchovies | Sun-dried tomatoes | Aubergine and garlic | Roasted peppers
-3 | What is the North African chilli paste called? | Harissa | Chermoula | Zhoug | Ras el hanout
+2 | What is the North African chilli paste called? | Harissa | Chermoula | Zhoug | Ras el hanout
 3 | Which spice mix's name means 'head of the shop'? | Ras el hanout | Garam masala | Za'atar | Baharat
 3 | Which dried herb and spice blend, with sumac and sesame, is popular in the Levant? | Za'atar | Dukkah | Baharat | Advieh
 3 | Which bread is enriched with eggs and plaited, traditionally for the Sabbath? | Challah | Brioche | Babka | Stollen
-3 | Which German Christmas bread contains marzipan and dried fruit? | Stollen | Panettone | Lebkuchen | Pandoro
-3 | Which Italian Christmas cake comes from Milan? | Panettone | Pandoro | Panforte | Colomba
+2 | Which German Christmas bread contains marzipan and dried fruit? | Stollen | Panettone | Lebkuchen | Pandoro
+2 | Which Italian Christmas cake comes from Milan? | Panettone | Pandoro | Panforte | Colomba
 3 | Which spiced Sienese cake is dense with nuts, honey and candied fruit? | Panforte | Panettone | Pandoro | Cantucci
 
 ## uk | Around Britain
@@ -1044,70 +1044,70 @@
 2 | What is the county town of Essex? | Chelmsford | Colchester | Southend-on-Sea | Basildon
 2 | What is the county town of Shropshire? | Shrewsbury | Telford | Ludlow | Oswestry
 2 | What is the county town of Dorset? | Dorchester | Poole | Bournemouth | Weymouth
-2 | In which city is the Royal Crescent designed by John Wood the Younger? | Bath | Cheltenham | Harrogate | Leamington Spa
-3 | In which city is the Fitzwilliam Museum? | Cambridge | Oxford | Norwich | Bristol
+1 | In which city is the Royal Crescent designed by John Wood the Younger? | Bath | Cheltenham | Harrogate | Leamington Spa
+2 | In which city is the Fitzwilliam Museum? | Cambridge | Oxford | Norwich | Bristol
 2 | In which county is the Ironbridge Gorge? | Shropshire | Staffordshire | Worcestershire | Herefordshire
-2 | In which county is Stonehenge? | Wiltshire | Somerset | Dorset | Hampshire
+1 | In which county is Stonehenge? | Wiltshire | Somerset | Dorset | Hampshire
 2 | In which county is Blenheim Palace? | Oxfordshire | Buckinghamshire | Gloucestershire | Warwickshire
-2 | Which future Prime Minister was born at Blenheim Palace? | Winston Churchill | Anthony Eden | Harold Macmillan | Alec Douglas-Home
+1 | Which future Prime Minister was born at Blenheim Palace? | Winston Churchill | Anthony Eden | Harold Macmillan | Alec Douglas-Home
 2 | In which county is Chatsworth House? | Derbyshire | Nottinghamshire | Staffordshire | Yorkshire
 2 | Which is the largest national park in the UK? | Cairngorms | Lake District | Snowdonia | Dartmoor
 3 | What is the highest mountain in Northern Ireland? | Slieve Donard | Carrauntoohil | Slemish | Cuilcagh
-2 | What is a Scottish mountain over 3,000 feet called? | A Munro | A Corbett | A Graham | A Wainwright
+1 | What is a Scottish mountain over 3,000 feet called? | A Munro | A Corbett | A Graham | A Wainwright
 2 | What is the longest river in Scotland? | Tay | Spey | Clyde | Tweed
-2 | Which river flows through Newcastle? | Tyne | Wear | Tees | Tweed
+1 | Which river flows through Newcastle? | Tyne | Wear | Tees | Tweed
 2 | Which river flows through Cardiff? | Taff | Usk | Wye | Towy
-2 | Which river flows through Glasgow? | Clyde | Forth | Tay | Kelvin
-2 | Which river flows through Cambridge? | Cam | Ouse | Nene | Welland
-2 | Which river flows through Nottingham? | Trent | Derwent | Soar | Idle
-2 | Which river flows through York? | Ouse | Aire | Derwent | Nidd
+1 | Which river flows through Glasgow? | Clyde | Forth | Tay | Kelvin
+1 | Which river flows through Cambridge? | Cam | Ouse | Nene | Welland
+1 | Which river flows through Nottingham? | Trent | Derwent | Soar | Idle
+1 | Which river flows through York? | Ouse | Aire | Derwent | Nidd
 2 | Which is the largest loch in Scotland by surface area? | Loch Lomond | Loch Ness | Loch Awe | Loch Morar
-2 | What is the largest island in England? | Isle of Wight | Isle of Sheppey | Hayling Island | Lundy
+1 | What is the largest island in England? | Isle of Wight | Isle of Sheppey | Hayling Island | Lundy
 2 | On which island is the colourful harbour town of Tobermory? | Mull | Skye | Islay | Arran
 2 | Which island group includes St Mary's and Tresco? | The Isles of Scilly | The Channel Islands | The Farne Islands | The Small Isles
 3 | What is the capital of Shetland? | Lerwick | Kirkwall | Stornoway | Scalloway
 3 | What is the capital of Orkney? | Kirkwall | Lerwick | Stromness | Stornoway
 2 | What is the capital of Guernsey? | St Peter Port | St Helier | St Anne | St Sampson
-2 | Which Channel Island bans cars? | Sark | Alderney | Herm | Jersey
-3 | What is the name of the Isle of Man's parliament? | Tynwald | The Althing | The Senedd | The Keys House
-2 | Where does the Scottish Parliament sit? | Holyrood | Calton Hill | Leith | St Andrew's House
-2 | Where does the Northern Ireland Assembly sit? | Stormont | Hillsborough | Belfast City Hall | Lisburn
+3 | Which Channel Island bans cars? | Sark | Alderney | Herm | Jersey
+2 | What is the name of the Isle of Man's parliament? | Tynwald | The Althing | The Senedd | The Keys House
+1 | Where does the Scottish Parliament sit? | Holyrood | Calton Hill | Leith | St Andrew's House
+1 | Where does the Northern Ireland Assembly sit? | Stormont | Hillsborough | Belfast City Hall | Lisburn
 3 | In which London palace was Queen Victoria born? | Kensington Palace | Buckingham Palace | St James's Palace | Kew Palace
-2 | In which London park is the Serpentine lake? | Hyde Park | Regent's Park | St James's Park | Green Park
-2 | In which London park is London Zoo? | Regent's Park | Hyde Park | Battersea Park | Victoria Park
-2 | Which London museum displays the Rosetta Stone? | The British Museum | The V&A | The Science Museum | The Natural History Museum
-2 | Which famous London food market is next to Southwark Cathedral? | Borough Market | Camden Market | Spitalfields | Leadenhall Market
-2 | Where are the Crown Jewels kept? | The Tower of London | Buckingham Palace | Westminster Abbey | Windsor Castle
+1 | In which London park is the Serpentine lake? | Hyde Park | Regent's Park | St James's Park | Green Park
+1 | In which London park is London Zoo? | Regent's Park | Hyde Park | Battersea Park | Victoria Park
+1 | Which London museum displays the Rosetta Stone? | The British Museum | The V&A | The Science Museum | The Natural History Museum
+1 | Which famous London food market is next to Southwark Cathedral? | Borough Market | Camden Market | Spitalfields | Leadenhall Market
+1 | Where are the Crown Jewels kept? | The Tower of London | Buckingham Palace | Westminster Abbey | Windsor Castle
 2 | By tradition, how many ravens must be kept at the Tower of London? | Six | Three | Seven | Twelve
-2 | What colour is the Elizabeth line on the Tube map? | Purple | Orange | Pink | Turquoise
+1 | What colour is the Elizabeth line on the Tube map? | Purple | Orange | Pink | Turquoise
 2 | Which is the longest motorway in the UK? | M6 | M1 | M4 | M25
 3 | Which is the longest numbered road in the UK? | A1 | A30 | A6 | A9
-2 | From which London terminus do trains run up the East Coast line to Edinburgh? | King's Cross | Euston | St Pancras | Liverpool Street
-2 | Which London terminus serves trains to Cornwall? | Paddington | Waterloo | Victoria | Marylebone
-2 | Which Highland viaduct is famous from the Harry Potter films? | Glenfinnan Viaduct | Ribblehead Viaduct | Culloden Viaduct | Connel Viaduct
-2 | Which seaside resort has a tower inspired by the Eiffel Tower? | Blackpool | Scarborough | Morecambe | Skegness
+1 | From which London terminus do trains run up the East Coast line to Edinburgh? | King's Cross | Euston | St Pancras | Liverpool Street
+1 | Which London terminus serves trains to Cornwall? | Paddington | Waterloo | Victoria | Marylebone
+1 | Which Highland viaduct is famous from the Harry Potter films? | Glenfinnan Viaduct | Ribblehead Viaduct | Culloden Viaduct | Connel Viaduct
+1 | Which seaside resort has a tower inspired by the Eiffel Tower? | Blackpool | Scarborough | Morecambe | Skegness
 2 | Which stretch of Devon coast is called 'the English Riviera'? | Torbay | The South Hams | Exmouth | Lyme Bay
 2 | Which Staffordshire town is famous as a centre of brewing? | Burton upon Trent | Stafford | Tamworth | Leek
-2 | Cadbury's model village of Bournville is part of which city? | Birmingham | Coventry | Wolverhampton | Bristol
+1 | Cadbury's model village of Bournville is part of which city? | Birmingham | Coventry | Wolverhampton | Bristol
 2 | In which city is the Lowry arts centre? | Salford | Manchester | Bolton | Oldham
 2 | In which Welsh city was Dylan Thomas born? | Swansea | Cardiff | Newport | Carmarthen
-2 | Which county is known as 'the Garden of England'? | Kent | Sussex | Herefordshire | Worcestershire
-2 | What is the Welsh name for Wales? | Cymru | Gwalia | Cymraeg | Prydain
+1 | Which county is known as 'the Garden of England'? | Kent | Sussex | Herefordshire | Worcestershire
+1 | What is the Welsh name for Wales? | Cymru | Gwalia | Cymraeg | Prydain
 2 | What is the Welsh for 'thank you'? | Diolch | Croeso | Hwyl | Iechyd da
 2 | What is the Scottish Gaelic toast meaning 'good health'? | Slàinte | Fàilte | Ceud mìle | Tapadh leat
-2 | Which Scottish gatherings feature tossing the caber? | Highland Games | Ceilidhs | Mods | Common Ridings
+1 | Which Scottish gatherings feature tossing the caber? | Highland Games | Ceilidhs | Mods | Common Ridings
 3 | What is the Derbyshire tradition of decorating springs with flower-petal pictures called? | Well dressing | Rush bearing | Garland day | Beating the bounds
 2 | Which East Sussex town is famous for the UK's biggest Bonfire Night celebrations? | Lewes | Rye | Battle | Hastings
-2 | Which Northumberland castle was used as Hogwarts in the first Harry Potter films? | Alnwick Castle | Bamburgh Castle | Warkworth Castle | Lindisfarne Castle
+1 | Which Northumberland castle was used as Hogwarts in the first Harry Potter films? | Alnwick Castle | Bamburgh Castle | Warkworth Castle | Lindisfarne Castle
 2 | Which much-photographed castle stands on an island where three sea lochs meet? | Eilean Donan | Kisimul | Duart | Urquhart
 3 | Which is the largest cathedral in the UK? | Liverpool Cathedral | St Paul's Cathedral | York Minster | Westminster Cathedral
 2 | Which cathedral holds the shrine of St Cuthbert? | Durham | Lindisfarne | York | Ripon
 3 | Which Yorkshire abbey is the largest monastic ruin in England? | Fountains Abbey | Rievaulx Abbey | Whitby Abbey | Bolton Abbey
 2 | What is the name of the Neolithic village uncovered on Orkney? | Skara Brae | Jarlshof | Maeshowe | Mousa
 2 | Which earthwork along the Welsh border is named after a Mercian king? | Offa's Dyke | Wat's Dyke | Grim's Ditch | Wansdyke
-2 | Which long-distance trail runs along the 'backbone of England'? | The Pennine Way | The Ridgeway | The Cleveland Way | The Dales Way
+1 | Which long-distance trail runs along the 'backbone of England'? | The Pennine Way | The Ridgeway | The Cleveland Way | The Dales Way
 2 | Which long-distance path runs from Milngavie to Fort William? | The West Highland Way | The Great Glen Way | The Southern Upland Way | The Speyside Way
-2 | Which Somerset gorge is the largest in England? | Cheddar Gorge | Avon Gorge | Ebbor Gorge | Winnats Pass
+1 | Which Somerset gorge is the largest in England? | Cheddar Gorge | Avon Gorge | Ebbor Gorge | Winnats Pass
 2 | Which great curved limestone cliff stands above a village in the Yorkshire Dales? | Malham Cove | Gordale Scar | Kilnsey Crag | Thornton Force
 3 | Which is the largest forest in England? | Kielder Forest | Sherwood Forest | The New Forest | Thetford Forest
 2 | Which Gloucestershire forest lies between the Severn and the Wye? | Forest of Dean | Wyre Forest | Savernake Forest | Cannock Chase
@@ -1115,11 +1115,11 @@
 3 | What is the county town of Hertfordshire? | Hertford | St Albans | Watford | Stevenage
 3 | What is the county town of Buckinghamshire? | Aylesbury | High Wycombe | Buckingham | Milton Keynes
 3 | What is the county town of Suffolk? | Ipswich | Bury St Edmunds | Lowestoft | Sudbury
-3 | What is the county town of Cumbria? | Carlisle | Kendal | Penrith | Keswick
+2 | What is the county town of Cumbria? | Carlisle | Kendal | Penrith | Keswick
 3 | In which city is the Walker Art Gallery? | Liverpool | Manchester | Birmingham | Leeds
 3 | In which city is the Royal Armouries museum? | Leeds | Sheffield | Bradford | York
 3 | In which town is the Black Country Living Museum? | Dudley | Walsall | Wolverhampton | West Bromwich
-3 | In which county is Alton Towers? | Staffordshire | Derbyshire | Cheshire | Shropshire
+1 | In which county is Alton Towers? | Staffordshire | Derbyshire | Cheshire | Shropshire
 3 | The Malvern Hills lie mainly in which county? | Worcestershire | Gloucestershire | Shropshire | Warwickshire
 3 | In which county are the Mendip Hills? | Somerset | Wiltshire | Dorset | Gloucestershire
 3 | What is a Corbett? | A Scottish hill between 2,500 and 3,000 feet | A Scottish island over 10 square miles | A Lake District fell | A Welsh peak over 2,000 feet
@@ -1127,7 +1127,7 @@
 3 | Which river flows through Norwich? | Wensum | Yare | Bure | Waveney
 3 | What is the largest natural lake in Wales? | Bala Lake (Llyn Tegid) | Llyn Padarn | Llyn Brianne | Lake Vyrnwy
 3 | Which is the most northerly inhabited island of the UK? | Unst | Yell | Fetlar | Foula
-3 | What is the Welsh Parliament called? | The Senedd | The Tynwald | The Dáil | The Cynulliad Hall
+2 | What is the Welsh Parliament called? | The Senedd | The Tynwald | The Dáil | The Cynulliad Hall
 3 | Which Kent house is the official country residence of the Foreign Secretary? | Chevening | Dorneywood | Chequers | Penshurst Place
 3 | Which is the oldest royal palace in London still in official use? | St James's Palace | Kensington Palace | Buckingham Palace | Clarence House
 3 | Which London market in the East End is famous for its Sunday flower sellers? | Columbia Road | Petticoat Lane | Brick Lane | Broadway Market
@@ -1151,15 +1151,15 @@
 3 | At which Cumbrian village does Wainwright's Coast to Coast walk begin? | St Bees | Ravenglass | Whitehaven | Seascale
 3 | Which waterfall in Wensleydale is the highest unbroken drop above ground in England? | Hardraw Force | Aysgarth Falls | High Force | Cautley Spout
 3 | Which famous Yorkshire pothole drops about 100 metres into a huge cavern? | Gaping Gill | White Scar Cave | Stump Cross | Alum Pot
-2 | In which forest did legend say Robin Hood and his men lived? | Sherwood Forest | Epping Forest | Kielder Forest | Ashdown Forest
-3 | On which Scottish island did St Columba found a monastery in 563? | Iona | Lindisfarne | Mull | Orkney
+1 | In which forest did legend say Robin Hood and his men lived? | Sherwood Forest | Epping Forest | Kielder Forest | Ashdown Forest
+2 | On which Scottish island did St Columba found a monastery in 563? | Iona | Lindisfarne | Mull | Orkney
 3 | Which Hebridean island is famous for the musical rock formations of Fingal's Cave? | Staffa | Iona | Eigg | Coll
 3 | Which archipelago, the remotest part of the British Isles, was evacuated in 1930? | St Kilda | The Monach Isles | Rockall | The Flannan Isles
 3 | Which Scottish lighthouse is the subject of a 1900 mystery in which three keepers vanished? | Flannan Isles | Bell Rock | Muckle Flugga | Skerryvore
 3 | Which Northumberland castle overlooks a long sandy beach and was a royal seat of Northumbria? | Bamburgh Castle | Alnwick Castle | Dunstanburgh Castle | Warkworth Castle
 3 | Which ruined castle stands on a headland between Craster and Embleton? | Dunstanburgh Castle | Bamburgh Castle | Lindisfarne Castle | Norham Castle
 3 | Which city is the UK's smallest by area? | City of London | St Davids | Wells | Ely
-3 | Which Fenland cathedral is nicknamed 'the Ship of the Fens'? | Ely | Peterborough | Lincoln | Norwich
+2 | Which Fenland cathedral is nicknamed 'the Ship of the Fens'? | Ely | Peterborough | Lincoln | Norwich
 3 | Which cathedral has the 'Imp' carved high in its Angel Choir? | Lincoln | York | Lichfield | Worcester
 3 | Which cathedral is the only medieval English cathedral with three spires? | Lichfield | Salisbury | Lincoln | Coventry
-3 | Which city's cathedral was bombed in 1940 and rebuilt beside the ruins in 1962? | Coventry | Liverpool | Plymouth | Exeter
+2 | Which city's cathedral was bombed in 1940 and rebuilt beside the ruins in 1962? | Coventry | Liverpool | Plymouth | Exeter

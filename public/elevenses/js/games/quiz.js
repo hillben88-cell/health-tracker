@@ -1,5 +1,5 @@
 // Pub Quiz: two quizzes of ten a day (three before 22 Dec 2026). Each quiz has one question from every round,
-// getting harder as it goes: two gentle, four medium, four hard (four medium, six hard before 26 Dec 2026).
+// getting harder as it goes: six gentle, three medium, one hard (four medium, six hard before 26 Dec 2026).
 import { h, dayData, fetchJSON, hash, seeded, toast, clearToasts, statRow, distribution, streaks, puzzleNo, confetti, ICON, fadeIn } from '../core.js';
 
 const VERSION = 2; // v1 was a single 20-question quiz
@@ -95,7 +95,7 @@ export default {
   },
   help() {
     return [
-      h('p', null, 'Two quizzes of ten every day. Each quiz has one question from every round: general knowledge, history, geography, science, music, TV and film, sport, books, food and drink, and Britain. Each starts gently, with a couple of easier questions, and finishes with the hard ones.'),
+      h('p', null, 'Two quizzes of ten every day. Each quiz has one question from every round: general knowledge, history, geography, science, music, TV and film, sport, books, food and drink, and Britain. Each starts gently, gets trickier towards the end and finishes with a hard one.'),
       h('ul', null,
         h('li', null, 'Tap the answer you think is right. You can’t change it once it’s in.'),
         h('li', null, 'You have one ', h('b', null, '50:50'), ' per quiz, which removes two wrong answers.'),
