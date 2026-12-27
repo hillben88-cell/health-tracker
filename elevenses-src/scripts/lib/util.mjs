@@ -100,10 +100,10 @@ export function readPublished(name) {
  * The days already published for a game, EPOCH to PUBLISHED_TO, read back from data/<game>/<year>.json.
  * sameItem(id) must say whether bank item id is still the one those days were built with, so that a
  * line inserted mid-bank (shifting every id after it) is caught instead of silently changing old days.
- * idsOf(day) lists the bank ids a day uses.
+ * idsOf(day) lists the bank ids a day uses. to is the last day kept, for a game with its own date.
  */
-export function publishedDays(game, sameItem, idsOf = (d) => d.flat(Infinity)) {
-  const n = dayCount(EPOCH, PUBLISHED_TO);
+export function publishedDays(game, sameItem, idsOf = (d) => d.flat(Infinity), to = PUBLISHED_TO) {
+  const n = dayCount(EPOCH, to);
   const dir = path.join(OUT, game);
   const days = [];
   if (fs.existsSync(dir)) {

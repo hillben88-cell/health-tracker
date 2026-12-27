@@ -7,7 +7,7 @@
 // FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
 // in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
 // FILES:START
-const VERSION = 'elevenses-6137b78c39bf';
+const VERSION = 'elevenses-0872f14f4c97';
 const FILES = {
   'css/app.css': 'adb9b3d08e59',
   'data/clues-mini.json': 'b897d199e051',
@@ -43,11 +43,11 @@ const FILES = {
   'data/mini/2028.json': '7efb555f3de1',
   'data/mini/2029.json': '193a2ed4d694',
   'data/mini/2030.json': 'ef4f81564c25',
-  'data/quartets/2026.json': 'dc3110e4678f',
-  'data/quartets/2027.json': '3baf6705bd8e',
-  'data/quartets/2028.json': '35e6b43ef20b',
-  'data/quartets/2029.json': 'f252090a2fb9',
-  'data/quartets/2030.json': '54f509c1daba',
+  'data/quartets/2026.json': 'b1ab360b0371',
+  'data/quartets/2027.json': '77e31da2204a',
+  'data/quartets/2028.json': '25ae14538195',
+  'data/quartets/2029.json': '95d97ae44d36',
+  'data/quartets/2030.json': '32b84529b32d',
   'data/quiz/2026.json': 'ab74f9593596',
   'data/quiz/2027.json': '77bbdf052569',
   'data/quiz/2028.json': 'f86be44fa899',
