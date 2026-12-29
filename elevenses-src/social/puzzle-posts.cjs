@@ -44,6 +44,19 @@ const XGREEN = 'radial-gradient(120% 80% at 50% 0%, #22573f 0%, #18432f 55%, #11
 // Most people won't know the word "rebus", so the question slides say how these puzzles work.
 const explain = (dark) => `<div class="explain ${dark ? 'dark' : ''}"><b>New to picture puzzles?</b>Each picture hides a word or phrase. Look at the letters, where they sit, and anything odd or missing.</div>`;
 
+// ---------- New Year dressing: fireworks and sparkles, kept to the corners and margins ----------
+const burst = (x, y, r, colour, o, rays = 12) => `<svg class="burst" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;opacity:${o}" viewBox="-100 -100 200 200"><g stroke="${colour}" stroke-width="6" stroke-linecap="round">${Array.from({ length: rays }, (_, i) => { const a = (i / rays) * Math.PI * 2; return `<line x1="${(Math.cos(a) * 32).toFixed(1)}" y1="${(Math.sin(a) * 32).toFixed(1)}" x2="${(Math.cos(a) * 76).toFixed(1)}" y2="${(Math.sin(a) * 76).toFixed(1)}"/>`; }).join('')}</g><g fill="${colour}">${Array.from({ length: rays }, (_, i) => { const a = ((i + 0.5) / rays) * Math.PI * 2; return `<circle cx="${(Math.cos(a) * 90).toFixed(1)}" cy="${(Math.sin(a) * 90).toFixed(1)}" r="5.5"/>`; }).join('')}</g></svg>`;
+const sparkle = (x, y, s, o, c = '#f0c35a') => `<svg class="burst" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${o}" viewBox="-50 -50 100 100"><path d="M0 -50C5 -12 12 -5 50 0C12 5 5 12 0 50C-5 12 -12 5 -50 0C-12 -5 -5 -12 0 -50Z" fill="${c}"/></svg>`;
+const fireworks = () => [burst(962, 112, 104, '#f0c35a', 0.95), burst(1030, 300, 44, '#f28cb1', 0.8, 10), burst(58, 52, 40, '#7fd6c9', 0.7, 10),
+  burst(985, 1225, 72, '#f28cb1', 0.55), burst(40, 1000, 34, '#f0c35a', 0.5, 10),
+  sparkle(842, 40, 30, 0.9), sparkle(1022, 520, 26, 0.7), sparkle(22, 640, 30, 0.6, '#ffffff'), sparkle(1030, 860, 24, 0.6, '#ffffff'),
+  sparkle(640, 1288, 22, 0.5), sparkle(250, 30, 20, 0.6, '#ffffff'), sparkle(30, 300, 22, 0.55), sparkle(880, 1120, 22, 0.5, '#ffffff')].join('');
+const XNY = 'radial-gradient(120% 80% at 50% 0%, #2a3c70 0%, #172449 55%, #0d1530 100%)';
+const TOAST = [['tiger', 'caaaa'], ['often', 'papaa'], ['court', 'acaac']];
+const PASTY = [['sandy', 'pcaac'], ['poker', 'caaaa'], ['watch', 'acpaa']];
+const tiles = (word, cls = '') => `<div class="cn-row ${cls}">${[...word].map((ch) => `<div class="cn">${ch.toUpperCase()}</div>`).join('')}</div>`;
+const week = () => `<div class="week">${['Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'].map((d, i) => `<div class="${i ? '' : 'on'}"><small>${d}</small><b>${i ? i + 1 : '✓'}</b></div>`).join('')}</div>`;
+
 // [file name, background, html]
 const POSTS = [
   // 10: Rebus
@@ -82,7 +95,7 @@ const POSTS = [
     <p class="kicker amber-t">Pub Quiz · The answer</p>
     <h1 class="light">B. Cornwall</h1>
     ${opts(['Kent', 'Cornwall', 'Norfolk', 'Cumbria'], 1)}
-    <p class="note light">Its only neighbour is Devon, with the River Tamar marking most of the border. Two quizzes of ten everyThree quizzes of ten every&nbsp;day.nbsp;day.</p>${foot(true)}`],
+    <p class="note light">Its only neighbour is Devon, with the River Tamar marking most of the border. Two quizzes of ten every&nbsp;day.</p>${foot(true)}`],
 
   // 13: Inkling, BLUFF
   ['13-inkling-bluff', 'var(--inkling-tint)', `
@@ -159,7 +172,7 @@ const POSTS = [
     <p class="kicker amber-t">Pub Quiz · The answer</p>
     <h1 class="light">B. The unicorn</h1>
     ${opts(['The stag', 'The unicorn', 'The golden eagle', 'The red squirrel'], 1)}
-    <p class="note light">It has been a symbol of Scotland since the 1300s, and it still holds up one side of the royal coat of arms. Two quizzes of ten everyThree quizzes of ten every&nbsp;day.nbsp;day.</p>${foot(true)}`],
+    <p class="note light">It has been a symbol of Scotland since the 1300s, and it still holds up one side of the royal coat of arms. Two quizzes of ten every&nbsp;day.</p>${foot(true)}`],
 
   // 19: Christmas Inkling, ELVES
   ['19-christmas-inkling-elves', XGREEN, `${xmas('#3f9a62', '#2b7a4b')}
@@ -222,6 +235,105 @@ const POSTS = [
       <div><b>1</b><span>New Year's Day</span></div>
     </div>
     <p class="note light">For the lull between lunch and the film. New puzzles at midnight, free as always. Link in&nbsp;bio.</p>${foot(true)}`],
+  // 24: New Year Pub Quiz
+  ['24-new-year-pub-quiz', XNY, `${fireworks()}
+    <p class="kicker gold">New Year Pub Quiz</p>
+    <h1 class="light narrow compact">In Scottish tradition, who should be the first to cross your doorstep after midnight?</h1>
+    ${opts(['A tall, dark-haired man', 'A red-haired woman', 'A fair-haired child', 'Your oldest neighbour'])}
+    <p class="swipe light">Answer on the next slide →</p>${foot(true)}`],
+  ['24b-new-year-pub-quiz-answer', XNY, `${fireworks()}
+    <p class="kicker gold">New Year Pub Quiz · The answer</p>
+    <h1 class="light narrow">A. A tall, dark-haired man</h1>
+    ${opts(['A tall, dark-haired man', 'A red-haired woman', 'A fair-haired child', 'Your oldest neighbour'], 0)}
+    <p class="note light">It's called first-footing. A tall, dark stranger brings luck, ideally carrying coal, shortbread, salt or a dram of&nbsp;whisky.</p>${foot(true)}`],
+
+  // 25: New Year picture puzzle
+  ['25-new-year-picture-puzzle', XNY, `${fireworks()}
+    <p class="kicker gold">New Year picture puzzle</p>
+    <h1 class="light narrow">What New Year saying is&nbsp;this?</h1>
+    <div class="scene-card" style="margin-top:60px" data-scene="OLD __ {box}NEW"></div>
+    <p class="hint light">Eight words</p>
+    ${explain(true)}
+    <p class="swipe light">Answer on the next slide →</p>${foot(true)}`],
+  ['25b-new-year-picture-puzzle-answer', XNY, `${fireworks()}
+    <p class="kicker gold">Picture puzzle · The answer</p>
+    <h1 class="light narrow">Out with the old, in with the&nbsp;new</h1>
+    <div class="scene-card" style="margin-top:60px" data-scene="OLD __ {box}NEW"></div>
+    <p class="note light">OLD is out of the box and NEW is in it. Happy New Year from all of us at&nbsp;Elevenses!</p>${foot(true)}`],
+
+  // 26: New Year Inkling, TOAST
+  ['26-new-year-inkling', XNY, `${fireworks()}
+    <p class="kicker gold">New Year Inkling</p>
+    <h1 class="light narrow">You'll raise one at midnight. What's the&nbsp;word?</h1>
+    ${board(TOAST)}${legend.replace('class="legend"', 'class="legend light"')}
+    <p class="swipe light">Answer on the next slide →</p>${foot(true)}`],
+  ['26b-new-year-inkling-answer', XNY, `${fireworks()}
+    <p class="kicker gold">New Year Inkling · The answer</p>
+    <h1 class="light narrow">TOAST</h1>
+    ${board(TOAST, 'toast')}
+    <p class="note light">T at both ends, O second, and no E, R, N, U or C. Only TOAST fits. Here's to&nbsp;2027!</p>${foot(true)}`],
+
+  // 27: New Year greeting
+  ['27-new-year-greeting', XNY, `${fireworks()}
+    <p class="kicker gold">Happy New Year</p>
+    <h1 class="light narrow">New year, new&nbsp;streak.</h1>
+    <p class="year">2027</p>
+    ${week()}
+    <p class="note light center" style="margin-top:54px">Day one is Friday 1 January. Solve one puzzle a day and see how long you can keep it&nbsp;going.</p>
+    <p class="url">elevenses-puzzles.vercel.app</p>${foot(true)}`],
+
+  // 28: Pub Quiz, pub names
+  ['28-pub-quiz-pub-name', 'var(--brand)', `
+    <p class="kicker amber-t">Pub Quiz · On the house</p>
+    <h1 class="light">What is said to be the most common pub name in&nbsp;Britain?</h1>
+    ${opts(['The Crown', 'The Red Lion', 'The Royal Oak', 'The White Hart'])}
+    <p class="swipe light">No phones under the table →</p>${foot(true)}`],
+  ['28b-pub-quiz-pub-name-answer', 'var(--brand)', `
+    <p class="kicker amber-t">Pub Quiz · The answer</p>
+    <h1 class="light">B. The Red Lion</h1>
+    ${opts(['The Crown', 'The Red Lion', 'The Royal Oak', 'The White Hart'], 1)}
+    <p class="note light">There are hundreds of them. The name is often traced to James VI of Scotland, who had his red lion displayed when he became King of England in&nbsp;1603.</p>${foot(true)}`],
+
+  // 29: Picture puzzle, Big Ben
+  ['29-picture-puzzle-big-ben', 'var(--rebus-tint)', `
+    <p class="kicker" style="color:var(--rebus)">Picture puzzle · Rebus</p>
+    <h1>Which London landmark is&nbsp;this?</h1>
+    <div class="scene-card" style="margin-top:70px" data-scene="{xxl}BEN"></div>
+    <p class="hint">Two words</p>
+    ${explain(false)}
+    <p class="swipe">Answer on the next slide →</p>${foot(false)}`],
+  ['29b-picture-puzzle-big-ben-answer', 'var(--rebus-tint)', `
+    <p class="kicker" style="color:var(--rebus)">Rebus · The answer</p>
+    <h1>Big Ben</h1>
+    <div class="scene-card" data-scene="{xxl}BEN"></div>
+    <p class="note">A BIG BEN. Strictly speaking, Big Ben is the great bell inside the tower, not the tower itself. Nine new picture puzzles every&nbsp;day.</p>${foot(false)}`],
+
+  // 30: Inkling, PASTY
+  ['30-inkling-pasty', 'var(--inkling-tint)', `
+    <p class="kicker" style="color:var(--inkling)">Inkling · Can you crack it?</p>
+    <h1>Three goes in. Only one word&nbsp;fits.</h1>
+    ${board(PASTY)}${legend}
+    <p class="swipe">Answer on the next slide →</p>${foot(false)}`],
+  ['30b-inkling-pasty-answer', 'var(--inkling-tint)', `
+    <p class="kicker" style="color:var(--inkling)">Inkling · The answer</p>
+    <h1>PASTY</h1>
+    ${board(PASTY, 'pasty')}
+    <p class="note">P first, A second, Y at the end, with an S and a T to place. The T can't go in the middle, so it's PASTY. Crimped, of&nbsp;course.</p>${foot(false)}`],
+
+  // 31: Conundrum, CRUMPET
+  ['31-conundrum-crumpet', 'var(--conundrum-tint)', `
+    <p class="kicker" style="color:var(--conundrum)">Conundrum · Seven letters</p>
+    <h1>Unscramble the&nbsp;word.</h1>
+    ${tiles('prumcet')}
+    <p class="hint">Hint: a teatime treat</p>
+    <p class="clock">You've got 30 seconds. Go!</p>
+    <div class="explain"><b style="color:var(--conundrum)">How it works</b>Use all seven letters to make one word. There are five new ones in Elevenses every&nbsp;day.</div>
+    <p class="swipe">Answer on the next slide →</p>${foot(false)}`],
+  ['31b-conundrum-crumpet-answer', 'var(--conundrum-tint)', `
+    <p class="kicker" style="color:var(--conundrum)">Conundrum · The answer</p>
+    <h1>CRUMPET</h1>
+    ${tiles('crumpet', 'solved')}
+    <p class="note">Best served hot, with far too much butter. Five new seven-letter conundrums every&nbsp;day.</p>${foot(false)}`],
 ];
 
 const CSS = `
@@ -260,6 +372,21 @@ const CSS = `
   .opts .right b { background: #1f3a5f; color: #fbf7f0; }
   .opts .dim { opacity: .45; }
   .flake { position: absolute; pointer-events: none; }
+  .burst { position: absolute; pointer-events: none; }
+  h1.compact { font-size: 76px; }
+  .cn-row { margin: 110px auto 0; display: grid; grid-template-columns: repeat(7, 112px); gap: 12px; width: max-content; }
+  .cn { height: 132px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--ink); font: 800 66px/1 Inter, sans-serif; box-shadow: 0 5px 0 #e0cfae, 0 8px 24px rgba(0,0,0,.08); }
+  .cn-row.solved .cn { background: var(--conundrum); color: #fff; box-shadow: 0 5px 0 #8f5d14; }
+  .clock { margin: 26px 0 0; text-align: center; font: 700 30px/1 Inter, sans-serif; color: var(--conundrum); }
+  .year { position: relative; margin: 56px 0 0; font: 700 250px/1 'Source Serif 4', serif; letter-spacing: -0.03em; color: #f0c35a; }
+  .week { position: relative; margin-top: 64px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+  .week div { display: grid; justify-items: center; gap: 10px; padding: 18px 0 20px; border-radius: 22px; border: 2px solid rgba(255,255,255,.22); color: #e3dcd2; }
+  .week small { font: 700 22px/1 Inter, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+  .week b { font: 800 44px/1 Inter, sans-serif; color: #fbf7f0; }
+  .week .on { background: #f0c35a; border-color: #f0c35a; color: #1f3a5f; }
+  .week .on b { color: #1f3a5f; }
+  .note.center { text-align: center; }
+  .url { position: relative; margin: 48px auto 0; width: max-content; padding: 16px 30px; border-radius: 999px; background: rgba(255,255,255,.12); font: 700 30px/1 Inter, sans-serif; color: #fbf7f0; letter-spacing: .01em; }
   .explain { position: relative; margin: 40px auto 0; max-width: 860px; padding: 26px 40px; border-radius: 28px; background: rgba(255,255,255,.6); text-align: center; font: 500 30px/1.4 Inter, sans-serif; color: var(--ink-2); }
   .explain b { display: block; margin-bottom: 8px; font: 700 26px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--rebus); }
   .explain.dark { background: rgba(255,255,255,.1); color: #efe6da; }
