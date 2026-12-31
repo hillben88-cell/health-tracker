@@ -35,6 +35,8 @@ the top of `festive.js`; it all switches on and off by the date on the player's 
 
 **New Year 2027** (`js/festive.js`): from 1 to 3 January the panel at the top of the home screen says Happy New Year,
 with fireworks and a line inviting players to start a daily streak, or to keep going with the one they have.
+The first time the home screen is opened on 1 January there are also a few seconds of full-screen fireworks (a tap ends them),
+unless the phone is set to reduce motion.
 
 ## Putting it on your iPhone
 

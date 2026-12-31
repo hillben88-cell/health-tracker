@@ -20,7 +20,7 @@ import crossings from './games/crossings.js';
 import rebus from './games/rebus.js';
 import iconic from './games/iconic.js';
 import christmas from './games/christmas.js';
-import { isChristmasDay, festiveGreeting, santaHat, lights, snow, hills, isNewYear, newYearLine, fireworks } from './festive.js';
+import { isChristmasDay, festiveGreeting, santaHat, lights, snow, hills, isNewYear, newYearLine, fireworks, isNewYearsDay, fireworkShow } from './festive.js';
 
 export const GAMES = [mini, midi, inkling, spokes, quartets, ramble, quiz, conundrum, crossings, rebus, iconic];
 // The eleven daily games plus the Christmas Day special, which counts towards the daily streak.
@@ -210,7 +210,26 @@ function homeScreen() {
     ),
     tabBar('home'),
   );
-  setTimeout(() => christmasPopup() || browserNotice() || bellPrompt() || sharePrompt(), 900); // once the home screen has settled
+  setTimeout(() => newYearShow() || homePrompts(), 900); // once the home screen has settled
+}
+const homePrompts = () => christmasPopup() || browserNotice() || bellPrompt() || sharePrompt();
+
+/* ---------------- New Year's Day ---------------- */
+// Fireworks over the whole screen, the first time the home screen is opened on 1 January. The other
+// prompts wait until they've finished. Phones set to reduce motion just get the panel.
+const NEW_YEAR_KEY = 'elevenses.newYear'; // the day they were shown
+let showing = false;
+function newYearShow() {
+  if (showing) return true; // the home screen was redrawn underneath them
+  const d = today();
+  if (!isNewYearsDay(d) || document.hidden || parse()[0] || modalOpen() || ls.get(NEW_YEAR_KEY) === d) return false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !ls.set(NEW_YEAR_KEY, d)) return false;
+  showing = true;
+  fireworkShow(() => {
+    showing = false;
+    homePrompts();
+  });
+  return true;
 }
 
 /* ---------------- Christmas Day ---------------- */
