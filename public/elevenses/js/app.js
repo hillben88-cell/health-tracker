@@ -20,7 +20,7 @@ import crossings from './games/crossings.js';
 import rebus from './games/rebus.js';
 import iconic from './games/iconic.js';
 import christmas from './games/christmas.js';
-import { isChristmasDay, festiveGreeting, santaHat, lights, snow, hills } from './festive.js';
+import { isChristmasDay, festiveGreeting, santaHat, lights, snow, hills, isNewYear, newYearLine, fireworks } from './festive.js';
 
 export const GAMES = [mini, midi, inkling, spokes, quartets, ramble, quiz, conundrum, crossings, rebus, iconic];
 // The eleven daily games plus the Christmas Day special, which counts towards the daily streak.
@@ -167,6 +167,7 @@ function weekStrip(g, d) {
 function homeScreen() {
   const d = today();
   const festive = festiveGreeting(d);
+  const newYear = isNewYear(d);
   const done = GAMES.filter((g) => rec(g, d)?.done || (g.id === 'spokes' && rec(g, d)?.found?.length)).length;
   const cards = GAMES.map((g) => {
     const r = rec(g, d);
@@ -184,7 +185,7 @@ function homeScreen() {
   app.replaceChildren(
     h(
       'div',
-      { class: `screen home ${festive ? 'festive' : ''}` },
+      { class: `screen home ${festive ? 'festive' : newYear ? 'festive newyear' : ''}` },
       h(
         'header',
         { class: 'home-head' },
@@ -194,9 +195,10 @@ function homeScreen() {
       h(
         'section',
         { class: 'hero' },
-        festive ? [snow(), hills(), lights()] : null,
-        h('p', { class: 'hero-greet' }, festive || greeting()),
+        festive ? [snow(), hills(), lights()] : newYear ? fireworks() : null,
+        h('p', { class: 'hero-greet' }, festive || (newYear ? 'Happy New Year!' : greeting())),
         h('h1', { class: 'hero-date' }, dayMonth(d)),
+        newYear ? safely(() => h('p', { class: 'ny-line' }, newYearLine(progress(ALL)))) : null,
         h('div', { class: 'hero-progress' }, h('div', { class: 'pips' }, GAMES.map((g) => h('i', { class: rec(g, d)?.done ? 'on' : rec(g, d) ? 'half' : '', style: { '--accent': g.color } }))), h('span', null, done === GAMES.length ? 'All done for today — lovely work.' : `${done} of ${GAMES.length} played today`)),
       ),
       isChristmasDay(d) ? christmasCard(d) : null,
@@ -652,7 +654,7 @@ function streakCard() {
     goal = { target: 2, label: '2 days in a row earns your first badge' };
   } else if (!p.current) {
     // After a break, talk about what's been built rather than the streak that ended.
-    title = now.getDate() === 1 ? 'New month, fresh start' : now.getDay() === 1 ? 'New week, fresh start' : 'Today’s a fresh start';
+    title = isNewYear() ? 'New year, fresh start' : now.getDate() === 1 ? 'New month, fresh start' : now.getDay() === 1 ? 'New week, fresh start' : 'Today’s a fresh start';
     msg = `${plural(p.total, 'puzzle')}, ${plural(earned, 'badge')} so far. Finish one today for a new streak.`;
   } else {
     title = `${p.current}-day streak`;
