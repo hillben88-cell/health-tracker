@@ -33,6 +33,9 @@ quiz that can only be played that day. It counts towards the daily streak but is
 games, so it's left out of the archive, stats and the Full House and Explorer badges. The dates are at
 the top of `festive.js`; it all switches on and off by the date on the player's phone.
 
+**New Year 2027** (`js/festive.js`): from 1 to 3 January the panel at the top of the home screen says Happy New Year,
+with fireworks and a line inviting players to start a daily streak, or to keep going with the one they have.
+
 ## Putting it on your iPhone
 
 The app is plain static files, so any static host works. It sits in Vite's `public/`
