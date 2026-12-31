@@ -9,6 +9,7 @@ const THEMED = {
   '2026-12-27': 'Still feeling festive?',
 };
 const NEW_YEAR = new Set(['2027-01-01', '2027-01-02', '2027-01-03']);
+export const isNewYearsDay = (d = today()) => d === '2027-01-01'; // the firework display
 export const isNewYear = (d = today()) => NEW_YEAR.has(d);
 export const isChristmasDay = (d = today()) => d === CHRISTMAS_DAY;
 /** The home screen's greeting on a themed day, or null on any other day. */
@@ -65,4 +66,92 @@ export function fireworks() {
   };
   const bursts = [[312, 40, 27, '#f4c542', 0], [252, 26, 15, '#7cc7f2', -1.3], [340, 84, 10, '#f08a6c', -2.4], [196, 20, 9, '#8fd16a', -3.1]];
   return h('div', { class: 'ny-fireworks', 'aria-hidden': 'true', html: `<svg viewBox="0 0 360 130" preserveAspectRatio="xMaxYMin meet" fill="none">${bursts.map(burst).join('')}</svg>` });
+}
+
+/** The New Year's Day display: a few seconds of fireworks over the whole screen. A tap, or Escape, ends it early.
+ *  Calls `onEnd` once, when it's gone. */
+export function fireworkShow(onEnd) {
+  const SHOW = 6500; // milliseconds, including the fade at the end
+  const COLOURS = ['#ffd75e', '#7cc7f2', '#ff8f70', '#9be07a', '#d9a6ff', '#ffffff'];
+  const canvas = h('canvas', { 'aria-hidden': 'true' });
+  const show = h('div', { class: 'ny-show', role: 'status', onclick: () => end() }, canvas, h('p', null, 'Happy New Year!'));
+  document.body.append(show);
+  const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const c = canvas.getContext('2d');
+  c.scale(dpr, dpr);
+  c.lineCap = 'round';
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const size = Math.min(W, 620);
+  // When each rocket goes up, and where it bursts, as shares of the screen: spread out, and clear of the words.
+  const rockets = [[0, 0.28, 0.24], [500, 0.74, 0.17], [1000, 0.5, 0.33], [1550, 0.18, 0.15], [2000, 0.82, 0.34], [2550, 0.42, 0.14], [3000, 0.24, 0.74], [3350, 0.76, 0.72], [3700, 0.5, 0.22], [4050, 0.2, 0.32], [4200, 0.8, 0.18]]
+    .map(([at, x, y], i) => ({ at, x: x * W, y: y * H, colour: COLOURS[i % COLOURS.length], burst: false }));
+  const RISE = 650;
+  let sparks = [], start = 0, last = 0, frame = 0, ended = false;
+
+  function draw(now) {
+    if (!start) start = last = now;
+    const t = now - start, dt = Math.min(now - last, 50) / 1000;
+    last = now;
+    // Fade what's there rather than wiping it, which leaves each spark a tail.
+    c.globalCompositeOperation = 'destination-out';
+    c.globalAlpha = 1 - Math.pow(0.002, dt);
+    c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+    for (const r of rockets) {
+      const k = (t - r.at) / RISE;
+      if (k < 0 || r.burst) continue;
+      if (k < 1) {
+        const y = H + (r.y - H) * (1 - (1 - k) ** 2);
+        c.globalAlpha = 0.9;
+        c.fillStyle = '#ffe9b0';
+        c.fillRect(r.x - 1, y, 2, Math.max(7, (r.last ?? H) - y));
+        r.last = y;
+        continue;
+      }
+      r.burst = true;
+      const speed = size * rand(0.5, 0.68);
+      for (let i = 0; i < 64; i++) {
+        const a = (i / 64) * Math.PI * 2 + rand(-0.05, 0.05), v = speed * (i % 2 ? rand(0.85, 1) : rand(0.3, 0.75));
+        sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, life: rand(1, 1.6), colour: i % 5 ? r.colour : '#fff' });
+      }
+    }
+    const drag = Math.pow(0.09, dt);
+    for (const s of sparks) {
+      const { x, y } = s;
+      s.age += dt;
+      s.vx *= drag;
+      s.vy = s.vy * drag + 60 * dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      c.globalAlpha = Math.max(0, 1 - s.age / s.life);
+      c.strokeStyle = s.colour;
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(s.x, s.y);
+      c.stroke();
+    }
+    sparks = sparks.filter((s) => s.age < s.life);
+    frame = requestAnimationFrame(draw);
+  }
+  function end() {
+    if (ended) return;
+    ended = true;
+    clearTimeout(timer);
+    removeEventListener('keydown', key);
+    removeEventListener('hashchange', end);
+    show.classList.add('out');
+    setTimeout(() => {
+      cancelAnimationFrame(frame);
+      show.remove();
+      onEnd();
+    }, 500);
+  }
+  const key = (e) => e.key === 'Escape' && end();
+  const timer = setTimeout(end, SHOW - 500);
+  addEventListener('keydown', key);
+  addEventListener('hashchange', end);
+  frame = requestAnimationFrame(draw);
 }
