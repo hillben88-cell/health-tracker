@@ -58,7 +58,7 @@ export const dayName = (s) => {
 };
 export const shortDate = (s) => { const d = fromIso(s); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
 
-/** Portions of a planned meal that they'll eat themselves. `serves` is how many get cooked, which can be 0 for leftovers. */
+/** Portions of a planned meal that they'll eat themselves. `serves` is how many get cooked, which can be 0 for leftovers. `frozen` means it was cooked before and comes out of the freezer. */
 export const eats = (p) => p.eat ?? 1;
 /** 1.5 → '1½' */
 export const halves = (n) => (n % 1 ? `${Math.floor(n) || ''}½` : String(n));

@@ -4,7 +4,7 @@ import { recipe } from '../data.js';
 import { facts } from '../nutrition.js';
 import { icon, sheet, share, toast } from '../ui.js';
 
-const meals = (d) => (state.plan[d] ?? []).map((p) => ({ ...p, r: recipe(p.id) })).filter((p) => p.r);
+const meals = (d) => (state.plan[d] ?? []).map((p) => ({ ...p, r: recipe(p.id) })).filter((p) => p.r).map((p) => ({ ...p, named: `${p.r.title}${p.frozen ? ' (from the freezer)' : ''}` }));
 const full = (d) => { const x = fromIso(d); return `${DAYS[x.getDay()]} ${x.getDate()} ${MONTHS[x.getMonth()]}`; };
 const span = (days) => { const [a, b] = [fromIso(days[0]), fromIso(days.at(-1))]; return `${a.getDate()}${a.getMonth() === b.getMonth() ? '' : ` ${MONTHS[a.getMonth()]}`} to ${b.getDate()} ${MONTHS[b.getMonth()]}`; };
 const address = (r) => `${location.origin}${location.pathname}#/r/${r.id}`;
@@ -17,8 +17,8 @@ export function forSomeone(days, { links = false, bold = false } = {}) {
     const list = meals(d);
     if (!list.length) continue;
     const day = strong(DAYS[fromIso(d).getDay()]);
-    if (links) lines.push(day, ...list.flatMap(({ r }) => (r.mine ? [r.title] : [r.title, address(r)])), '');
-    else lines.push(`${day}: ${list.map(({ r }) => r.title).join(', ')}`);
+    if (links) lines.push(day, ...list.flatMap(({ r, named }) => (r.mine ? [named] : [named, address(r)])), '');
+    else lines.push(`${day}: ${list.map((p) => p.named).join(', ')}`);
   }
   return lines.join('\n').trim();
 }
@@ -45,7 +45,7 @@ export function forClaude(days, { energy = false } = {}) {
     for (const p of list) {
       const { r } = p;
       const n = eats(p);
-      lines.push(`${r.title} (${n === .5 ? 'half a portion' : `${halves(n)} portion${n === 1 ? '' : 's'}`}${p.serves ? '' : ', leftovers'})`);
+      lines.push(`${r.title} (${n === .5 ? 'half a portion' : `${halves(n)} portion${n === 1 ? '' : 's'}`}${p.frozen ? ', from the freezer' : p.serves ? '' : ', leftovers'})`);
       if (!r.n) { lines.push('  No nutrition figures for this one. It’s made with: ' + r.ingredients.map((i) => i[2].split(',')[0]).slice(0, 12).join(', ')); continue; }
       const { main, micro } = facts(r, n);
       const say = ([name, v]) => `${name.replace('of which ', '').toLowerCase()} ${v}`;

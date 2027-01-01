@@ -507,6 +507,10 @@ img.missing { visibility: hidden; }
 .portions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .day .meal { position: relative; } .day .meal a { padding-right: 34px; }
 .meal .bin { position: absolute; top: 22px; right: -10px; background: none; color: var(--soft); }
+.portions .pill { align-self: flex-end; height: 44px; border-radius: 22px; padding: 0 13px 0 11px; } .portions .pill .i { color: var(--cobalt); } .portions .pill.on { background: var(--ice); }
+.pill[data-frozen]:not([aria-pressed='true']) .i { color: var(--cobalt); } .pills .pill[data-frozen] { padding-left: 12px; }
+.thaw { display: flex; align-items: center; gap: 10px; margin: 12px 0 8px; padding: 11px 16px 11px 12px; border-radius: 18px; background: var(--ice); font-size: 15px; line-height: 1.35; text-wrap: pretty; } .thaw .i { flex: none; width: 21px; height: 21px; color: var(--cobalt); }
+.thaw:first-child { margin-top: 2px; }
 .portions > div > span { display: block; margin: 0 0 4px 14px; font-size: 14px; color: var(--soft); }
 .portions .stepper button { width: 40px; height: 44px; } .portions .stepper output { min-width: 28px; }
 @media (max-width: 374px) { .portions { gap: 6px; } .portions .stepper button { width: 36px; } }
@@ -555,10 +559,11 @@ img.missing { visibility: hidden; }
 .day-pick { margin-bottom: 14px; }
 .day-pick button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; border-bottom: 1px solid var(--line); text-align: left; color: var(--soft); }
 .day-pick b { font: 800 18px/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); margin-right: 5px; }
-.has { display: flex; }
-.has img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 50% 26%; margin-left: -10px; border: 2px solid #fff; }
+.has { display: flex; flex: none; }
+.has img { flex: none; max-width: none; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 50% 26%; margin-left: -10px; border: 2px solid #fff; } .has img:first-child { margin-left: 0; }
 .sheet .field { flex: none; }
-.sheet .seg.links { margin-bottom: 16px; }
+.sheet .seg.links { margin-bottom: 16px; } .seg [data-from='freezer'] { flex: 1.6; white-space: nowrap; } @media (max-width: 349px) { .seg [data-from] { font-size: 15px; } }
+.seg [data-from] .i { width: 20px; height: 20px; color: var(--cobalt); }
 .send { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .letter { flex: 1 1 200px; min-height: 150px; max-height: 44dvh; overflow: auto; margin: 14px 0 6px; padding: 16px 18px; border-radius: 22px; background: var(--wash); font: 400 15px/1.5 var(--body); white-space: pre-wrap; overflow-wrap: anywhere; }
 .flip { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-weight: 600; cursor: pointer; }

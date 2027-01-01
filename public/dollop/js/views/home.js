@@ -70,7 +70,7 @@ export default function home() {
     body: html`<div class="home">
       <header class="top"><h1 class="wordmark" aria-label="Dollop">${raw(WORDMARK)}</h1>${left ? html`<a class="chip" href="#/shop">${icon('shop')} ${left} to buy</a>` : ''}</header>
       <div class="welcome"><h2 class="hello">${greeting(new Date().getHours())}</h2>
-      <div class="deck">${under.map(behind)}${feature(pick, planned.length ? 'On tonight’s plan' : 'Tonight’s pick', !planned.length)}</div>
+      <div class="deck">${under.map(behind)}${feature(pick, planned.length ? (state.plan[today].find((p) => recipe(p.id))?.frozen ? 'Tonight, from the freezer' : 'On tonight’s plan') : 'Tonight’s pick', !planned.length)}</div>
       ${ways()}</div>
       ${install()}
       ${recent.length > 2 ? rail('Back to these', recent, null, null, 'band soft lilac') : ''}

@@ -30,20 +30,28 @@ const freezeHtml = (r, serves) => { const { after, add, what } = r.freeze; retur
   <div><dt>On the ${r.everyday?.includes('lunch') ? 'day' : 'night'}, just add</dt><dd>${add[0].toUpperCase()}${add.slice(1)}.</dd></div></dl>
   <p>It keeps for 3 months. Defrost it in the fridge overnight, eat it within 24 hours, and heat it until it’s steaming hot all the way through. <a href="#/freezer">More for the freezer</a></p>`; };
 
-/** Choose a day (and how many are eating) to add a recipe to the plan. */
+/** Choose a day (and how many are eating, or that it's in the freezer) to add a recipe to the plan. */
 export function planSheet(r, done) {
   let serves = servesFor(r);
+  let frozen = false;
   const days = Array.from({ length: 14 }, (_, i) => iso(addDays(new Date(), i)));
-  sheet(html`<h2>When are you making it?</h2><div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot"><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>`,
+  sheet(html`<h2 data-when>When are you making it?</h2>${r.freeze ? html`<div class="seg links" role="tablist" aria-label="Cooking it, or from the freezer?"><button role="tab" data-from="" aria-selected="true">Cook it</button><button role="tab" data-from="freezer" aria-selected="false">${icon('snow')} From the freezer</button></div>` : ''}<div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot" data-many><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>`,
     (el, close) => el.addEventListener('click', (e) => {
       const s = e.target.closest('[data-step]');
       if (s) { serves = Math.min(24, Math.max(1, serves + Number(s.dataset.step))); el.querySelector('[data-n]').innerHTML = String(stepper(serves, 'people')); }
+      const from = e.target.closest('[data-from]');
+      if (from) {
+        frozen = Boolean(from.dataset.from);
+        el.querySelectorAll('[data-from]').forEach((x) => x.setAttribute('aria-selected', String(x === from)));
+        el.querySelector('[data-when]').textContent = frozen ? 'When are you having it?' : 'When are you making it?';
+        el.querySelector('[data-many]').hidden = frozen;
+      }
       const d = e.target.closest('[data-day]')?.dataset.day;
       if (!d) return;
-      (state.plan[d] ??= []).push({ id: r.id, serves });
+      (state.plan[d] ??= []).push(frozen ? { id: r.id, serves: 0, frozen: true } : { id: r.id, serves });
       save();
       close();
-      toast(`Planned for ${dayName(d).toLowerCase().replace(/^\w/, (c) => (['today', 'tomorrow'].includes(dayName(d).toLowerCase()) ? c : c.toUpperCase()))}`);
+      toast(`Planned for ${dayName(d).toLowerCase().replace(/^\w/, (c) => (['today', 'tomorrow'].includes(dayName(d).toLowerCase()) ? c : c.toUpperCase()))}${frozen ? ', from the freezer' : ''}`);
       done?.(d);
     }), { label: `Plan ${r.title}`, tall: true });
 }
