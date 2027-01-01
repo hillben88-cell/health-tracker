@@ -1,0 +1,50 @@
+{
+  "title": "Everyday Spaghetti Bolognese",
+  "blurb": "The midweek one: properly browned mince and a rich tomato sauce, without the four-hour wait. It makes six, so there’s some for the freezer.",
+  "cuisine": "Italian",
+  "course": "main",
+  "everyday": ["lunch", "dinner"],
+  "diet": ["beef"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 75,
+  "tomato": "cooked",
+  "ingredients": [
+    ["2 tbsp", "olive oil", "Cupboard"],
+    ["750 g", "beef mince, 15 percent fat", "Meat & fish"],
+    ["2", "onions, finely diced", "Fruit & veg"],
+    ["2", "carrots, finely diced", "Fruit & veg"],
+    ["2", "celery sticks, finely diced", "Fruit & veg"],
+    ["4", "garlic cloves, crushed", "Fruit & veg"],
+    ["3 tbsp", "tomato purée", "Cupboard"],
+    ["150 ml", "red wine", "Cupboard"],
+    ["800 g", "tinned chopped tomatoes", "Cupboard"],
+    ["300 ml", "beef stock", "Cupboard"],
+    ["2 tsp", "dried oregano", "Herbs & spices"],
+    ["1", "bay leaf", "Herbs & spices"],
+    ["500 g", "spaghetti", "Cupboard"],
+    ["60 g", "Parmesan, grated", "Dairy & eggs"]
+  ],
+  "method": [
+    "Heat half the {2 tbsp} oil in your widest pan over a high heat. Press in half the {750 g} mince in one layer and leave it alone for 4 minutes, until it’s dark brown underneath. Break it up, cook for 2 minutes more, then tip onto a plate. Repeat with the rest.",
+    "Turn the heat down to medium. Add the rest of the oil, the {2} onions, {2} carrots, {2} celery sticks and a good pinch of salt. Cook for 10 minutes, until soft, scraping up the brown bits as you stir.",
+    "Stir in the {4} garlic and {3 tbsp} tomato purée for 2 minutes, until it darkens. Pour in the {150 ml} wine and let it bubble until it’s almost gone.",
+    "Put the mince back in with the {800 g} tomatoes, {300 ml} stock, {2 tsp} oregano and {1} bay leaf. Simmer gently with the lid half on for 45 minutes, stirring now and then, until it’s thick and rich. Take out the bay leaf and season well.",
+    "Boil the {500 g} spaghetti in salted water until it has 1 minute left to go. If you’re freezing some of the sauce, cook about 85g for each person eating now. Save a mugful of the water, then drain.",
+    "Toss the spaghetti through the sauce over the heat for 1 minute, loosening it with a splash of the water. Serve with the {60 g} Parmesan."
+  ],
+  "why": {
+    "1": ["Why leave the mince alone?", "Keep stirring and its juice leaks out, so it stews and turns grey. Left still in a hot pan it browns, and that’s where the deep, savoury flavour comes from."],
+    "3": "tomato-puree",
+    "6": "finish-pasta"
+  },
+  "tip": "The sauce tastes even better the next day. Leftovers keep in the fridge for 2 days, and they’re good on a jacket potato for lunch.",
+  "freeze": {"as": "sauce", "after": 4, "ml": 275, "add": "spaghetti", "what": "Freeze the sauce on its own, and cook the spaghetti fresh."},
+  "swaps": {
+    "gluten": "Use gluten-free spaghetti, and check the stock.",
+    "onion": "Leave the onions out and use an extra carrot and celery stick. Check the stock too.",
+    "peanut": "free"
+  },
+  "added": "2027-01-01"
+}

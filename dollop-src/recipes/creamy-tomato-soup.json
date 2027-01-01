@@ -1,0 +1,44 @@
+{
+  "title": "Creamy Tomato and Roasted Garlic Soup",
+  "blurb": "A whole bulb of garlic, roasted until sweet, with tomatoes and carrots. Make a big pan and freeze the rest for lunches.",
+  "cuisine": "British",
+  "course": "main",
+  "everyday": ["lunch", "dinner"],
+  "diet": ["vegetarian"],
+  "skill": "Practised",
+  "serves": 6,
+  "prep": 15,
+  "cook": 60,
+  "tomato": "cooked",
+  "ingredients": [
+    ["1.5 kg", "ripe tomatoes, halved", "Fruit & veg"],
+    ["500 g", "carrots, sliced 1cm thick", "Fruit & veg"],
+    ["2", "onions, in wedges", "Fruit & veg"],
+    ["1", "garlic bulb", "Fruit & veg"],
+    ["3 tbsp", "olive oil", "Cupboard"],
+    ["2 tbsp", "tomato purée", "Cupboard"],
+    ["900 ml", "vegetable stock", "Cupboard"],
+    ["100 ml", "double cream", "Dairy & eggs"],
+    ["300 g", "crusty bread", "Bakery & baking"]
+  ],
+  "method": [
+    "Heat the oven to 200°C fan. Toss the {500 g} carrots and {2} onions in most of the {3 tbsp} oil and spread them over two large trays. Add the {1.5 kg} tomatoes, cut side up so their juice can steam off, and season well.",
+    "Slice the top off the {1} garlic bulb, drizzle it with the rest of the oil and wrap it in foil. Put it on one of the trays and roast for 45 minutes, swapping the trays halfway, until the carrots are soft and the tomatoes are catching at the edges.",
+    "Squeeze the soft garlic out of its skin into a large pan. Scrape in everything from the trays, sticky bits included, with the {2 tbsp} tomato purée and {900 ml} stock. Simmer for 10 minutes.",
+    "Blend until completely smooth, adding a splash of water if it’s too thick. Taste, then season with salt and pepper.",
+    "Stir in the {100 ml} double cream over a low heat until the soup is hot, but don’t let it boil. Serve with the {300 g} bread."
+  ],
+  "why": {
+    "2": ["Why roast the garlic whole?", "Raw garlic is fiery. Slow heat inside its skin turns it soft, sweet and mild, which is why you can use the whole bulb."],
+    "4": ["Why carrots?", "Roasting brings out their sweetness, which balances the sharp tomatoes. Blended, they make the soup thick without any flour."],
+    "5": ["Why does the cream go in last?", "Tomatoes are acidic, and boiling cream with acid can make it curdle. Stirred in gently at the end, it stays smooth."]
+  },
+  "tip": "In winter, use 3 tins of plum tomatoes. Drain them before roasting and use the juice for some of the stock. For a more filling lunch, blend in a tin of white beans.",
+  "freeze": {"as": "soup", "after": 4, "ml": 400, "add": "cream and bread", "what": "Freeze it before the cream goes in, then carry on from step 5. You need about a tablespoon of cream for each portion."},
+  "swaps": {
+    "gluten": "Serve it with gluten-free bread, and check the stock.",
+    "onion": "Leave the onions out and use two more carrots. Check the stock too.",
+    "peanut": "free"
+  },
+  "added": "2027-01-01"
+}
