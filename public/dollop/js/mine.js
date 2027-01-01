@@ -36,6 +36,7 @@ export function refreshMine() {
 export const newId = () => `my-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 export function keep(id, fields) {
   state.mine[id] = { at: Date.now(), ...state.mine[id], ...fields };
+  delete state.mine[id].via; // theirs to change now, if it came from someone they plan with
   save();
   refreshMine();
 }

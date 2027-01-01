@@ -290,6 +290,18 @@ export function addToShop(id, serves) {
   else recipes.push({ id, serves });
   for (const [, , name] of recipe(id).ingredients) { const k = itemKey(name); delete done[EGG.test(k) ? 'egg' : k]; }
 }
+/** Put planned meals on the list, leaving out any portions that are already on it. Returns how many meals were added. */
+export function shopFor(meals) {
+  let n = 0;
+  for (const p of meals) {
+    const more = p.serves - (p.got ?? 0);
+    if (more <= 0) continue;
+    addToShop(p.id, more);
+    p.got = p.serves;
+    n += 1;
+  }
+  return n;
+}
 /** How many things are still to buy. */
 export const toBuy = () => [...shopping().values()].flat().filter((i) => !state.shop.done[i.key]).length + state.shop.extra.filter((x) => !x.done).length;
 export const shopText = () => {

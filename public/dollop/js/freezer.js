@@ -1,6 +1,7 @@
 // What freezes well, how much of the tray it fills, and what's left to add on the night.
 import { state, iso, fromIso, addDays, eats, shortDate, plural } from './core.js';
 import { matching, recipe, family } from './data.js';
+import { ours } from './table.js';
 
 export const GROUPS = { soup: 'Soups', curry: 'Curries', stew: 'Stews and chillies', sauce: 'Sauces', bake: 'Bakes', loose: 'Everything else' };
 
@@ -22,7 +23,7 @@ export const batches = (id) => Object.entries(state.stock).map(([key, b]) => ({ 
 export const taking = (p) => p.out ?? Math.max(1, Math.ceil(eats(p)));
 /** Portions in there, and how many of them are spoken for by the plan. */
 export const total = (id) => batches(id).reduce((n, b) => n + b.n, 0);
-export const spoken = (id) => Object.values(state.plan).flat().filter((p) => p.id === id && p.frozen && !p.used).reduce((n, p) => n + taking(p), 0);
+export const spoken = (id) => Object.values(state.plan).flat().filter((p) => p.id === id && p.frozen && !p.used && ours(p)).reduce((n, p) => n + taking(p), 0);
 /** How many are left to plan. Below 0 means more are planned than are in there. */
 export const left = (id) => total(id) - spoken(id);
 export function store(id, n, at = iso()) { state.stock[`${id.slice(0, 44)}-${Date.now().toString(36)}`] = { id, n, at }; }
@@ -42,7 +43,7 @@ export function settle() {
   let any = false;
   for (const d of Object.keys(state.plan).sort()) {
     if (d >= iso()) continue;
-    for (const p of state.plan[d]) if (p.frozen && !p.used) { take(p.id, taking(p)); p.used = true; any = true; }
+    for (const p of state.plan[d]) if (p.frozen && !p.used) { if (ours(p)) take(p.id, taking(p)); p.used = true; any = true; }
   }
   return any;
 }
