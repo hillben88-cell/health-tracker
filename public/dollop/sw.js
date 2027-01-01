@@ -4,10 +4,10 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-52bc10b3b9';
+const VERSION = 'dollop-3b2faee285';
 const FILES = {
   'css/app.css': 'edab6cc9a0',
-  'data/recipes.json': '842161ddd7',
+  'data/recipes.json': 'c0d46a63d2',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
   'icons/d-180.png': '29ed449074',
@@ -139,6 +139,7 @@ const FILES = {
   'img/full/chicken-leek-pie.webp': '230ef548cc',
   'img/full/chicken-noodle-soup.webp': 'fe536acdc6',
   'img/full/chicken-parfait.webp': 'a44c414cb5',
+  'img/full/chickn-mushroom-leek-risotto.webp': 'f57cc494fc',
   'img/full/chiles-rellenos.webp': 'c403831abb',
   'img/full/chilli-tofu-noodles.webp': '5a238ee910',
   'img/full/chimichurri-steak.webp': 'cfafb617da',
@@ -508,6 +509,7 @@ const FILES = {
   'img/thumb/chicken-leek-pie.webp': '1b4f016aba',
   'img/thumb/chicken-noodle-soup.webp': '6d939c6f15',
   'img/thumb/chicken-parfait.webp': '75b2ee0a81',
+  'img/thumb/chickn-mushroom-leek-risotto.webp': 'e7754eb7c7',
   'img/thumb/chiles-rellenos.webp': '02b76de1ef',
   'img/thumb/chilli-tofu-noodles.webp': '595b4e6cd0',
   'img/thumb/chimichurri-steak.webp': '6326c91a5d',

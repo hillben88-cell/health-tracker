@@ -1,0 +1,47 @@
+{
+  "title": "Chick’n, Mushroom and Leek Risotto",
+  "blurb": "Deeply browned mushrooms and golden chick’n through soft leeks and silky rice, sharpened with lemon and plenty of parsley.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": ["vegetarian"],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 15,
+  "cook": 40,
+  "ingredients": [
+    ["320 g", "carnaroli or arborio rice", "Cupboard"],
+    ["350 g", "Quorn pieces", "Frozen"],
+    ["400 g", "chestnut mushrooms, thickly sliced", "Fruit & veg"],
+    ["2", "leeks, trimmed, washed and finely sliced", "Fruit & veg"],
+    ["3", "garlic cloves, finely chopped", "Fruit & veg"],
+    ["1.2 l", "vegetable stock, hot", "Cupboard"],
+    ["175 ml", "dry white wine", "Cupboard"],
+    ["4 tbsp", "olive oil", "Cupboard"],
+    ["150 ml", "vegan single cream, such as soya", "Chilled"],
+    ["80 g", "vegetarian Italian-style hard cheese, finely grated", "Dairy & eggs"],
+    ["1", "lemon", "Fruit & veg"],
+    ["20 g", "flat-leaf parsley, chopped", "Fruit & veg"]
+  ],
+  "method": [
+    "Keep the {1.2 l} stock at a bare simmer in a small pan. Get a large frying pan very hot with {1 tbsp} of the oil and fry half the {400 g} mushrooms for 6 minutes, leaving them alone for the first 3, until deep golden. Tip onto a plate and do the rest in another {1 tbsp} oil. Salt them once they’ve browned.",
+    "Meanwhile, warm {1 tbsp} of the oil in a wide, heavy pan over a low heat. Cook the {2} leeks with a pinch of salt for 10 minutes until soft and sweet but not coloured, then add the {3} garlic cloves for 1 minute.",
+    "Fry the {350 g} Quorn in the mushroom pan with the last {1 tbsp} oil, straight from the freezer, for 10 to 12 minutes until golden all over. Season and add to the mushrooms. Swirl a ladle of hot stock round the empty pan, scrape up the brown bits and pour it back into the rest of the stock.",
+    "While the Quorn browns, turn the leeks up to medium. Stir in the {320 g} rice for 3 minutes until it’s hot and see-through at the edges, then add the {175 ml} wine and let it bubble away completely.",
+    "Add the stock a ladle at a time, stirring often and waiting for each one to be absorbed before adding the next. Keep it at a gentle bubble. After 16 to 18 minutes the grains should be tender with a little bite in the middle. You may not need all the stock.",
+    "Fold in the Quorn and two thirds of the mushrooms for 2 minutes to heat through. Stop while it’s still a little looser than you’d like, as it keeps thickening.",
+    "Take the pan off the heat. Beat in the {150 ml} cream and {80 g} cheese for a full minute until glossy. Stir in the zest of the {1} lemon, half its juice and most of the {20 g} parsley. Taste, then add more lemon, salt and black pepper until it tastes bright.",
+    "Rest it for 2 minutes, then loosen with a splash of stock if it needs it. Spoon into warm bowls and top with the rest of the mushrooms and parsley."
+  ],
+  "why": {
+    "1": "mushrooms",
+    "5": "risotto",
+    "7": ["Why take it off the heat first?", "Vegan cream can split if it boils, and lemon makes that more likely. Off the heat, the cream and cheese melt into the starchy stock and stay smooth."]
+  },
+  "tip": "Parmesan isn’t vegetarian, as it’s made with calf rennet. Look for “Italian-style hard cheese” with a vegetarian label, and check the wine has one too.",
+  "swaps": {
+    "gluten": "free",
+    "onion": null,
+    "peanut": "free"
+  },
+  "added": "2027-01-01"
+}

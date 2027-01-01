@@ -8,7 +8,7 @@ const stem = (w) => w.replace(/ies$/, 'y').replace(/oes$/, 'o').replace(/ves$/, 
 const stems = (s) => plain(s).split(' ').map(stem).join(' ');
 const phrases = [...Object.entries(data.contains).flatMap(([codes, l]) => l.map((p) => [stems(p), codes.split(' '), p])), ...data.safePhrases.map((p) => [stems(p), [], p])].sort((a, b) => b[0].length - a[0].length);
 // Mature hard cheeses have next to no lactose left (about 0.1 g in 100 g). Everything else with milk in it counts.
-const HARD = new Set(['parmesan', 'pecorino', 'pecorino romano', 'cheddar', 'gruyere', 'manchego', 'kefalotyri', 'vegetarian hard cheese'].map(stems));
+const HARD = new Set(['parmesan', 'pecorino', 'pecorino romano', 'cheddar', 'gruyere', 'manchego', 'kefalotyri', 'vegetarian hard cheese', 'vegetarian italian style hard cheese'].map(stems));
 const safe = new Set(data.safeWords.split(' ').map(stem));
 
 /** 'dark soy sauce' → { codes: ['gluten', 'soya'], unknown: [] } */
