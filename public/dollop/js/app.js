@@ -1,12 +1,13 @@
 // Dollop: the router and the frame around every screen.
-import { html, onSave } from './core.js';
+import { html, onSave, save, iso } from './core.js';
 import { loadRecipes, setCuisines, toBuy } from './data.js';
 import { icon, toggleSave, toast, share, closeSheet, blob, badge as dBadge } from './ui.js';
 import { starting, curtainUp } from './start.js';
 import { initTimers } from './timers.js';
 import { refreshMine } from './mine.js';
 import { loadPhotos } from './photos.js';
-import { initSync } from './sync.js';
+import { initSync, status as sync } from './sync.js';
+import { settle } from './freezer.js';
 import home from './views/home.js';
 import search from './views/search.js';
 import recipeView from './views/recipe.js';
@@ -20,9 +21,10 @@ import syncView from './views/sync.js';
 import settings from './views/settings.js';
 import edit from './views/edit.js';
 import together from './views/together.js';
+import pizza from './views/pizza.js';
 import skills from './views/skills.js';
 
-const ROUTES = [[/^$/, home], [/^search$/, search], [/^c\/([\w-]+)$/, search], [/^r\/([\w-]+)$/, recipeView], [/^cook\/([\w-]+)$/, cook], [/^plan$/, plan], [/^shop$/, shop], [/^saved$/, saved], [/^fridge$/, fridge], [/^freezer$/, freezer], [/^together$/, together], [/^sync$/, syncView], [/^settings$/, settings], [/^add$/, edit], [/^edit\/([\w-]+)$/, edit], [/^skills(?:\/(\w+))?$/, skills]];
+const ROUTES = [[/^$/, home], [/^search$/, search], [/^(?:c\/)?pizza$/, pizza], [/^c\/([\w-]+)$/, search], [/^r\/([\w-]+)$/, recipeView], [/^cook\/([\w-]+)$/, cook], [/^plan$/, plan], [/^shop$/, shop], [/^saved$/, saved], [/^fridge$/, fridge], [/^freezer$/, freezer], [/^together$/, together], [/^sync$/, syncView], [/^settings$/, settings], [/^add$/, edit], [/^edit\/([\w-]+)$/, edit], [/^skills(?:\/(\w+))?$/, skills]];
 const TABS = [['home', 'Home', '#/'], ['search', 'Search', '#/search'], ['plan', 'Plan', '#/plan'], ['shop', 'Shop', '#/shop'], ['saved', 'Yours', '#/saved', 'heart']];
 
 const app = document.getElementById('app');
@@ -161,6 +163,11 @@ history.scrollRestoration = 'manual';
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.dollopInstall = e; });
 document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.classList.add('missing'); }, true);
 onSave(badge);
+// Once a day, count out what's been eaten from the freezer. With other devices to keep in step with, hear from them first.
+let settled = '';
+const count = () => { if (settled === iso() || (sync.on && !sync.at && sync.trouble !== 'signal')) return; settled = iso(); if (settle()) save(); };
+document.addEventListener('dollop:sync', count);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(count, 1500); });
 // Something changed on another device. Lists show it straight away, unless someone's in the middle of typing.
 const typing = () => /^(?:INPUT|TEXTAREA)$/.test(document.activeElement?.tagName) || document.querySelector('.sheet-wrap');
 let stale = false;
@@ -175,9 +182,10 @@ try {
   if (!history.state) history.replaceState({ depth: 0, key: 'first' }, '');
   depth = history.state.depth ?? 0;
   render();
-  curtainUp({ open(path) { depth = 1; history.pushState({ depth, key: `${Date.now()}` }, '', `#${path}`); render(); } });
+  curtainUp({ open(path) { depth = 1; history.pushState({ depth, key: `${Date.now()}` }, '', `#${path}`); render(); } }).then(() => { theme.content = view.tint ?? '#ffffff'; onScroll(); });
   initTimers();
   initSync();
+  count();
   navigator.storage?.persist?.().catch(() => {});
 } catch (err) {
   console.error(err);

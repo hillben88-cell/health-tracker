@@ -1,5 +1,6 @@
 // Walks through Dollop the way a cook would, on a phone-sized screen, and checks what it finds.
 //   node dollop-src/tests/app.cjs [folder for screenshots]
+//   ONLY=sync,account node dollop-src/tests/app.cjs     just those groups
 // Needs Playwright with Chromium. Starts its own small web server.
 const http = require('http');
 const fs = require('fs');
@@ -60,7 +61,9 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
   await new Promise((r) => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
+  const only = process.env.ONLY?.split(','); // ONLY=plan-shop,sync runs just those groups
   const group = async (name, { started = true, ...opts }, fn) => {
+    if (only && !only.includes(name)) return;
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', ...opts });
     if (started) await ctx.addInitScript(() => { try { sessionStorage.dollopStarted = 1; } catch {} }); // skip the start screen, except where it's what's being checked
     const page = await ctx.newPage();
@@ -71,7 +74,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
     const open = async (hash = '/') => { await page.goto(`${base}#${hash}`); await page.waitForSelector('.screen > *'); };
     const shot = (n) => SHOTS && page.screenshot({ path: path.join(SHOTS, `${name}-${n}.png`) });
     const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1') || '{}'));
-    try { await fn({ page, ctx, open, shot, saved }); } catch (e) { check(`${name}: finished`, false, e.message.split('\n')[0]); }
+    try { await fn({ page, ctx, open, shot, saved }); } catch (e) { check(`${name}: finished`, false, e.message.split('\n').slice(0, 4).join(' ')); }
     check(`${name}: no errors`, !errors.length, errors.slice(0, 3));
     await ctx.close();
   };
@@ -516,7 +519,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await open('/search');
       await appears('.search .band');
       const shown = await page.$$eval('.search .tile', (l) => l.map((x) => x.getAttribute('href')));
-      const every = await page.evaluate(async () => Object.keys((await import('./js/collections.js')).COLLECTIONS).map((k) => `#/c/${k}`));
+      const every = await page.evaluate(async () => Object.entries((await import('./js/collections.js')).COLLECTIONS).map(([k, c]) => c.to ?? `#/c/${k}`));
       check('Search has every collection, once', shown.length === every.length && every.every((h) => shown.includes(h)), shown);
       await open('/r/pad-thai');
       await appears('.recipe');
@@ -613,9 +616,12 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('[aria-label="Week after"]');
       check('moves to next week', (await page.textContent('.page-title')) === 'Next week');
       await page.click('[data-fill]');
+      for (const k of ['breakfast', 'lunch']) await page.click(`.sheet [data-row=${k}] [data-step="-1"]`);
+      await page.click('.sheet [data-go]');
+      await page.waitForSelector('.sheet', { state: 'detached' });
       const plan = (await saved()).plan;
       const ids = Object.values(plan).flat().map((p) => p.id);
-      check('fills seven days, no repeats', ids.length === 7 && new Set(ids).size === 7, ids);
+      check('fills seven dinners, no repeats', ids.length === 7 && new Set(ids).size === 7 && Object.values(plan).flat().every((p) => p.serves === 2 && !p.meal), ids);
       await shot('week');
       await page.click('[data-shop]');
       check('the whole week goes on the list', (await saved()).shop.recipes.length === 7);
@@ -724,7 +730,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('dinners come first', got.map((i) => ['main', 'snack', 'sweet', 'breakfast'].indexOf(book.find((r) => r.id === i).course)).every((x, i, l) => !i || l[i - 1] <= x));
       check('and it doesn’t offer to filter what’s already filtered', !(await page.$('.quick [data-k="plant"]')) && !(await page.$('.quick [data-k="chicken"]')));
 
-      const sets = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); const { matching, isPlant } = await import(new URL('js/data.js', location.href)); return Object.entries(COLLECTIONS).map(([k, c]) => [k, c.list().length, matching((r) => c.has(r) && isPlant(r)).length, c.list().map((r) => r.id).join()]); });
+      const sets = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); const { matching, isPlant } = await import(new URL('js/data.js', location.href)); return Object.entries(COLLECTIONS).filter(([, c]) => !c.to).map(([k, c]) => [k, c.list().length, matching((r) => c.has(r) && isPlant(r)).length, c.list().map((r) => r.id).join()]); });
       const wrong = [];
       for (const [key, size, plants, order] of sets) {
         await open(`/c/${key}`);
@@ -814,7 +820,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.waitForSelector('.freezer');
       const all = await page.$$eval('.freezer .card', (l) => l.map((x) => x.dataset.id));
       const heads = await page.$$eval('.freezer h2', (l) => l.map((x) => x.textContent));
-      check('soups, curries, stews, sauces, bakes and the rest, once each', heads.join() === 'Soups,Curries,Stews and chillies,Sauces,Bakes,Everything else' && all.length > 60 && new Set(all).size === all.length, [heads, all.length]);
+      check('soups, curries, stews, sauces, bakes and the rest, once each', heads.join() === 'In your freezer,Fill it up,Soups,Curries,Stews and chillies,Sauces,Bakes,Everything else' && all.length > 60 && new Set(all).size === all.length, [heads, all.length]);
       await shot('page');
       await page.click('[data-show="carb"]');
       const adds = await page.$$eval('.freezer .meta', (l) => l.map((x) => x.textContent));
@@ -938,6 +944,333 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('the food is told apart from what’s done to it', last.join('|').toLowerCase() === 'onions|finely chopped', last);
     }),
 
+    group('account', {}, async ({ page: a, ctx, open, shot }) => {
+      const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
+      const seed = (p, s) => p.addInitScript((x) => localStorage.getItem('dollop:v1') || localStorage.setItem('dollop:v1', x), JSON.stringify(s));
+      const device = async (s = {}) => { const c = await browser.newContext({ viewport: { width: 820, height: 1180 }, serviceWorkers: 'block', reducedMotion: 'reduce' }); await c.addInitScript(() => { try { sessionStorage.dollopStarted = 1; } catch {} }); const p = await c.newPage(); p.setDefaultTimeout(6000); await seed(p, s); await p.goto(`${base}#/saved`); await p.waitForSelector('.screen > *'); return p; };
+      const post = async (q) => { const r = await api.sync.POST(new Request('http://localhost/api/sync', { method: 'POST', body: JSON.stringify(q), headers: { 'x-forwarded-for': q.ip ?? '' } })); return { status: r.status, ...(await r.json()) }; };
+      const fill = async (p, email, password) => { await p.fill('.account [name=email]', email); await p.fill('.account [name=password]', password); await p.click('.account button:not([data-peek])'); };
+      const day = new Date().toLocaleDateString('en-CA');
+      await seed(a, { saved: { moussaka: 1 }, plan: { [day]: [{ id: 'moussaka', serves: 2 }] } });
+      await open('/saved');
+      check('Yours offers to sign in', (await a.textContent('.nudge')).includes('Sign in'));
+      await a.click('.nudge');
+      await a.click('[data-side=new]');
+      await shot('create');
+      await fill(a, 'Cook@Example.com ', 'short');
+      check('a short password isn’t accepted', await a.isVisible('.account [name=password]:invalid') && !(await a.evaluate(() => localStorage.getItem('dollop:sync'))));
+      await fill(a, 'Cook@Example.com ', 'correct horse');
+      await a.waitForSelector('[data-email]');
+      check('an account is made from what’s on this device', (await a.textContent('[data-email]')) === 'cook@example.com');
+      await a.waitForFunction(() => document.querySelector('[data-says]').textContent.startsWith('Up to date'));
+      await shot('signed-in');
+      const code = await a.textContent('[data-code]');
+
+      const b = await device({ saved: { tiramisu: 1 } });
+      await b.click('.nudge');
+      await fill(b, 'cook@example.com', 'wrong horse');
+      await b.waitForFunction(() => document.querySelector('[data-err]').textContent);
+      check('the wrong password gets nowhere', (await b.textContent('[data-err]')).includes('don’t match') && !(await b.isVisible('[data-email]')));
+      await fill(b, ' COOK@example.com', 'correct horse');
+      await b.waitForSelector('[data-email]');
+      const two = await has(b);
+      check('signing in brings the plan and saved recipes, and keeps this device’s', two.plan[day]?.[0].id === 'moussaka' && Object.keys(two.saved).sort().join() === 'moussaka,tiramisu', two.plan);
+      await b.goto(`${base}#/r/pad-thai`);
+      await b.click('[data-save=pad-thai] >> visible=true');
+      await b.waitForFunction(() => !Object.keys(JSON.parse(localStorage.getItem('dollop:sync')).wait).length);
+      await a.goto(`${base}vercel.json`); // picked up again later
+      await open('/saved');
+      await a.waitForFunction(() => document.querySelector('.saved [data-id=pad-thai]'), null, { timeout: 5000 }).catch(() => {});
+      check('a recipe saved on the iPad is saved on the phone', await a.isVisible('.saved [data-id=pad-thai]'));
+
+      const other = await post({ op: 'signup', email: 'someone@else.com', password: 'their own one' });
+      const theirs = await post({ op: 'sync', v: 2, code: other.code, rev: 0, changes: {} });
+      check('someone else’s account has its own empty kitchen', other.code !== code.replace(/-/g, '') && !Object.keys(theirs.items).length, theirs);
+      check('one account for each email', (await post({ op: 'signup', email: 'COOK@example.com', password: 'something else' })).why === 'taken');
+      check('no such account looks the same as a wrong password', (await post({ op: 'signin', email: 'nobody@example.com', password: 'something' })).why === 'wrong');
+      const all = JSON.stringify([...database.data].map(([k, v]) => [k, [...v]]));
+      check('nothing in the database can be read or opened', !/example\.com|horse/.test(all) && !all.includes(code.replace(/-/g, '')) && !all.includes(code));
+      let last; for (let i = 0; i < 11; i += 1) last = await post({ op: 'signin', email: 'someone@else.com', password: `guess ${i}` });
+      check('guessing passwords is stopped', last.why === 'tries' && last.status === 429, last);
+      check('even with the right one, until later', (await post({ op: 'signin', email: 'someone@else.com', password: 'their own one' })).why === 'tries');
+
+      await open('/sync');
+      await a.click('[data-change]');
+      await a.fill('.sheet [name=password]', 'a better one');
+      await a.click('.sheet button:not([data-peek])');
+      await a.waitForFunction(() => document.getElementById('toast').textContent.includes('New password'));
+      check('a new password replaces the old one', (await post({ op: 'signin', email: 'cook@example.com', password: 'correct horse' })).why === 'wrong' && (await post({ op: 'signin', email: 'cook@example.com', password: 'a better one' })).code === code.replace(/-/g, ''));
+      check('it takes the kitchen’s own code to change it', (await post({ op: 'password', email: 'cook@example.com', code: other.code, password: 'stolen now' })).why === 'match');
+
+      await b.goto(`${base}#/sync`);
+      await b.click('[data-out]');
+      await b.waitForSelector('.account');
+      const gone = await has(b);
+      check('signing out clears this device', !Object.keys(gone.saved).length && !Object.keys(gone.plan).length && !(await b.evaluate(() => localStorage.getItem('dollop:sync'))), gone);
+      await b.click('[data-forgot]');
+      await b.fill('.sheet [name=email]', 'cook@example.com');
+      await b.fill('.sheet [name=code]', code.toLowerCase());
+      await b.fill('.sheet [name=password]', 'remembered it');
+      await b.click('.sheet .btn');
+      await b.waitForSelector('[data-email]');
+      check('a forgotten password can be changed with the code', Object.keys((await has(b)).saved).length === 3);
+
+      const friend = await post({ op: 'signup', email: 'friend@example.com', password: 'friend’s own', code });
+      check('two people can have an account each for one kitchen', friend.code === code.replace(/-/g, ''));
+      await b.goto(`${base}#/sync`);
+      await b.click('[data-close]');
+      await b.fill('.sheet [name=password]', 'remembered it');
+      await b.click('.sheet .btn');
+      await b.waitForSelector('[data-side]');
+      check('deleting an account leaves the other person’s kitchen', Object.keys((await post({ op: 'sync', v: 2, code, rev: 0, changes: {} })).items).length > 2);
+      await post({ op: 'leave', email: 'friend@example.com', password: 'friend’s own' });
+      check('and the last to go takes the kitchen with them', (await post({ op: 'sync', v: 2, code, rev: 0, changes: {} })).why === 'none');
+      await b.context().close();
+    }),
+
+    group('newer', {}, async ({ page, open }) => {
+      const post = async (q) => (await api.sync.POST(new Request('http://localhost/api/sync', { method: 'POST', body: JSON.stringify(q) }))).json();
+      const { code } = await post({ op: 'create' });
+      await post({ op: 'sync', v: 2, code, rev: 0, changes: { 'stock/bolognese-1': [Date.now(), { id: 'bolognese', n: 3, at: '2027-01-01' }], pizza: [Date.now(), { n: 2, size: 12, nights: 2, at: '2027-01-08T19:00', mix: '2027-01-06T19:00' }], 'saved/moussaka': [Date.now(), 1] } });
+      const old = await post({ op: 'sync', code, rev: 0, changes: {} });
+      check('an older Dollop, or Triline, is only sent what it understands', Object.keys(old.items).join() === 'saved/moussaka', old.items);
+      await page.addInitScript(([c, rev]) => localStorage.getItem('dollop:sync') || localStorage.setItem('dollop:sync', JSON.stringify({ code: c, rev, wait: {}, sent: {} })), [code, old.rev]);
+      await open('/saved');
+      await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem('dollop:v1') || '{}').stock ?? {}).length, null, { timeout: 5000 }).catch(() => {});
+      check('and catches up once it’s updated', (await page.evaluate(() => { const x = JSON.parse(localStorage.getItem('dollop:v1')); return [x.stock?.['bolognese-1']?.n, x.pizza?.at].join(); })) === '3,2027-01-08T19:00');
+    }),
+
+    group('week', {}, async ({ page, open, saved, shot }) => {
+      const W = '/plan?week=2031-03-03';
+      const on = (d) => `[data-day="2031-03-0${d}"]`;
+      const closed = () => page.waitForSelector('.sheet', { state: 'detached' });
+      const plan = async () => (await saved()).plan;
+      const same = (...l) => new Set(l.map((x) => JSON.stringify([...x].sort((a, b) => (a.id < b.id ? -1 : 1)).map((p) => [p.id, p.serves, p.meal])))).size === 1;
+      await open(W);
+      await page.click('[data-usual]');
+      check('a usual week needs something planned first', /Plan a few meals first/.test(await page.textContent('.sheet')) && !(await page.$('.sheet [data-keep]')));
+      await page.keyboard.press('Escape');
+      await closed();
+      await page.click('[data-fill]');
+      await shot('fill');
+      await page.click('.sheet [data-go]');
+      await closed();
+      const all = Object.entries(await plan());
+      const of = (when) => all.map(([, l]) => l.filter((p) => (p.meal ?? 'dinner') === when));
+      check('Fill the gaps plans breakfast, lunch and dinner', all.length === 7 && ['breakfast', 'lunch', 'dinner'].every((w) => of(w).every((l) => l.length === 1)), all);
+      const lunch = of('lunch').flat();
+      check('a lunch that keeps is cooked once for up to three days', lunch.every((p, i) => (p.serves ? lunch.slice(i + 1, i + p.serves).every((x) => x.id === p.id && x.serves === 0) && p.serves <= 3 : lunch[i - 1]?.id === p.id)) && lunch.reduce((n, p) => n + p.serves, 0) === 7, lunch);
+      const look = await page.evaluate(async () => { const { recipe } = await import(new URL('js/data.js', location.href)); return Object.fromEntries(Object.values(JSON.parse(localStorage.getItem('dollop:v1')).plan).flat().map((p) => [p.id, [recipe(p.id).time, recipe(p.id).course]])); });
+      check('weekday breakfasts are quick', of('breakfast').slice(0, 5).flat().every((p) => look[p.id][0] <= 15), of('breakfast').flat());
+      check('each day is in the order it’s eaten', (await page.$$eval(on(4) + ' .when', (l) => l.map((x) => x.textContent).join())) === 'Breakfast,Lunch,Dinner');
+      await shot('full');
+
+      await page.click('[data-usual]');
+      await page.click('.sheet [data-keep]');
+      await closed();
+      const mine = JSON.stringify(await plan());
+      await open('/plan?week=2031-03-10');
+      await page.click('.day:nth-child(1) [data-add]');
+      await page.fill('.sheet input', 'pad thai');
+      await page.click('.sheet [data-pick=pad-thai]');
+      await closed();
+      await page.click('[data-usual]');
+      await shot('usual');
+      await page.click('.sheet [data-use]');
+      await closed();
+      const next = await plan();
+      check('a usual week goes round what’s already planned', next['2031-03-10'].map((p) => p.id).includes('pad-thai') && next['2031-03-10'].length === 3 && same(next['2031-03-12'], next['2031-03-05']), next['2031-03-10']);
+      await page.click('#toast button');
+      check('and can be undone', JSON.stringify(Object.entries(await plan()).filter(([d]) => d >= '2031-03-10')) === JSON.stringify([['2031-03-10', [next['2031-03-10'].find((p) => p.id === 'pad-thai')]]]));
+      await page.click('[data-usual]');
+      await page.click('.sheet [data-swap-all]');
+      await closed();
+      const last = Object.entries(await plan()).filter(([d]) => d >= '2031-03-10').map(([, l]) => l);
+      check('or replace it all', last.length === 7 && Object.entries(JSON.parse(mine)).every(([, l], i) => same(l, last[i])));
+
+      await open('/plan?week=2031-03-17');
+      await page.click('.day:nth-child(2) [data-add]');
+      await page.click('.sheet [data-when=breakfast]');
+      const ideas = await page.$$eval('.sheet [data-pick]', (l) => l.map((x) => x.dataset.pick));
+      check('adding a breakfast suggests breakfasts', ideas.length >= 4 && ideas.includes('overnight-oats') && !ideas.includes('pad-thai'), ideas);
+      await page.click('.sheet [data-pick=overnight-oats]');
+      await closed();
+      check('and it’s planned as one', (await plan())['2031-03-18'][0].meal === 'breakfast');
+      await open('/r/creamy-tomato-soup');
+      await page.click('[data-plan]');
+      check('a lunch recipe is planned for lunch', (await page.getAttribute('.sheet [data-meal=lunch]', 'aria-selected')) === 'true');
+      await page.keyboard.press('Escape');
+      await open('/plan?week=2031-03-03');
+      await page.click('[data-send]');
+      await page.click('[data-side=someone]');
+      const letter = await page.textContent('.letter');
+      check('sharing says which meal', /Monday: .+ \(breakfast\), .+ \(lunch\), /.test(letter), letter);
+    }),
+
+    group('stock', {}, async ({ page, open, saved, shot }) => {
+      const closed = () => page.waitForSelector('.sheet', { state: 'detached' });
+      const now = new Date(), ago = (n) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+      const count = async () => Object.values((await saved()).stock).sort((a, b) => (a.at < b.at ? -1 : 1)).map((b) => `${b.id} ${b.n}`).join();
+      await open('/freezer');
+      await page.click('[data-put]');
+      await page.fill('.sheet input', 'bolognese');
+      await page.click('.sheet [data-pick="everyday-bolognese"]');
+      await page.click('.sheet [data-step="1"]');
+      await page.click('.sheet [data-ago="30"]');
+      await page.click('.sheet [data-in]');
+      await closed();
+      check('what’s already in there can be added', (await count()) === 'everyday-bolognese 3' && Object.values((await saved()).stock)[0].at === ago(30) && /3 portions/.test(await page.textContent('.stock .row-head')), await count());
+      await open('/cook/everyday-bolognese');
+      await page.evaluate(() => { location.hash = '#/cook/everyday-bolognese?step=99'; });
+      await page.waitForSelector('[data-end-freeze]').catch(() => {});
+      check('finishing a recipe asks what’s going in the freezer', await page.isVisible('[data-end-freeze] [data-store]'));
+      await shot('cooked');
+      await page.click('[data-store]');
+      check('and adds it', (await count()) === 'everyday-bolognese 3,everyday-bolognese 4' && /4 portions in the freezer/.test(await page.textContent('[data-end-freeze]')), await count());
+      await open('/r/everyday-bolognese');
+      check('the recipe says how many you’ve got', /7 portions in your freezer/.test(await page.textContent('.in-stock')));
+      await page.click('[data-plan]');
+      await page.click('.sheet [data-from=freezer]');
+      check('planning it asks how many to take out', await page.isVisible('.sheet [data-out]') && !(await page.isVisible('.sheet [data-many]')) && /7 left/.test(await page.textContent('.sheet [data-out]')));
+      await page.click('.sheet [data-out] [data-step="1"]');
+      await shot('plan-sheet');
+      await page.click('.day-pick button:nth-child(3)');
+      await closed();
+      await open('/freezer');
+      check('what’s planned is set aside', /3 planned/.test(await page.textContent('.stock li')), await page.textContent('.stock li'));
+      await shot('stock');
+      await page.evaluate(([old]) => { const s = JSON.parse(localStorage.getItem('dollop:v1')); s.plan = { [old]: [{ id: 'everyday-bolognese', serves: 0, frozen: true, out: 4 }] }; localStorage.setItem('dollop:v1', JSON.stringify(s)); }, [ago(2)]);
+      await page.reload();
+      await page.waitForFunction(() => Object.values(JSON.parse(localStorage.getItem('dollop:v1')).plan)[0][0].used, null, { timeout: 4000 }).catch(() => {});
+      check('once it’s eaten it comes off, oldest first', (await count()) === 'everyday-bolognese 3', await count());
+      await page.reload();
+      await page.waitForSelector('.stock li');
+      check('and only once', (await count()) === 'everyday-bolognese 3');
+      await page.evaluate(([old]) => { const s = JSON.parse(localStorage.getItem('dollop:v1')); s.plan = {}; s.stock = { a: { id: 'creamy-tomato-soup', n: 2, at: old }, b: { id: 'paneer-ruby', n: 2, at: old } }; localStorage.setItem('dollop:v1', JSON.stringify(s)); }, [ago(80)]);
+      await open('/');
+      await page.reload();
+      await page.waitForSelector('.ways');
+      check('Home says when something needs eating', /needs eating/.test(await page.textContent('.ways')), await page.textContent('.ways'));
+      await open('/plan?week=2031-03-03');
+      await page.click('[data-fill]');
+      check('filling the week offers the freezer first', /4 portions in there/.test(await page.textContent('.sheet')));
+      await page.click('.sheet [data-go]');
+      await closed();
+      const frozen = Object.values((await saved()).plan).flat().filter((p) => p.frozen);
+      check('soup for lunches, curry for a dinner, and never more than there is', frozen.filter((p) => p.id === 'creamy-tomato-soup' && p.meal === 'lunch' && p.out === 1).length === 2 && frozen.filter((p) => p.id === 'paneer-ruby' && !p.meal && p.out === 2).length === 1 && frozen.length === 3, frozen);
+      await page.click('.meal:has([data-frozen].on) [data-many] >> nth=0');
+      await page.click('[data-frozen].on >> visible=true');
+      await open('/freezer');
+      for (let i = 0; i < 2; i += 1) await page.click('.stock [data-id=paneer-ruby] [data-step="-1"]');
+      check('the last one goes off the list, with a way back', !(await page.$('.stock [data-id=paneer-ruby]')) && /last of it/.test(await page.textContent('#toast')));
+      await page.click('#toast button');
+      check('there', await page.isVisible('.stock [data-id=paneer-ruby]'));
+    }),
+
+    group('pizza', {}, async ({ page, open, saved, shot }) => {
+      const at = (day, h, m = 0) => page.clock.setFixedTime(new Date(2027, 0, day, h, m)); // the 5th is a Tuesday
+      const dough = async () => (await page.$$eval('.weigh dd', (l) => l.map((x) => x.textContent))).join(' ');
+      const when = async () => (await page.$$eval('.by-when li', (l) => l.map((x) => `${x.querySelector('time').innerText.replace(/\s+/g, ' ')} ${x.querySelector(':scope > div b').textContent}`))).join(' | ');
+      const nights = () => page.$eval('[data-nights][aria-pressed=true]', (b) => b.textContent);
+      await at(5, 10);
+      await open('/');
+      await page.click('.tile[href="#/pizza"]');
+      await page.waitForSelector('.bake-it');
+      check('pizza night starts from Friday evening, with two nights in the fridge', (await page.inputValue('[data-day-in]')) === '2027-01-08' && (await page.inputValue('[data-time-in]')) === '19:00' && (await nights()) === '2 nights');
+      check('it works back from when they want to eat', (await when()) === '7pm Tomorrow Mix and knead | 9pm Tomorrow Shape it into 2 tight balls | 4pm Friday Take them out of the fridge | 6:30pm Friday Light the oven | 7pm Friday First pizza', await when());
+      for (let i = 0; i < 2; i += 1) await page.click('[data-step="1"]');
+      const r = await page.evaluate(async () => (await (await fetch('data/recipes.json')).json()).recipes.find((x) => x.id === 'ooni-pizza-dough'));
+      const line = (name) => JSON.stringify(r.ingredients.find((x) => JSON.stringify(x).includes(name)));
+      const four = await dough();
+      check('four 12 inch pizzas are the same as the dough recipe', four.startsWith('605g 375g 15g 1.4g') && /605/.test(line('00 flour')) && /375/.test(line('water')) && /15/.test(line('sea salt')), [four, line('00 flour'), line('water'), line('sea salt')]);
+      await page.click('[data-size="16"]');
+      check('a bigger pizza takes more', (await dough()).startsWith('800g 495g 20g') && /330g/.test(await page.textContent('.weigh')), await dough());
+      await page.click('[data-size="12"]');
+      await page.click('[data-nights="0"]');
+      check('the same day needs more yeast and warmer water', (await dough()).endsWith('2.4g') && /Lukewarm/.test(await page.textContent('.weigh')) && /^2:30pm Friday Mix.*4:45pm Friday Shape.*6:30pm Friday Light/.test(await when()), [await dough(), await when()]);
+      await page.selectOption('[data-day-in]', '2027-01-06');
+      check('sooner means fewer nights', (await nights()) === '1 night' && (await page.isDisabled('[data-nights="2"]')) && /^7pm Today Mix/.test(await when()), await when());
+      await page.selectOption('[data-day-in]', '2027-01-05');
+      await page.fill('[data-time-in]', '19:00');
+      check('tonight’s still possible', (await nights()) === 'Same day' && (await page.isDisabled('[data-nights="1"]')));
+      await page.fill('[data-time-in]', '12:00');
+      check('but not in two hours', /too soon.*today at 2:30pm/.test(await page.textContent('.soon')) && !(await page.$('.weigh')), await page.textContent('.soon').catch(() => ''));
+      await page.click('[data-soonest]');
+      check('and it offers the soonest', (await page.inputValue('[data-time-in]')) === '14:30' && (await nights()) === 'Same day');
+      await page.selectOption('[data-day-in]', '2027-01-08');
+      await page.fill('[data-time-in]', '19:30');
+      await shot('dough');
+      await page.click('[data-buy]');
+      const list = (await saved()).shop.extra.map((x) => x.name);
+      await page.click('[data-step="-1"]');
+      await page.click('[data-buy]');
+      check('the flour goes on the shopping list, once', list[0] === '00 flour, 605g' && list.length === 4 && (await saved()).shop.extra.length === 4 && (await saved()).shop.extra[0].name === '00 flour, 455g', [list, (await saved()).shop.extra]);
+      await page.click('[data-keep]');
+      check('a pizza night’s kept', /3 pizzas, Friday at 7:30pm/.test(await page.textContent('.bake-it h2')) && /tomorrow at 7:30pm/.test(await page.textContent('.up-next')), await page.textContent('.bake-it'));
+      await shot('set');
+      await at(6, 20, 30);
+      await open('/');
+      check('Home says what’s next', /Shape it into 3 tight balls.*Today at 9:30pm/.test(await page.textContent('.pizza-next')), await page.textContent('.pizza-next').catch(() => ''));
+      await at(8, 17);
+      await page.click('.pizza-next');
+      await page.waitForSelector('.by-when');
+      check('and the page marks it', (await page.textContent('.by-when .next b >> nth=1')) === 'Light the oven' && (await page.$$('.by-when .done')).length === 3);
+      await page.click('[data-off]');
+      check('it can be cleared', !(await saved()).pizza && (await page.isVisible('[data-keep]')));
+      await page.click('#toast button');
+      check('and brought back', (await saved()).pizza?.n === 3 && /3 pizzas/.test(await page.textContent('.bake-it h2')));
+      await at(9, 9);
+      await open('/');
+      check('by the next morning it’s gone', !(await page.$('.pizza-next')));
+      await open('/c/pizza');
+      check('the old sort of link works too', await page.isVisible('.bake-it'));
+      await open('/r/marinara-capers');
+      check('every pizza leads to the dough', await page.isVisible('.pane .use-up[href="#/pizza"]'));
+      await open('/r/moussaka');
+      check('and nothing else does', !(await page.$('.pane .use-up')));
+    }),
+
+    group('training', {}, async ({ page, open, saved, shot }) => {
+      const closed = () => page.waitForSelector('.sheet', { state: 'detached' });
+      await open('/plan?week=2031-03-03');
+      check('nothing about training unless it’s wanted', !(await page.$('.effort')));
+      await page.click('[data-fill]');
+      await page.click('.sheet [data-training]');
+      await closed();
+      await page.click('[data-day="2031-03-05"] [data-effort]');
+      await shot('how-hard');
+      await page.click('.sheet [data-l="2"]');
+      await closed();
+      check('a day can be marked by hand', (await saved()).days['2031-03-05'].l === 2 && /Big day/.test(await page.textContent('[data-day="2031-03-05"] .effort')));
+      check('the night before says to plan some carbs', /big day tomorrow, so plan plenty of carbs/.test(await page.textContent('[data-day="2031-03-04"]')));
+      // What Triline sends.
+      await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('dollop:v1')); s.training = { '2031-03-05': { l: 1, s: [['Easy run', 40]] }, '2031-03-08': { l: 2, s: [['Long ride', 190], ['Run off the bike', 20]] }, '2031-03-07': { l: 0, s: [] } }; localStorage.setItem('dollop:v1', JSON.stringify(s)); });
+      await page.reload();
+      await page.waitForSelector('.effort');
+      check('Triline’s sessions show on the day', /Big day\s*Long ride, 3 hrs 10 · Run off the bike, 20 min/.test(await page.textContent('[data-day="2031-03-08"] .effort')), await page.textContent('[data-day="2031-03-08"] .effort'));
+      check('what you’ve marked yourself wins', /Big day/.test(await page.textContent('[data-day="2031-03-05"] .effort')));
+      const carbs = [];
+      for (let i = 0; i < 4; i += 1) {
+        await page.click('[data-fill]');
+        await page.click('.sheet [data-go]');
+        await closed();
+        const p = (await saved()).plan;
+        carbs.push(...(await page.evaluate(async (ids) => { const { recipe } = await import(new URL('js/data.js', location.href)); return ids.map((x) => recipe(x).carbs); }, ['2031-03-04', '2031-03-07'].map((d) => p[d].find((x) => !x.meal).id))));
+        if (!i) { await shot('planned'); check('and says when dinner’s right for it', /Good carbs tonight, ready for a big day tomorrow/.test(await page.textContent('[data-day="2031-03-07"]'))); }
+        await page.click('#toast button');
+      }
+      check('dinner before a big day always has plenty of carbs', carbs.length === 8 && carbs.every((c) => c >= 60), carbs);
+      await page.click('[data-day="2031-03-05"] [data-effort]');
+      await page.click('.sheet [data-l=""]');
+      await closed();
+      check('and can go back to Triline’s', /Easy day\s*Easy run, 40 min/.test(await page.textContent('[data-day="2031-03-05"] .effort')) && !(await saved()).days['2031-03-05']);
+      await open('/settings');
+      check('Settings shows it’s on', await page.isChecked('[data-set=training]'));
+      await page.click('[data-set=training]');
+      await open('/plan?week=2031-03-03');
+      check('and can hide it all', !(await page.$('.effort')));
+    }),
+
     group('sync', {}, async ({ page: a, ctx, open }) => {
       const other = await browser.newContext({ viewport: { width: 820, height: 1180 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
       const b = await other.newPage();
@@ -947,11 +1280,13 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
       await open('/sync');
       await a.click('[data-start]');
+      await a.waitForSelector('[data-code]');
       const code = await a.textContent('[data-code]');
       check('a code to share', /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(code), code);
       await b.goto(`${base}#/sync`);
-      await b.fill('[name=code]', code.toLowerCase());
-      await b.click('.join button');
+      await b.click('[data-enter]');
+      await b.fill('.sheet [name=code]', code.toLowerCase());
+      await b.click('.sheet .btn');
       await b.waitForSelector('[data-code]');
       check('joining keeps both devices’ recipes', Object.keys((await has(b)).saved).sort().join() === 'moussaka,tiramisu', (await has(b)).saved);
       await b.goto(`${base}#/shop`);

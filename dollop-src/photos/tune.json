@@ -99,5 +99,26 @@
  },
  "everyday-bolognese": {
   "w": 0.88
+ },
+ "turkish-eggs": {
+  "w": 0.63,
+  "y": 0.545,
+  "b": 1.08
+ },
+ "ooni-pizza-dough": {
+  "w": 0.9,
+  "b": 1.12
+ },
+ "pepperoni-hot-honey": {
+  "w": 0.94,
+  "x": 0.6
+ },
+ "prosciutto-rocket-pizza": {
+  "w": 0.94,
+  "x": 0.54
+ },
+ "pear-gorgonzola-pizza": {
+  "w": 0.94,
+  "x": 0.54
  }
 }

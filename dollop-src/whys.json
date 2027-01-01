@@ -138,5 +138,8 @@
   "wobble": ["Why take it out while it wobbles?", "The heat inside carries on cooking it, and it sets as it cools. If it’s firm in the oven, it’s already overdone."],
   "yoghurt-gentle": ["Why keep the heat low?", "Yoghurt’s proteins clump together if they get too hot, and the sauce looks curdled. Gentle heat keeps it smooth."],
   "yoghurt-marinade": ["Why marinate in yoghurt?", "Yoghurt is only slightly acidic, so it softens the meat gently. It also clings on and browns well."],
-  "yorkshire": ["Why such hot fat?", "Hot fat sets the outside of the batter straight away, while the water inside turns to steam and blows it up. Open the door early and it sinks."]
+  "yorkshire": ["Why such hot fat?", "Hot fat sets the outside of the batter straight away, while the water inside turns to steam and blows it up. Open the door early and it sinks."],
+  "cold-prove": ["Why leave it in the fridge for days?", "The cold nearly stops the yeast, but the flour carries on turning its starch into sugar. That’s where the flavour and the dark blisters come from."],
+  "press-dough": ["Why not use a rolling pin?", "It squashes out the gas that took days to build. Pressing from the middle moves the gas out to the edge, and that’s what puffs up the crust."],
+  "drain-toppings": ["Why drain it first?", "A pizza’s only in there for a minute or so, which isn’t long enough for water to cook off. It would pool in the middle and make the base soggy."]
 }

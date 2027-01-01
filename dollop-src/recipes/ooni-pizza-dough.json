@@ -1,0 +1,77 @@
+{
+  "title": "Ooni Pizza Dough",
+  "blurb": "Two nights in the fridge and about half a teaspoon of yeast. That’s the whole secret to a light, blistered crust.",
+  "cuisine": "Italian",
+  "course": "snack",
+  "diet": [
+    "vegetarian",
+    "plant-based"
+  ],
+  "skill": "Advanced",
+  "serves": 4,
+  "prep": 40,
+  "cook": 6,
+  "ahead": "2 days chilling",
+  "ingredients": [
+    [
+      "605 g",
+      "00 flour, plus extra",
+      "Bakery & baking"
+    ],
+    [
+      "375 g",
+      "water",
+      "Cupboard"
+    ],
+    [
+      "15 g",
+      "fine sea salt",
+      "Cupboard"
+    ],
+    [
+      "0.5 tsp",
+      "fast-action yeast",
+      "Bakery & baking"
+    ],
+    [
+      "1 tsp",
+      "olive oil, for the tubs",
+      "Cupboard"
+    ],
+    [
+      "3 tbsp",
+      "fine semolina, for dusting",
+      "Bakery & baking"
+    ]
+  ],
+  "method": [
+    "Weigh the {375 g} cold water into a large bowl and stir in the {15 g} salt until it’s gone. Whisk in a handful of the {605 g} flour, then the {0.5 tsp} yeast.",
+    "Add the rest of the flour and mix until there’s none left dry. Knead on the worktop for 10 minutes, until it’s smooth and stretchy. It should feel slightly tacky, so don’t be tempted to add more flour.",
+    "Put it back in the bowl, cover and leave at room temperature for 1 hour 30 minutes, until it’s just starting to puff up.",
+    "Cut it into {4} pieces of 250g each. Fold the edges of each one into the middle, turn it over, then drag it towards you under cupped hands until the top is tight and smooth.",
+    "Wipe a lidded tub for each with the {1 tsp} oil, leaving room for the dough to double. Chill for 1 to 3 days. Two is about right.",
+    "Take the balls out of the fridge 3 hours before you cook, still covered. They’re ready when they’re soft, puffy and no longer cold.",
+    "Tip a ball onto some of the {3 tbsp} semolina. Press it out from the middle, leaving a 2cm rim, then drape it over the backs of your hands and let its weight stretch it to about 30cm. Don’t use a rolling pin.",
+    "Put on your toppings and slide it onto a stone at 400 to 450°C. Cook for 60 to 90 seconds, turning it every 20 seconds."
+  ],
+  "why": {
+    "2": "knead",
+    "5": "cold-prove",
+    "7": "press-dough"
+  },
+  "tip": "Different number, size or day? Pizza night works out the weights and timings for you. Spare balls freeze for a month: wrap them after step 4, then defrost overnight in the fridge.",
+  "usedIn": [
+    "neapolitan-margherita",
+    "marinara-capers",
+    "pepperoni-hot-honey",
+    "mushroom-ricotta-pizza",
+    "prosciutto-rocket-pizza",
+    "pear-gorgonzola-pizza"
+  ],
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  },
+  "added": "2027-01-01"
+}

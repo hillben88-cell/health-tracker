@@ -1,0 +1,81 @@
+{
+  "title": "Pear, Gorgonzola and Thyme Pizza",
+  "blurb": "A white pizza for people who like a cheeseboard. Sweet pear, salty blue cheese and not a tomato in sight.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": [
+    "vegetarian"
+  ],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 30,
+  "cook": 10,
+  "ahead": "a day for the dough",
+  "ingredients": [
+    [
+      "4",
+      "pizza dough balls, 250g each",
+      "Bakery & baking"
+    ],
+    [
+      "250 g",
+      "mozzarella, torn",
+      "Dairy & eggs"
+    ],
+    [
+      "160 g",
+      "Gorgonzola or a vegetarian blue cheese",
+      "Dairy & eggs"
+    ],
+    [
+      "2",
+      "firm pears",
+      "Fruit & veg"
+    ],
+    [
+      "1 tbsp",
+      "lemon juice",
+      "Fruit & veg"
+    ],
+    [
+      "4 tbsp",
+      "crème fraîche",
+      "Dairy & eggs"
+    ],
+    [
+      "1 tbsp",
+      "thyme leaves",
+      "Fruit & veg"
+    ],
+    [
+      "1 tbsp",
+      "runny honey",
+      "Cupboard"
+    ],
+    [
+      "3 tbsp",
+      "fine semolina, for dusting",
+      "Bakery & baking"
+    ]
+  ],
+  "method": [
+    "Tear the {250 g} mozzarella into small pieces and leave it in a sieve over a bowl for 30 minutes. Slice the {2} pears into rounds about 3mm thick, flicking out any pips, and toss them in the {1 tbsp} lemon juice.",
+    "Light the oven on full 30 minutes before you want to eat. It’s ready when the middle of the stone reads 400 to 450°C.",
+    "Scatter some of the {3 tbsp} semolina on the worktop. Press one dough ball out from the middle, leaving a 2cm rim, then drape it over the backs of your hands and let its weight stretch it to about 30cm.",
+    "Lift it onto a floured peel. Spread on 1 tablespoon of crème fraîche, then add a quarter of the mozzarella, a quarter of the pear and a quarter of the {160 g} Gorgonzola in small lumps. Scatter with some of the {1 tbsp} thyme. Give the peel a shake to check nothing’s stuck.",
+    "Slide it in and cook for 60 to 90 seconds, turning it every 20 seconds, until the crust is puffed up and spotted with black.",
+    "Trail over a little of the {1 tbsp} honey and eat it straight away. Let the stone get back above 400°C before the next one."
+  ],
+  "why": {
+    "1": "drain-toppings",
+    "3": "press-dough",
+    "5": "hot-bread"
+  },
+  "tip": "No pizza oven? Heat a heavy tray or pizza stone for 45 minutes in the hottest oven you’ve got, and give each one 6 to 8 minutes. A few toasted walnuts on top are lovely too.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  },
+  "added": "2027-01-01"
+}

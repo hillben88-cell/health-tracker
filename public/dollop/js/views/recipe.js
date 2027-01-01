@@ -1,8 +1,11 @@
 import { html, raw, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
 import { asText } from '../mine.js';
 import { recipe, RECIPES, SKILLS, ALLERGENS, amount, agree, stepPieces, SKILL, addToShop, family, origin } from '../data.js';
+import { collection } from '../collections.js';
 import { nutritionHtml } from '../nutrition.js';
-import { cubes } from '../freezer.js';
+import { cubes, total, left, spoken, portions } from '../freezer.js';
+import { WHEN, tag, usually } from '../week.js';
+import { putSheet } from './freezer.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration, blob } from '../ui.js';
 import { awake } from '../awake.js';
 
@@ -28,32 +31,43 @@ const freezeHtml = (r, serves) => { const { after, add, what } = r.freeze; retur
   <div><dt>${after < r.method.length ? `Stop after step ${after}` : 'Once it’s cooked'}</dt><dd>${what}</dd></div>
   <div><dt>${r.freeze.as === 'loose' ? 'Keep them apart' : 'Fill the tray'}</dt><dd>${cubes(r.freeze, serves)}</dd></div>
   <div><dt>On the ${r.everyday?.includes('lunch') ? 'day' : 'night'}, just add</dt><dd>${add[0].toUpperCase()}${add.slice(1)}.</dd></div></dl>
-  <p>It keeps for 3 months. Defrost it in the fridge overnight, eat it within 24 hours, and heat it until it’s steaming hot all the way through. <a href="#/freezer">More for the freezer</a></p>`; };
+  <p>It keeps for 3 months. Defrost it in the fridge overnight, eat it within 24 hours, and heat it until it’s steaming hot all the way through. <a href="#/freezer">More for the freezer</a></p>
+  <div class="in-stock">${total(r.id) ? html`<p><b>${portions(total(r.id))} in your freezer</b>${spoken(r.id) ? `, ${spoken(r.id)} planned` : ''}</p>` : ''}<button class="btn small" data-store>${icon('plus')} ${total(r.id) ? 'Add more' : 'I’ve frozen some'}</button></div>`; };
 
 /** Choose a day (and how many are eating, or that it's in the freezer) to add a recipe to the plan. */
-export function planSheet(r, done) {
+export function planSheet(r, done, { freezer = false } = {}) {
   let serves = servesFor(r);
   let frozen = false;
+  let when = usually(r);
+  let out = Math.max(1, Math.min(left(r.id), state.settings.many.dinner));
+  const kept = total(r.id);
   const days = Array.from({ length: 14 }, (_, i) => iso(addDays(new Date(), i)));
-  sheet(html`<h2 data-when>When are you making it?</h2>${r.freeze ? html`<div class="seg links" role="tablist" aria-label="Cooking it, or from the freezer?"><button role="tab" data-from="" aria-selected="true">Cook it</button><button role="tab" data-from="freezer" aria-selected="false">${icon('snow')} From the freezer</button></div>` : ''}<div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot" data-many><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>`,
-    (el, close) => el.addEventListener('click', (e) => {
+  sheet(html`<h2 data-when>When are you making it?</h2>${r.freeze ? html`<div class="seg links" role="tablist" aria-label="Cooking it, or from the freezer?"><button role="tab" data-from="" aria-selected="true">Cook it</button><button role="tab" data-from="freezer" aria-selected="false">${icon('snow')} From the freezer</button></div>` : ''}<div class="seg links" role="tablist" aria-label="Which meal?">${Object.entries(WHEN).map(([k, name]) => html`<button role="tab" data-meal="${k}" aria-selected="${k === when ? 'true' : 'false'}">${name}</button>`)}</div><div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot" data-many><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>${kept ? html`<div class="sheet-foot" data-out hidden><span>How many portions?<small>${Math.max(0, left(r.id))} left</small></span><span data-n>${stepper(out, 'portions')}</span></div>` : ''}`,
+    (el, close) => { el.addEventListener('click', (e) => {
       const s = e.target.closest('[data-step]');
-      if (s) { serves = Math.min(24, Math.max(1, serves + Number(s.dataset.step))); el.querySelector('[data-n]').innerHTML = String(stepper(serves, 'people')); }
+      if (s) {
+        const n = s.closest('[data-n]');
+        if (frozen) out = Math.min(24, Math.max(1, out + Number(s.dataset.step))); else serves = Math.min(24, Math.max(1, serves + Number(s.dataset.step)));
+        n.innerHTML = String(stepper(frozen ? out : serves, frozen ? 'portions' : 'people'));
+      }
+      const m = e.target.closest('[data-meal]');
+      if (m) { when = m.dataset.meal; el.querySelectorAll('[data-meal]').forEach((x) => x.setAttribute('aria-selected', String(x === m))); }
       const from = e.target.closest('[data-from]');
       if (from) {
         frozen = Boolean(from.dataset.from);
         el.querySelectorAll('[data-from]').forEach((x) => x.setAttribute('aria-selected', String(x === from)));
         el.querySelector('[data-when]').textContent = frozen ? 'When are you having it?' : 'When are you making it?';
         el.querySelector('[data-many]').hidden = frozen;
+        if (kept) el.querySelector('[data-out]').hidden = !frozen;
       }
       const d = e.target.closest('[data-day]')?.dataset.day;
       if (!d) return;
-      (state.plan[d] ??= []).push(frozen ? { id: r.id, serves: 0, frozen: true } : { id: r.id, serves });
+      (state.plan[d] ??= []).push({ ...(frozen ? { id: r.id, serves: 0, frozen: true, ...(kept ? { out } : {}) } : { id: r.id, serves }), ...tag(when) });
       save();
       close();
       toast(`Planned for ${dayName(d).toLowerCase().replace(/^\w/, (c) => (['today', 'tomorrow'].includes(dayName(d).toLowerCase()) ? c : c.toUpperCase()))}${frozen ? ', from the freezer' : ''}`);
       done?.(d);
-    }), { label: `Plan ${r.title}`, tall: true });
+    }); if (freezer) el.querySelector('[data-from=freezer]').click(); }, { label: `Plan ${r.title}`, tall: true });
 }
 
 const similar = (r) => {
@@ -98,7 +112,7 @@ export default function view(params, id) {
         <div class="two"><button class="btn line" data-plan>${icon('plan')} Plan it</button><button class="btn line" data-shop>${icon('shop')} Add to shop</button></div>
         <div class="seg" role="tablist" aria-label="Recipe"><button role="tab" id="tab-i" aria-controls="pane-i" aria-selected="true">Ingredients</button><button role="tab" id="tab-m" aria-controls="pane-m" aria-selected="false" tabindex="-1">Method</button></div>
         <div class="panes">
-          <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul></section>
+          <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul>${collection('pizza').has(r) && id !== 'pizza-margherita' ? html`<a class="use-up ice" href="#/pizza">${icon('flame')}<span><b>Work out your dough</b>Any number, any size, timed for when you’re eating</span>${icon('next')}</a>` : ''}</section>
           <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}${r.course === 'breakfast' ? '' : html`<button class="with" data-with>${icon('dishes')}<span><b>Cooking something with it?</b>Get one running order for the lot</span>${icon('next')}</button>`}</section>
         </div>
         ${r.freeze ? html`<section class="freeze" data-freezing>${freezeHtml(r, serves)}</section>` : ''}
@@ -143,6 +157,7 @@ export default function view(params, id) {
           el.querySelector('[data-ings]').innerHTML = String(ingredientRows(r, serves, ticks));
           if (r.freeze) el.querySelector('[data-freezing]').innerHTML = String(freezeHtml(r, serves));
           method();
+        } else if ('store' in b.dataset) { putSheet(r, Math.max(1, serves - state.settings.many.dinner), () => { el.querySelector('[data-freezing]').innerHTML = String(freezeHtml(r, serves)); });
         } else if (b.dataset.ing) {
           const i = Number(b.dataset.ing);
           if (ticks.has(i)) ticks.delete(i); else ticks.add(i);

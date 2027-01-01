@@ -1,10 +1,13 @@
 // Send a week's plan to someone, or to Claude. One is a friendly list; the other has the figures to go with it.
 import { html, raw, state, fromIso, DAYS, MONTHS, eats, halves } from '../core.js';
 import { recipe } from '../data.js';
+import { meals as plannedFor, slot, WHEN } from '../week.js';
 import { facts } from '../nutrition.js';
 import { icon, sheet, share, toast } from '../ui.js';
 
-const meals = (d) => (state.plan[d] ?? []).map((p) => ({ ...p, r: recipe(p.id) })).filter((p) => p.r).map((p) => ({ ...p, named: `${p.r.title}${p.frozen ? ' (from the freezer)' : ''}` }));
+const meals = (d) => plannedFor(d).map((p) => ({ ...p, r: recipe(p.id) }));
+/** '(lunch, from the freezer)'. Dinner goes without saying. */
+const named = (p) => { const l = [slot(p) === 'dinner' ? '' : slot(p), p.frozen ? 'from the freezer' : ''].filter(Boolean); return `${p.r.title}${l.length ? ` (${l.join(', ')})` : ''}`; };
 const full = (d) => { const x = fromIso(d); return `${DAYS[x.getDay()]} ${x.getDate()} ${MONTHS[x.getMonth()]}`; };
 const span = (days) => { const [a, b] = [fromIso(days[0]), fromIso(days.at(-1))]; return `${a.getDate()}${a.getMonth() === b.getMonth() ? '' : ` ${MONTHS[a.getMonth()]}`} to ${b.getDate()} ${MONTHS[b.getMonth()]}`; };
 const address = (r) => `${location.origin}${location.pathname}#/r/${r.id}`;
@@ -17,8 +20,8 @@ export function forSomeone(days, { links = false, bold = false } = {}) {
     const list = meals(d);
     if (!list.length) continue;
     const day = strong(DAYS[fromIso(d).getDay()]);
-    if (links) lines.push(day, ...list.flatMap(({ r, named }) => (r.mine ? [named] : [named, address(r)])), '');
-    else lines.push(`${day}: ${list.map((p) => p.named).join(', ')}`);
+    if (links) lines.push(day, ...list.flatMap((p) => (p.r.mine ? [named(p)] : [named(p), address(p.r)])), '');
+    else lines.push(`${day}: ${list.map(named).join(', ')}`);
   }
   return lines.join('\n').trim();
 }
@@ -42,10 +45,11 @@ export function forClaude(days, { energy = false } = {}) {
     lines.push(full(d).toUpperCase());
     const day = [0, 0, 0, 0, 0];
     let known = 0;
+    const some = list.some((p) => slot(p) !== 'dinner');
     for (const p of list) {
       const { r } = p;
       const n = eats(p);
-      lines.push(`${r.title} (${n === .5 ? 'half a portion' : `${halves(n)} portion${n === 1 ? '' : 's'}`}${p.frozen ? ', from the freezer' : p.serves ? '' : ', leftovers'})`);
+      lines.push(`${some ? `${WHEN[slot(p)]}: ` : ''}${r.title} (${n === .5 ? 'half a portion' : `${halves(n)} portion${n === 1 ? '' : 's'}`}${p.frozen ? ', from the freezer' : p.serves ? '' : ', leftovers'})`);
       if (!r.n) { lines.push('  No nutrition figures for this one. It’s made with: ' + r.ingredients.map((i) => i[2].split(',')[0]).slice(0, 12).join(', ')); continue; }
       const { main, micro } = facts(r, n);
       const say = ([name, v]) => `${name.replace('of which ', '').toLowerCase()} ${v}`;
@@ -67,7 +71,7 @@ let last = 'someone'; // the side they used last, while the app is open
 export function sendSheet(days, when) {
   const on = { links: false, energy: false };
   const SIDES = {
-    someone: { line: 'A simple list of what’s for dinner.', flip: ['links', 'Add links to the recipes'], text: (o) => forSomeone(days, { links: on.links, ...o }) },
+    someone: { line: 'A simple list of what you’re having.', flip: ['links', 'Add links to the recipes'], text: (o) => forSomeone(days, { links: on.links, ...o }) },
     claude: { line: 'The same week with the macros, vitamins and minerals in what you’ll eat. Copy it, then paste it into a chat with Claude.', flip: !state.settings.hideCalories && ['energy', 'Include calories'], text: () => forClaude(days, { energy: on.energy }) },
   };
   const body = () => {

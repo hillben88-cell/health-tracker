@@ -1,9 +1,10 @@
 // The pink start screen: shown when the app is opened on Home. It asks where to go: cooking, the weekly plan or the shopping
-// list. Then the dishes drop away, the logo glides to its place at the top, and the page comes up from below. The five tabs
+// list, or to sign in. Then the dishes drop away, the logo glides to its place at the top, and the page comes up from below. The five tabs
 // open on the same pink, so it all happens in one place. Its markup and styles are in index.html, so it's there before anything
 // else has loaded.
 import { state, iso } from './core.js';
 import { recipe, toBuy } from './data.js';
+import { upNext } from './week.js';
 
 const root = document.documentElement;
 export const starting = () => root.classList.contains('starting');
@@ -12,11 +13,11 @@ export const starting = () => root.classList.contains('starting');
 function lines() {
   const today = iso();
   const on = (d) => (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean);
-  const [first] = on(today);
+  const first = upNext();
   const later = Object.keys(state.plan).filter((d) => d > today).flatMap(on).length;
   const left = toBuy();
   return {
-    '/plan': first ? `Today: ${first.title}` : later ? `${later} ${later === 1 ? 'meal' : 'meals'} coming up` : 'Nothing planned yet',
+    '/plan': first ? `Today: ${recipe(first.id).title}` : later ? `${later} ${later === 1 ? 'meal' : 'meals'} coming up` : 'Nothing planned yet',
     '/shop': left ? `${left} to buy` : state.shop.recipes.length || state.shop.extra.length ? 'All ticked off' : 'Nothing on it yet',
   };
 }
@@ -41,7 +42,7 @@ export async function curtainUp({ now = false, open } = {}) {
   const logo = start.querySelector('svg');
   const home = document.querySelector('.top .wordmark svg');
   const all = [move(start.querySelector('.pink'), [{ opacity: 1 }, { opacity: 0 }], 320)];
-  for (const el of start.querySelectorAll('p, .choices, .fade')) all.push(move(el, [{ opacity: 1 }, { opacity: 0 }], 160));
+  for (const el of start.querySelectorAll('p, .choices, .fade, .sign')) all.push(move(el, [{ opacity: 1 }, { opacity: 0 }], 160));
   if (calm || !home) all.push(move(start, [{ opacity: 1 }, { opacity: 0 }], 200));
   else {
     const a = logo.getBoundingClientRect(), b = home.getBoundingClientRect();
@@ -60,5 +61,5 @@ export async function curtainUp({ now = false, open } = {}) {
   await Promise.all(all).catch(() => {});
   if (home) home.style.visibility = '';
   start.remove();
-  root.classList.remove('started');
+  root.classList.remove('started', 'guest');
 }

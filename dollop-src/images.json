@@ -815,6 +815,10 @@
 "#f8cc6d",
 "#f5c557"
 ],
+"marinara-capers": [
+"#c1f5da",
+"#b7edd0"
+],
 "masoor-dal": [
 "#b7e0f7",
 "#add8ef"
@@ -911,9 +915,17 @@
 "#c2f6dc",
 "#baf1d4"
 ],
+"mushroom-ricotta-pizza": [
+"#46aaaa",
+"#329897"
+],
 "nasu-dengaku": [
 "#f9cd70",
 "#f7c75e"
+],
+"neapolitan-margherita": [
+"#5775f3",
+"#4367ec"
 ],
 "okonomiyaki": [
 "#b7e0f7",
@@ -922,6 +934,10 @@
 "onion-bhaji": [
 "#48acac",
 "#2e9594"
+],
+"ooni-pizza-dough": [
+"#b6dff6",
+"#b0dcf3"
 ],
 "orange-almond-cake": [
 "#45aaa9",
@@ -1019,6 +1035,14 @@
 "#5977f4",
 "#3b61e4"
 ],
+"pear-gorgonzola-pizza": [
+"#945176",
+"#813b62"
+],
+"pepperoni-hot-honey": [
+"#f8cc6e",
+"#f7c75e"
+],
 "pesto-pasta": [
 "#f89d85",
 "#f79479"
@@ -1098,6 +1122,10 @@
 "prawn-malai": [
 "#488263",
 "#2b6949"
+],
+"prosciutto-rocket-pizza": [
+"#f8b6bd",
+"#f5adb3"
 ],
 "puttanesca": [
 "#c2f6dc",
@@ -1388,8 +1416,8 @@
 "#bbf1d4"
 ],
 "turkish-eggs": [
-"#48acac",
-"#309795"
+"#43a8a8",
+"#319896"
 ],
 "tzatziki": [
 "#5a77f4",

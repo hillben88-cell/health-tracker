@@ -1,5 +1,5 @@
 """One tidy see-through PNG per dish. Outlines are found on the 2400px photo and applied to a sharper copy if there is one.
-free/all/group = the automatic shape: biggest piece, every piece, or pieces regrouped in columns     ovals/line = drawn by hand
+free/all/group = the automatic shape: biggest piece, every piece, or pieces regrouped in columns     ovals/line = drawn by hand     beside = snap, and something next to it
 round  = smooth rim from the automatic cut-out
 snap   = follow the plate's edge near a rough oval (cx, cy, rx, ry, tilt as fractions of width; wav = how wavy)"""
 import json, sys, os, numpy as np, cv2
@@ -23,13 +23,14 @@ HOW = {
     'thali': ('snap', .498, .478, .487, .48, 0, 3),
     'fish-and-chips': ('line', None, [(.076, .205), (.12, .195), (.2, .155), (.26, .128), (.32, .105), (.4, .082), (.5, .073), (.6, .073), (.69, .074), (.76, .1), (.805, .133), (.82, .158), (.77, .178), (.73, .2), (.7, .24), (.76, .242), (.835, .232), (.85, .25), (.8, .272), (.765, .29), (.8, .3), (.83, .285), (.88, .267), (.902, .275), (.87, .32), (.845, .355), (.9, .385), (.918, .4), (.908, .425), (.873, .42), (.84, .455), (.855, .5), (.85, .56), (.82, .615), (.78, .645), (.72, .657), (.66, .645), (.635, .63), (.6, .69), (.55, .735), (.47, .747), (.4, .735), (.362, .69), (.38, .64), (.32, .647), (.25, .625), (.2, .565), (.187, .5), (.175, .478), (.19, .45), (.155, .435), (.13, .425), (.125, .405), (.085, .4), (.1, .375), (.135, .345), (.1, .32), (.075, .27)]),
     'pastel-de-nata': ('snap', .45, .57, .335, .34, 0, 14), 'tagine': ('snap', .487, 1.145, .425, .35, 0, 3), 'jerk-chicken': ('free',), 'adana': ('ovals', (.49, .36, .383, .247)), 'persian': ('ovals', (.5, .8, .42, .42)), 'crisp-skin': ('snap', .5, .845, .475, .41, 0, 3),
-    'creamy-tomato-soup': ('free',), 'everyday-bolognese': ('snap', .497, .495, .476, .471, 0, 30), 'overnight-oats': ('snap', .488, .5145, .391, .387, 0, 3), 'huel-black-shake': ('free', 'glass'), 'curried-lamb-meatballs': ('snap', .512, 1.1665, .447, .457, 0, 3), 'fresh-egg-pasta-dough': ('free',), 'tagliatelle-al-limone': ('snap', .5, .352, .28, .28, 0, 3), 'gluten-free-cheese-scones': ('snap', .405, .939, .372, .373, 0, 3),
+    'creamy-tomato-soup': ('free',), 'everyday-bolognese': ('snap', .497, .495, .476, .471, 0, 30), 'turkish-eggs': ('beside', (.472, .831, .377, .376, 0, 3), [(0.112, 0.057), (0.127, 0.025), (0.191, 0.033), (0.318, 0.015), (0.381, 0.041), (0.445, 0.018), (0.559, 0.033), (0.673, 0.108), (0.762, 0.140), (0.849, 0.229), (0.892, 0.311), (0.879, 0.438), (0.841, 0.515), (0.778, 0.546), (0.750, 0.541), (0.729, 0.534), (0.712, 0.530), (0.704, 0.549), (0.635, 0.572), (0.508, 0.508), (0.488, 0.473), (0.488, 0.445), (0.473, 0.438), (0.318, 0.447), (0.165, 0.452), (0.121, 0.438), (0.117, 0.254), (0.117, 0.127)]), 'overnight-oats': ('snap', .488, .5145, .391, .387, 0, 3), 'huel-black-shake': ('free', 'glass'), 'curried-lamb-meatballs': ('snap', .512, 1.1665, .447, .457, 0, 3), 'fresh-egg-pasta-dough': ('free',), 'tagliatelle-al-limone': ('snap', .5, .352, .28, .28, 0, 3), 'gluten-free-cheese-scones': ('snap', .405, .939, .372, .373, 0, 3),
     'schnitzel': ('free',), 'mac-and-cheese': ('round', 3), 'soupe-a-loignon': ('snap', .49, .565, .295, .285, 0, 4), 'ratatouille': ('snap', .39, .42, .385, .39, 0, 3), 'madeleines': ('free',),
     'gambas-al-ajillo': ('free',), 'beef-shin-stout': ('free',), 'bistecca-rocket': ('free',), 'pots-de-creme': ('free',), 'thai-beef-salad': ('free',),
     'aloo-gobi': ('round', 3), 'poached-pears': ('round', 3), 'squash-sage-soup': ('round', 4), 'yakitori': ('snap', .52, .91, .53, .465, 0, 3), 'tarte-tatin': ('snap', .535, .455, .38, .325, 0, 3),
     'curried-lentil-soup': ('snap', .538, .30, .43, .235, 0, 3), 'parmigiana': ('snap', .5, .434, .41, .395, 0, 3), 'kimchi-jjigae': ('ovals', (.535, .775, .53, .595)),
     'orange-almond-cake': ('ovals', (.53, .715, .405, .375)), 'bibimbap': ('ovals', (.5, .347, .343, .343)), 'mango-sticky-rice': ('ovals', (.54, .42, .35, .238), (.525, .285, .312, .21)),
     'flourless-choc-cookies': ('group', 2, (0, 1, 3, 4)), 'dosa-sambar': ('all', [(.5, .66), (.5, .59), (.62, .485), (.665, .445), (.672, .4), (.7, .362), (.735, .36), (.77, .425), (.8, .435), (.9, .45), (.9, .53)]),
+    'ooni-pizza-dough': ('apiece', 2, (.225, .150, .139, .131), (.638, .155, .134, .125), (.228, .440, .139, .139), (.638, .440, .139, .139)), 'neapolitan-margherita': ('free',), 'marinara-capers': ('free',), 'pepperoni-hot-honey': ('free',), 'mushroom-ricotta-pizza': ('free',), 'prosciutto-rocket-pizza': ('line', False, [(-.05, .3), (-.06, .75), (.05, .86), (.1, .96), (.165, 1.065), (.25, 1.16), (.33, 1.215), (.465, 1.272), (.615, 1.288), (.765, 1.258), (.885, 1.197), (.98, 1.115), (1.1, 1.0), (1.1, .65), (1.1, .3), (.5, .28)]), 'pear-gorgonzola-pizza': ('free',),
     # drawn round by hand, corners softened; True also keeps whatever the automatic cut-out found just outside the line
     'crema-catalana': ('line', True, [(.11, .24), (.14, .16), (.22, .1), (.35, .065), (.5, .052), (.65, .065), (.78, .1), (.87, .16), (.905, .24), (.905, .32), (.885, .45), (.88, .58), (.85, .68), (.78, .745), (.65, .79), (.5, .805), (.37, .79), (.24, .75), (.17, .69), (.14, .58), (.13, .45), (.115, .32)]),
     'khachapuri': ('line', False, [(.36, .21), (.41, .2), (.46, .235), (.5, .31), (.55, .365), (.64, .39), (.73, .42), (.82, .48), (.875, .56), (.875, .66), (.845, .72), (.805, .79), (.795, .9), (.79, 1.0), (.765, 1.07), (.72, 1.09), (.65, 1.055), (.57, .99), (.48, .93), (.4, .88), (.3, .81), (.21, .72), (.175, .63), (.165, .53), (.195, .46), (.28, .41), (.305, .35), (.32, .27)]),
@@ -80,6 +81,24 @@ def group(im, a, cols, keep):
     return I, M
 
 
+def apiece(im, cols, *each):
+    """Several things the automatic cut-out would miss, each found by its own edge and set closer together in a grid."""
+    G = [(fill(im.shape, snap(im, *e, 0, 5), 1.1), e) for e in each]; W = im.shape[1]; c = int(max(max(e[2], e[3]) for e in each) * 2.16 * W); H, L = -(-len(each) // cols) * c, cols * c; I = np.zeros((H, L, 3), np.uint8); M = np.zeros((H, L), np.uint8)
+    for k, (m, e) in enumerate(G):
+        x, y = int(e[0] * W), int(e[1] * W); h = c // 2; p = lambda z: cv2.copyMakeBorder(z, c, c, c, c, cv2.BORDER_CONSTANT)[y + c - h:y + c - h + c, x + c - h:x + c - h + c]; r, q = k // cols * c, k % cols * c
+        I[r:r + c, q:q + c], M[r:r + c, q:q + c] = p(im), p(m)
+    return I, M
+
+
+def beside(im, rough):
+    """Something next to the dish, like bread on the same plate, found inside a rough outline by how different it looks."""
+    f = 960 / im.shape[1]; s = cv2.resize(im, None, fx=f, fy=f, interpolation=cv2.INTER_AREA); k = np.zeros(s.shape[:2], np.uint8)
+    cv2.fillPoly(k, [(np.array(rough) * 960).astype(np.int32)], 1); g = np.where(k > 0, cv2.GC_PR_FGD, cv2.GC_BGD).astype(np.uint8)
+    g[cv2.erode(k, np.ones((5, 5), np.uint8), iterations=14) > 0] = cv2.GC_FGD; cv2.setRNGSeed(1); cv2.grabCut(s, g, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((g % 2 == 1).astype(np.uint8)); m = np.where(lab == 1 + st[1:, 4].argmax(), 255, 0).astype(np.float32)
+    return np.clip((cv2.resize(cv2.GaussianBlur(m, (0, 0), 1.4), im.shape[1::-1], interpolation=cv2.INTER_CUBIC) - 128) * 2.2 + 105, 0, 255).astype(np.uint8)
+
+
 def glass(im, m):
     """Empty glass shot on white: let the background through it, and keep its dark lines and a little shine."""
     f = cv2.GaussianBlur(im, (0, 0), 1.2).astype(np.float32); t = np.clip((f[:, :, 2] - f[:, :, 0] - 7) / 11, 0, 1); full = cv2.GaussianBlur(t * t * (3 - 2 * t), (0, 0), 2)  # the drink is warmer than the glass
@@ -101,6 +120,8 @@ def one(name):
         k = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(k, [q.astype(np.int32)], 255); al[:, :, 3] = np.minimum(al[:, :, 3], k)
     if how[0] == 'free': m = free(al[:, :, 3])
     elif how[0] == 'all': m = np.minimum(free(al[:, :, 3], True), 255 - soft(im.shape, how[1], 3))
+    elif how[0] == 'beside': m = np.maximum(fill(im.shape, snap(im, *how[1]), 1.1), beside(im, how[2]))
+    elif how[0] == 'apiece': im, m = apiece(im, *how[1:])
     elif how[0] == 'group': im, m = group(im, al[:, :, 3], *how[1:])
     elif how[0] == 'ovals': m = np.max([soft(im.shape, [(x + a * np.cos(t), y + b * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 400)], 3) for x, y, a, b in how[1:]], axis=0)
     elif how[0] == 'line':
