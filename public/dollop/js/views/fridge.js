@@ -1,6 +1,6 @@
 // Use it up: say what's in the fridge, see what to make with it.
 import { html, state, save, plural } from '../core.js';
-import { fold, isPlant } from '../data.js';
+import { fold, isPlant, avoided } from '../data.js';
 import { SUGGEST, useUp, known } from '../fridge.js';
 import { card, icon, plantPill, greenHead, GREEN_PAGE } from '../ui.js';
 
@@ -24,7 +24,7 @@ export default function fridge(params) {
     const odd = have.filter((h) => !known(h));
     const note = odd.length ? html`<p class="note odd">Nothing here uses ${list(odd)} yet.</p>` : '';
     const only = html`<div class="pills only">${plantPill(plant)}</div>`;
-    if (!hits.length) return html`${odd.length < have.length ? html`${only}${note}<p class="note none">Nothing plant-based uses ${list(have.filter((h) => !odd.includes(h)))} yet.</p>` : note}`;
+    if (!hits.length) return html`${odd.length < have.length ? html`${only}${note}<p class="note none">Nothing ${plant ? 'plant-based ' : ''}${avoided().length ? 'that suits you ' : ''}uses ${list(have.filter((h) => !odd.includes(h)))} yet.</p>` : note}`;
     const n = have.length - odd.length;
     const groups = [];
     for (let k = Math.min(n, hits[0].uses.length); k >= Math.max(1, Math.ceil(n / 2)) && groups.length < 3; k--) {

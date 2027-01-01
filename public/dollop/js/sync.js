@@ -8,11 +8,11 @@ import { refreshMine } from './mine.js';
 import { getPhoto, setPhoto, dropPhoto } from './photos.js';
 import { sitDown, getUp, pass, settleIn, onTable, fromTable, others, me as myId } from './table.js';
 
-const V = 3; // what this version of the app understands. Something newer than it was waits on the server until the app catches up
+const V = 4; // what this version of the app understands. Something newer than it was waits on the server until the app catches up
 const same = JSON.stringify;
 
 // ------------------------------------------------------------------ what's shared, as a flat list of small items
-const MAPS = ['saved', 'cooked', 'notes', 'serves', 'plan', 'mine', 'stock', 'training', 'days', 'usual'];
+const MAPS = ['saved', 'cooked', 'notes', 'serves', 'plan', 'mine', 'stock', 'training', 'days', 'usual', 'avoid'];
 const list = (out) => {
   for (const r of state.shop.recipes) out.set(`shop/r/${r.id}`, r.serves);
   for (const x of state.shop.extra) out.set(`shop/x/${x.id}`, { name: x.name, done: Boolean(x.done) });

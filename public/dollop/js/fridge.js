@@ -1,5 +1,5 @@
 // Matching what someone has in against what each recipe needs.
-import { fold, family, RECIPES, SAME } from './data.js';
+import { fold, family, suits, RECIPES, SAME } from './data.js';
 
 /** What the Fridge screen suggests: first the things people most often need to use up, then the rest. */
 export const SUGGEST = 'spinach|eggs|chicken thighs|carrots|courgettes|mushrooms|peppers|feta|beef mince|yoghurt|cherry tomatoes|broccoli|salmon|potatoes|cauliflower|coriander|aubergines|bacon|cabbage|double cream|prawns|sausages|tofu|leeks|chickpeas|lemons|spring onions|coconut milk|kale|parsley|chicken breasts|lamb mince|pork mince|steak|chorizo|white fish|smoked mackerel|smoked haddock|tuna|mussels|pork belly|pork shoulder|lamb shoulder|beef shin|duck|halloumi|paneer|ricotta|mozzarella|Cheddar|Parmesan|blue cheese|milk|butter|soured cream|crème fraîche|onions|shallots|garlic|ginger|celery|cucumber|green beans|peas|fennel|beetroot|celeriac|pak choi|lettuce|rocket|watercress|avocado|sweet potatoes|asparagus|radishes|beansprouts|tomatoes|chillies|mint|dill|basil|chives|limes|oranges|apples|pears|mangoes|rhubarb|raspberries|blackberries|cherries|bananas|dates|black beans|butter beans|kidney beans|white beans|lentils|rice|pasta|noodles|quinoa|bread|flatbreads|tortillas|tinned tomatoes|puff pastry|kimchi|tahini|miso|olives|capers|walnuts|cashews|almonds|peanuts|pistachios|dark chocolate|honey'.split('|');
@@ -48,7 +48,7 @@ const often = (name) => {
 export function useUp(have, ok = () => true) {
   const tests = have.map((h) => [h, test(h)]);
   const seen = new Set();
-  return RECIPES.flatMap((r) => r.kinds ?? [r]).filter(ok).map((r) => {
+  return RECIPES.flatMap((r) => r.kinds ?? [r]).filter((r) => suits(r) && ok(r)).map((r) => {
     const uses = new Set();
     const need = [];
     for (const i of r.ingredients) {

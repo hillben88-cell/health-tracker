@@ -1,5 +1,6 @@
 import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural, eats, halves } from '../core.js';
-import { recipe, find, isPlant, shopFor } from '../data.js';
+import { recipe, find, isPlant, shopFor, avoided, suits } from '../data.js';
+import { short, clashes, suitsThem, sayFoods, theirs } from '../avoid.js';
 import { inFreezer, stocked, sayStock, batches, left, total, taking, portions } from '../freezer.js';
 import { WHEN, slot, tag, meals, usually, ideas, fillWeek, usual, countUsual, keepUsual, dropUsual, useUsual } from '../week.js';
 import { on as training, level, dayIs, doing, hint, mark, LEVELS, said } from '../training.js';
@@ -23,23 +24,24 @@ function pickSheet(day, done) {
   let when = ['dinner', 'lunch', 'breakfast'].find((w) => !meals(day).some((p) => slot(p) === w)) ?? 'dinner';
   let sharing = both(when);
   const start = () => {
-    if (frozen) { const [made, rest] = inFreezer(plant ? isPlant : undefined); return [[...made, ...rest], stocked().length ? 'What’s in there comes first, oldest at the top' : made.length ? 'What you’ve cooked before comes first' : 'Everything that freezes well']; }
-    const own = (plant ? saved.filter(isPlant) : saved).filter((r) => when === 'dinner' || usually(r) === when);
-    const more = ideas(when, plant ? isPlant : undefined).filter((r) => !own.includes(r));
+    const ok = (r) => suits(r) && (!sharing || suitsThem(r)) && (!plant || isPlant(r));
+    if (frozen) { const [made, rest] = inFreezer(ok); return [[...made, ...rest], stocked().length ? 'What’s in there comes first, oldest at the top' : made.length ? 'What you’ve cooked before comes first' : 'Everything that freezes well']; }
+    const own = saved.filter(ok).filter((r) => when === 'dinner' || usually(r) === when);
+    const more = ideas(when, ok).filter((r) => !own.includes(r));
     return when === 'dinner' ? (own.length ? [own, 'Your saved recipes'] : [more.slice(0, 30), 'A few ideas']) : [[...own, ...more].slice(0, 30), `Good for ${when}`];
   };
   const kept = (r) => { const s = stocked().find((x) => x.r === r); return s ? `${sayStock(s)}` : ''; };
-  const rows = (l) => l.slice(0, 60).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${frozen ? kept(r) || `Just add ${r.freeze.add}` : `${duration(r.time)} · ${about(r)}`}</small></span></button></li>`);
+  const rows = (l) => l.slice(0, 60).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${frozen ? kept(r) || `Just add ${r.freeze.add}` : `${duration(r.time)} · ${about(r)}`}</small>${short(r, { them: sharing }) ? html`<small class="short">${short(r, { them: sharing })}</small>` : ''}</span></button></li>`);
   sheet(html`<h2>${dayName(day)}</h2>${whenTabs(when)}${bothFlip(when)}<label class="field">${icon('search')}<input type="search" placeholder="Find a recipe" aria-label="Find a recipe" autocomplete="off" /></label><div class="pills only">${frozenPill(false)}${plantPill(false)}</div><p class="note" data-what>${start()[1]}</p><ul class="pick" data-rows>${rows(start()[0])}</ul>`, (el, close) => {
     const input = el.querySelector('input');
     const show = () => {
       const typed = input.value.trim();
-      const [l, what] = typed ? [find({ q: typed, picks: { ...(plant ? { diet: ['plant'] } : {}), ...(frozen ? { ahead: ['freeze'] } : {}) } })] : start();
+      const [l, what] = typed ? [find({ q: typed, picks: { ...(plant ? { diet: ['plant'] } : {}), ...(frozen ? { ahead: ['freeze'] } : {}) }, every: true })] : start();
       el.querySelector('[data-rows]').innerHTML = rows(l).join('');
       el.querySelector('[data-what]').textContent = what ?? (l.length ? plural(l.length, 'recipe') : 'Nothing for that. Try one ingredient.');
     };
     input.addEventListener('input', show);
-    el.addEventListener('change', (e) => { if ('both' in e.target.dataset) state.settings.both[when] = sharing = e.target.checked; });
+    el.addEventListener('change', (e) => { if (!('both' in e.target.dataset)) return; state.settings.both[when] = sharing = e.target.checked; show(); });
     el.addEventListener('click', (e) => {
       const w = e.target.closest('[data-when]');
       if (w) { when = w.dataset.when; el.querySelectorAll('[data-when]').forEach((x) => x.setAttribute('aria-selected', String(x === w))); sharing = both(when); const f = el.querySelector('[data-both]'); if (f) f.checked = sharing; show(); return; }
@@ -88,6 +90,7 @@ function fillSheet(days, title, done) {
   sheet(html`<h2>Fill the gaps</h2><p class="note">How many are you feeding? Anything you’ve already planned stays put.</p><div class="counts">${Object.keys(WHEN).map(row)}</div>
     ${names() ? html`<div class="which"><p>${icon('people')} Which ones are you sharing with ${names()}?</p><div class="pills only">${Object.keys(WHEN).map((k) => html`<button class="pill" data-share="${k}" aria-pressed="${share[k] ? 'true' : 'false'}">${SOME[k]}</button>`)}</div></div>` : ''}
     ${kept ? html`<label class="flip"><span>Use the freezer first<small>${portions(kept)} in there</small></span><input type="checkbox" role="switch" data-freezer checked /></label>` : ''}
+    ${avoided().length || theirs().length ? html`<p class="note tip-line safe">${icon('check')}<span>${avoided().length ? `Nothing with ${sayFoods(avoided()).replace(/ and ([^,]*)$/, ' or $1')}. ` : ''}${theirs().map((w) => `What you share with ${w.name} won’t have ${sayFoods(w.keys).replace(/ and ([^,]*)$/, ' or $1')}. `)}</span></p>` : html`<a class="text-btn left" href="#/settings">Any allergies? Set them first</a>`}
     ${training() ? html`<p class="note tip-line">${icon('pulse')}<span>It’ll suit your training: carbs before a big day, and quick dinners after one.</span></p>` : html`<button class="text-btn left" data-training>Training this week? Plan around it</button>`}
     <div class="sheet-foot"><button class="btn butter big grow" data-go>Fill ${title}</button></div>`, (el, close) => {
     el.addEventListener('change', (e) => { if ('freezer' in e.target.dataset) freezer = e.target.checked; });
@@ -153,6 +156,13 @@ export default function plan(params) {
 
   // With three meals a day, each one's portions are a line to tap, so the week stays short enough to take in.
   const fromWhere = (p) => (ours(p) ? 'From the freezer' : `From ${nameOf(p.from)}’s freezer`);
+  /** If someone who's having it can't. */
+  const flag = (p, r) => {
+    const who = { me: eats(p) > 0, them: isShared(p) };
+    const bad = short(r, who);
+    const easy = clashes(r, who).find((c) => c.easy);
+    return bad ? html`<small class="short">${bad}</small>` : easy ? html`<small class="leave">Leave the ${easy.food} out${easy.who === 'you' ? '' : ` for ${easy.who}`}</small>` : '';
+  };
   const summary = (p) => [p.frozen ? fromWhere(p) : p.serves ? `Cooking ${p.serves}` : 'Leftovers', `eating ${halves(eats(p))}`].join(', ');
   const day = (d) => {
     const list = meals(d);
@@ -166,7 +176,7 @@ export default function plan(params) {
     const thaw = past ? [] : meals(iso(addDays(fromIso(d), 1))).filter((p) => p.frozen).map((p) => recipe(p.id).title);
     return html`<section class="day ${some ? 'busy' : ''} ${d === today ? 'today' : ''} ${past ? 'past' : ''}" data-day="${d}"><header><h2><span>${DAYS[fromIso(d).getDay()].slice(0, 3)}</span>${fromIso(d).getDate()}</h2></header><div class="day-body">
       ${training() && !(past && !effort) ? html`<button class="effort l${effort ? Math.min(level(d), 2) : 'x'}" data-effort><i></i><span><b>${effort || 'Rest, easy or big?'}</b>${doing(d) ? html`<small>${doing(d)}</small>` : ''}</span></button>` : ''}
-      ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span>${some ? html`<em class="when">${WHEN[slot(p)]}</em>` : ''}<b>${r.title}</b>${isShared(p) ? html`<em class="shared">${icon('people')} With ${names()}</em>` : ''}<small>${p.frozen && r.freeze ? `Just add ${r.freeze.add}` : html`${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}`}</small>${p.frozen && !p.used && ours(p) && batches(r.id).length && left(r.id) < 0 ? html`<small class="short">Only ${total(r.id)} in there</small>` : ''}</span></a>${some ? html`<button class="many" data-many="${d} ${i}" aria-expanded="${wide.has(`${d} ${i}`) ? 'true' : 'false'}">${summary(p)}${icon('next')}</button>` : ''}<div class="portions ${some && !wide.has(`${d} ${i}`) ? 'shut' : ''}" data-i="${i}">${p.frozen ? (p.out && !p.used ? html`<div><span>Taking out</span>${stepper(p.out, 'portions to take out', 'out')}</div>` : '') : html`<div><span>${p.serves ? 'Cooking' : 'Leftovers'}</span>${stepper(p.serves, 'portions to cook', 'serves', 0)}</div>`}<div><span>I’ll eat</span>${stepper(eats(p), 'portions to eat', 'eat', 0)}</div>${r.freeze || p.frozen ? html`<button class="pill ${p.frozen ? 'on' : ''}" data-frozen aria-label="${p.frozen ? `From the freezer. Cook ${r.title} instead` : `Have ${r.title} from the freezer`}">${icon('snow')} ${p.frozen ? fromWhere(p) : 'Got it in the freezer?'}</button>` : ''}${names() && !past ? html`<button class="pill ${isShared(p) ? 'on' : ''}" data-sharing aria-pressed="${isShared(p) ? 'true' : 'false'}" aria-label="Share ${r.title} with ${names()}">${icon('people')} ${isShared(p) ? `Sharing with ${names()}` : `Share with ${names()}`}</button>` : ''}<button class="round quiet bin" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
+      ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span>${some ? html`<em class="when">${WHEN[slot(p)]}</em>` : ''}<b>${r.title}</b>${isShared(p) ? html`<em class="shared">${icon('people')} With ${names()}</em>` : ''}<small>${p.frozen && r.freeze ? `Just add ${r.freeze.add}` : html`${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}`}</small>${flag(p, r)}${p.frozen && !p.used && ours(p) && batches(r.id).length && left(r.id) < 0 ? html`<small class="short">Only ${total(r.id)} in there</small>` : ''}</span></a>${some ? html`<button class="many" data-many="${d} ${i}" aria-expanded="${wide.has(`${d} ${i}`) ? 'true' : 'false'}">${summary(p)}${icon('next')}</button>` : ''}<div class="portions ${some && !wide.has(`${d} ${i}`) ? 'shut' : ''}" data-i="${i}">${p.frozen ? (p.out && !p.used ? html`<div><span>Taking out</span>${stepper(p.out, 'portions to take out', 'out')}</div>` : '') : html`<div><span>${p.serves ? 'Cooking' : 'Leftovers'}</span>${stepper(p.serves, 'portions to cook', 'serves', 0)}</div>`}<div><span>I’ll eat</span>${stepper(eats(p), 'portions to eat', 'eat', 0)}</div>${r.freeze || p.frozen ? html`<button class="pill ${p.frozen ? 'on' : ''}" data-frozen aria-label="${p.frozen ? `From the freezer. Cook ${r.title} instead` : `Have ${r.title} from the freezer`}">${icon('snow')} ${p.frozen ? fromWhere(p) : 'Got it in the freezer?'}</button>` : ''}${names() && !past ? html`<button class="pill ${isShared(p) ? 'on' : ''}" data-sharing aria-pressed="${isShared(p) ? 'true' : 'false'}" aria-label="Share ${r.title} with ${names()}">${icon('people')} ${isShared(p) ? `Sharing with ${names()}` : `Share with ${names()}`}</button>` : ''}<button class="round quiet bin" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
       ${known.length ? html`<p class="sum">What you’ll eat: <b>${sum('protein')}g protein</b> · ${sum('carbs')}g carbs · ${sum('fat')}g fat${known.length < mine.length ? ', not counting your own' : ''}</p>` : ''}
       ${word ? html`<p class="thaw carbs">${icon('pulse')}<span>${word}</span></p>` : ''}
       ${thaw.length ? html`<p class="thaw">${icon('snow')}<span>Before bed, move ${thaw.length > 1 ? `${thaw.slice(0, -1).join(', ')} and ${thaw.at(-1)}` : thaw[0]} from the freezer to the fridge.</span></p>` : ''}
@@ -216,7 +226,7 @@ export default function plan(params) {
             const theirs = p.by !== me();
             keepToMyself(p);
             toast(theirs ? `Changes to it are only yours now. It’s still on ${names()}’s plan` : `Off ${names()}’s plan. It’s just on yours`);
-          } else { shareMeal(p); toast(`On ${names()}’s plan too`); }
+          } else { shareMeal(p); const bad = short(recipe(p.id), { me: false }); toast(bad ? `On ${names()}’s plan too. It ${bad[0].toLowerCase()}${bad.slice(1)}` : `On ${names()}’s plan too`); }
           save();
           draw();
           el.querySelector(`[data-day="${d}"] [data-i="${i}"] [data-sharing]`)?.focus({ preventScroll: true });

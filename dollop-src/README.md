@@ -150,6 +150,16 @@ Two people (or more) can share some of their meals and one shopping list, and ke
 - `got` on a planned meal is how many portions have already gone on the list, so "Shop for it" never adds the same ones twice, whoever taps it.
 - A meal from someone's freezer (`from`) is only ever counted out of theirs.
 
+## Foods to avoid
+
+Chosen once in Settings, kept in `state.avoid` (`{ gluten: 1 }`) and synced with the account as `avoid/<food>`. The list of foods is `ALLERGENS` in `data.js`, the same one the Free from filter uses, and it goes by each recipe's `contains`.
+
+- **Anything that suggests recipes has to leave them out.** Use `matching()` or `find()` from `data.js`, which do it by themselves, or ask `suits(r)`. `orElse(r)` gives the version of a dish that suits, if there is one. The `allergies` tests look through every collection, rail and idea, and fill forty weeks, so a new list that forgets should fail there.
+- **Nothing they chose themselves is taken away.** Saved and planned meals stay, marked in red. Search says how many it's left out and can show them.
+- **Onion** only counts where there's no doing without it (`swaps[1]`), like the filter. Everything else counts even if there's a swap, and the recipe page gives the swap.
+- **Their own recipes** can't be checked. They're still shown, with a note to check, but Dollop won't pick one by itself if anything's being avoided.
+- **Planning together:** each person's list goes on the table as `who/<id>.avoid`, unless they switch that off in Settings (`state.table.quiet`). Only shared meals have to suit everyone. `avoid.js` has the wording and the checks for two people.
+
 ## Nutrition
 
 `scripts/nutrition.mjs` works out a portion from the ingredients, using `nutrition/foods.json`: what's in 100 g of each food

@@ -1,5 +1,5 @@
 import { html, raw, state, save, iso } from '../core.js';
-import { RECIPES, SKILLS, recipe, heading, toBuy } from '../data.js';
+import { RECIPES, SKILLS, recipe, heading, toBuy, matching } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
 import { freezable, stocked, portions } from '../freezer.js';
 import { upNext, slot } from '../week.js';
@@ -25,11 +25,13 @@ const tile = (key) => { const c = COLLECTIONS[key]; const r = heading(c); return
 /** One wide tile, for the sections that get a way in of their own. */
 export const wide = (key) => { const c = COLLECTIONS[key]; const r = heading(c); return html`<a class="tile wide" href="${c.to ?? `#/c/${key}`}" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.name}</h3><p>${c.line}</p><img src="${dish(r.id)}" alt="" width="640" height="640" /></a>`; };
 export const everyday = () => wide('everyday');
-export const tiles = (keys) => html`<div class="tiles">${keys.map(tile)}</div>`;
+/** Leaves out any with nothing in it for someone with a lot to avoid. */
+const open = (key) => COLLECTIONS[key].list().length > 0;
+export const tiles = (keys) => html`<div class="tiles">${keys.filter(open).map(tile)}</div>`;
 
 export const cuisines = (min = 3) => {
   const n = new Map();
-  for (const r of RECIPES) if (r.course === 'main' && !r.mine) n.set(r.cuisine, [...(n.get(r.cuisine) ?? []), r]);
+  for (const r of matching((x) => x.course === 'main' && !x.mine)) n.set(r.cuisine, [...(n.get(r.cuisine) ?? []), r]);
   // A place shows here once it has a real photo in img/cut; the rest are still in the filter. British, Indian, Persian and Portuguese show a typical plate, not one of our recipes.
   const FACE = { British: 'fish-and-chips', Italian: 'pizza-margherita', French: 'ratatouille', Indian: 'thali', Spanish: 'gambas-al-ajillo', 'Middle Eastern': 'shakshuka', Thai: 'mango-sticky-rice', Chinese: 'mapo-tofu', Japanese: 'shoyu-ramen', Greek: 'moussaka', Korean: 'bibimbap', Mexican: 'veggie-chilli', American: 'banana-oat-pancakes', Turkish: 'adana', Vietnamese: 'pho-bo', 'North African': 'tagine', Caribbean: 'jerk-chicken', Persian: 'persian', 'West African': 'jollof-rice', Polish: 'borscht', Portuguese: 'pastel-de-nata' };
   return html`<div class="rail plates">${[...n].filter(([c, l]) => l.length >= min && FACE[c]).sort((a, b) => b[1].length - a[1].length).map(([c]) => html`<a class="plate" href="#/search?cuisine=${encodeURIComponent(c)}"><span><img src="${dish(FACE[c])}" alt="" loading="lazy" width="640" height="640" /></span>${c}</a>`)}</div>`;
@@ -58,11 +60,11 @@ export default function home() {
   const today = iso();
   const meal = upNext();
   const skip = state.tonight.day === today ? state.tonight.skip : 0;
-  const pick = meal ? recipe(meal.id) : tonight(today, skip);
+  const pick = meal ? recipe(meal.id) : tonight(today, skip) ?? RECIPES[0];
   // Rails are dealt out so a dish doesn't turn up twice on the page, with up to three real photos at the front of each.
   // Two more for under tonight's dish, in colours that stand out from it, from each other and from the page.
   const under = [];
-  const next = Array.from({ length: 59 }, (_, n) => tonight(today, skip + n + 1)).filter((r) => r.id !== pick.id).sort((a, b) => !!b.photo - !!a.photo);
+  const next = Array.from({ length: 59 }, (_, n) => tonight(today, skip + n + 1)).filter((r) => r && r.id !== pick.id).sort((a, b) => !!b.photo - !!a.photo);
   for (const r of next) { if (under.length < 2 && ![PINK, pick.colour[1], ...under.map((x) => x.colour[1])].some((c) => alike(c, r.colour[1]))) under.push(r); }
   const seen = new Set([pick.id, ...under.map((r) => r.id)]);
   const deal = (from, n = 9) => { const l = (Array.isArray(from) ? from : COLLECTIONS[from].list()).filter((r) => !seen.has(r.id)); const start = (new Date().getDate() * 3) % Math.max(1, l.length - n); const turn = [...l.slice(start), ...l.slice(0, start)]; const shots = turn.filter((r) => r.photo).slice(0, 3); const out = [...shots, ...turn.filter((r) => !shots.includes(r))].slice(0, n); out.forEach((r) => seen.add(r.id)); return out; };
@@ -70,7 +72,7 @@ export default function home() {
   const left = toBuy();
   const project = COLLECTIONS.weekend.list().filter((r) => !seen.has(r.id) && r.photo);
   const big = project[new Date().getDate() % project.length];
-  seen.add(big.id);
+  if (big) seen.add(big.id);
 
   return {
     tab: 'home',
@@ -87,15 +89,15 @@ export default function home() {
       ${/* White and colour take turns all the way down. A dish the same colour as its band would get lost on it. */''}
       ${rail('Ready in 30', deal('quick'), '#/c/quick')}
       ${rail('Cook once, freeze the rest', deal(freezable().slice(0, 40).filter((r) => !alike(r.colour[1], BANDS.mint))), '#/freezer', (r) => html`<b class="did">Just add</b> ${r.freeze.add}`, 'band soft mint')}
-      <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['carbs', 'veg', 'plants', 'onepan', 'curry', 'noodles'])}${wide('pizza')}</section>
+      <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['carbs', 'veg', 'plants', 'onepan', 'curry', 'noodles'])}${open('pizza') ? wide('pizza') : ''}</section>
       <section class="band soft ice"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>
       ${rail('Big protein', deal('protein'), '#/c/protein')}
       <section class="band"><header class="row-head"><h2>Get better at it</h2><a class="more" href="#/skills">All ${Object.keys(SKILLS).length} skills</a></header>${skillTiles(learn(today))}</section>
       ${rail('Meat-free mains', deal('veg'), '#/c/veg')}
-      ${feature(big, 'Got the whole afternoon?')}
+      ${big ? feature(big, 'Got the whole afternoon?') : ''}
       ${rail('Something sweet', deal(COLLECTIONS.sweet.list().filter((r) => !alike(r.colour[1], BANDS.lilac))), '#/c/sweet', null, 'band soft lilac')}
       <section><header class="row-head"><h2>And then there’s</h2></header>${tiles(['light', 'fish', 'guests', 'weekend', 'bake', 'bites'])}</section>
-      <section class="finale"><h2>Still looking?</h2><a class="btn big" href="#/search?all=1">See all ${RECIPES.length} recipes</a><div class="dishes" aria-hidden="true">${[1, 2, 3].map((n) => html`<img src="img/start/${n}.webp" alt="" loading="lazy" />`)}</div></section>
+      <section class="finale"><h2>Still looking?</h2><a class="btn big" href="#/search?all=1">See all ${matching(() => true).length} recipes</a><div class="dishes" aria-hidden="true">${[1, 2, 3].map((n) => html`<img src="img/start/${n}.webp" alt="" loading="lazy" />`)}</div></section>
     </div>`,
     mount(el, go) {
       el.addEventListener('click', async (e) => {

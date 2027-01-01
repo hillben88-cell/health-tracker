@@ -1,12 +1,13 @@
 import { html, raw, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
 import { asText } from '../mine.js';
-import { recipe, RECIPES, SKILLS, ALLERGENS, amount, agree, stepPieces, SKILL, addToShop, family, origin } from '../data.js';
+import { recipe, RECIPES, SKILLS, ALLERGENS, suits, avoided, amount, agree, stepPieces, SKILL, addToShop, family, origin } from '../data.js';
 import { collection } from '../collections.js';
 import { nutritionHtml } from '../nutrition.js';
 import { cubes, total, left, spoken, portions } from '../freezer.js';
 import { WHEN, tag, usually } from '../week.js';
 import { putSheet } from './freezer.js';
 import { shareMeal, names } from '../table.js';
+import { clashes, short, sayFoods, theirs } from '../avoid.js';
 import { both, bothFlip } from './with.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration, blob } from '../ui.js';
 import { awake } from '../awake.js';
@@ -45,8 +46,8 @@ export function planSheet(r, done, { freezer = false } = {}) {
   const kept = total(r.id);
   let sharing = both(when);
   const days = Array.from({ length: 14 }, (_, i) => iso(addDays(new Date(), i)));
-  sheet(html`<h2 data-when>When are you making it?</h2>${r.freeze ? html`<div class="seg links" role="tablist" aria-label="Cooking it, or from the freezer?"><button role="tab" data-from="" aria-selected="true">Cook it</button><button role="tab" data-from="freezer" aria-selected="false">${icon('snow')} From the freezer</button></div>` : ''}<div class="seg links" role="tablist" aria-label="Which meal?">${Object.entries(WHEN).map(([k, name]) => html`<button role="tab" data-meal="${k}" aria-selected="${k === when ? 'true' : 'false'}">${name}</button>`)}</div>${bothFlip(when)}<div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot" data-many><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>${kept ? html`<div class="sheet-foot" data-out hidden><span>How many portions?<small>${Math.max(0, left(r.id))} left</small></span><span data-n>${stepper(out, 'portions')}</span></div>` : ''}`,
-    (el, close) => { el.addEventListener('change', (e) => { if ('both' in e.target.dataset) state.settings.both[when] = sharing = e.target.checked; }); el.addEventListener('click', (e) => {
+  sheet(html`<h2 data-when>When are you making it?</h2>${r.freeze ? html`<div class="seg links" role="tablist" aria-label="Cooking it, or from the freezer?"><button role="tab" data-from="" aria-selected="true">Cook it</button><button role="tab" data-from="freezer" aria-selected="false">${icon('snow')} From the freezer</button></div>` : ''}<div class="seg links" role="tablist" aria-label="Which meal?">${Object.entries(WHEN).map(([k, name]) => html`<button role="tab" data-meal="${k}" aria-selected="${k === when ? 'true' : 'false'}">${name}</button>`)}</div>${bothFlip(when)}<p class="avoided" data-avoid>${short(r, { them: sharing })}</p><div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot" data-many><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>${kept ? html`<div class="sheet-foot" data-out hidden><span>How many portions?<small>${Math.max(0, left(r.id))} left</small></span><span data-n>${stepper(out, 'portions')}</span></div>` : ''}`,
+    (el, close) => { el.addEventListener('change', (e) => { if (!('both' in e.target.dataset)) return; state.settings.both[when] = sharing = e.target.checked; warn(); }); const warn = () => { el.querySelector('[data-avoid]').textContent = short(r, { them: sharing }); }; el.addEventListener('click', (e) => {
       const s = e.target.closest('[data-step]');
       if (s) {
         const n = s.closest('[data-n]');
@@ -54,7 +55,7 @@ export function planSheet(r, done, { freezer = false } = {}) {
         n.innerHTML = String(stepper(frozen ? out : serves, frozen ? 'portions' : 'people'));
       }
       const m = e.target.closest('[data-meal]');
-      if (m) { when = m.dataset.meal; el.querySelectorAll('[data-meal]').forEach((x) => x.setAttribute('aria-selected', String(x === m))); sharing = both(when); const f = el.querySelector('[data-both]'); if (f) f.checked = sharing; }
+      if (m) { when = m.dataset.meal; el.querySelectorAll('[data-meal]').forEach((x) => x.setAttribute('aria-selected', String(x === m))); sharing = both(when); const f = el.querySelector('[data-both]'); if (f) f.checked = sharing; warn(); }
       const from = e.target.closest('[data-from]');
       if (from) {
         frozen = Boolean(from.dataset.from);
@@ -74,9 +75,18 @@ export function planSheet(r, done, { freezer = false } = {}) {
     }); if (freezer) el.querySelector('[data-from=freezer]').click(); }, { label: `Plan ${r.title}`, tall: true });
 }
 
+/** At the top of a recipe: what's in it that they, or someone they plan with, avoids. */
+const warning = (r) => {
+  if (r.mine) { const all = [...new Set([...avoided(), ...theirs().flatMap((w) => w.keys)])]; return all.length ? html`<aside class="avoid easy">${icon('alert')}<div><b>Check this one yourself</b><p>Dollop can’t check your own recipes for ${sayFoods(all)}.</p></div></aside>` : ''; }
+  const l = clashes(r);
+  if (!l.length) return '';
+  const easy = l.every((c) => c.easy);
+  return html`<aside class="avoid ${easy ? 'easy' : ''}" aria-label="Foods to avoid">${icon('alert')}<div>${l.map((c) => html`<div><b>Contains ${c.food}${c.who === 'you' ? '' : `, which ${c.who} ${/ and /.test(c.who) ? 'avoid' : 'avoids'}`}</b><p>${c.swap || `${c.from[0].toUpperCase()}${c.from.slice(1)}.`}</p></div>`)}</div></aside>`;
+};
+
 const similar = (r) => {
   const items = new Set(r.hay.items.split(/[^a-z]+/).filter((w) => w.length > 4));
-  return RECIPES.filter((x) => x.id !== family(r) && x.course === r.course || (r.course === 'breakfast' && x.everyday))
+  return RECIPES.filter((x) => suits(x) && (x.id !== family(r) && x.course === r.course || (r.course === 'breakfast' && x.everyday)))
     .map((x) => [x, (x.cuisine === r.cuisine ? 4 : 0) + x.diet.filter((d) => r.diet.includes(d)).length * 3 - Math.abs(x.time - r.time) / 60 + x.hay.items.split(/[^a-z]+/).filter((w) => items.has(w)).length * 0.15])
     .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([x]) => x);
 };
@@ -108,9 +118,9 @@ export default function view(params, id) {
     actions: html`${r.mine ? html`<a class="round" href="#/edit/${id}" aria-label="Edit this recipe">${icon('pen')}</a>` : ''}<button class="round" data-share aria-label="Share">${icon('share')}</button>${heart(r)}`,
     body: html`<article class="recipe ${r.mine ? 'own' : ''}" style="--bg:${r.colour[1]};--top:${r.colour[0]}" data-tone="${r.dark ? 'dark' : 'light'}" data-id="${id}">
       <div class="lead"><span class="pic hero"><img src="${thumb(id)}" data-full="${full(id)}" alt="${r.mine ? '' : `Illustration of ${r.title}`}" width="800" height="1000" /></span>
-        <header class="title"><p class="kicker">${r.mine ? origin(r) : `${origin(r)} · ${SKILL[r.skill]}`}</p><h1>${r.title}</h1>${r.blurb ? html`<p class="blurb">${r.blurb}</p>` : ''}${site ? html`<p class="source">From <a href="${r.from}" target="_blank" rel="noopener">${site}</a></p>` : ''}
+        <header class="title"><p class="kicker">${r.mine ? origin(r) : `${origin(r)} · ${SKILL[r.skill]}`}</p><h1>${r.title}</h1>${short(r) ? html`<p class="has-it">${icon('alert')} ${short(r)}</p>` : ''}${r.blurb ? html`<p class="blurb">${r.blurb}</p>` : ''}${site ? html`<p class="source">From <a href="${r.from}" target="_blank" rel="noopener">${site}</a></p>` : ''}
           <ul class="facts"><li>${icon('clock')}<span><b>${duration(r.time)}</b>${r.cook ? html`${duration(r.prep)} prep, ${duration(r.cook)} cook` : 'No cooking'}</span></li>${r.ahead ? html`<li class="ahead">${icon('plan')}<span><b>Start ahead</b>Plus ${r.ahead}</span></li>` : ''}${r.freeze ? html`<li><button data-freeze>${icon('snow')}<span><b>Freezes well</b>Then just add ${r.freeze.add}</span></button></li>` : ''}</ul></header></div>
-      <div class="paper">
+      <div class="paper">${warning(r)}
         ${r.kinds ? html`<nav class="kinds" aria-label="Make it with"><h2>Make it with</h2><div>${r.kinds.map((k) => html`<a class="pill" href="#/r/${k.id}" data-swap data-kind ${k === r ? raw('aria-current="page"') : ''}>${k.uses}${k.diet.includes('plant-based') ? html` <small>vegan</small>` : ''}</a>`)}</div></nav>` : ''}
         ${r.n ? html`<dl class="macros" aria-label="In one portion"><div><dt>protein</dt><dd>${protein}g</dd></div><div><dt>carbs</dt><dd>${carbs}g</dd></div><div><dt>fat</dt><dd>${fat}g</dd></div><div><dt>fibre</dt><dd>${fibre}g</dd></div></dl>` : ''}
         <div class="two"><button class="btn line" data-plan>${icon('plan')} Plan it</button><button class="btn line" data-shop>${icon('shop')} Add to shop</button></div>
@@ -124,7 +134,7 @@ export default function view(params, id) {
         ${r.contains ? html`<section class="contains"><h2>Contains</h2>${Object.keys(r.contains).length ? html`<ul>${Object.entries(r.contains).filter(([k, from]) => !(k === 'lactose' && from === r.contains.milk)).map(([k, from]) => html`<li><b>${ALLERGENS[k][0]}${k === 'milk' && from === r.contains.lactose ? ' and lactose' : ''}</b> ${from}</li>`)}</ul>` : html`<p>None of the ${Object.keys(ALLERGENS).length} things Dollop looks for.</p>`}<p class="note">This goes by what’s usually in the supermarket version. Brands differ, above all for stock, sauces, spice mixes and chocolate, so check the label if it matters.</p></section>` : ''}
         ${r.mine ? '' : html`<section class="swaps"><h2>Can it be made…</h2><dl>${[4, 0, 3, 1, 2].map((k, i) => { const [name, yes, no] = SWAPS[(i + 4) % 5]; const say = r.swaps[k]; if (k === 4 && !say) return ''; return html`<div class="${say === 'free' ? 'yes' : say ? 'swap' : 'no'}"><dt>${name}?</dt><dd>${say === 'free' ? yes : say || no}</dd></div>`; })}</dl></section>`}
         <section class="notes"><h2>Your notes</h2>${cooked.length ? html`<p class="note">You’ve cooked this ${cooked.length === 1 ? 'once' : cooked.length === 2 ? 'twice' : plural(cooked.length, 'time')}, last on ${shortDate(cooked.at(-1))}.</p>` : ''}<textarea rows="3" placeholder="More chilli next time, 5 minutes less in our oven…" aria-label="Your notes on ${r.title}">${state.notes[own] ?? ''}</textarea></section>
-        ${rail('Make something with it', (r.usedIn ?? []).map(recipe))}
+        ${rail('Make something with it', (r.usedIn ?? []).map(recipe).filter(suits))}
         ${rail('More like this', similar(r).filter((x) => !r.usedIn?.includes(x.id)))}
       </div>
       <div class="cta"><a class="btn butter big" href="#/cook/${id}">${state.cooking?.id === id && state.cooking.step > 0 ? 'Carry on cooking' : r.course === 'breakfast' ? 'Make it' : 'Start cooking'}</a></div>

@@ -6,7 +6,7 @@
 //   state.table   { code, me: this person's id there, name, since: the day they joined } or null
 //   state.shared  { key: { d, id, serves, meal, frozen, out, from: whose freezer, got: it's been put on the list, by: who shared it } }
 //                 or { off: [who keeps it as their own] } once it isn't shared any more
-//   state.who     { id: { name } }
+//   state.who     { id: { name, avoid: what they can't eat, if they've said } }
 import { state, iso } from './core.js';
 
 const DATE = /^\d{4}-\d\d-\d\d$/;
@@ -60,9 +60,15 @@ export function backTo(plan) {
 // ------------------------------------------------------------------ keeping the two in step
 /** Shared meals that came from this person's other device, before the table itself has been heard from. */
 const unsure = new Set();
+/** What they avoid, as it goes on the table for shared meals. They can keep it to themselves. */
+const tells = () => (state.table.quiet ? [] : Object.keys(state.avoid).sort());
+const person = (name, avoid) => ({ name, ...(avoid?.length ? { avoid } : {}) });
+let told = ''; // only passed on when it's changed on this device, so one that's behind never undoes it
 /** The plan's been changed here, so note what's different about the shared meals. Called before every save. */
 export function pass() {
   if (!state.table) return;
+  const now = tells();
+  if (same(now) !== told) { told = same(now); if (state.who[me()]) state.who[me()] = person(state.who[me()].name, now); }
   const here = new Set();
   for (const [d, p] of planned()) {
     if (!p.sh) continue;
@@ -77,6 +83,7 @@ export function pass() {
 /** Make this person's plan match the shared meals. Anything that's only theirs, such as how much they'll eat, is left alone. */
 export function settleIn({ gently = false } = {}) {
   if (!state.table) return;
+  told ||= same(tells());
   const at = new Map();
   for (const [d, p] of planned()) if (p.sh || p.was) at.set(p.sh ?? p.was, [d, p]);
   for (const [k, v] of Object.entries(state.shared)) {
@@ -105,7 +112,7 @@ export function onTable(out) {
 }
 /** Put one item from the table into what's saved here. */
 export function fromTable(kind, k, v) {
-  if (kind === 'who') { if (typeof v?.name === 'string') state.who[k] = { name: v.name.slice(0, 30) }; else delete state.who[k]; }
+  if (kind === 'who') { if (typeof v?.name === 'string') state.who[k] = person(v.name.slice(0, 30), Array.isArray(v.avoid) ? v.avoid.filter((x) => typeof x === 'string').slice(0, 40) : []); else delete state.who[k]; }
   if (kind === 'meal') {
     if (v && (Array.isArray(v.off) || (DATE.test(v.d) && typeof v.id === 'string'))) { state.shared[k] = v; return; }
     delete state.shared[k];
@@ -114,7 +121,7 @@ export function fromTable(kind, k, v) {
   // Someone else's own recipe. They get a copy of their own, which follows the original until they change it.
   if (kind === 'mine' && v && (!state.mine[k] || state.mine[k].via)) state.mine[k] = { ...v, photo: 0, via: 1 };
 }
-export function sitDown(code, name) { state.table = { code, me: newKey(), name, since: iso() }; state.shared = {}; state.who = { [me()]: { name } }; }
+export function sitDown(code, name) { state.table = { code, me: newKey(), name, since: iso() }; state.shared = {}; state.who = { [me()]: person(name, tells()) }; told = same(tells()); }
 /** On their own again, with a copy of everything that was shared. */
 export function getUp() {
   for (const [, p] of planned()) { if (p.sh) loosen(p, null); delete p.was; }

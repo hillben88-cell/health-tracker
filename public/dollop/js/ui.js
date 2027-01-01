@@ -1,7 +1,8 @@
 // Pieces used on more than one screen: icons, cards, sheets, messages.
 import { html, raw, state, save, duration, plural, halves } from './core.js';
 import { thumb, full, dish } from './photos.js';
-import { origin } from './data.js';
+import { origin, suits } from './data.js';
+import { short } from './avoid.js';
 import { WORDMARK, LETTER, GREEN, PINK } from './logo.js';
 
 const P = {
@@ -16,6 +17,7 @@ const P = {
   leaf: '<path d="M5.6 18.4C3.4 10.2 9 4.4 19.6 4.4c.6 10.4-5 16.2-14 14zM4 20.2c2.2-4.6 5.4-7.8 9.6-9.8"/>',
   fridge: '<rect x="6" y="3" width="12" height="18" rx="2.6"/><path d="M6 10h12M9 6.3v1M9 13v2.2"/>', camera: '<path d="M4 8.8A1.8 1.8 0 0 1 5.8 7h2l1.5-2.3h5.4L16.2 7h2A1.8 1.8 0 0 1 20 8.8v8.7a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1-1"/>', cog: '<path d="M10.4 5.5L10.6 3.1L13.4 3.1L13.6 5.5L15.5 6.3L17.3 4.7L19.3 6.7L17.7 8.5L18.5 10.4L20.9 10.6L20.9 13.4L18.5 13.6L17.7 15.5L19.3 17.3L17.3 19.3L15.5 17.7L13.6 18.5L13.4 20.9L10.6 20.9L10.4 18.5L8.5 17.7L6.7 19.3L4.7 17.3L6.3 15.5L5.5 13.6L3.1 13.4L3.1 10.6L5.5 10.4L6.3 8.5L4.7 6.7L6.7 4.7L8.5 6.3z"/><circle cx="12" cy="12" r="2.8"/>',
+  alert: '<circle cx="12" cy="12" r="8.700"/><path d="M12 7.500v5.200M12 16.300v.01"/>',
   flame: '<path d="M12.2 2.8c.5 3.9 5.6 5.9 5.6 11.2a5.8 5.8 0 0 1-11.6 0c0-2.3 1.1-3.9 2.5-5 .1 1.7.8 2.7 1.8 3.2-.2-3.3-.2-6.700 1.700-9.400z"/>',
   pulse: '<path d="M3 12.5h4l2.4-6.5 4.6 12 2.6-7 1.2 1.5H21"/>',
   person: '<circle cx="12" cy="8.2" r="4.2"/><path d="M4 20.2c.6-4 3.9-6 8-6s7.4 2 8 6"/>',
@@ -56,7 +58,7 @@ export function toggleSave(id) {
 export const about = (r) => [origin(r), r.n ? `${r.protein}g protein` : ''].filter(Boolean).join(' · ');
 export const card = (r, { eager = false, meta, solo = false } = {}) => html`<article class="card ${solo ? 'solo' : ''}" data-id="${r.id}">
   <a href="#/r/${r.id}" class="card-link"><span class="pic" style="background:${r.colour[1]}"><img src="${(solo ? full : thumb)(r.id)}" alt="" width="400" height="500" ${eager ? '' : raw('loading="lazy"')} decoding="async" /><span class="tag">${duration(r.time)}</span></span>
-  <h3>${r.title}</h3><p class="meta">${meta ?? about(r)}</p></a>${heart(r)}</article>`;
+  <h3>${r.title}</h3>${suits(r) ? '' : html`<p class="avoided">${short(r, { them: false })}</p>`}<p class="meta">${meta ?? about(r)}</p></a>${heart(r)}</article>`;
 export const grid = (list, opts) => html`<div class="grid">${list.map((r) => card(r, opts))}</div>`;
 /** A row of cards to swipe through. `band` sets it on a colour, from edge to edge. */
 export const rail = (title, list, href, meta, band = '') => (list.length ? html`<section class="rail-wrap ${band}"><header class="row-head"><h2>${title}</h2>${href ? html`<a class="more" href="${href}">See all</a>` : ''}</header><div class="rail">${list.map((r) => card(r, meta ? { meta: meta(r) } : {}))}</div></section>` : '');

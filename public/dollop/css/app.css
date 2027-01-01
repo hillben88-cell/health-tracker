@@ -392,6 +392,14 @@ img.missing { visibility: hidden; }
 .flip.both { justify-content: flex-start; gap: 12px; margin: 0 0 10px; padding: 0 16px; border-radius: 20px; background: var(--mint); } .sheet .flip.both { min-height: 60px; } .flip.both span { flex: 1; } .flip.both .i { flex: none; }
 .which { margin: 18px 0 4px; padding: 15px 16px 16px; border-radius: 22px; background: var(--mint); } .which p { display: flex; gap: 10px; margin-bottom: 12px; font-size: 17px; font-weight: 600; line-height: 1.35; } .which p .i { flex: none; } .which .pill:not([aria-pressed='true']) { background: #fff; }
 
+/* ---------------------------------------------------------------- foods to avoid */
+.avoid { display: flex; gap: 13px; margin: 0 0 22px; padding: 16px 18px; border-radius: 22px; background: #ffd9d0; line-height: 1.4; } .avoid.easy { background: var(--butter); } .avoid > .i { flex: none; margin-top: 1px; color: #b3261e; } .avoid.easy > .i { color: var(--ink); } .avoid > div { display: grid; gap: 10px; } .avoid b { display: block; font: 800 18px/1.25 var(--display); letter-spacing: -.02em; } .avoid p { font-size: 15.5px; text-wrap: pretty; }
+.has-it { display: flex; width: fit-content; justify-self: start; align-items: center; gap: 7px; margin: 12px 0; padding: 7px 14px 7px 9px; border-radius: 20px; background: #ffd9d0; color: #8c1d16; font-weight: 700; font-size: 15px; line-height: 1.25; } .has-it .i { flex: none; }
+.avoided { color: #b3261e; font-weight: 600; font-size: 14.5px; line-height: 1.3; } .card .avoided { margin-top: 3px; } .avoided:empty { display: none; } .pick small.short { color: #b3261e; font-weight: 600; } .meal small.leave { font-weight: 600; color: #7a5200; }
+.left-out { display: block; margin-top: 4px; font-weight: 500; } .left-out button { min-height: 40px; padding: 0 4px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.settings h2 { font-size: 24px; } .avoids { margin-bottom: 40px; } .avoids .note { margin: 8px 0 16px; line-height: 1.5; } .avoids [data-left] { margin: 16px 0; } .avoids [data-left] b { color: var(--ink); } .avoids [data-two] .flip { border: 0; padding-top: 0; } .avoids .how-to p { padding-bottom: 12px; } .filters .note a, .settings .note a { text-decoration: underline; text-underline-offset: 3px; }
+.tip-line.safe .i { color: #1f6b4a; }
+
 /* ---------------------------------------------------------------- all at once */
 .together { max-width: 640px; margin: 0 auto; }
 .btn.wide-btn { width: 100%; }
