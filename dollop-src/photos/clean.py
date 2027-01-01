@@ -1,5 +1,5 @@
 """One tidy see-through PNG per dish. Outlines are found on the 2400px photo and applied to a sharper copy if there is one.
-free/all/group = the automatic shape: biggest piece, every piece, or pieces regrouped in columns     ovals/line = drawn by hand
+free/all/group = the automatic shape: biggest piece, every piece, or pieces regrouped in columns     ovals/line = drawn by hand     beside = snap, and something next to it
 round  = smooth rim from the automatic cut-out
 snap   = follow the plate's edge near a rough oval (cx, cy, rx, ry, tilt as fractions of width; wav = how wavy)"""
 import json, sys, os, numpy as np, cv2
@@ -23,7 +23,7 @@ HOW = {
     'thali': ('snap', .498, .478, .487, .48, 0, 3),
     'fish-and-chips': ('line', None, [(.076, .205), (.12, .195), (.2, .155), (.26, .128), (.32, .105), (.4, .082), (.5, .073), (.6, .073), (.69, .074), (.76, .1), (.805, .133), (.82, .158), (.77, .178), (.73, .2), (.7, .24), (.76, .242), (.835, .232), (.85, .25), (.8, .272), (.765, .29), (.8, .3), (.83, .285), (.88, .267), (.902, .275), (.87, .32), (.845, .355), (.9, .385), (.918, .4), (.908, .425), (.873, .42), (.84, .455), (.855, .5), (.85, .56), (.82, .615), (.78, .645), (.72, .657), (.66, .645), (.635, .63), (.6, .69), (.55, .735), (.47, .747), (.4, .735), (.362, .69), (.38, .64), (.32, .647), (.25, .625), (.2, .565), (.187, .5), (.175, .478), (.19, .45), (.155, .435), (.13, .425), (.125, .405), (.085, .4), (.1, .375), (.135, .345), (.1, .32), (.075, .27)]),
     'pastel-de-nata': ('snap', .45, .57, .335, .34, 0, 14), 'tagine': ('snap', .487, 1.145, .425, .35, 0, 3), 'jerk-chicken': ('free',), 'adana': ('ovals', (.49, .36, .383, .247)), 'persian': ('ovals', (.5, .8, .42, .42)), 'crisp-skin': ('snap', .5, .845, .475, .41, 0, 3),
-    'creamy-tomato-soup': ('free',), 'everyday-bolognese': ('snap', .497, .495, .476, .471, 0, 30), 'overnight-oats': ('snap', .488, .5145, .391, .387, 0, 3), 'huel-black-shake': ('free', 'glass'), 'curried-lamb-meatballs': ('snap', .512, 1.1665, .447, .457, 0, 3), 'fresh-egg-pasta-dough': ('free',), 'tagliatelle-al-limone': ('snap', .5, .352, .28, .28, 0, 3), 'gluten-free-cheese-scones': ('snap', .405, .939, .372, .373, 0, 3),
+    'creamy-tomato-soup': ('free',), 'everyday-bolognese': ('snap', .497, .495, .476, .471, 0, 30), 'turkish-eggs': ('beside', (.472, .831, .377, .376, 0, 3), [(0.112, 0.057), (0.127, 0.025), (0.191, 0.033), (0.318, 0.015), (0.381, 0.041), (0.445, 0.018), (0.559, 0.033), (0.673, 0.108), (0.762, 0.140), (0.849, 0.229), (0.892, 0.311), (0.879, 0.438), (0.841, 0.515), (0.778, 0.546), (0.750, 0.541), (0.729, 0.534), (0.712, 0.530), (0.704, 0.549), (0.635, 0.572), (0.508, 0.508), (0.488, 0.473), (0.488, 0.445), (0.473, 0.438), (0.318, 0.447), (0.165, 0.452), (0.121, 0.438), (0.117, 0.254), (0.117, 0.127)]), 'overnight-oats': ('snap', .488, .5145, .391, .387, 0, 3), 'huel-black-shake': ('free', 'glass'), 'curried-lamb-meatballs': ('snap', .512, 1.1665, .447, .457, 0, 3), 'fresh-egg-pasta-dough': ('free',), 'tagliatelle-al-limone': ('snap', .5, .352, .28, .28, 0, 3), 'gluten-free-cheese-scones': ('snap', .405, .939, .372, .373, 0, 3),
     'schnitzel': ('free',), 'mac-and-cheese': ('round', 3), 'soupe-a-loignon': ('snap', .49, .565, .295, .285, 0, 4), 'ratatouille': ('snap', .39, .42, .385, .39, 0, 3), 'madeleines': ('free',),
     'gambas-al-ajillo': ('free',), 'beef-shin-stout': ('free',), 'bistecca-rocket': ('free',), 'pots-de-creme': ('free',), 'thai-beef-salad': ('free',),
     'aloo-gobi': ('round', 3), 'poached-pears': ('round', 3), 'squash-sage-soup': ('round', 4), 'yakitori': ('snap', .52, .91, .53, .465, 0, 3), 'tarte-tatin': ('snap', .535, .455, .38, .325, 0, 3),
@@ -80,6 +80,15 @@ def group(im, a, cols, keep):
     return I, M
 
 
+def beside(im, rough):
+    """Something next to the dish, like bread on the same plate, found inside a rough outline by how different it looks."""
+    f = 960 / im.shape[1]; s = cv2.resize(im, None, fx=f, fy=f, interpolation=cv2.INTER_AREA); k = np.zeros(s.shape[:2], np.uint8)
+    cv2.fillPoly(k, [(np.array(rough) * 960).astype(np.int32)], 1); g = np.where(k > 0, cv2.GC_PR_FGD, cv2.GC_BGD).astype(np.uint8)
+    g[cv2.erode(k, np.ones((5, 5), np.uint8), iterations=14) > 0] = cv2.GC_FGD; cv2.setRNGSeed(1); cv2.grabCut(s, g, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((g % 2 == 1).astype(np.uint8)); m = np.where(lab == 1 + st[1:, 4].argmax(), 255, 0).astype(np.float32)
+    return np.clip((cv2.resize(cv2.GaussianBlur(m, (0, 0), 1.4), im.shape[1::-1], interpolation=cv2.INTER_CUBIC) - 128) * 2.2 + 105, 0, 255).astype(np.uint8)
+
+
 def glass(im, m):
     """Empty glass shot on white: let the background through it, and keep its dark lines and a little shine."""
     f = cv2.GaussianBlur(im, (0, 0), 1.2).astype(np.float32); t = np.clip((f[:, :, 2] - f[:, :, 0] - 7) / 11, 0, 1); full = cv2.GaussianBlur(t * t * (3 - 2 * t), (0, 0), 2)  # the drink is warmer than the glass
@@ -101,6 +110,7 @@ def one(name):
         k = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(k, [q.astype(np.int32)], 255); al[:, :, 3] = np.minimum(al[:, :, 3], k)
     if how[0] == 'free': m = free(al[:, :, 3])
     elif how[0] == 'all': m = np.minimum(free(al[:, :, 3], True), 255 - soft(im.shape, how[1], 3))
+    elif how[0] == 'beside': m = np.maximum(fill(im.shape, snap(im, *how[1]), 1.1), beside(im, how[2]))
     elif how[0] == 'group': im, m = group(im, al[:, :, 3], *how[1:])
     elif how[0] == 'ovals': m = np.max([soft(im.shape, [(x + a * np.cos(t), y + b * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 400)], 3) for x, y, a, b in how[1:]], axis=0)
     elif how[0] == 'line':

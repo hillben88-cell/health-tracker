@@ -99,5 +99,10 @@
  },
  "everyday-bolognese": {
   "w": 0.88
+ },
+ "turkish-eggs": {
+  "w": 0.63,
+  "y": 0.545,
+  "b": 1.08
  }
 }

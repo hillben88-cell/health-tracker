@@ -4,10 +4,10 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-d836b73398';
+const VERSION = 'dollop-7d5a66d712';
 const FILES = {
   'css/app.css': '7880a946af',
-  'data/recipes.json': '682cd0b13b',
+  'data/recipes.json': '38914c530b',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
   'icons/d-180.png': '29ed449074',
@@ -407,7 +407,7 @@ const FILES = {
   'img/full/tonkatsu.webp': '95c29f6cf9',
   'img/full/tortilla-espanola.webp': '7378750a25',
   'img/full/treacle-tart.webp': '5fd816ccb1',
-  'img/full/turkish-eggs.webp': 'd6f4856eb9',
+  'img/full/turkish-eggs.webp': '1fb9509b14',
   'img/full/tzatziki.webp': '030072d6dc',
   'img/full/veggie-bolognese.webp': 'd51e21c19e',
   'img/full/veggie-chilli.webp': '4d715bf127',
@@ -769,7 +769,7 @@ const FILES = {
   'img/thumb/tonkatsu.webp': '4d6cc0bea2',
   'img/thumb/tortilla-espanola.webp': '4ea4bf8dc2',
   'img/thumb/treacle-tart.webp': '1f31d6615f',
-  'img/thumb/turkish-eggs.webp': 'aef67fe5c7',
+  'img/thumb/turkish-eggs.webp': '6e0c836584',
   'img/thumb/tzatziki.webp': '34b7d84e08',
   'img/thumb/veggie-bolognese.webp': '8670cad4e0',
   'img/thumb/veggie-chilli.webp': '2f122a40ef',
