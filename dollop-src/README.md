@@ -134,7 +134,21 @@ A pizza for it goes in `recipes/` with `["4", "pizza dough balls, 250g each", â€
   from a device that's still signed in, or with the kitchen's code. There are no emails, so there's no other way.
 - Ten wrong passwords in a quarter of an hour stops that email being tried for a while.
 - New kinds of thing to sync need adding in four places: `blank()` in `js/core.js`, `flat()` and `put()` in `js/sync.js`, and `ITEM` in `public/api/dollop-sync.mjs`. Add them to
-  `NEWER` there as well, so that a phone still running an older Dollop isn't sent something it doesn't understand.
+  `since()` there too, with the next version number, and raise `V` in `js/sync.js` to match: a phone that's still running the old app then isn't sent something it can't use.
+
+## Planning together
+
+Two people (or more) can share some of their meals and one shopping list, and keep everything else to themselves: `#/with`, `js/table.js` and `js/views/with.js`.
+
+- Everyone keeps their own account and kitchen. What's shared is in one more kitchen, the "table", which holds only `who/`, `meal/`, `shop/` and any `mine/` recipe that a shared
+  meal needs. Each person's own kitchen has its code in `table`, so signing in on another device brings the sharing along. Anyone with that code can see and change what's on the table,
+  but it opens nothing else.
+- A shared meal is also in each person's own plan, with `sh` set to its key. What it is, when, how many are being cooked and whose freezer it's from are the same for everyone. How much
+  of it they'll eat (`eat`) is their own. So totals, Home and Triline only ever need to look at the plan.
+- `pass()` notes changes made here, before every save. `settleIn()` copies in changes made elsewhere. Someone else's change reaches Triline the next time one of this person's own devices opens Dollop.
+- While there's a table, the shopping list is on it instead of in anyone's own kitchen. Joining adds the two lists together, and leaving gives everyone a copy.
+- `got` on a planned meal is how many portions have already gone on the list, so "Shop for it" never adds the same ones twice, whoever taps it.
+- A meal from someone's freezer (`from`) is only ever counted out of theirs.
 
 ## Nutrition
 

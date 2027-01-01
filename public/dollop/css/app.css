@@ -381,6 +381,17 @@ img.missing { visibility: hidden; }
 .ends { display: grid; gap: 10px; margin-top: 28px; }
 .round.quiet.on { background: var(--butter); }
 
+/* ---------------------------------------------------------------- planning with someone */
+.mates .parts { display: grid; gap: 18px; margin: 4px 0 26px; } .mates .parts li { display: flex; gap: 15px; line-height: 1.45; text-wrap: pretty; } .mates .parts .i { flex: none; width: 46px; height: 46px; padding: 11px; border-radius: 16px; background: var(--mint); } .mates .parts li:nth-child(2) .i { background: var(--butter); } .mates .parts li:nth-child(3) .i { background: var(--blush); } .mates .parts b { display: block; font: 800 18px/1.25 var(--display); letter-spacing: -.02em; }
+.mates .lead-in { margin: 0 0 22px; padding: 16px 18px; border-radius: 22px; background: var(--butter); line-height: 1.45; } .mates .btn + .btn.wide-btn { margin-top: 10px; } .mates .two { margin-top: 22px; } .mates .code-card .two { margin: 0; } .mates .inside { padding: 0 14px 14px; }
+.sync .with-nudge { margin: 24px 0 0; background: var(--mint); }
+.with-line { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 15px; } .with-line .i { width: 20px; height: 20px; color: #1f6b4a; } .shop .with-line { justify-content: flex-start; margin: -6px 0 4px; }
+.ask-with { margin-top: 26px; }
+.meal .shared { display: inline-flex; align-items: center; gap: 5px; margin: 5px 0 1px; padding: 3px 9px 3px 7px; border-radius: 12px; background: var(--mint); font: 600 13.5px/1.3 var(--body); } .meal .shared .i { width: 15px; height: 15px; }
+.portions .pill[data-sharing] .i { color: #1f6b4a; } .portions .pill[data-sharing].on { background: var(--mint); color: var(--ink); }
+.flip.both { justify-content: flex-start; gap: 12px; margin: 0 0 10px; padding: 0 16px; border-radius: 20px; background: var(--mint); } .sheet .flip.both { min-height: 60px; } .flip.both span { flex: 1; } .flip.both .i { flex: none; }
+.which { margin: 18px 0 4px; padding: 15px 16px 16px; border-radius: 22px; background: var(--mint); } .which p { display: flex; gap: 10px; margin-bottom: 12px; font-size: 17px; font-weight: 600; line-height: 1.35; } .which p .i { flex: none; } .which .pill:not([aria-pressed='true']) { background: #fff; }
+
 /* ---------------------------------------------------------------- all at once */
 .together { max-width: 640px; margin: 0 auto; }
 .btn.wide-btn { width: 100%; }

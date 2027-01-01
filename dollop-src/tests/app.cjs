@@ -394,7 +394,9 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click(on(mon) + ' [data-i="0"] [data-frozen]');
       check('a planned meal can switch to the freezer', (await saved()).plan[mon][0].frozen === true && (await saved()).plan[mon][0].serves === 0);
       await page.click(on(mon) + ' [data-i="0"] [data-frozen]');
-      check('and back, for as many as before', JSON.stringify((await saved()).plan[mon][0]) === JSON.stringify({ id: 'everyday-bolognese', serves: 6 }), (await saved()).plan[mon][0]);
+      check('and back, for as many as before', JSON.stringify((await saved()).plan[mon][0]) === JSON.stringify({ id: 'everyday-bolognese', serves: 6, got: 6 }), (await saved()).plan[mon][0]);
+      await page.click('[data-shop]');
+      check('shopping for it again adds nothing twice', (await saved()).shop.recipes.map((x) => `${x.id} ${x.serves}`).sort().join() === 'everyday-bolognese 6,pad-thai 2', (await saved()).shop.recipes);
     }),
 
     group('cook and eat', {}, async ({ page, open, saved, shot }) => {
@@ -944,6 +946,249 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('the food is told apart from what’s done to it', last.join('|').toLowerCase() === 'onions|finely chopped', last);
     }),
 
+    group('pair', {}, async ({ page: a, open, shot }) => {
+      const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
+      const seed = (p, s) => p.addInitScript((x) => localStorage.getItem('dollop:v1') || localStorage.setItem('dollop:v1', x), JSON.stringify(s));
+      const device = async (s, at = '/saved', size = { width: 820, height: 1180 }) => { const c = await browser.newContext({ viewport: size, serviceWorkers: 'block', reducedMotion: 'reduce' }); await c.addInitScript(() => { try { sessionStorage.dollopStarted = 1; } catch {} }); const p = await c.newPage(); p.setDefaultTimeout(6000); await seed(p, s); await p.goto(`${base}#${at}`); await p.waitForSelector('.screen'); return p; };
+      const post = async (q) => { const r = await api.sync.POST(new Request('http://localhost/api/sync', { method: 'POST', body: JSON.stringify(q) })); return { status: r.status, ...(await r.json()) }; };
+      const sign = async (p, email) => { await p.fill('.account [name=email]', email); await p.fill('.account [name=password]', 'correct horse'); await p.click('.account button:not([data-peek])'); };
+      /** Sync each of these in turn, as leaving the app open would. */
+      const sync = async (...pages) => { for (const p of pages) await p.evaluate(async (b) => { const m = await import(`${b}js/sync.js`); for (let i = 0; i < 2; i += 1) { while (m.status.busy) await new Promise((r) => setTimeout(r, 20)); await m.syncNow(); } }, base); };
+      const at = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA'); };
+      const [today, next, later] = [0, 1, 2].map(at);
+      const on = async (p, d) => ((await has(p)).plan[d] ?? []).map((m) => `${m.id}${m.sh ? '*' : ''} ${m.serves}/${m.eat ?? 1}`).join(', ');
+      const show = (p, path) => p.evaluate((h) => { location.hash = h; }, `#${path}`).then(() => p.waitForTimeout(80));
+      const meal = (p, d, id) => p.locator(`[data-day="${d}"] .meal`, { has: p.locator(`[href="#/r/${id}"]`) });
+      const week = (d) => `/plan?week=${d}`;
+
+      await seed(a, { saved: { moussaka: 1 }, notes: { moussaka: 'secret' }, training: { [today]: { l: 2, s: [] } }, plan: { [today]: [{ id: 'moussaka', serves: 2 }], [next]: [{ id: 'tiramisu', serves: 1 }] }, shop: { recipes: [{ id: 'moussaka', serves: 4 }], extra: [{ id: 1, name: 'Kitchen roll', done: false }], done: { aubergines: 1 } } });
+      await open('/with');
+      check('planning together starts with an account', (await a.textContent('.mates')).includes('Create an account') && !(await a.isVisible('[name=name]')));
+      await a.click('text=Create an account');
+      await sign(a, 'one@example.com');
+      await a.waitForSelector('.with-nudge');
+      await a.click('.with-nudge');
+      await a.fill('[name=name]', 'Ari');
+      await shot('start');
+      await a.click('text=Make an invitation');
+      await a.waitForSelector('[data-code]');
+      const invite = await a.textContent('[data-code]');
+      await shot('invite');
+      check('the invitation isn’t the code to their kitchen', invite.replace(/-/g, '') !== (await a.evaluate(() => JSON.parse(localStorage.getItem('dollop:sync')).code)) && /^\w{4}-\w{4}-\w{4}$/.test(invite));
+      await open(week(today));
+      check('nothing to share with until someone joins', !(await a.isVisible('[data-sharing]')));
+
+      // Someone opens the link, makes an account and comes straight back
+      const b = await device({ plan: { [today]: [{ id: 'pad-thai', serves: 1 }] }, shop: { recipes: [{ id: 'moussaka', serves: 2 }, { id: 'pad-thai', serves: 1 }], extra: [{ id: 2, name: 'Bin bags', done: false }], done: { 'rice noodles': 1 } } }, `/with?code=${invite.replace(/-/g, '')}`, { width: 390, height: 844 });
+      check('an invitation says what it’s for', (await b.textContent('.lead-in')).includes('asked to plan together'));
+      await b.click('text=Create an account');
+      await sign(b, 'two@example.com');
+      await b.waitForSelector('[name=code]');
+      check('making an account leads back to the invitation', (await b.inputValue('[name=code]')) === invite);
+      await b.screenshot({ path: path.join(SHOTS ?? ".", "pair-join.png") });
+      await b.click('form .btn');
+      check('a name’s needed', await b.isVisible('[name=name]:invalid'));
+      await b.fill('[name=name]', 'Bo');
+      await b.click('form .btn');
+      await b.waitForSelector('[data-names]');
+      check('joined, and told who with', (await b.textContent('[data-names]')) === 'Ari');
+      await b.screenshot({ path: path.join(SHOTS ?? ".", "pair-joined.png") });
+      await open('/with');
+      await sync(a);
+      check('the first person sees they’ve joined, without doing anything', (await a.textContent('[data-names]')) === 'Bo');
+      const list = async (p) => { const { shop } = await has(p); return `${shop.recipes.map((r) => `${r.id} ${r.serves}`).sort()} | ${shop.extra.map((x) => `${x.name}${x.done ? ' done' : ''}`).sort()} | ${Object.keys(shop.done).sort()}`; };
+      check('the two shopping lists become one', (await list(a)) === (await list(b)) && /moussaka 4.*pad-thai 1.*Bin bags.*Kitchen roll/.test(await list(a)), [await list(a), await list(b)]);
+      check('their plans don’t', (await on(a, today)) === 'moussaka 2/1' && (await on(b, today)) === 'pad-thai 1/1', [await on(a, today), await on(b, today)]);
+
+      // Sharing a meal
+      await open(week(today));
+      await meal(a, today, 'moussaka').locator('[data-sharing]').click();
+      check('a shared meal says who with', (await meal(a, today, 'moussaka').textContent()).includes('With Bo'));
+      await shot('shared');
+      await show(b, week(today));
+      await sync(a, b);
+      check('it’s on the other plan, next to what was there', (await on(b, today)) === 'pad-thai 1/1, moussaka* 2/1', await on(b, today));
+      check('and it’s shown there straight away', (await meal(b, today, 'moussaka').textContent()).includes('With Ari'));
+      await b.screenshot({ path: path.join(SHOTS ?? ".", "pair-theirs.png") });
+      check('a meal that isn’t shared stays private', !(await has(b)).plan[next]);
+      const inside = JSON.stringify(await has(b));
+      check('so do notes, saved recipes and training', !inside.includes('secret') && !inside.includes('tiramisu') && !Object.keys((await has(b)).training).length);
+      const table = await post({ op: 'sync', v: 3, code: invite.replace(/-/g, ''), rev: 0, changes: {} });
+      check('they never leave their own kitchen', !/secret|tiramisu|training/.test(JSON.stringify(table)) && Object.keys(table.items).every((k) => /^(?:who|meal|shop)\//.test(k)), Object.keys(table.items));
+
+      // Changing it
+      const press = async (p, d, id, kind, way, n = 1) => { for (let i = 0; i < n; i += 1) await meal(p, d, id).locator(`[data-stepper=${kind}] [data-step="${way}"]`).click(); };
+      await press(b, today, 'moussaka', 'serves', 1, 2);
+      await press(b, today, 'moussaka', 'eat', 1, 2);
+      await sync(b, a);
+      check('how much is cooked changes for both, how much is eaten doesn’t', (await on(a, today)) === 'moussaka* 4/1' && (await on(b, today)) === 'pad-thai 1/1, moussaka* 4/2', [await on(a, today), await on(b, today)]);
+      const kitchen = async (p) => post({ op: 'sync', v: 3, code: await p.evaluate(() => JSON.parse(localStorage.getItem('dollop:sync')).code), rev: 0, changes: {} });
+      check('Triline sees what each of them eats', (await kitchen(b)).items[`plan/${today}`][1].find((m) => m.id === 'moussaka').eat === 2 && !(await kitchen(a)).items[`plan/${today}`][1][0].eat);
+
+      // Another of the first person's devices
+      const a2 = await device({ shop: { recipes: [], extra: [{ id: 9, name: 'Foil', done: false }], done: {} } }, '/sync');
+      await sign(a2, 'one@example.com');
+      await a2.waitForSelector('[data-email]');
+      await sync(a2, a, b);
+      check('signing in elsewhere brings the sharing too', (await on(a2, today)) === 'moussaka* 4/1' && Object.values((await has(a2)).who).map((w) => w.name).sort().join() === 'Ari,Bo', await on(a2, today));
+      check('and the one shopping list, with anything that was only on that device', (await list(a2)) === (await list(a)) && (await list(b)).includes('Foil'), [await list(a2), await list(a)]);
+      await show(a2, week(today));
+      await press(a2, today, 'moussaka', 'eat', 1);
+      await press(a2, today, 'moussaka', 'serves', -1);
+      await sync(a2, a, b, a2);
+      check('a change on one person’s iPad reaches their phone and the other person', (await on(a, today)) === 'moussaka* 3/1.5' && (await on(a2, today)) === 'moussaka* 3/1.5' && (await on(b, today)) === 'pad-thai 1/1, moussaka* 3/2', [await on(a, today), await on(a2, today), await on(b, today)]);
+
+      await show(a2, '/sync');
+      await a2.click('[data-out]');
+      await a2.click('.sheet [data-out], .sheet [data-yes], .sheet .btn:has-text("Sign out")').catch(() => {});
+      await a2.waitForSelector('.account');
+      check('signing out takes the sharing off that device', !(await has(a2)).table && !Object.keys((await has(a2)).plan).length && !(await a2.evaluate(() => localStorage.getItem('dollop:table'))));
+      await sync(a);
+      check('but not off the account', (await a.evaluate(async (base) => (await import(`${base}js/table.js`)).names(), base)) === 'Bo');
+      await sign(a2, 'one@example.com');
+      await a2.waitForSelector('[data-email]');
+      await sync(a2);
+      check('and signing in again brings it back', (await on(a2, today)) === 'moussaka* 3/1.5' && (await list(a2)) === (await list(a)), [await on(a2, today), await list(a2)]);
+      await show(a2, week(today));
+
+      // Adding one that's shared from the start
+      await show(b, week(later));
+      await b.click(`[data-day="${later}"] [data-add]`);
+      check('a dinner’s shared unless they say not', await b.isChecked('[data-both]'));
+      await b.screenshot({ path: path.join(SHOTS ?? ".", "pair-pick.png") });
+      await b.click('.sheet [data-when=breakfast]');
+      check('a breakfast isn’t, unless they say so', !(await b.isChecked('[data-both]')));
+      await b.click('.sheet [data-when=dinner]');
+      await b.fill('.sheet input[type=search]', 'green curry');
+      const picked = await b.getAttribute('[data-pick]', 'data-pick');
+      await b.click('[data-pick]');
+      await sync(b, a);
+      check('added to both plans at once', (await on(a, later)).startsWith(`${picked}* `), await on(a, later));
+      await open('/r/ragu-bolognese').catch(() => {});
+
+      // Shopping
+      await open('/shop');
+      await a.click('[data-empty]');
+      await sync(a, b);
+      check('emptying the list empties it for both', (await list(b)) === ' |  | ', await list(b));
+      await open(week(today));
+      const days = async (p) => Object.entries((await has(p)).plan).filter(([d]) => d >= today).flatMap(([, l]) => l);
+      await a.click('[data-shop]');
+      const first = await list(a);
+      await sync(a, b);
+      await show(b, week(today));
+      await b.click('[data-shop]');
+      await sync(b, a);
+      check('shopping for the same meal twice doesn’t double it', (await list(b)).includes('moussaka 3') && (await list(a)) === (await list(b)) && (await list(b)).includes('pad-thai'), [first, await list(b)]);
+      await b.click('[data-shop]');
+      check('they’re told, and can add it again', (await b.textContent('#toast')).includes('already') && (await b.textContent('#toast button')) === 'Add again');
+      await open('/shop');
+      await show(b, '/shop');
+      await a.waitForSelector('[data-key]');
+      const tick = await a.getAttribute('[data-key]', 'data-key');
+      await a.click('[data-key]');
+      await b.waitForFunction((k) => document.querySelector(`[data-key="${k}"]`)?.getAttribute('aria-pressed') === 'true', tick, { timeout: 9000 });
+      check('a tick shows on the other phone within seconds', true);
+      check('the list says it’s shared', (await b.textContent('.with-line')).includes('You and Ari share this list'));
+      await b.screenshot({ path: path.join(SHOTS ?? ".", "pair-shop.png") });
+      check('no doubled shopping', (await days(a)).filter((m) => m.sh).every((m) => m.got === m.serves || !m.serves));
+
+      // Their own recipe goes along with a meal
+      await a.evaluate(async (base) => { const m = await import(`${base}js/mine.js`); m.keep('my-pie', { title: 'Family pie', ingredients: '200g flour\n100g butter', method: 'Make the pie.', serves: 2 }); }, base);
+      await a.evaluate(async ([base, d]) => { const { state, save } = await import(`${base}js/core.js`); const t = await import(`${base}js/table.js`); (state.plan[d] ??= []).push(t.shareMeal({ id: 'my-pie', serves: 2 })); save(); }, [base, later]);
+      await sync(a, b);
+      await show(b, week(later));
+      await sync(b);
+      check('a shared meal brings someone’s own recipe with it', await meal(b, later, 'my-pie').isVisible() && (await has(b)).mine['my-pie'].title === 'Family pie');
+
+      // Taking one off
+      await open(week(today));
+      await meal(a, today, 'moussaka').locator('[data-remove]').click();
+      await shot('take-off');
+      await a.click('[data-who=me]');
+      await sync(a, b, a2);
+      check('leaving a meal to the other person', (await on(a, today)) === '' && (await on(a2, today)) === '' && (await on(b, today)) === 'pad-thai 1/1, moussaka 3/2', [await on(a, today), await on(b, today), await on(a2, today)]);
+      await open(week(later));
+      await meal(a, later, 'my-pie').locator('[data-remove]').click();
+      await a.click('[data-who=all]');
+      await sync(a, b, a2);
+      check('taking a meal off for everyone', !(await on(b, later)).includes('my-pie') && !(await on(a2, later)).includes('my-pie') && (await on(b, later)).startsWith(picked), await on(b, later));
+      await a.click('#toast button');
+      await sync(a, b);
+      check('and changing your mind', (await on(b, later)).includes('my-pie* 2'), await on(b, later));
+      await meal(a, later, 'my-pie').locator('[data-sharing]').click();
+      await sync(a, b);
+      check('not sharing one any more keeps it for whoever added it', (await on(a, later)).includes('my-pie 2') && !(await on(b, later)).includes('my-pie'), [await on(a, later), await on(b, later)]);
+
+      // From one person's freezer
+      await a.evaluate(async ([base, d]) => { const { state, save } = await import(`${base}js/core.js`); const t = await import(`${base}js/table.js`); state.stock.k = { id: 'moussaka', n: 4, at: d }; (state.plan[d] ??= []).push(t.shareMeal({ id: 'moussaka', serves: 0, frozen: true, out: 2, meal: 'lunch' })); save(); }, [base, today]);
+      await b.evaluate(async ([base, d]) => { const { state, save } = await import(`${base}js/core.js`); state.stock.k = { id: 'moussaka', n: 4, at: d }; save(); }, [base, today]);
+      await sync(a, b);
+      await show(b, week(today));
+      await sync(b);
+      const count = (p) => p.evaluate(async (base) => { const f = await import(`${base}js/freezer.js`); return [f.total('moussaka'), f.left('moussaka')].join(); }, base);
+      check('a shared meal comes out of one freezer, not both', (await count(a)) === '4,2' && (await count(b)) === '4,4' && (await b.textContent(`[data-day="${today}"]`)).includes('From Ari’s freezer'), [await count(a), await count(b)]);
+
+      // Fill the gaps
+      const ahead = at(7);
+      await open(week(ahead));
+      await a.click('[data-fill]');
+      check('filling the gaps asks which to share', (await a.getAttribute('[data-share=dinner]', 'aria-pressed')) === 'true' && (await a.getAttribute('[data-share=lunch]', 'aria-pressed')) === 'false');
+      await shot('fill');
+      await a.click('[data-go]');
+      await sync(a, b);
+      const filled = Object.entries((await has(b)).plan).filter(([d]) => d >= ahead).flatMap(([, l]) => l);
+      check('only the dinners are on the other plan', filled.length >= 1 && filled.every((m) => m.sh && !m.meal && m.serves >= 2), filled.slice(0, 2));
+      await a.click('#toast button');
+      await sync(a, b);
+      check('undoing that takes them off again', !Object.entries((await has(b)).plan).some(([d]) => d >= ahead));
+
+      // Codes that aren't invitations
+      check('an older Dollop is never sent things it doesn’t know', Object.keys((await post({ op: 'sync', v: 2, code: invite.replace(/-/g, ''), rev: 0, changes: {} })).items).every((k) => k.startsWith('shop/') || k.startsWith('mine/')) && !(await post({ op: 'sync', v: 2, code: (await a.evaluate(() => JSON.parse(localStorage.getItem('dollop:sync')).code)), rev: 0, changes: {} })).items.table);
+      const c = await device({}, '/with');
+      await c.click('text=Create an account');
+      await sign(c, 'three@example.com');
+      await c.waitForSelector('.with-nudge');
+      await c.fill('.join:not(.account) [name=code], .join [name=code]', invite).catch(() => {});
+      await show(c, '/with');
+      await c.click('[data-side=join]');
+      await c.fill('[name=code]', await a.evaluate(() => JSON.parse(localStorage.getItem('dollop:sync')).code));
+      await c.fill('[name=name]', 'Cam');
+      await c.click('form .btn');
+      await c.waitForFunction(() => document.querySelector('[data-err]')?.textContent);
+      check('a whole kitchen’s code is turned away', (await c.textContent('[data-err]')).includes('whole kitchen') && !(await has(c)).table);
+      await c.fill('[name=code]', 'AAAABBBBCCCC');
+      await c.click('form .btn');
+      await c.waitForFunction(() => document.querySelector('[data-err]')?.textContent.includes('Nobody'));
+      check('so is one nobody’s using', true);
+
+      // Stopping
+      await show(b, '/with');
+      const shared = await list(b);
+      await b.click('[data-leave]');
+      await b.screenshot({ path: path.join(SHOTS ?? ".", "pair-stop.png") });
+      await b.click('[data-yes]');
+      await b.waitForSelector('[data-side]');
+      await sync(a, a2);
+      check('stopping keeps the meals and the list for both', (await on(b, later)).startsWith(`${picked} `) && (await on(a, later)).includes(picked) && (await list(b)) === shared && (await list(a)) === shared, [await on(a, later), await on(b, later), await list(b), shared]);
+      await b.evaluate(async ([base, d]) => { const { state, save } = await import(`${base}js/core.js`); delete state.plan[d]; state.shop.extra = []; save(); }, [base, later]);
+      await sync(b, a);
+      check('after that, changes are only their own', (await on(a, later)).includes(picked));
+      await open('/with');
+      check('the first person can invite someone else', await a.isVisible('[data-code]') && (await a.textContent('.mates')).includes('Cancel the invitation'));
+      await a.click('[data-leave]');
+      await a.waitForSelector('[data-side]');
+      check('the last one out clears it away', (await post({ op: 'sync', v: 3, code: invite.replace(/-/g, ''), rev: 0, changes: {} })).why === 'none');
+      await sync(a2, b);
+      check('and their other devices follow', !(await has(a2)).table && !(await has(b)).table && (await on(a2, later)).includes(picked) && (await list(a2)) === (await list(a)), [(await has(a2)).table, await on(a2, later), await list(a2), await list(a)]);
+      await a2.evaluate(async (base) => { const { state, save } = await import(`${base}js/core.js`); state.shop.extra.push({ id: 77, name: 'Candles', done: false }); save(); }, base);
+      await a.fill('[name=name]', 'Ari');
+      await a.click('text=Make an invitation');
+      await a.waitForSelector('[data-code]');
+      await sync(a2, a, a2);
+      check('a device that was already signed in joins in, with what it hadn’t sent yet', (await has(a2)).table.code === (await has(a)).table.code && (await list(a2)) === (await list(a)) && (await list(a)).includes('Candles'), [await list(a2), await list(a)]);
+      for (const p of [b, a2, c]) await p.context().close();
+    }),
     group('account', {}, async ({ page: a, ctx, open, shot }) => {
       const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
       const seed = (p, s) => p.addInitScript((x) => localStorage.getItem('dollop:v1') || localStorage.setItem('dollop:v1', x), JSON.stringify(s));

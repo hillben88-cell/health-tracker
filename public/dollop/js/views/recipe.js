@@ -6,6 +6,8 @@ import { nutritionHtml } from '../nutrition.js';
 import { cubes, total, left, spoken, portions } from '../freezer.js';
 import { WHEN, tag, usually } from '../week.js';
 import { putSheet } from './freezer.js';
+import { shareMeal, names } from '../table.js';
+import { both, bothFlip } from './with.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration, blob } from '../ui.js';
 import { awake } from '../awake.js';
 
@@ -41,9 +43,10 @@ export function planSheet(r, done, { freezer = false } = {}) {
   let when = usually(r);
   let out = Math.max(1, Math.min(left(r.id), state.settings.many.dinner));
   const kept = total(r.id);
+  let sharing = both(when);
   const days = Array.from({ length: 14 }, (_, i) => iso(addDays(new Date(), i)));
-  sheet(html`<h2 data-when>When are you making it?</h2>${r.freeze ? html`<div class="seg links" role="tablist" aria-label="Cooking it, or from the freezer?"><button role="tab" data-from="" aria-selected="true">Cook it</button><button role="tab" data-from="freezer" aria-selected="false">${icon('snow')} From the freezer</button></div>` : ''}<div class="seg links" role="tablist" aria-label="Which meal?">${Object.entries(WHEN).map(([k, name]) => html`<button role="tab" data-meal="${k}" aria-selected="${k === when ? 'true' : 'false'}">${name}</button>`)}</div><div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot" data-many><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>${kept ? html`<div class="sheet-foot" data-out hidden><span>How many portions?<small>${Math.max(0, left(r.id))} left</small></span><span data-n>${stepper(out, 'portions')}</span></div>` : ''}`,
-    (el, close) => { el.addEventListener('click', (e) => {
+  sheet(html`<h2 data-when>When are you making it?</h2>${r.freeze ? html`<div class="seg links" role="tablist" aria-label="Cooking it, or from the freezer?"><button role="tab" data-from="" aria-selected="true">Cook it</button><button role="tab" data-from="freezer" aria-selected="false">${icon('snow')} From the freezer</button></div>` : ''}<div class="seg links" role="tablist" aria-label="Which meal?">${Object.entries(WHEN).map(([k, name]) => html`<button role="tab" data-meal="${k}" aria-selected="${k === when ? 'true' : 'false'}">${name}</button>`)}</div>${bothFlip(when)}<div class="day-pick">${days.map((d) => { const has = (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean); return html`<button data-day="${d}"><span><b>${dayName(d)}</b> ${shortDate(d)}</span>${has.length ? html`<span class="has">${has.map((x) => html`<img src="${thumb(x.id)}" alt="${x.title}" />`)}</span>` : ''}</button>`; })}</div><div class="sheet-foot" data-many><span>For how many?</span><span data-n>${stepper(serves, 'people')}</span></div>${kept ? html`<div class="sheet-foot" data-out hidden><span>How many portions?<small>${Math.max(0, left(r.id))} left</small></span><span data-n>${stepper(out, 'portions')}</span></div>` : ''}`,
+    (el, close) => { el.addEventListener('change', (e) => { if ('both' in e.target.dataset) state.settings.both[when] = sharing = e.target.checked; }); el.addEventListener('click', (e) => {
       const s = e.target.closest('[data-step]');
       if (s) {
         const n = s.closest('[data-n]');
@@ -51,7 +54,7 @@ export function planSheet(r, done, { freezer = false } = {}) {
         n.innerHTML = String(stepper(frozen ? out : serves, frozen ? 'portions' : 'people'));
       }
       const m = e.target.closest('[data-meal]');
-      if (m) { when = m.dataset.meal; el.querySelectorAll('[data-meal]').forEach((x) => x.setAttribute('aria-selected', String(x === m))); }
+      if (m) { when = m.dataset.meal; el.querySelectorAll('[data-meal]').forEach((x) => x.setAttribute('aria-selected', String(x === m))); sharing = both(when); const f = el.querySelector('[data-both]'); if (f) f.checked = sharing; }
       const from = e.target.closest('[data-from]');
       if (from) {
         frozen = Boolean(from.dataset.from);
@@ -62,10 +65,11 @@ export function planSheet(r, done, { freezer = false } = {}) {
       }
       const d = e.target.closest('[data-day]')?.dataset.day;
       if (!d) return;
-      (state.plan[d] ??= []).push({ ...(frozen ? { id: r.id, serves: 0, frozen: true, ...(kept ? { out } : {}) } : { id: r.id, serves }), ...tag(when) });
+      const meal = { ...(frozen ? { id: r.id, serves: 0, frozen: true, ...(kept ? { out } : {}) } : { id: r.id, serves }), ...tag(when) };
+      (state.plan[d] ??= []).push(sharing ? shareMeal(meal) : meal);
       save();
       close();
-      toast(`Planned for ${dayName(d).toLowerCase().replace(/^\w/, (c) => (['today', 'tomorrow'].includes(dayName(d).toLowerCase()) ? c : c.toUpperCase()))}${frozen ? ', from the freezer' : ''}`);
+      toast(`Planned for ${dayName(d).toLowerCase().replace(/^\w/, (c) => (['today', 'tomorrow'].includes(dayName(d).toLowerCase()) ? c : c.toUpperCase()))}${frozen ? ', from the freezer' : ''}${sharing ? `, with ${names()}` : ''}`);
       done?.(d);
     }); if (freezer) el.querySelector('[data-from=freezer]').click(); }, { label: `Plan ${r.title}`, tall: true });
 }

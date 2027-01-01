@@ -2,6 +2,8 @@
 // A kitchen is a random code. Only a scrambled version of the code is stored, with what those devices share.
 // An account is an email and a password that remember which kitchen is someone's, so they can sign in on any device. The email is
 // scrambled, and the code is locked with the password itself, so nobody can read either from the database.
+// Two people with a kitchen each can plan together: the meals they're sharing and one shopping list are in a third kitchen that they both
+// know the code to (the "table" in each of theirs), so neither sees the rest of what's in the other's.
 // This is Dollop's, not Elevenses'. It lives here because this project already has a database connected, so nobody has
 // to set up another. Dollop's own address passes /api/sync on to it (see public/dollop/vercel.json), and everything it
 // stores starts with "dollop:", apart from the puzzle counts. Vercel adds the database's address and token as
@@ -75,8 +77,9 @@ redis.call('EXPIRE',k,ARGV[1])
 if full then return -2 end
 return wrote and rev or tonumber(cur)`;
 
-const ITEM = /^(?:(?:saved|cooked|notes|serves|plan|mine|stock|training|days|usual)\/[\w-]{1,60}|shop\/[rxd]\/[^\u0000-\u001f]{1,120}|fridge|together|pizza)$/;
-const NEWER = /^(?:(?:stock|training|days|usual)\/|pizza$)/; // a phone still running an older Dollop wouldn't know what to do with these
+const ITEM = /^(?:(?:saved|cooked|notes|serves|plan|mine|stock|training|days|usual|who|meal)\/[\w-]{1,60}|shop\/[rxd]\/[^\u0000-\u001f]{1,120}|fridge|together|pizza|table)$/;
+/** Which version of the app first understood this. A phone still running an older one wouldn't know what to do with it. */
+const since = (k) => (/^(?:(?:who|meal)\/|table$)/.test(k) ? 3 : /^(?:(?:stock|training|days|usual)\/|pizza$)/.test(k) ? 2 : 1);
 function tidy(changes, now) {
   const args = [];
   const list = Object.entries(changes ?? {});
@@ -228,7 +231,7 @@ export async function POST(request) {
       const args = tidy(q.changes, now);
       if (!args) return reply(400, { why: 'bad' });
       if (args.length && !(await room(db, args.join('').length, now))) return reply(429, { why: 'later' });
-      const since = Number(q.rev) || 0;
+      const known = Number(q.rev) || 0;
       if (/^[0-9a-f]{40}$/.test(q.key)) await run(db, ['EXPIRE', `dollop:a:${q.key}`, KEEP * 2]); // the app says this once a day, so an account in use is never cleared away
       let rev;
       let full = false;
@@ -236,16 +239,16 @@ export async function POST(request) {
       else [rev] = await run(db, ['HGET', k, '_rev']);
       if (rev == null || Number(rev) === -1) return reply(404, { why: 'none' });
       if (Number(rev) === -2) { full = true; [rev] = await run(db, ['HGET', k, '_rev']); }
-      if (Number(rev) === since) return reply(200, { rev: since, items: {}, full });
+      if (Number(rev) === known) return reply(200, { rev: known, items: {}, full });
       const [flat] = await run(db, ['HGETALL', k]);
       const items = {};
-      let latest = since;
+      let latest = known;
       for (let i = 0; i < flat.length; i += 2) {
         if (flat[i] === '_rev') latest = Number(flat[i + 1]);
         if (flat[i][0] === '_') continue;
         const [, t, r, json] = /^(\d+)\|(\d+)\|([\s\S]*)$/.exec(flat[i + 1]) ?? [];
-        if (NEWER.test(flat[i]) && !(q.v >= 2)) continue;
-        if (Number(r) > since || since > Number(rev)) items[flat[i]] = [Number(t), JSON.parse(json)];
+        if (since(flat[i]) > (Number(q.v) || 1)) continue;
+        if (Number(r) > known || known > Number(rev)) items[flat[i]] = [Number(t), JSON.parse(json)];
       }
       return reply(200, { rev: latest, items, full });
     }

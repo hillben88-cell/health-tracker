@@ -1,9 +1,11 @@
 // Your account: sign in, and your kitchen is the same on every device. Or share one with just a code.
 import { html, raw, plural } from '../core.js';
 import { icon, share, toast, sheet, greenHead, GREEN_PAGE } from '../ui.js';
+import { names, invited } from '../table.js';
 import { status, code, email, pretty, start, join, stop, wipe, syncNow, signUp, signIn, newPassword, moveTo, signOut, closeAccount } from '../sync.js';
 
-const WHY = {
+export const WHY = {
+  invite: 'That code’s for planning together, not for a whole kitchen. Open Plan together to use it.',
   off: 'Accounts aren’t working just now. Everything still works and saves on this device.',
   signal: 'No signal just now. Try again when you’re back online.',
   none: 'No kitchen has that code. Check it against the other device.',
@@ -33,7 +35,7 @@ export default function syncView(params) {
   const kitchen = () => html`<div class="code-card"><p>Your kitchen’s code</p><b data-code>${pretty(code())}</b><div class="two"><button class="btn" data-copy>Copy</button><button class="btn" data-send>${icon('share')} Send</button></div></div>`;
 
   const forms = () => html`<div class="seg links" role="tablist" aria-label="Your account">${[['in', 'Sign in'], ['new', 'Create account']].map(([k, name]) => html`<button role="tab" data-side="${k}" aria-selected="${k === side ? 'true' : 'false'}">${name}</button>`)}</div>
-    ${side === 'new' ? html`<form class="join account" data-do="up">${mail()}${secret('Choose a password', true)}${oops}<button class="btn butter big wide-btn">Create account</button></form>
+    ${invited.code && !status.on ? html`<p class="note under first">Then you’ll go back to planning together.</p>` : ''}${side === 'new' ? html`<form class="join account" data-do="up">${mail()}${secret('Choose a password', true)}${oops}<button class="btn butter big wide-btn">Create account</button></form>
       <p class="note under">${status.on ? 'Your kitchen stays as it is, and so does its code.' : 'Everything on this device goes into it. If your phone and tablet have different plans, start with the one you want to keep.'}</p>`
     : html`<form class="join account" data-do="in">${mail()}${secret('Password')}${oops}<button class="btn butter big wide-btn">Sign in</button></form>
       <button class="text-btn" data-forgot>Forgotten your password?</button>`}
@@ -43,7 +45,8 @@ export default function syncView(params) {
     ${given ? html`<form class="join" data-do="code">${codeIn('Code from the other device', given)}${oops}<button class="btn butter big wide-btn">Join</button></form><p class="note under">Whatever’s saved on this device is kept and added to the rest.</p>`
     : html`<h2 class="or">Just sharing with someone?</h2><p class="note under first">You don’t need an account to share a kitchen. One of you gets a code and the other types it in.</p><div class="two"><button class="btn line" data-start>Get a code</button><button class="btn line" data-enter>I’ve got a code</button></div>`}`;
 
-  const shared = () => html`<h2 class="or">Share your kitchen</h2><p class="note under first">Give this code to someone you cook with and you’ll have the same plan and shopping list. Triline uses it too. Anyone with the code can see and change what’s in your kitchen.</p>${kitchen()}`;
+  const withSomeone = () => html`<a class="nudge with-nudge" href="#/with">${icon('people')}<span><b>${names() ? `Planning with ${names()}` : 'Plan together'}</b>${names() ? 'You’re sharing meals and one shopping list' : 'Share some meals and one shopping list with someone you eat with'}</span>${icon('next')}</a>`;
+  const shared = () => html`${withSomeone()}<h2 class="or">Share your kitchen</h2><p class="note under first">This code opens everything: your whole plan, saved recipes, notes and training. Triline uses it to read your plan. To share just some meals with someone, use Plan together instead.</p>${kitchen()}`;
   const coded = () => html`<p class="note under first" data-says role="status">${says()}</p>${shared()}
     <h2 class="or">Sign in instead of typing codes</h2><p class="note under first">Add an email and password, and you can sign in on any device.</p>${forms()}
     <div class="ends"><button class="btn line wide-btn" data-stop>Stop syncing this device</button><button class="btn line wide-btn" data-wipe>Delete the shared copy</button></div>`;
@@ -82,7 +85,7 @@ export default function syncView(params) {
       };
       typing(el);
       const DO = {
-        up: (f) => [`Creating it…`, () => signUp(f.email.value, f.password.value), 'Account made. Now sign in on your other device.'],
+        up: (f) => [`Creating it…`, () => signUp(f.email.value, f.password.value), invited.code ? 'Account made' : 'Account made. Now sign in on your other device.'],
         in: (f) => ['Signing in…', () => signIn(f.email.value, f.password.value), 'You’re signed in. This device is up to date.'],
         code: (f) => ['Joining…', () => join(f.code.value), 'You’re in sync'],
         forgot: (f) => ['Changing it…', () => newPassword(f.email.value, f.password.value, f.code.value), 'New password saved. You’re signed in.'],
@@ -99,6 +102,7 @@ export default function syncView(params) {
         if (!(await busy(e.target.querySelector('button:not([data-peek])'), text, fn, e.target))) return;
         close?.();
         if (given) go.replace('#/sync');
+        if (invited.code && ['up', 'in', 'forgot'].includes(e.target.dataset.do)) { go.to(`#/with?code=${invited.code}`); return; }
         draw();
         toast(done);
         scrollTo({ top: 0 });

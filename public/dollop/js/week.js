@@ -3,6 +3,7 @@ import { state, iso, fromIso, addDays } from './core.js';
 import { recipe, matching, RECIPES } from './data.js';
 import { stocked, left, taking } from './freezer.js';
 import { level, misfit, big } from './training.js';
+import { shareMeal, isShared, names } from './table.js';
 
 export const WHEN = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner' };
 const ORDER = Object.keys(WHEN);
@@ -26,8 +27,8 @@ const IDEAS = {
 };
 export const ideas = (when, ok = () => true) => matching((r) => IDEAS[when](r) && ok(r));
 
-/** Meals for the gaps. many: how many people for each meal, 0 to leave it. freezer: use what's in there first. */
-export function fillWeek(days, many, { freezer = false } = {}) {
+/** Meals for the gaps. many: how many people for each meal, 0 to leave it. freezer: use what's in there first. both: which meals to share, { dinner: true }. */
+export function fillWeek(days, many, { freezer = false, both = {} } = {}) {
   const today = iso();
   const hour = new Date().getHours();
   const gone = (d, when) => d < today || (d === today && hour >= { breakfast: 11, lunch: 15, dinner: 22 }[when]);
@@ -35,7 +36,7 @@ export function fillWeek(days, many, { freezer = false } = {}) {
   const used = new Map();
   for (const [d, l] of Object.entries(state.plan)) if (Math.abs(fromIso(d) - fromIso(days[0])) < 12 * 864e5) for (const p of l) used.set(p.id, (used.get(p.id) ?? 0) + 1);
   let n = 0;
-  const put = (d, when, p) => { (state.plan[d] ??= []).push({ ...p, ...tag(when) }); used.set(p.id, (used.get(p.id) ?? 0) + 1); n += 1; };
+  const put = (d, when, p) => { const meal = { ...p, ...tag(when) }; (state.plan[d] ??= []).push(both[when] ? shareMeal(meal) : meal); used.set(p.id, (used.get(p.id) ?? 0) + 1); n += 1; };
   const best = (list, score) => list.map((r) => [r, score(r) + Math.random() * 3 - (state.saved[r.id] ? 1 : 0)]).sort((a, b) => a[1] - b[1])[0]?.[0];
   const thaw = (when, ok) => freezer && stocked().find((s) => s.left >= many[when] && ok(s.r));
   const out = (d, when, r) => put(d, when, { id: r.id, serves: 0, frozen: true, out: many[when], ...(many[when] < 1 ? { eat: many[when] } : {}) });
@@ -85,19 +86,20 @@ export function fillWeek(days, many, { freezer = false } = {}) {
 // ------------------------------------------------------------------ the week they usually have
 export const usual = () => state.usual.week?.days ?? null;
 export const countUsual = () => (usual() ?? []).flat().filter((p) => recipe(p.id)).length;
-export function keepUsual(days) { state.usual.week = { days: days.map((d) => meals(d).map(({ id, serves, eat, meal, frozen, out }) => ({ id, serves: frozen ? 0 : serves, ...(frozen ? { frozen: true, out: taking({ eat, out }) } : {}), ...(eat == null ? {} : { eat }), ...(meal ? { meal } : {}) }))) }; }
+export function keepUsual(days) { state.usual.week = { days: days.map((d) => meals(d).map(({ id, serves, eat, meal, frozen, out, sh }) => ({ id, serves: frozen ? 0 : serves, ...(frozen ? { frozen: true, out: taking({ eat, out }) } : {}), ...(eat == null ? {} : { eat }), ...(meal ? { meal } : {}), ...(isShared({ sh }) ? { both: true } : {}) }))) }; }
 export const dropUsual = () => { delete state.usual.week; };
-/** Put it into this week, from today on. Unless they're replacing what's there, a meal that's already planned stays. Anything from the freezer that's no longer in there is cooked instead. */
+/** Put it into this week, from today on. Unless they're replacing what's there, a meal that's already planned stays. One that's shared always does, as it's someone else's too. Anything from the freezer that's no longer in there is cooked instead. */
 export function useUsual(days, { replace = false } = {}) {
   let n = 0;
   days.forEach((d, i) => {
     if (d < iso()) return;
-    if (replace) delete state.plan[d];
+    if (replace && state.plan[d]) { state.plan[d] = state.plan[d].filter(isShared); if (!state.plan[d].length) delete state.plan[d]; }
     const full = new Set(meals(d).map(slot));
     for (const p of usual()?.[i] ?? []) {
       if (!recipe(p.id) || full.has(slot(p))) continue;
-      const { out, frozen, ...rest } = p;
-      (state.plan[d] ??= []).push(frozen ? (left(p.id) >= out ? { ...p } : { ...rest, serves: out }) : { ...p });
+      const { out, frozen, both, ...rest } = p;
+      const meal = !frozen ? rest : left(p.id) >= out ? { ...rest, frozen, out } : { ...rest, serves: out };
+      (state.plan[d] ??= []).push(both && names() ? shareMeal(meal) : meal);
       n += 1;
     }
   });
