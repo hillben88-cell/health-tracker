@@ -616,9 +616,12 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('[aria-label="Week after"]');
       check('moves to next week', (await page.textContent('.page-title')) === 'Next week');
       await page.click('[data-fill]');
+      for (const k of ['breakfast', 'lunch']) await page.click(`.sheet [data-row=${k}] [data-step="-1"]`);
+      await page.click('.sheet [data-go]');
+      await page.waitForSelector('.sheet', { state: 'detached' });
       const plan = (await saved()).plan;
       const ids = Object.values(plan).flat().map((p) => p.id);
-      check('fills seven days, no repeats', ids.length === 7 && new Set(ids).size === 7, ids);
+      check('fills seven dinners, no repeats', ids.length === 7 && new Set(ids).size === 7 && Object.values(plan).flat().every((p) => p.serves === 2 && !p.meal), ids);
       await shot('week');
       await page.click('[data-shop]');
       check('the whole week goes on the list', (await saved()).shop.recipes.length === 7);
@@ -817,7 +820,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.waitForSelector('.freezer');
       const all = await page.$$eval('.freezer .card', (l) => l.map((x) => x.dataset.id));
       const heads = await page.$$eval('.freezer h2', (l) => l.map((x) => x.textContent));
-      check('soups, curries, stews, sauces, bakes and the rest, once each', heads.join() === 'Soups,Curries,Stews and chillies,Sauces,Bakes,Everything else' && all.length > 60 && new Set(all).size === all.length, [heads, all.length]);
+      check('soups, curries, stews, sauces, bakes and the rest, once each', heads.join() === 'In your freezer,Fill it up,Soups,Curries,Stews and chillies,Sauces,Bakes,Everything else' && all.length > 60 && new Set(all).size === all.length, [heads, all.length]);
       await shot('page');
       await page.click('[data-show="carb"]');
       const adds = await page.$$eval('.freezer .meta', (l) => l.map((x) => x.textContent));
@@ -1035,6 +1038,174 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await open('/saved');
       await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem('dollop:v1') || '{}').stock ?? {}).length, null, { timeout: 5000 }).catch(() => {});
       check('and catches up once it’s updated', (await page.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')).stock?.['bolognese-1']?.n)) === 3);
+    }),
+
+    group('week', {}, async ({ page, open, saved, shot }) => {
+      const W = '/plan?week=2031-03-03';
+      const on = (d) => `[data-day="2031-03-0${d}"]`;
+      const closed = () => page.waitForSelector('.sheet', { state: 'detached' });
+      const plan = async () => (await saved()).plan;
+      const same = (...l) => new Set(l.map((x) => JSON.stringify([...x].sort((a, b) => (a.id < b.id ? -1 : 1)).map((p) => [p.id, p.serves, p.meal])))).size === 1;
+      await open(W);
+      await page.click('[data-usual]');
+      check('a usual week needs something planned first', /Plan a few meals first/.test(await page.textContent('.sheet')) && !(await page.$('.sheet [data-keep]')));
+      await page.keyboard.press('Escape');
+      await closed();
+      await page.click('[data-fill]');
+      await shot('fill');
+      await page.click('.sheet [data-go]');
+      await closed();
+      const all = Object.entries(await plan());
+      const of = (when) => all.map(([, l]) => l.filter((p) => (p.meal ?? 'dinner') === when));
+      check('Fill the gaps plans breakfast, lunch and dinner', all.length === 7 && ['breakfast', 'lunch', 'dinner'].every((w) => of(w).every((l) => l.length === 1)), all);
+      const lunch = of('lunch').flat();
+      check('a lunch that keeps is cooked once for up to three days', lunch.every((p, i) => (p.serves ? lunch.slice(i + 1, i + p.serves).every((x) => x.id === p.id && x.serves === 0) && p.serves <= 3 : lunch[i - 1]?.id === p.id)) && lunch.reduce((n, p) => n + p.serves, 0) === 7, lunch);
+      const look = await page.evaluate(async () => { const { recipe } = await import(new URL('js/data.js', location.href)); return Object.fromEntries(Object.values(JSON.parse(localStorage.getItem('dollop:v1')).plan).flat().map((p) => [p.id, [recipe(p.id).time, recipe(p.id).course]])); });
+      check('weekday breakfasts are quick', of('breakfast').slice(0, 5).flat().every((p) => look[p.id][0] <= 15), of('breakfast').flat());
+      check('each day is in the order it’s eaten', (await page.$$eval(on(4) + ' .when', (l) => l.map((x) => x.textContent).join())) === 'Breakfast,Lunch,Dinner');
+      await shot('full');
+
+      await page.click('[data-usual]');
+      await page.click('.sheet [data-keep]');
+      await closed();
+      const mine = JSON.stringify(await plan());
+      await open('/plan?week=2031-03-10');
+      await page.click('.day:nth-child(1) [data-add]');
+      await page.fill('.sheet input', 'pad thai');
+      await page.click('.sheet [data-pick=pad-thai]');
+      await closed();
+      await page.click('[data-usual]');
+      await shot('usual');
+      await page.click('.sheet [data-use]');
+      await closed();
+      const next = await plan();
+      check('a usual week goes round what’s already planned', next['2031-03-10'].map((p) => p.id).includes('pad-thai') && next['2031-03-10'].length === 3 && same(next['2031-03-12'], next['2031-03-05']), next['2031-03-10']);
+      await page.click('#toast button');
+      check('and can be undone', JSON.stringify(Object.entries(await plan()).filter(([d]) => d >= '2031-03-10')) === JSON.stringify([['2031-03-10', [next['2031-03-10'].find((p) => p.id === 'pad-thai')]]]));
+      await page.click('[data-usual]');
+      await page.click('.sheet [data-swap-all]');
+      await closed();
+      const last = Object.entries(await plan()).filter(([d]) => d >= '2031-03-10').map(([, l]) => l);
+      check('or replace it all', last.length === 7 && Object.entries(JSON.parse(mine)).every(([, l], i) => same(l, last[i])));
+
+      await open('/plan?week=2031-03-17');
+      await page.click('.day:nth-child(2) [data-add]');
+      await page.click('.sheet [data-when=breakfast]');
+      const ideas = await page.$$eval('.sheet [data-pick]', (l) => l.map((x) => x.dataset.pick));
+      check('adding a breakfast suggests breakfasts', ideas.length >= 4 && ideas.includes('overnight-oats') && !ideas.includes('pad-thai'), ideas);
+      await page.click('.sheet [data-pick=overnight-oats]');
+      await closed();
+      check('and it’s planned as one', (await plan())['2031-03-18'][0].meal === 'breakfast');
+      await open('/r/creamy-tomato-soup');
+      await page.click('[data-plan]');
+      check('a lunch recipe is planned for lunch', (await page.getAttribute('.sheet [data-meal=lunch]', 'aria-selected')) === 'true');
+      await page.keyboard.press('Escape');
+      await open('/plan?week=2031-03-03');
+      await page.click('[data-send]');
+      await page.click('[data-side=someone]');
+      const letter = await page.textContent('.letter');
+      check('sharing says which meal', /Monday: .+ \(breakfast\), .+ \(lunch\), /.test(letter), letter);
+    }),
+
+    group('stock', {}, async ({ page, open, saved, shot }) => {
+      const closed = () => page.waitForSelector('.sheet', { state: 'detached' });
+      const now = new Date(), ago = (n) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+      const count = async () => Object.values((await saved()).stock).sort((a, b) => (a.at < b.at ? -1 : 1)).map((b) => `${b.id} ${b.n}`).join();
+      await open('/freezer');
+      await page.click('[data-put]');
+      await page.fill('.sheet input', 'bolognese');
+      await page.click('.sheet [data-pick="everyday-bolognese"]');
+      await page.click('.sheet [data-step="1"]');
+      await page.click('.sheet [data-ago="30"]');
+      await page.click('.sheet [data-in]');
+      await closed();
+      check('what’s already in there can be added', (await count()) === 'everyday-bolognese 3' && Object.values((await saved()).stock)[0].at === ago(30) && /3 portions/.test(await page.textContent('.stock .row-head')), await count());
+      await open('/cook/everyday-bolognese');
+      await page.evaluate(() => { location.hash = '#/cook/everyday-bolognese?step=99'; });
+      await page.waitForSelector('[data-end-freeze]').catch(() => {});
+      check('finishing a recipe asks what’s going in the freezer', await page.isVisible('[data-end-freeze] [data-store]'));
+      await shot('cooked');
+      await page.click('[data-store]');
+      check('and adds it', (await count()) === 'everyday-bolognese 3,everyday-bolognese 4' && /4 portions in the freezer/.test(await page.textContent('[data-end-freeze]')), await count());
+      await open('/r/everyday-bolognese');
+      check('the recipe says how many you’ve got', /7 portions in your freezer/.test(await page.textContent('.in-stock')));
+      await page.click('[data-plan]');
+      await page.click('.sheet [data-from=freezer]');
+      check('planning it asks how many to take out', await page.isVisible('.sheet [data-out]') && !(await page.isVisible('.sheet [data-many]')) && /7 left/.test(await page.textContent('.sheet [data-out]')));
+      await page.click('.sheet [data-out] [data-step="1"]');
+      await shot('plan-sheet');
+      await page.click('.day-pick button:nth-child(3)');
+      await closed();
+      await open('/freezer');
+      check('what’s planned is set aside', /3 planned/.test(await page.textContent('.stock li')), await page.textContent('.stock li'));
+      await shot('stock');
+      await page.evaluate(([old]) => { const s = JSON.parse(localStorage.getItem('dollop:v1')); s.plan = { [old]: [{ id: 'everyday-bolognese', serves: 0, frozen: true, out: 4 }] }; localStorage.setItem('dollop:v1', JSON.stringify(s)); }, [ago(2)]);
+      await page.reload();
+      await page.waitForFunction(() => Object.values(JSON.parse(localStorage.getItem('dollop:v1')).plan)[0][0].used, null, { timeout: 4000 }).catch(() => {});
+      check('once it’s eaten it comes off, oldest first', (await count()) === 'everyday-bolognese 3', await count());
+      await page.reload();
+      await page.waitForSelector('.stock li');
+      check('and only once', (await count()) === 'everyday-bolognese 3');
+      await page.evaluate(([old]) => { const s = JSON.parse(localStorage.getItem('dollop:v1')); s.plan = {}; s.stock = { a: { id: 'creamy-tomato-soup', n: 2, at: old }, b: { id: 'paneer-ruby', n: 2, at: old } }; localStorage.setItem('dollop:v1', JSON.stringify(s)); }, [ago(80)]);
+      await open('/');
+      await page.reload();
+      await page.waitForSelector('.ways');
+      check('Home says when something needs eating', /needs eating/.test(await page.textContent('.ways')), await page.textContent('.ways'));
+      await open('/plan?week=2031-03-03');
+      await page.click('[data-fill]');
+      check('filling the week offers the freezer first', /4 portions in there/.test(await page.textContent('.sheet')));
+      await page.click('.sheet [data-go]');
+      await closed();
+      const frozen = Object.values((await saved()).plan).flat().filter((p) => p.frozen);
+      check('soup for lunches, curry for a dinner, and never more than there is', frozen.filter((p) => p.id === 'creamy-tomato-soup' && p.meal === 'lunch' && p.out === 1).length === 2 && frozen.filter((p) => p.id === 'paneer-ruby' && !p.meal && p.out === 2).length === 1 && frozen.length === 3, frozen);
+      await page.click('.meal:has([data-frozen].on) [data-many] >> nth=0');
+      await page.click('[data-frozen].on >> visible=true');
+      await open('/freezer');
+      for (let i = 0; i < 2; i += 1) await page.click('.stock [data-id=paneer-ruby] [data-step="-1"]');
+      check('the last one goes off the list, with a way back', !(await page.$('.stock [data-id=paneer-ruby]')) && /last of it/.test(await page.textContent('#toast')));
+      await page.click('#toast button');
+      check('there', await page.isVisible('.stock [data-id=paneer-ruby]'));
+    }),
+
+    group('training', {}, async ({ page, open, saved, shot }) => {
+      const closed = () => page.waitForSelector('.sheet', { state: 'detached' });
+      await open('/plan?week=2031-03-03');
+      check('nothing about training unless it’s wanted', !(await page.$('.effort')));
+      await page.click('[data-fill]');
+      await page.click('.sheet [data-training]');
+      await closed();
+      await page.click('[data-day="2031-03-05"] [data-effort]');
+      await shot('how-hard');
+      await page.click('.sheet [data-l="2"]');
+      await closed();
+      check('a day can be marked by hand', (await saved()).days['2031-03-05'].l === 2 && /Big day/.test(await page.textContent('[data-day="2031-03-05"] .effort')));
+      check('the night before says to plan some carbs', /big day tomorrow, so plan plenty of carbs/.test(await page.textContent('[data-day="2031-03-04"]')));
+      // What Triline sends.
+      await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('dollop:v1')); s.training = { '2031-03-05': { l: 1, s: [['Easy run', 40]] }, '2031-03-08': { l: 2, s: [['Long ride', 190], ['Run off the bike', 20]] }, '2031-03-07': { l: 0, s: [] } }; localStorage.setItem('dollop:v1', JSON.stringify(s)); });
+      await page.reload();
+      await page.waitForSelector('.effort');
+      check('Triline’s sessions show on the day', /Big day\s*Long ride, 3 hrs 10 · Run off the bike, 20 min/.test(await page.textContent('[data-day="2031-03-08"] .effort')), await page.textContent('[data-day="2031-03-08"] .effort'));
+      check('what you’ve marked yourself wins', /Big day/.test(await page.textContent('[data-day="2031-03-05"] .effort')));
+      const carbs = [];
+      for (let i = 0; i < 4; i += 1) {
+        await page.click('[data-fill]');
+        await page.click('.sheet [data-go]');
+        await closed();
+        const p = (await saved()).plan;
+        carbs.push(...(await page.evaluate(async (ids) => { const { recipe } = await import(new URL('js/data.js', location.href)); return ids.map((x) => recipe(x).carbs); }, ['2031-03-04', '2031-03-07'].map((d) => p[d].find((x) => !x.meal).id))));
+        if (!i) { await shot('planned'); check('and says when dinner’s right for it', /Good carbs tonight, ready for a big day tomorrow/.test(await page.textContent('[data-day="2031-03-07"]'))); }
+        await page.click('#toast button');
+      }
+      check('dinner before a big day always has plenty of carbs', carbs.length === 8 && carbs.every((c) => c >= 60), carbs);
+      await page.click('[data-day="2031-03-05"] [data-effort]');
+      await page.click('.sheet [data-l=""]');
+      await closed();
+      check('and can go back to Triline’s', /Easy day\s*Easy run, 40 min/.test(await page.textContent('[data-day="2031-03-05"] .effort')) && !(await saved()).days['2031-03-05']);
+      await open('/settings');
+      check('Settings shows it’s on', await page.isChecked('[data-set=training]'));
+      await page.click('[data-set=training]');
+      await open('/plan?week=2031-03-03');
+      check('and can hide it all', !(await page.$('.effort')));
     }),
 
     group('sync', {}, async ({ page: a, ctx, open }) => {

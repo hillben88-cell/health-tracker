@@ -1,7 +1,8 @@
 import { html, raw, state, save, iso } from '../core.js';
 import { RECIPES, SKILLS, recipe, heading, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
-import { freezable } from '../freezer.js';
+import { freezable, stocked, portions } from '../freezer.js';
+import { upNext, slot } from '../week.js';
 import { skillTiles } from './skills.js';
 import { rail, icon, heart, thumb, dish, full, duration, about, PINK_PAGE } from '../ui.js';
 import { WORDMARK, PINK } from '../logo.js';
@@ -40,16 +41,19 @@ function install() {
   return html`<aside class="install"><img src="icons/d-192.png" alt="" width="56" height="56" /><div><h2>Put Dollop on your Home Screen</h2>${ios ? html`<p>Tap ${icon('share', 'inline')} <b>Share</b>, then <b>Add to Home Screen</b>.</p>` : html`<p>Opens like an app and works offline.</p>`}</div>${ios ? '' : html`<button class="btn small" data-install>Add it</button>`}<button class="x" data-hide-install aria-label="Hide this">${icon('close')}</button></aside>`;
 }
 
-const ways = () => html`<nav class="ways" aria-label="More to do">${everyday()}${[['snow', 'Cook now, freeze for later', '#/freezer'], ['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a class="way" href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
+const onPlan = (p) => { const when = { breakfast: 'This morning', lunch: 'For lunch', dinner: 'Tonight' }[slot(p)]; return p.frozen ? `${when}, from the freezer` : !p.serves ? `${when}, leftovers` : slot(p) === 'dinner' ? 'On tonight’s plan' : `${when}, on the plan`; };
+/** The freezer's tile says what's in it, once they've started keeping count. */
+const inside = () => { const l = stocked({ all: true }); return !l.length ? 'Cook now, freeze for later' : l.some((s) => s.soon) ? 'Some of your freezer needs eating' : `${portions(l.reduce((n, s) => n + s.n, 0))} in your freezer`; };
+const ways = () => html`<nav class="ways" aria-label="More to do">${everyday()}${[['snow', inside(), '#/freezer'], ['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a class="way" href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
 
 /** Four skills, moving on each week. */
 const learn = (day) => { const k = Object.keys(SKILLS); const at = Math.floor(Date.parse(day) / 6048e5) * 4; return [0, 1, 2, 3].map((i) => k[(at + i) % k.length]); };
 
 export default function home() {
   const today = iso();
-  const planned = (state.plan[today] ?? []).map((p) => recipe(p.id)).filter(Boolean);
+  const meal = upNext();
   const skip = state.tonight.day === today ? state.tonight.skip : 0;
-  const pick = planned[0] ?? tonight(today, skip);
+  const pick = meal ? recipe(meal.id) : tonight(today, skip);
   // Rails are dealt out so a dish doesn't turn up twice on the page, with up to three real photos at the front of each.
   // Two more for under tonight's dish, in colours that stand out from it, from each other and from the page.
   const under = [];
@@ -70,7 +74,7 @@ export default function home() {
     body: html`<div class="home">
       <header class="top"><h1 class="wordmark" aria-label="Dollop">${raw(WORDMARK)}</h1>${left ? html`<a class="chip" href="#/shop">${icon('shop')} ${left} to buy</a>` : ''}</header>
       <div class="welcome"><h2 class="hello">${greeting(new Date().getHours())}</h2>
-      <div class="deck">${under.map(behind)}${feature(pick, planned.length ? (state.plan[today].find((p) => recipe(p.id))?.frozen ? 'Tonight, from the freezer' : 'On tonight’s plan') : 'Tonight’s pick', !planned.length)}</div>
+      <div class="deck">${under.map(behind)}${feature(pick, meal ? onPlan(meal) : 'Tonight’s pick', !meal)}</div>
       ${ways()}</div>
       ${install()}
       ${recent.length > 2 ? rail('Back to these', recent, null, null, 'band soft lilac') : ''}

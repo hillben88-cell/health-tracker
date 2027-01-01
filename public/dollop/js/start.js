@@ -4,6 +4,7 @@
 // else has loaded.
 import { state, iso } from './core.js';
 import { recipe, toBuy } from './data.js';
+import { upNext } from './week.js';
 
 const root = document.documentElement;
 export const starting = () => root.classList.contains('starting');
@@ -12,11 +13,11 @@ export const starting = () => root.classList.contains('starting');
 function lines() {
   const today = iso();
   const on = (d) => (state.plan[d] ?? []).map((p) => recipe(p.id)).filter(Boolean);
-  const [first] = on(today);
+  const first = upNext();
   const later = Object.keys(state.plan).filter((d) => d > today).flatMap(on).length;
   const left = toBuy();
   return {
-    '/plan': first ? `Today: ${first.title}` : later ? `${later} ${later === 1 ? 'meal' : 'meals'} coming up` : 'Nothing planned yet',
+    '/plan': first ? `Today: ${recipe(first.id).title}` : later ? `${later} ${later === 1 ? 'meal' : 'meals'} coming up` : 'Nothing planned yet',
     '/shop': left ? `${left} to buy` : state.shop.recipes.length || state.shop.extra.length ? 'All ticked off' : 'Nothing on it yet',
   };
 }

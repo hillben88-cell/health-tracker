@@ -1,44 +1,32 @@
-import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural, eats } from '../core.js';
-import { recipe, RECIPES, find, matching, isPlant, addToShop } from '../data.js';
-import { inFreezer } from '../freezer.js';
+import { html, state, save, iso, fromIso, addDays, monday, dayName, shortDate, DAYS, plural, eats, halves } from '../core.js';
+import { recipe, find, isPlant, addToShop } from '../data.js';
+import { inFreezer, stocked, sayStock, batches, left, total, taking, portions } from '../freezer.js';
+import { WHEN, slot, tag, meals, usually, ideas, fillWeek, usual, countUsual, keepUsual, dropUsual, useUsual } from '../week.js';
+import { on as training, level, dayIs, doing, hint, mark, LEVELS, said } from '../training.js';
 import { icon, sheet, plantPill, frozenPill, stepper, thumb, toast, duration, about, pinkHead, PINK_PAGE } from '../ui.js';
 import { servesFor } from './recipe.js';
 import { setTogether } from './together.js';
 import { sendSheet } from './send.js';
 
 const had = new WeakMap(); // how many a meal was for, in case they change their mind about the freezer
-const meals = (d) => (state.plan[d] ?? []).filter((p) => recipe(p.id));
-
-/** Dinners for the empty days: quick ones midweek, longer at the weekend, no repeats and a mix of what's in them. */
-function fill(days) {
-  const used = new Set(Object.entries(state.plan).filter(([d]) => Math.abs(fromIso(d) - fromIso(days[0])) < 12 * 864e5).flatMap(([, l]) => l.map((p) => p.id)));
-  const kinds = days.flatMap(meals).map((p) => recipe(p.id).diet[0]);
-  const added = [];
-  for (const d of days) {
-    if (meals(d).length || d < iso()) continue;
-    const weekend = [0, 6].includes(fromIso(d).getDay());
-    const fits = RECIPES.filter((r) => r.course === 'main' && !used.has(r.id) && (weekend ? r.time >= 45 && r.time <= 240 && !/24|48|day/.test(r.ahead) : r.time <= 45 && !r.long));
-    const best = fits.map((r) => [r, kinds.filter((k) => k === r.diet[0]).length * 2 + (kinds.at(-1) === r.diet[0] ? 3 : 0) + (r.protein < 25 ? 1 : 0) + Math.random() * 3]).sort((a, b) => a[1] - b[1])[0]?.[0];
-    if (!best) continue;
-    used.add(best.id);
-    kinds.push(best.diet[0]);
-    (state.plan[d] ??= []).push({ id: best.id, serves: servesFor(best) });
-    added.push(d);
-  }
-  return added;
-}
+/** How a meal from the freezer is written down. The number taken out is only kept for what's been counted in. */
+export const fromFreezer = (id) => ({ id, serves: 0, frozen: true, ...(batches(id).length ? { out: Math.max(1, Math.min(left(id), state.settings.many.dinner)) } : {}) });
+const whenTabs = (when) => html`<div class="seg links" role="tablist" aria-label="Which meal?">${Object.entries(WHEN).map(([k, name]) => html`<button role="tab" data-when="${k}" aria-selected="${k === when ? 'true' : 'false'}">${name}</button>`)}</div>`;
 
 function pickSheet(day, done) {
   const saved = Object.keys(state.saved).sort((a, b) => state.saved[b] - state.saved[a]).map(recipe).filter(Boolean);
   let plant = false;
   let frozen = false;
+  let when = ['dinner', 'lunch', 'breakfast'].find((w) => !meals(day).some((p) => slot(p) === w)) ?? 'dinner';
   const start = () => {
-    if (frozen) { const [made, rest] = inFreezer(plant ? isPlant : undefined); return [[...made, ...rest], made.length ? 'What you’ve cooked before comes first' : 'Everything that freezes well']; }
-    const own = plant ? saved.filter(isPlant) : saved;
-    return own.length ? [own, 'Your saved recipes'] : [matching((r) => r.course === 'main' && (!plant || isPlant(r))).slice(0, 30), 'A few ideas'];
+    if (frozen) { const [made, rest] = inFreezer(plant ? isPlant : undefined); return [[...made, ...rest], stocked().length ? 'What’s in there comes first, oldest at the top' : made.length ? 'What you’ve cooked before comes first' : 'Everything that freezes well']; }
+    const own = (plant ? saved.filter(isPlant) : saved).filter((r) => when === 'dinner' || usually(r) === when);
+    const more = ideas(when, plant ? isPlant : undefined).filter((r) => !own.includes(r));
+    return when === 'dinner' ? (own.length ? [own, 'Your saved recipes'] : [more.slice(0, 30), 'A few ideas']) : [[...own, ...more].slice(0, 30), `Good for ${when}`];
   };
-  const rows = (l) => l.slice(0, 60).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${frozen ? `Just add ${r.freeze.add}` : `${duration(r.time)} · ${about(r)}`}</small></span></button></li>`);
-  sheet(html`<h2>${dayName(day)}</h2><label class="field">${icon('search')}<input type="search" placeholder="Find a recipe" aria-label="Find a recipe" autocomplete="off" /></label><div class="pills only">${frozenPill(false)}${plantPill(false)}</div><p class="note" data-what>${start()[1]}</p><ul class="pick" data-rows>${rows(start()[0])}</ul>`, (el, close) => {
+  const kept = (r) => { const s = stocked().find((x) => x.r === r); return s ? `${sayStock(s)}` : ''; };
+  const rows = (l) => l.slice(0, 60).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${frozen ? kept(r) || `Just add ${r.freeze.add}` : `${duration(r.time)} · ${about(r)}`}</small></span></button></li>`);
+  sheet(html`<h2>${dayName(day)}</h2>${whenTabs(when)}<label class="field">${icon('search')}<input type="search" placeholder="Find a recipe" aria-label="Find a recipe" autocomplete="off" /></label><div class="pills only">${frozenPill(false)}${plantPill(false)}</div><p class="note" data-what>${start()[1]}</p><ul class="pick" data-rows>${rows(start()[0])}</ul>`, (el, close) => {
     const input = el.querySelector('input');
     const show = () => {
       const typed = input.value.trim();
@@ -48,16 +36,78 @@ function pickSheet(day, done) {
     };
     input.addEventListener('input', show);
     el.addEventListener('click', (e) => {
+      const w = e.target.closest('[data-when]');
+      if (w) { when = w.dataset.when; el.querySelectorAll('[data-when]').forEach((x) => x.setAttribute('aria-selected', String(x === w))); show(); return; }
       const p = e.target.closest('[data-plant], [data-frozen]');
       if (p) { const on = 'plant' in p.dataset ? (plant = !plant) : (frozen = !frozen); p.setAttribute('aria-pressed', String(on)); show(); return; }
       const id = e.target.closest('[data-pick]')?.dataset.pick;
       if (!id) return;
-      (state.plan[day] ??= []).push(frozen ? { id, serves: 0, frozen: true } : { id, serves: servesFor(recipe(id)) });
+      (state.plan[day] ??= []).push({ ...(frozen ? fromFreezer(id) : { id, serves: servesFor(recipe(id)) }), ...tag(when) });
       save();
       close();
       done();
     });
   }, { label: `Add to ${dayName(day)}`, tall: true });
+}
+
+/** Mark how hard a day is. */
+function daySheet(d, done) {
+  const sent = state.training[d]?.l;
+  const now = state.days[d]?.l;
+  const is = level(d);
+  sheet(html`<h2>How’s ${dayName(d).toLowerCase().replace(/^(?!to|ye)\w/, (c) => c.toUpperCase())} looking?</h2><p class="note">“Fill the gaps” goes for more carbs around a big day, and plenty of fibre on a quiet one.</p>
+    <div class="levels">${LEVELS.map((name, l) => html`<button class="level l${l}" data-l="${l}" aria-pressed="${is != null && Math.min(is, 2) === l ? 'true' : 'false'}"><b>${name}</b><small>${['Day off, or a gentle stretch', 'An hour or so', 'Long, hard, or two in a day'][l]}</small></button>`)}</div>
+    ${now != null ? html`<button class="text-btn" data-l="">${sent != null ? `Go back to what Triline says: ${said(sent, state.training[d].s?.length).toLowerCase()}` : 'Take it off'}</button>` : ''}`, (el, close) => el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-l]');
+    if (!b) return;
+    mark(d, b.dataset.l === '' ? null : Number(b.dataset.l));
+    save();
+    close();
+    done();
+  }), { label: 'How hard is this day?' });
+}
+
+const SOME = { breakfast: 'Breakfasts', lunch: 'Lunches', dinner: 'Dinners' };
+/** Choose what to fill the week with. */
+function fillSheet(days, title, done) {
+  const many = { ...state.settings.many };
+  const kept = stocked().reduce((n, s) => n + s.left, 0);
+  let freezer = kept > 0;
+  const row = (k) => html`<div class="count" data-row="${k}"><span>${SOME[k]}<small>${many[k] ? `For ${plural(many[k], 'person', 'people')}` : 'Leave these out'}</small></span>${stepper(many[k], SOME[k].toLowerCase(), k, 0)}</div>`;
+  sheet(html`<h2>Fill the gaps</h2><p class="note">How many are you feeding? Anything you’ve already planned stays put.</p><div class="counts">${Object.keys(WHEN).map(row)}</div>
+    ${kept ? html`<label class="flip"><span>Use the freezer first<small>${portions(kept)} in there</small></span><input type="checkbox" role="switch" data-freezer checked /></label>` : ''}
+    ${training() ? html`<p class="note tip-line">${icon('pulse')}<span>It’ll suit your training: carbs before a big day, and quick dinners after one.</span></p>` : html`<button class="text-btn left" data-training>Training this week? Plan around it</button>`}
+    <div class="sheet-foot"><button class="btn butter big grow" data-go>Fill ${title}</button></div>`, (el, close) => {
+    el.addEventListener('change', (e) => { if ('freezer' in e.target.dataset) freezer = e.target.checked; });
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.step) {
+        const k = b.closest('[data-row]').dataset.row;
+        many[k] = Math.min(12, Math.max(0, many[k] + Number(b.dataset.step)));
+        b.closest('[data-row]').outerHTML = String(row(k));
+        el.querySelector(`[data-row="${k}"] [data-step="${b.dataset.step}"]:not(:disabled)`)?.focus({ preventScroll: true });
+      } else if ('training' in b.dataset) { state.settings.training = true; save(); close(); done(null); } else if ('go' in b.dataset) { state.settings.many = many; close(); done({ many, freezer }); }
+    });
+  }, { label: 'Fill the gaps' });
+}
+
+/** The week they usually have: keep this one, or use it again. */
+function usualSheet(days, title, some, done) {
+  const n = countUsual();
+  const empty = days.at(-1) < iso();
+  const week = () => html`<ul class="usual">${usual().map((l, i) => { const names = l.map((p) => recipe(p.id)?.title).filter(Boolean); return names.length ? html`<li><b>${DAYS[(i + 1) % 7].slice(0, 3)}</b><span>${names.join(', ')}</span></li>` : ''; })}</ul>`;
+  sheet(n ? html`<h2>Your usual week</h2><p class="note">${plural(n, 'meal')}.</p>${week()}
+      ${empty ? '' : html`<button class="btn butter big wide-btn" data-use>${some ? 'Fill the gaps with it' : `Use it for ${title}`}</button>${some ? html`<button class="btn line wide-btn" data-swap-all>Replace ${title} with it</button>` : ''}`}
+      ${some ? html`<button class="btn line wide-btn" data-keep>Save ${title} as my usual instead</button>` : ''}<button class="text-btn" data-forget>Forget my usual week</button>`
+    : html`<h2>Save a usual week</h2><p class="note">If you tend to eat the same things, plan a week you like and save it. Then you can drop it into any other week in one tap.</p>${some ? html`<button class="btn butter big wide-btn" data-keep>Save ${title} as my usual</button>` : html`<p class="note"><b>Plan a few meals first</b>, then come back here.</p>`}`,
+  (el, close) => el.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    close();
+    done('use' in d ? 'use' : 'swapAll' in d ? 'replace' : 'keep' in d ? 'keep' : 'forget');
+  }), { label: 'Your usual week' });
 }
 
 export default function plan(params) {
@@ -69,18 +119,26 @@ export default function plan(params) {
   const title = gap === 0 ? 'This week' : gap === 1 ? 'Next week' : gap === -1 ? 'Last week' : `${shortDate(days[0])} to ${shortDate(days[6])}`;
   const link = (n) => { const d = iso(addDays(start, n * 7)); return `#/plan${d === iso(monday(new Date())) ? '' : `?week=${d}`}`; };
 
+  // With three meals a day, each one's portions are a line to tap, so the week stays short enough to take in.
+  const wide = new Set();
+  const summary = (p) => [p.frozen ? 'From the freezer' : p.serves ? `Cooking ${p.serves}` : 'Leftovers', `eating ${halves(eats(p))}`].join(', ');
   const day = (d) => {
     const list = meals(d);
     const mine = list.filter((p) => eats(p) > 0);
     const known = mine.filter((p) => recipe(p.id).n);
     const sum = (k) => Math.round(known.reduce((n, p) => n + recipe(p.id)[k] * eats(p), 0));
     const past = d < today;
+    const effort = dayIs(d);
+    const some = list.some((p) => slot(p) !== 'dinner');
+    const word = past || !training() ? '' : hint(d, mine.filter((p) => slot(p) === 'dinner'));
     const thaw = past ? [] : meals(iso(addDays(fromIso(d), 1))).filter((p) => p.frozen).map((p) => recipe(p.id).title);
-    return html`<section class="day ${d === today ? 'today' : ''} ${past ? 'past' : ''}" data-day="${d}"><header><h2><span>${DAYS[fromIso(d).getDay()].slice(0, 3)}</span>${fromIso(d).getDate()}</h2></header><div class="day-body">
-      ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span><b>${r.title}</b><small>${p.frozen && r.freeze ? `Just add ${r.freeze.add}` : html`${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}`}</small></span></a><div class="portions" data-i="${i}">${p.frozen ? '' : html`<div><span>${p.serves ? 'Cooking' : 'Leftovers'}</span>${stepper(p.serves, 'portions to cook', 'serves', 0)}</div>`}<div><span>I’ll eat</span>${stepper(eats(p), 'portions to eat', 'eat', 0)}</div>${r.freeze || p.frozen ? html`<button class="pill ${p.frozen ? 'on' : ''}" data-frozen aria-label="${p.frozen ? `From the freezer. Cook ${r.title} instead` : `Have ${r.title} from the freezer`}">${icon('snow')} ${p.frozen ? 'From the freezer' : 'Got it in the freezer?'}</button>` : ''}<button class="round quiet bin" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
+    return html`<section class="day ${some ? 'busy' : ''} ${d === today ? 'today' : ''} ${past ? 'past' : ''}" data-day="${d}"><header><h2><span>${DAYS[fromIso(d).getDay()].slice(0, 3)}</span>${fromIso(d).getDate()}</h2></header><div class="day-body">
+      ${training() && !(past && !effort) ? html`<button class="effort l${effort ? Math.min(level(d), 2) : 'x'}" data-effort><i></i><span><b>${effort || 'Rest, easy or big?'}</b>${doing(d) ? html`<small>${doing(d)}</small>` : ''}</span></button>` : ''}
+      ${list.map((p, i) => { const r = recipe(p.id); return html`<article class="meal"><a href="#/r/${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /><span>${some ? html`<em class="when">${WHEN[slot(p)]}</em>` : ''}<b>${r.title}</b><small>${p.frozen && r.freeze ? `Just add ${r.freeze.add}` : html`${duration(r.time)}${r.ahead ? ` + ${r.ahead}` : ''}`}</small>${p.frozen && !p.used && batches(r.id).length && left(r.id) < 0 ? html`<small class="short">Only ${total(r.id)} in there</small>` : ''}</span></a>${some ? html`<button class="many" data-many="${d} ${i}" aria-expanded="${wide.has(`${d} ${i}`) ? 'true' : 'false'}">${summary(p)}${icon('next')}</button>` : ''}<div class="portions ${some && !wide.has(`${d} ${i}`) ? 'shut' : ''}" data-i="${i}">${p.frozen ? (p.out && !p.used ? html`<div><span>Taking out</span>${stepper(p.out, 'portions to take out', 'out')}</div>` : '') : html`<div><span>${p.serves ? 'Cooking' : 'Leftovers'}</span>${stepper(p.serves, 'portions to cook', 'serves', 0)}</div>`}<div><span>I’ll eat</span>${stepper(eats(p), 'portions to eat', 'eat', 0)}</div>${r.freeze || p.frozen ? html`<button class="pill ${p.frozen ? 'on' : ''}" data-frozen aria-label="${p.frozen ? `From the freezer. Cook ${r.title} instead` : `Have ${r.title} from the freezer`}">${icon('snow')} ${p.frozen ? 'From the freezer' : 'Got it in the freezer?'}</button>` : ''}<button class="round quiet bin" data-remove="${i}" aria-label="Remove ${r.title}">${icon('bin')}</button></div></article>`; })}
       ${known.length ? html`<p class="sum">What you’ll eat: <b>${sum('protein')}g protein</b> · ${sum('carbs')}g carbs · ${sum('fat')}g fat${known.length < mine.length ? ', not counting your own' : ''}</p>` : ''}
+      ${word ? html`<p class="thaw carbs">${icon('pulse')}<span>${word}</span></p>` : ''}
       ${thaw.length ? html`<p class="thaw">${icon('snow')}<span>Before bed, move ${thaw.length > 1 ? `${thaw.slice(0, -1).join(', ')} and ${thaw.at(-1)}` : thaw[0]} from the freezer to the fridge.</span></p>` : ''}
-      ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>${list.filter((p) => p.serves).length > 1 && !past ? html`<button class="add" data-together>${icon('dishes')} Cook them all at once</button>` : ''}`}</div></section>`;
+      ${past && !list.length ? html`<p class="none">Nothing planned</p>` : html`<button class="add ${list.length ? 'again' : ''}" data-add>${icon('plus')} ${list.length ? 'Add another' : 'Add a meal'}</button>${list.filter((p) => p.serves && slot(p) === 'dinner').length > 1 && !past ? html`<button class="add" data-together>${icon('dishes')} Cook them all at once</button>` : ''}`}</div></section>`;
   };
   const planned = () => days.flatMap(meals);
 
@@ -90,20 +148,22 @@ export default function plan(params) {
     ...PINK_PAGE,
     live: true,
     body: html`${pinkHead(html`<div class="week"><h1 class="page-title">${title}</h1><nav><a class="round quiet" href="${link(-1)}" data-swap aria-label="Week before">${icon('back')}</a><a class="round quiet" href="${link(1)}" data-swap aria-label="Week after">${icon('next')}</a></nav></div>
-      <div class="two"><button class="btn line" data-fill ${days[6] < today ? 'hidden' : ''}>${icon('shuffle')} Fill the gaps</button><button class="btn line" data-shop>${icon('shop')} Shop for it</button><button class="btn line all" data-send>${icon('share')} Share the week</button></div>`, 'narrow')}<div class="plan">
+      <div class="two"><button class="btn line" data-fill ${days[6] < today ? 'hidden' : ''}>${icon('shuffle')} Fill the gaps</button><button class="btn line" data-usual>${icon('sync')} Usual week</button><button class="btn line" data-shop>${icon('shop')} Shop for it</button><button class="btn line" data-send>${icon('share')} Share it</button></div>`, 'narrow')}<div class="plan">
       <div data-days>${days.map(day)}</div></div>`,
     mount(el, go) {
       const draw = () => { el.querySelector('[data-days]').innerHTML = days.map(day).join(''); };
       if (here && days.indexOf(today) > 2) requestAnimationFrame(() => { const t = el.querySelector('.today'); if (t && !go.restored) scrollTo({ top: t.offsetTop - 90 }); });
+      /** Remember the plan as it is, to go back to. */
+      const before = () => { const was = JSON.stringify([state.plan, state.usual]); return () => { [state.plan, state.usual] = JSON.parse(was); save(); draw(); }; };
       el.addEventListener('click', (e) => {
         const b = e.target.closest('button');
         if (!b) return;
         const d = b.closest('[data-day]')?.dataset.day;
-        if ('add' in b.dataset) pickSheet(d, draw);
+        if (b.dataset.many) { const k = b.dataset.many; if (!wide.delete(k)) wide.add(k); draw(); el.querySelector(`[data-many="${k}"]`).focus({ preventScroll: true }); } else if ('add' in b.dataset) pickSheet(d, draw);
         else if ('send' in b.dataset) {
           if (!planned().length) toast('Plan something first');
           else sendSheet(days, title.toLowerCase());
-        } else if ('together' in b.dataset) { setTogether(meals(d).filter((p) => p.serves), d); go.to('#/together'); }
+        } else if ('together' in b.dataset) { setTogether(meals(d).filter((p) => p.serves && slot(p) === 'dinner'), d); go.to('#/together'); }
         else if (b.dataset.remove) {
           const i = Number(b.dataset.remove);
           const [gone] = state.plan[d].splice(state.plan[d].indexOf(meals(d)[i]), 1);
@@ -114,7 +174,7 @@ export default function plan(params) {
         } else if ('frozen' in b.dataset) {
           const i = b.closest('[data-i]').dataset.i;
           const p = meals(d)[Number(i)];
-          if (p.frozen) { delete p.frozen; p.serves = had.get(p) || servesFor(recipe(p.id)); } else { had.set(p, p.serves); p.frozen = true; p.serves = 0; }
+          if (p.frozen) { delete p.frozen; delete p.out; delete p.used; p.serves = had.get(p) || servesFor(recipe(p.id)); } else { had.set(p, p.serves); Object.assign(p, fromFreezer(p.id)); }
           save();
           draw();
           el.querySelector(`[data-day="${d}"] [data-i="${i}"] [data-frozen]`)?.focus({ preventScroll: true });
@@ -122,19 +182,35 @@ export default function plan(params) {
           const p = meals(d)[Number(b.closest('[data-i]').dataset.i)];
           const kind = b.closest('[data-stepper]').dataset.stepper;
           const way = Number(b.dataset.step);
-          if (kind === 'eat') p.eat = Math.min(6, Math.max(0, eats(p) + way / 2));
+          if (kind === 'out') p.out = Math.min(24, Math.max(1, p.out + way));
+          else if (kind === 'eat') p.eat = Math.min(6, Math.max(0, eats(p) + way / 2));
           else p.serves = Math.min(24, Math.max(0, p.serves + way));
           save();
           const i = b.closest('[data-i]').dataset.i;
           draw();
           el.querySelector(`[data-day="${d}"] [data-i="${i}"] [data-stepper="${kind}"] [data-step="${way}"]:not(:disabled)`)?.focus({ preventScroll: true });
         } else if ('fill' in b.dataset) {
-          const before = JSON.stringify(state.plan);
-          const n = fill(days).length;
-          save();
-          draw();
-          if (n) toast(`${plural(n, 'dinner')} added`, 'Undo', () => { state.plan = JSON.parse(before); save(); draw(); });
-          else toast('No gaps left to fill');
+          fillSheet(days, title.toLowerCase(), (how) => {
+            if (!how) { draw(); toast('Tap each day to say how hard it is'); return; }
+            const undo = before();
+            const n = fillWeek(days, how.many, how);
+            save();
+            draw();
+            if (n) toast(`${plural(n, 'meal')} added`, 'Undo', undo);
+            else toast(Object.values(how.many).some(Boolean) ? 'No gaps left to fill' : 'Choose at least one meal to fill');
+          });
+        } else if ('usual' in b.dataset) {
+          usualSheet(days, title.toLowerCase(), planned().length > 0, (what) => {
+            const undo = before();
+            if (what === 'keep') { keepUsual(days); save(); toast('Saved as your usual week', 'Undo', undo); return; }
+            if (what === 'forget') { dropUsual(); save(); toast('Forgotten', 'Undo', undo); return; }
+            const n = useUsual(days, { replace: what === 'replace' });
+            save();
+            draw();
+            toast(n ? `${plural(n, 'meal')} added` : 'Nothing to add: those meals are already planned', n ? 'Undo' : '', undo);
+          });
+        } else if ('effort' in b.dataset) {
+          daySheet(d, () => { draw(); el.querySelector(`[data-day="${d}"] [data-effort]`)?.focus({ preventScroll: true }); });
         } else if ('shop' in b.dataset) {
           const ahead = days.filter((x) => x >= today).flatMap(meals);
           const list = ahead.filter((p) => p.serves); // leftovers and what's in the freezer are already bought

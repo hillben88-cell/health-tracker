@@ -14,7 +14,7 @@ export const html = (strings, ...values) => new Markup(strings.reduce((out, s, i
 
 // ------------------------------------------------------------------ what this phone remembers
 const KEY = 'dollop:v1';
-const blank = () => ({ saved: {}, cooked: {}, notes: {}, mine: {}, photoAt: {}, draft: null, serves: {}, plan: {}, shop: { recipes: [], extra: [], done: {} }, recent: [], cooking: null, timers: [], hints: {}, tonight: {}, fridge: [], stock: {}, training: {}, days: {}, usual: {}, together: { dishes: [], day: '', at: '19:00', done: {}, late: 0 }, settings: { hideCalories: false } }); // settings aren't synced: each device has its own
+const blank = () => ({ saved: {}, cooked: {}, notes: {}, mine: {}, photoAt: {}, draft: null, serves: {}, plan: {}, shop: { recipes: [], extra: [], done: {} }, recent: [], cooking: null, timers: [], hints: {}, tonight: {}, fridge: [], stock: {}, training: {}, days: {}, usual: {}, together: { dishes: [], day: '', at: '19:00', done: {}, late: 0 }, settings: { hideCalories: false, many: { breakfast: 1, lunch: 1, dinner: 2 } } }); // settings aren't synced: each device has its own
 const load = () => {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');

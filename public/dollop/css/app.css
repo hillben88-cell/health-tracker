@@ -643,3 +643,32 @@ img.missing { visibility: hidden; }
   .btn.butter:hover { background: #ffdd5e; } .btn.line:hover, .pill:not([aria-pressed='true']):not([aria-current]):not(.solid):hover, .round.quiet:hover { background: #ebebee; } .more:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* ---------------------------------------------------------------- planning: meals, training and the freezer */
+.meal .when { display: block; margin-bottom: 2px; font-style: normal; font-weight: 600; font-size: 13.5px; color: var(--soft); }
+.many { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; margin: -2px 0 0 89px; font-size: 14.5px; font-weight: 600; } .many .i { width: 15px; height: 15px; transform: rotate(90deg); transition: transform .2s; } .many[aria-expanded='true'] .i { transform: rotate(-90deg); } .portions.shut { display: none; } .many + .portions { margin: 2px 0 6px; }
+.busy .meal { margin-bottom: 4px; } .busy .meal img { width: 60px; height: 68px; border-radius: 14px; } .busy .meal .bin { top: 12px; } .busy .many { margin: 0 0 0 73px; min-height: 38px; } .busy .sum { margin-top: 6px; }
+.meal small.short { color: #b3261e; font-weight: 600; }
+.effort { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: -6px 0 12px; text-align: left; } .effort i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+.effort b { display: block; font: 800 15.5px/1.2 var(--display); letter-spacing: -.02em; } .effort small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--soft); text-wrap: pretty; }
+.effort.lx b { font: 600 15px/1.2 var(--body); letter-spacing: 0; color: var(--soft); }
+.effort.l0 i { background: #7cc8a2; } .effort.l1 i { background: var(--butter); } .effort.l2 i { background: #f0432c; }
+.past .effort { opacity: .7; }
+.thaw.carbs { background: var(--blush); } .thaw.carbs .i { color: #a04a00; }
+.levels { display: grid; gap: 10px; margin: 16px 0 6px; } .level { padding: 16px 18px; border-radius: 22px; background: var(--wash); text-align: left; } .level b { display: block; font: 800 20px/1.2 var(--display); letter-spacing: -.02em; } .level small { font-size: 15px; color: var(--soft); }
+.level.l0 { background: var(--mint); } .level.l1 { background: var(--butter); } .level.l2 { background: #ffc9bd; } .level small { color: var(--ink); } .level[aria-pressed='true'] { box-shadow: inset 0 0 0 3px var(--ink); }
+.counts { margin: 8px 0 6px; } .count { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 74px; border-bottom: 1px solid var(--line); font: 800 19px/1.2 var(--display); letter-spacing: -.02em; }
+.count small, .sheet .flip small, .sheet-foot small { display: block; margin-top: 2px; font: 400 15px/1.35 var(--body); letter-spacing: 0; color: var(--soft); } .count .stepper { font-family: var(--body); letter-spacing: 0; }
+.sheet .flip { min-height: 74px; }
+.tip-line { display: flex; gap: 10px; margin-top: 16px; } .tip-line .i { flex: none; width: 21px; height: 21px; color: #a04a00; }
+.text-btn.left { margin-left: 0; padding-left: 0; }
+.sheet .wide-btn + .wide-btn { margin-top: 10px; }
+.usual { margin: 14px 0 20px; } .usual li { display: grid; grid-template-columns: 48px 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.4; } .usual b { font: 800 16px/1.4 var(--display); letter-spacing: -.02em; }
+.stock { padding: 6px 0 4px; } .freezer .stock .row-head { margin-top: 20px; } .stock > .note { margin: 2px 0 6px; line-height: 1.45; text-wrap: pretty; } .stock > .btn { margin-top: 16px; }
+.stock li { padding: 14px 0; border-bottom: 1px solid var(--line); } .stock li a { display: flex; align-items: center; gap: 13px; } .stock li img { flex: none; width: 58px; height: 66px; border-radius: 14px; object-fit: cover; }
+.stock li b { display: block; font: 800 17px/1.18 var(--display); letter-spacing: -.02em; text-wrap: pretty; } .stock li small { display: block; margin-top: 3px; font-size: 14.5px; color: var(--soft); } .stock li em { font-style: normal; font-weight: 600; color: #a04a00; }
+.stock li > div { display: flex; align-items: center; gap: 10px; margin: 10px 0 0 71px; } .stock .pill .i { color: var(--ink); } .stock .stepper button { width: 42px; height: 42px; }
+.freezer .fill-it { margin: 40px 0 14px; font-size: 26px; }
+.in-stock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; } .freeze .in-stock p { padding: 0; border: 0; font-size: 16px; } .in-stock .btn { background: #fff; color: var(--ink); }
+.end-freeze { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin: 0 auto 16px; padding: 14px 18px; border-radius: 24px; background: var(--ice); color: var(--ink); } .end-freeze > span, .end-freeze p { display: flex; align-items: center; gap: 8px; font-weight: 700; } .end-freeze .i { width: 21px; height: 21px; color: var(--cobalt); } .end-freeze .stepper .i { color: inherit; } .end-freeze .btn { background: #fff; color: var(--ink); }
+@media (min-width: 700px) { .stock li { display: flex; align-items: center; justify-content: space-between; gap: 20px; } .stock li > div { margin: 0; flex: none; } .levels { grid-template-columns: repeat(3, 1fr); } }

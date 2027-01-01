@@ -1,7 +1,8 @@
 // Cook mode: one step at a time, big enough to read from across the kitchen.
 import { html, state, save, iso } from '../core.js';
 import { recipe, timers } from '../data.js';
-import { icon, heart, thumb, sheet, toast, badgeOnly } from '../ui.js';
+import { icon, heart, thumb, sheet, toast, badgeOnly, stepper } from '../ui.js';
+import { store, portions } from '../freezer.js';
 import { awake } from '../awake.js';
 import { startTimer, clearTimers } from '../timers.js';
 import { servesFor, ingredientRows, stepHtml } from './recipe.js';
@@ -25,7 +26,10 @@ export default function cook(params, id) {
     const why = r.why?.[i + 1];
     return html`<div class="slide ${s.length > 300 ? 'tiny' : s.length > 190 ? 'small' : ''}"><p class="num">${i + 1}<span>of ${n}</span></p><p class="say">${stepHtml(s, f)}</p>${ts.length ? html`<div class="times">${ts.map((t, k) => html`<button class="btn time-btn" data-time="${k}">${icon('timer')} ${t.label}</button>`)}</div>` : ''}${why ? html`<p class="heads-up"><b>${why[0]}</b> ${why[1]}</p>` : ''}${r.freeze?.after === i + 1 && i + 1 < n ? html`<p class="heads-up"><b>Freezing it? Stop here.</b> ${r.freeze.what}</p>` : ''}${i === n - 1 && r.tip ? html`<p class="heads-up">${r.tip}</p>` : ''}</div>`;
   };
-  const end = () => html`<div class="slide end"><div class="end-pic"><span class="pic"><img src="${thumb(id)}" alt="" width="400" height="500" /></span>${badgeOnly()}</div><h1>${DONE[r.course]}</h1><p>${r.title}, for ${serves}.</p><div class="end-row"><button class="btn big" data-cooked>${icon('check')} I made this</button>${heart(r)}</div><textarea rows="2" placeholder="Anything to change next time?" aria-label="Your notes">${state.notes[id] ?? ''}</textarea></div>`;
+  let some = Math.max(1, serves - state.settings.many.dinner);
+  let stored = 0;
+  const freezeEnd = () => (stored ? html`<p>${icon('snow')} ${portions(stored)} in the freezer</p>` : html`<span>${icon('snow')} Freezing some?</span>${stepper(some, 'portions to freeze', 'freeze')}<button class="btn small" data-store>Add to freezer</button>`);
+  const end = () => html`<div class="slide end"><div class="end-pic"><span class="pic"><img src="${thumb(id)}" alt="" width="400" height="500" /></span>${badgeOnly()}</div><h1>${DONE[r.course]}</h1><p>${r.title}, for ${serves}.</p><div class="end-row"><button class="btn big" data-cooked>${icon('check')} I made this</button>${heart(r)}</div>${r.freeze ? html`<div class="end-freeze" data-end-freeze>${freezeEnd()}</div>` : ''}<textarea rows="2" placeholder="Anything to change next time?" aria-label="Your notes">${state.notes[id] ?? ''}</textarea></div>`;
 
   return {
     title: `Cooking ${r.title}`,
@@ -71,6 +75,8 @@ export default function cook(params, id) {
         else if ('leave' in b.dataset) leave();
         else if ('list' in b.dataset) list();
         else if (b.dataset.time) startTimer(id, step - 1, timers(r.method[step - 1])[b.dataset.time]);
+        else if (b.dataset.step && b.closest('[data-end-freeze]')) { some = Math.min(24, Math.max(1, some + Number(b.dataset.step))); b.closest('[data-end-freeze]').innerHTML = String(freezeEnd()); }
+        else if ('store' in b.dataset) { stored = some; store(id, some); save(); b.closest('[data-end-freeze]').innerHTML = String(freezeEnd()); }
         else if ('cooked' in b.dataset) {
           (state.cooked[id] ??= []).push(iso());
           save();
