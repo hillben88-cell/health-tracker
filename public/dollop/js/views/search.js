@@ -78,7 +78,7 @@ export default function search(params, key) {
     return set && sort === 'best' && !q ? l.sort((a, b) => order.get(family(a)) - order.get(family(b))) : l;
   };
   const browsing = () => !set && !all && !q.trim() && !count(picks) && sort === 'best';
-  const quick = [...(key === 'everyday' ? Object.entries(MEALS).map(([k, name]) => ['meal', k, name]) : []), ['time', '30', '30 min'], ['diet', 'plant', 'Plant-based'], ['diet', 'vegetarian', 'Vegetarian'], ['macros', 'p40', '40g+ protein'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']]
+  const quick = [...(key === 'everyday' ? [...Object.entries(MEALS).map(([k, name]) => ['meal', k, name]), ['ahead', 'freeze', 'Freezes well']] : []), ['time', '30', '30 min'], ['diet', 'plant', 'Plant-based'], ['diet', 'vegetarian', 'Vegetarian'], ['macros', 'p40', '40g+ protein'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']]
     // In a collection, only the ones that would change something: no Chicken in Something sweet.
     .filter(([g, k]) => { if (!set || picks[g].includes(k)) return true; const n = find({ picks: { [g]: [k] }, only: set.has }).length; return n > 0 && n < order.size; });
   const cover = set && heading(set);

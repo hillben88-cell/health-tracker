@@ -4,10 +4,10 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-0549599907';
+const VERSION = 'dollop-1582c256b6';
 const FILES = {
   'css/app.css': 'c46906af00',
-  'data/recipes.json': 'b84057ab15',
+  'data/recipes.json': '682cd0b13b',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
   'icons/d-180.png': '29ed449074',
@@ -158,6 +158,7 @@ const FILES = {
   'img/full/coq-au-vin.webp': '62107c52e9',
   'img/full/coronation-chicken.webp': 'ac92203ba7',
   'img/full/crab-fennel-risotto.webp': '88dba7e757',
+  'img/full/creamy-tomato-soup.webp': '859c5be740',
   'img/full/crema-catalana.webp': 'cfac0a3713',
   'img/full/creme-caramel.webp': 'dfe7d48201',
   'img/full/crispy-chilli-beef.webp': 'cb306e8618',
@@ -177,6 +178,7 @@ const FILES = {
   'img/full/duck-orange.webp': '4ba2fcaec6',
   'img/full/egg-yolk-ravioli.webp': 'c7c461eea6',
   'img/full/eton-mess.webp': 'c77f3aad6b',
+  'img/full/everyday-bolognese.webp': 'e54542c99a',
   'img/full/fabada-butterbean.webp': 'dedf802527',
   'img/full/falafel.webp': '8efb189e80',
   'img/full/fattoush-halloumi.webp': 'edf779ffb8',
@@ -518,6 +520,7 @@ const FILES = {
   'img/thumb/coq-au-vin.webp': 'a8e5ff026a',
   'img/thumb/coronation-chicken.webp': 'b1ed5960f4',
   'img/thumb/crab-fennel-risotto.webp': '2e5d28f78d',
+  'img/thumb/creamy-tomato-soup.webp': '2ac0c980d1',
   'img/thumb/crema-catalana.webp': 'af303c3458',
   'img/thumb/creme-caramel.webp': '3cf2bf1787',
   'img/thumb/crispy-chilli-beef.webp': '34f90bbaba',
@@ -537,6 +540,7 @@ const FILES = {
   'img/thumb/duck-orange.webp': '361ff8366e',
   'img/thumb/egg-yolk-ravioli.webp': '96b21c032a',
   'img/thumb/eton-mess.webp': '55f923097c',
+  'img/thumb/everyday-bolognese.webp': 'e425f22d84',
   'img/thumb/fabada-butterbean.webp': '3a83fd839b',
   'img/thumb/falafel.webp': '56a206696a',
   'img/thumb/fattoush-halloumi.webp': '4264052ff3',
@@ -783,7 +787,7 @@ const FILES = {
   'js/collections.js': '00df9f1f66',
   'js/core.js': 'c7ba5244d7',
   'js/data.js': '72265e3e1e',
-  'js/freezer.js': '74e257aae1',
+  'js/freezer.js': '0ac7c7b329',
   'js/fridge.js': '66d4d214c5',
   'js/logo.js': '0ea1e88880',
   'js/mine.js': '8925e6b93a',
@@ -801,9 +805,9 @@ const FILES = {
   'js/views/fridge.js': 'ccfb58d713',
   'js/views/home.js': '4a561f4a3f',
   'js/views/plan.js': '537a8b918d',
-  'js/views/recipe.js': 'cbf560e720',
+  'js/views/recipe.js': 'be253ffc75',
   'js/views/saved.js': 'cdee1ad117',
-  'js/views/search.js': '550398f8bd',
+  'js/views/search.js': 'c1e3834b12',
   'js/views/send.js': '1e03402ce2',
   'js/views/settings.js': '69dc6280ef',
   'js/views/shop.js': '0d8a9dc92d',

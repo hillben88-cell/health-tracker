@@ -17,7 +17,7 @@ const AISLES = ['Fruit & veg', 'Meat & fish', 'Chilled', 'Dairy & eggs', 'Bakery
 const UNITS = ['', 'g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'pinch', 'large pinch', 'sheet'];
 const COURSES = ['main', 'snack', 'sweet', 'breakfast'];
 const SKILLS = ['Practised', 'Advanced', 'Expert'];
-const FREEZE = ['soup', 'curry', 'stew', 'sauce', 'bake']; // the groups on the freezer page
+const FREEZE = ['soup', 'curry', 'stew', 'sauce', 'bake', 'loose']; // the groups on the freezer page
 const MEALS = ['breakfast', 'lunch', 'dinner']; // the Everyday meals section
 const DIETS = ['chicken', 'beef', 'lamb', 'pork', 'duck', 'game', 'fish', 'seafood', 'vegetarian', 'plant-based'];
 

@@ -624,6 +624,13 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('.quick [data-g="meal"][data-k="dinner"]');
       await page.waitForFunction(() => { const l = [...document.querySelectorAll('[data-found] .card .meta')]; return l.length && l.every((m) => /dinner/i.test(m.textContent)); }, null, { timeout: 4000 }).catch(() => {});
       check('tapping another meal switches to it', (await page.$$eval('[data-found] .card .meta', (l) => l.map((x) => x.textContent))).every((m) => /dinner/i.test(m)) && (await page.$$('.quick [data-g="meal"][aria-pressed="true"]')).length === 1);
+      await page.click('.quick [data-g="meal"][data-k="lunch"]');
+      await page.click('.quick [data-g="ahead"][data-k="freeze"]');
+      await page.waitForFunction(() => document.querySelectorAll('[data-found] .card').length === 3, null, { timeout: 4000 }).catch(() => {});
+      const packed = await page.$$eval('[data-found] .card', (l) => l.map((x) => x.dataset.id).sort());
+      check('Lunch and Freezes well together find lunches for the freezer', packed.join() === 'creamy-tomato-soup,curried-lamb-meatballs,everyday-bolognese', packed);
+      await open('/r/curried-lamb-meatballs');
+      check('meatballs are frozen apart, not in the tray', /Stop after step 6[\s\S]*Keep them apart[\s\S]*baking sheet[\s\S]*On the day, just add/.test(await page.textContent('[data-freezing]')), await page.textContent('[data-freezing]'));
       check('breakfasts stay out of the dinner, bites and pudding sets', await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); return Object.entries(COLLECTIONS).every(([k, c]) => ['everyday', 'plants'].includes(k) || !c.list().some((r) => r.course === 'breakfast')) && COLLECTIONS.plants.list()[0].course === 'main'; }));
       await open('/r/huel-black-shake');
       const huel = await page.evaluate(() => [document.querySelector('.kicker').textContent, document.querySelector('.macros').textContent, document.querySelector('.nutrition .note').textContent, document.querySelector('.cta').textContent.trim(), document.querySelector('[data-with]')]);
@@ -752,7 +759,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.waitForSelector('.freezer');
       const all = await page.$$eval('.freezer .card', (l) => l.map((x) => x.dataset.id));
       const heads = await page.$$eval('.freezer h2', (l) => l.map((x) => x.textContent));
-      check('soups, curries, stews, sauces and bakes, once each', heads.join() === 'Soups,Curries,Stews and chillies,Sauces,Bakes' && all.length > 60 && new Set(all).size === all.length, [heads, all.length]);
+      check('soups, curries, stews, sauces, bakes and the rest, once each', heads.join() === 'Soups,Curries,Stews and chillies,Sauces,Bakes,Everything else' && all.length > 60 && new Set(all).size === all.length, [heads, all.length]);
       await shot('page');
       await page.click('[data-show="carb"]');
       const adds = await page.$$eval('.freezer .meta', (l) => l.map((x) => x.textContent));

@@ -94,7 +94,7 @@ and marks where to stop in the method and in cook mode:
 "freeze": {"as": "curry", "after": 6, "ml": 200, "add": "paneer and rice", "what": "Freeze the sauce on its own, then carry on from step 7 with fresh paneer."}
 ```
 
-- `as` is its group: `soup`, `curry`, `stew`, `sauce` or `bake`. `after` is the last step to do before freezing.
+- `as` is its group: `soup`, `curry`, `stew`, `sauce`, `bake` or `loose` (meatballs and the like, frozen apart on a baking sheet). `after` is the last step to do before freezing.
 - `ml` is what one person's portion takes up, without the rice or pasta. `js/freezer.js` turns that into cubes of 125, 250 or 500 ml.
 - `add` finishes the sentence "Just add…". Leave garnishes out, so anything that only needs a carb is found by that filter.
 - Leave out what freezes badly (pasta, rice, boiled eggs, crisp things) and never stop at a step where meat is only part-cooked.

@@ -26,8 +26,8 @@ const whyHtml = (w, open) => (w ? html`<details class="why"${open ? ' open' : ''
 /** Where to stop, how much of the tray it fills, and what to add on the night. */
 const freezeHtml = (r, serves) => { const { after, add, what } = r.freeze; return html`<h2>${icon('snow')} Freeze it</h2><dl>
   <div><dt>${after < r.method.length ? `Stop after step ${after}` : 'Once it’s cooked'}</dt><dd>${what}</dd></div>
-  <div><dt>Fill the tray</dt><dd>${cubes(r.freeze, serves)}</dd></div>
-  <div><dt>On the night, just add</dt><dd>${add[0].toUpperCase()}${add.slice(1)}.</dd></div></dl>
+  <div><dt>${r.freeze.as === 'loose' ? 'Keep them apart' : 'Fill the tray'}</dt><dd>${cubes(r.freeze, serves)}</dd></div>
+  <div><dt>On the ${r.everyday?.includes('lunch') ? 'day' : 'night'}, just add</dt><dd>${add[0].toUpperCase()}${add.slice(1)}.</dd></div></dl>
   <p>It keeps for 3 months. Defrost it in the fridge overnight, eat it within 24 hours, and heat it until it’s steaming hot all the way through. <a href="#/freezer">More for the freezer</a></p>`; };
 
 /** Choose a day (and how many are eating) to add a recipe to the plan. */
