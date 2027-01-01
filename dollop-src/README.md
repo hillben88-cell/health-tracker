@@ -59,6 +59,9 @@ syncing. There are two small server functions, both optional:
 
 `everyday` puts a recipe in **Everyday meals**, apart from the collections for cooking properly: `"everyday": ["lunch", "dinner"]`, from `breakfast`,
 `lunch` and `dinner`, the likeliest first. Once two meals have something in them, buttons for each appear at the top of the section.
+Something that's only ever breakfast has `"course": "breakfast"`, which keeps it out of the dinner, bites and pudding collections, and can
+leave `cuisine` empty. For a product with its own nutrition label, add `"label": "Huel’s"` so the page says whose figures they are, and give the
+food a `kcal` in `nutrition/foods.json`.
 
 `usedIn` is for basics such as pasta dough: a list of recipe ids, shown under it as "Make something with it".
 

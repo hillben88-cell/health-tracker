@@ -23,7 +23,7 @@ HOW = {
     'thali': ('snap', .498, .478, .487, .48, 0, 3),
     'fish-and-chips': ('line', None, [(.076, .205), (.12, .195), (.2, .155), (.26, .128), (.32, .105), (.4, .082), (.5, .073), (.6, .073), (.69, .074), (.76, .1), (.805, .133), (.82, .158), (.77, .178), (.73, .2), (.7, .24), (.76, .242), (.835, .232), (.85, .25), (.8, .272), (.765, .29), (.8, .3), (.83, .285), (.88, .267), (.902, .275), (.87, .32), (.845, .355), (.9, .385), (.918, .4), (.908, .425), (.873, .42), (.84, .455), (.855, .5), (.85, .56), (.82, .615), (.78, .645), (.72, .657), (.66, .645), (.635, .63), (.6, .69), (.55, .735), (.47, .747), (.4, .735), (.362, .69), (.38, .64), (.32, .647), (.25, .625), (.2, .565), (.187, .5), (.175, .478), (.19, .45), (.155, .435), (.13, .425), (.125, .405), (.085, .4), (.1, .375), (.135, .345), (.1, .32), (.075, .27)]),
     'pastel-de-nata': ('snap', .45, .57, .335, .34, 0, 14), 'tagine': ('snap', .487, 1.145, .425, .35, 0, 3), 'jerk-chicken': ('free',), 'adana': ('ovals', (.49, .36, .383, .247)), 'persian': ('ovals', (.5, .8, .42, .42)), 'crisp-skin': ('snap', .5, .845, .475, .41, 0, 3),
-    'curried-lamb-meatballs': ('snap', .512, 1.1665, .447, .457, 0, 3), 'fresh-egg-pasta-dough': ('free',), 'tagliatelle-al-limone': ('snap', .5, .352, .28, .28, 0, 3), 'gluten-free-cheese-scones': ('snap', .405, .939, .372, .373, 0, 3),
+    'overnight-oats': ('snap', .488, .5145, .391, .387, 0, 3), 'huel-black-shake': ('free', 'glass'), 'curried-lamb-meatballs': ('snap', .512, 1.1665, .447, .457, 0, 3), 'fresh-egg-pasta-dough': ('free',), 'tagliatelle-al-limone': ('snap', .5, .352, .28, .28, 0, 3), 'gluten-free-cheese-scones': ('snap', .405, .939, .372, .373, 0, 3),
     'schnitzel': ('free',), 'mac-and-cheese': ('round', 3), 'soupe-a-loignon': ('snap', .49, .565, .295, .285, 0, 4), 'ratatouille': ('snap', .39, .42, .385, .39, 0, 3), 'madeleines': ('free',),
     'gambas-al-ajillo': ('free',), 'beef-shin-stout': ('free',), 'bistecca-rocket': ('free',), 'pots-de-creme': ('free',), 'thai-beef-salad': ('free',),
     'aloo-gobi': ('round', 3), 'poached-pears': ('round', 3), 'squash-sage-soup': ('round', 4), 'yakitori': ('snap', .52, .91, .53, .465, 0, 3), 'tarte-tatin': ('snap', .535, .455, .38, .325, 0, 3),
@@ -80,6 +80,16 @@ def group(im, a, cols, keep):
     return I, M
 
 
+def glass(im, m):
+    """Empty glass shot on white: let the background through it, and keep its dark lines and a little shine."""
+    f = cv2.GaussianBlur(im, (0, 0), 1.2).astype(np.float32); t = np.clip((f[:, :, 2] - f[:, :, 0] - 7) / 11, 0, 1); full = cv2.GaussianBlur(t * t * (3 - 2 * t), (0, 0), 2)  # the drink is warmer than the glass
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)); body = cv2.morphologyEx(cv2.resize((full > .5).astype(np.uint8), None, fx=.25, fy=.25, interpolation=cv2.INTER_NEAREST), cv2.MORPH_OPEN, k)  # without the straw
+    hull = np.zeros(full.shape, np.uint8); cv2.fillConvexPoly(hull, cv2.convexHull(cv2.findNonZero(body)) * 4, 1); full = np.maximum(full, cv2.GaussianBlur(hull.astype(np.float32), (0, 0), 3))[..., None]
+    light = im.astype(np.float32).mean(2, keepdims=True); white = np.percentile(light[(m > 200) & (full[..., 0] < .05)], 90)
+    dark = np.clip(1 - light / white, 0, 1); thin = .16 + dark * .84; a = full + (1 - full) * thin
+    return np.clip((im * full + 255 * .16 * (1 - full)) / a, 0, 255).astype(np.uint8), (m * a[..., 0]).astype(np.uint8)
+
+
 def one(name):
     i = PICK[name]; im = cv2.imread(f'{P}big/{i}.jpg'); how = HOW[name]
     al = cv2.imread(f'{P}cutout/{i}.png', cv2.IMREAD_UNCHANGED)
@@ -102,6 +112,7 @@ def one(name):
             t[inner > 0] = 255; t[int(.43 * w):int(.67 * w)] = 255; m = np.minimum(m, t); keep = cv2.morphologyEx((m > 90).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
             n, lab, st, _ = cv2.connectedComponentsWithStats(keep); m = np.where(cv2.dilate((lab == 1 + st[1:, 4].argmax()).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0, m, 0).astype(np.uint8)
     else: m = fill(im.shape, round_outline(al[:, :, 3], 4, how[1])[0] if how[0] == 'round' else snap(im, *how[1:]), 1.1)
+    if how[-1] == 'glass': im, m = glass(im, m)
     big = f'{P}big2/{i}.jpg'
     if os.path.exists(big):
         im = cv2.imread(big); m = cv2.resize(m, im.shape[1::-1], interpolation=cv2.INTER_CUBIC)

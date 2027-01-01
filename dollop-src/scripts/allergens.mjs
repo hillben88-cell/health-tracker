@@ -27,7 +27,7 @@ const TINNED = /tinned (?:chopped|plum)|tomato (?:pur|sauce|ketchup|frito)/;
 /** Everything a recipe carries and which ingredient brings it: { gluten: 'soy sauce, flour' }. `bad` is told about anything it can't settle. */
 export function allergensIn(r, bad) {
   const found = {};
-  const add = (code, name) => { const short = name.replace(/\s*\(.*?\)/g, '').split(',')[0].trim(); const l = (found[code] ??= []); if (!l.includes(short)) l.push(short); };
+  const add = (code, name) => { const short = name.replace(/\s*\(.*?\)/g, '').replace(/^level scoops of /, '').split(',')[0].trim(); const l = (found[code] ??= []); if (!l.includes(short)) l.push(short); };
   const names = [...r.ingredients.map((i) => i[1]), ...(r.also ?? [])];
   for (const name of names) {
     const { codes, unknown } = contents(name);

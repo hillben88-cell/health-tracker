@@ -57,6 +57,8 @@ export const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').re
 export const SKILL = ['Simple', 'A step up', 'Showpiece'];
 export const MEALS = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Midweek dinner' }; // the Everyday meals section
 export const COURSE = { main: 'Mains', snack: 'Bites and sides', sweet: 'Something sweet' };
+/** Where a recipe's from, or which meal it's for if it isn't from anywhere. */
+export const origin = (r) => (r.mine ? 'Your recipe' : r.cuisine || MEALS[r.everyday?.[0]] || '');
 
 // ------------------------------------------------------------------ amounts
 const FRACTIONS = [[0, ''], [0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾'], [1, '']];

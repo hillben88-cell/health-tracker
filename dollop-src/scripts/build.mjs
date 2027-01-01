@@ -15,7 +15,7 @@ const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 const AISLES = ['Fruit & veg', 'Meat & fish', 'Chilled', 'Dairy & eggs', 'Bakery & baking', 'Cupboard', 'World foods', 'Herbs & spices', 'Frozen'];
 const UNITS = ['', 'g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'pinch', 'large pinch', 'sheet'];
-const COURSES = ['main', 'snack', 'sweet'];
+const COURSES = ['main', 'snack', 'sweet', 'breakfast'];
 const SKILLS = ['Practised', 'Advanced', 'Expert'];
 const FREEZE = ['soup', 'curry', 'stew', 'sauce', 'bake']; // the groups on the freezer page
 const MEALS = ['breakfast', 'lunch', 'dinner']; // the Everyday meals section
@@ -71,8 +71,9 @@ const versions = written.flatMap(([id, r]) => Object.entries(r.proteins ?? {}).m
 
 const recipes = [...written, ...versions].map(([id, r]) => {
   const bad = (m) => errors.push(`${id}: ${m}`);
-  for (const k of ['title', 'blurb', 'cuisine', 'course', 'skill', 'serves', 'prep', 'cook', 'ingredients', 'method']) if (r[k] == null || r[k] === '') bad(`"${k}" is missing`);
+  for (const k of ['title', 'blurb', 'cuisine', 'course', 'skill', 'serves', 'prep', 'cook', 'ingredients', 'method']) if (r[k] == null || (r[k] === '' && k !== 'cuisine')) bad(`"${k}" is missing`);
   if (errors.some((e) => e.startsWith(id + ':'))) return null;
+  if (!r.cuisine && !r.everyday) bad('"cuisine" can only be empty for an everyday meal');
   if (!COURSES.includes(r.course)) bad(`course "${r.course}" should be one of ${COURSES.join(', ')}`);
   if (!SKILLS.includes(r.skill)) bad(`skill "${r.skill}" should be one of ${SKILLS.join(', ')}`);
   for (const d of r.diet) if (!DIETS.includes(d)) bad(`diet "${d}" should be one of ${DIETS.join(', ')}`);
@@ -161,6 +162,7 @@ const recipes = [...written, ...versions].map(([id, r]) => {
     ...(r.usedIn ? { usedIn: r.usedIn } : {}),
     added: r.added ?? '',
     ...(r.from ? { from: r.from } : {}),
+    ...(r.label ? { label: r.label } : {}),
     ...(r.protein ? { uses: r.protein } : {}),
     ...(r.of ? { of: r.of } : {}),
     ...(photos[id] ? { photo: 1 } : {}),

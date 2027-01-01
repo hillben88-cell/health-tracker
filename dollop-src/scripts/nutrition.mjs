@@ -30,6 +30,7 @@ function grams(n, unit, food) {
 /** What one portion comes to. `ingredients` is [n, unit, name] as built; r.eaten says how much of something is really eaten, where most is left behind. */
 export function portion(r, ingredients, bad) {
   const sum = NUTRIENTS.map(() => 0);
+  let kcal = 0;
   const parts = [];
   for (const [n, unit, name] of ingredients) {
     if (!n) continue;
@@ -39,8 +40,9 @@ export function portion(r, ingredients, bad) {
     const g = grams(n, unit, food) * (left ?? EATEN.find(([re]) => re.test(name))?.[1] ?? 1) / r.serves;
     parts.push([name, g, food]);
     food.v.forEach((v, i) => { sum[i] += (v * g) / 100; });
+    const [p, c, f, fib] = food.v;
+    kcal += ((food.kcal ?? p * 4 + c * 4 + f * 9 + fib * 2) * g) / 100; // what the label says, if it's known
   }
   for (const k of Object.keys(r.eaten ?? {})) if (!r.ingredients.some((i) => i[1].startsWith(k))) bad(`"eaten" mentions "${k}", which isn't an ingredient`);
-  const [protein, carbs, fat, fibre] = sum;
-  return { kcal: protein * 4 + carbs * 4 + fat * 9 + fibre * 2, ...Object.fromEntries(NUTRIENTS.map((k, i) => [k, sum[i]])), parts };
+  return { kcal, ...Object.fromEntries(NUTRIENTS.map((k, i) => [k, sum[i]])), parts };
 }

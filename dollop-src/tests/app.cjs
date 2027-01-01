@@ -148,7 +148,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const recipes = [...data.recipes, ...data.versions];
       // A second opinion on allergens.json: plain words that must never turn up in the ingredients of a recipe the filter shows.
       const never = {
-        gluten: /(?<!gram.*|rice )\bflour|bread|pasta|spaghetti|soy sauce|barley|couscous|\boats?\b/i, milk: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond )milk|cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|parmesan|feta|ghee/i, lactose: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond )milk|(?<!hard )cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|feta|ghee|mozzarella|halloumi|paneer|ricotta|mascarpone/i, eggs: /\beggs?\b|(?<!vegan )mayo|aioli|quorn/i,
+        gluten: /(?<!gram.*|rice )\bflour|bread|pasta|spaghetti|soy sauce|barley|couscous|\boats?\b/i, milk: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond |oat )milk|cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|parmesan|feta|ghee/i, lactose: /(?<!nut |cocoa |almond |plant-based )butter(?! bean|nut)|(?<!coconut |almond |oat )milk|(?<!hard )cheese|(?<!coconut )yoghurt|(?<!coconut |soya )cream(?!ed coconut)|feta|ghee|mozzarella|halloumi|paneer|ricotta|mascarpone/i, eggs: /\beggs?\b|(?<!vegan )mayo|aioli|quorn/i,
         nuts: /almond|hazelnut|walnut|pistachio|cashew|pine nut|amarett/i, peanuts: /peanut|groundnut/i, sesame: /sesame|tahini|hoisin/i, soya: /\bsoy|tofu|miso\b|edamame|hoisin/i, fish: /\bfish\b|salmon|\bcod\b|haddock|anchov|tuna|mackerel|sardine|\bbass\b|worcester/i, crustaceans: /prawn|shrimp|\bcrab/i, molluscs: /mussel|clam|squid|oyster sauce/i,
         celery: /celer|stock\b/i, mustard: /mustard|mayo/i, sulphites: /\bwine\b(?! vinegar)|sherry|dried apricot/i, onion: /onion|shallot|\bleek|\bchive|kimchi|(?:red|green|massaman) curry paste/i, tomato: /salsa fresca|tomato salad/i, strawberry: /strawberr|mixed berries/i, pineapple: /pineapple/i,
       };
@@ -618,6 +618,14 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const inIt = await page.$$eval('[data-found] .card', (l) => l.map((x) => [x.dataset.id, x.querySelector('.meta').textContent]));
       check('it has every everyday meal and nothing else', inIt.length && inIt.map((x) => x[0]).sort().join() === meals[0].join(), inIt);
       check('and each says which meal it’s for', inIt.every(([, m]) => m.split(' or ').every((x) => meals[1].includes(x.toLowerCase()))), inIt);
+      await page.click('.quick [data-g="meal"][data-k="breakfast"]');
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-found] .card .meta')].every((m) => /breakfast/i.test(m.textContent)));
+      check('the Breakfast button shows just the breakfasts', (await page.$$eval('[data-found] .card', (l) => l.map((x) => x.dataset.id).sort().join())) === 'huel-black-shake,overnight-oats');
+      check('breakfasts stay out of the dinner, bites and pudding sets', await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); return Object.entries(COLLECTIONS).every(([k, c]) => ['everyday', 'plants'].includes(k) || !c.list().some((r) => r.course === 'breakfast')) && COLLECTIONS.plants.list()[0].course === 'main'; }));
+      await open('/r/huel-black-shake');
+      const huel = await page.evaluate(() => [document.querySelector('.kicker').textContent, document.querySelector('.macros').textContent, document.querySelector('.nutrition .note').textContent, document.querySelector('.cta').textContent.trim(), document.querySelector('[data-with]')]);
+      check('Huel has the figures from its own label', /40g/.test(huel[1]) && /17g/.test(huel[1]) && /Huel’s own figures/.test(huel[2]) && /400 kcal/.test(huel[2]), huel);
+      check('and says it’s breakfast, not where it’s from', huel[0] === 'Breakfast · Simple' && huel[3] === 'Make it' && !huel[4], huel);
       await open('/search?q=midweek');
       check('searching for midweek finds them', (await page.$$eval('[data-found] .card', (l) => l.map((x) => x.dataset.id))).includes('curried-lamb-meatballs'));
       await open('/r/fresh-egg-pasta-dough');
@@ -648,7 +656,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await open('/c/plants');
       const got = await all();
       check('the Plant-based collection has every one, and nothing else', got.length > 60 && got.every((i) => green.has(i)) && new Set(got).size === got.length && [...green].every((i) => got.includes(i)), [got.length, green.size, [...green].filter((i) => !got.includes(i))]);
-      check('dinners come first', got.map((i) => ['main', 'snack', 'sweet'].indexOf(book.find((r) => r.id === i).course)).every((x, i, l) => !i || l[i - 1] <= x));
+      check('dinners come first', got.map((i) => ['main', 'snack', 'sweet', 'breakfast'].indexOf(book.find((r) => r.id === i).course)).every((x, i, l) => !i || l[i - 1] <= x));
       check('and it doesn’t offer to filter what’s already filtered', !(await page.$('.quick [data-k="plant"]')) && !(await page.$('.quick [data-k="chicken"]')));
 
       const sets = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); const { matching, isPlant } = await import(new URL('js/data.js', location.href)); return Object.entries(COLLECTIONS).map(([k, c]) => [k, c.list().length, matching((r) => c.has(r) && isPlant(r)).length, c.list().map((r) => r.id).join()]); });

@@ -5,7 +5,7 @@ import { RECIPES, recipe, matching, family, isPlant } from './data.js';
 const ids = (s) => { const list = s.split(' '); return { list: () => list.map(recipe).filter(Boolean), has: (r) => list.includes(family(r)) }; };
 const rule = (test, sort) => ({ has: test, list: () => { const l = matching(test); return sort ? l.sort(sort) : l; } });
 const main = (r) => r.course === 'main';
-const COURSES = ['main', 'snack', 'sweet'];
+const COURSES = ['main', 'snack', 'sweet', 'breakfast'];
 
 const MEAL = ['breakfast', 'lunch', 'dinner'];
 

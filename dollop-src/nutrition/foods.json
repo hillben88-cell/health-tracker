@@ -1,5 +1,5 @@
 {
-"_about": "What is in 100 g of each food. src is where the values come from: a name is the entry in the US Department of Agriculture National Nutrient Database for Standard Reference, Release 28 (public domain); (UK protein and fat) means those two are typical for the leaner UK cut; label means typical values from supermarket packs. v is protein, carbs (without fibre), fat, fibre, saturates, sugars (g), sodium, calcium, iron, magnesium, potassium, zinc (mg), vitamin A (µg), vitamin C (mg), vitamin D, B12, folate (µg). each is what one weighs in grams, d is grams per ml.",
+"_about": "What is in 100 g of each food. src is where the values come from: a name is the entry in the US Department of Agriculture National Nutrient Database for Standard Reference, Release 28 (public domain); (UK protein and fat) means those two are typical for the leaner UK cut; label means typical values from supermarket packs. v is protein, carbs (without fibre), fat, fibre, saturates, sugars (g), sodium, calcium, iron, magnesium, potassium, zinc (mg), vitamin A (µg), vitamin C (mg), vitamin D, B12, folate (µg). each is what one weighs in grams, d is grams per ml. kcal is only there for a product whose label says.",
 "foods": {
  "garlic clove,garlic": {"src":"Garlic, raw","each":4.0,"d":0.6,"v":[6.36,30.96,0.5,2.1,0.089,1.0,17.0,181.0,1.7,25.0,401.0,1.16,0.0,31.2,0.0,0.0,3.0]},
  "garlic bulb": {"src":"Garlic, raw","each":40.0,"d":1.0,"v":[6.36,30.96,0.5,2.1,0.089,1.0,17.0,181.0,1.7,25.0,401.0,1.16,0.0,31.2,0.0,0.0,3.0]},
@@ -248,6 +248,11 @@
  "tahini,tahini or japanese sesame paste,chinese sesame paste or tahini,tahini or smooth peanut butter": {"src":"Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)","each":null,"d":1.05,"v":[17.0,11.89,53.76,9.3,7.529,0.49,115.0,426.0,8.95,95.0,414.0,4.62,3.0,0.0,0.0,0.0,98.0]},
  "sesame seed": {"src":"Seeds, sesame seeds, whole, dried","each":null,"d":0.6,"v":[17.73,11.65,49.67,11.8,6.957,0.3,11.0,975.0,14.55,351.0,468.0,7.75,0.0,0.0,0.0,0.0,97.0]},
  "ground chia seed": {"src":"Seeds, chia seeds, dried","each":null,"d":0.6,"v":[16.54,7.72,30.74,34.4,3.33,0.0,16.0,631.0,7.72,335.0,407.0,4.58,0.0,1.6,0.0,0.0,49.0]},
+ "chia seed": {"src":"Seeds, chia seeds, dried","each":null,"d":0.7,"v":[16.54,7.72,30.74,34.4,3.33,0.0,16.0,631.0,7.72,335.0,407.0,4.58,0.0,1.6,0.0,0.0,49.0]},
+ "huel black edition": {"src":"Huel's own figures for the chocolate flavour: the UK label, with vitamins and minerals from the US one","each":45.0,"d":0.4,"kcal":444.44,"v":[44.444,18.889,18.889,9.111,3.222,5.111,488.889,277.778,10.778,107.778,1011.111,5.222,193.333,64.444,4.333,0.889,85.556]},
+ "oat milk": {"src":"label: fortified UK oat drinks","each":null,"d":1.03,"v":[1.1,7.1,1.4,0.7,0.2,3.4,40.0,120.0,0.1,4.0,20.0,0.1,0.0,0.0,1.1,0.38,0.0]},
+ "ground flaxseed": {"src":"Seeds, flaxseed","each":null,"d":0.47,"v":[18.29,1.58,42.16,27.3,3.663,1.55,30.0,255.0,5.73,392.0,813.0,4.34,0.0,0.6,0.0,0.0,87.0]},
+ "agave syrup": {"src":"Sweetener, syrup, agave","each":null,"d":1.38,"v":[0.09,76.17,0.45,0.2,0.0,68.03,4.0,1.0,0.09,1.0,4.0,0.01,8.0,17.0,0.0,0.0,30.0]},
  "mixed seed,pumpkin seed": {"src":"Seeds, pumpkin and squash seed kernels, dried","each":null,"d":0.55,"v":[30.23,4.71,49.05,6.0,8.659,1.4,7.0,46.0,8.82,592.0,809.0,7.81,1.0,1.9,0.0,0.0,58.0]},
  "sunflower seed": {"src":"Seeds, sunflower seed kernels, dried","each":null,"d":0.55,"v":[20.78,11.4,51.46,8.6,4.455,2.62,9.0,78.0,5.25,325.0,645.0,5.0,3.0,1.4,0.0,0.0,227.0]},
  "peanut butter,smooth peanut butter": {"src":"Peanut butter, smooth style, without salt","each":null,"d":1.05,"v":[22.21,17.31,51.36,5.0,10.325,10.49,17.0,49.0,1.74,168.0,558.0,2.51,0.0,0.0,0.0,0.0,87.0]},
