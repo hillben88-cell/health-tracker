@@ -1,6 +1,7 @@
 // Pieces used on more than one screen: icons, cards, sheets, messages.
 import { html, raw, state, save, duration, plural, halves } from './core.js';
 import { thumb, full, dish } from './photos.js';
+import { origin } from './data.js';
 import { WORDMARK, LETTER, GREEN, PINK } from './logo.js';
 
 const P = {
@@ -48,7 +49,7 @@ export function toggleSave(id) {
 }
 
 /** "Thai · 34g protein", or as much of that as is known. */
-export const about = (r) => [r.mine ? 'Your recipe' : r.cuisine, r.n ? `${r.protein}g protein` : ''].filter(Boolean).join(' · ');
+export const about = (r) => [origin(r), r.n ? `${r.protein}g protein` : ''].filter(Boolean).join(' · ');
 export const card = (r, { eager = false, meta, solo = false } = {}) => html`<article class="card ${solo ? 'solo' : ''}" data-id="${r.id}">
   <a href="#/r/${r.id}" class="card-link"><span class="pic" style="background:${r.colour[1]}"><img src="${(solo ? full : thumb)(r.id)}" alt="" width="400" height="500" ${eager ? '' : raw('loading="lazy"')} decoding="async" /><span class="tag">${duration(r.time)}</span></span>
   <h3>${r.title}</h3><p class="meta">${meta ?? about(r)}</p></a>${heart(r)}</article>`;

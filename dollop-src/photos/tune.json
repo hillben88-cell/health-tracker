@@ -86,5 +86,12 @@
  },
  "curried-lamb-meatballs": {
   "w": 0.84
+ },
+ "overnight-oats": {
+  "w": 0.86
+ },
+ "huel-black-shake": {
+  "w": 0.66,
+  "x": 0.53
  }
 }

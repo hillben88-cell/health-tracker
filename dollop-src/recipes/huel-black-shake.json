@@ -1,0 +1,32 @@
+{
+  "title": "Huel Black Shake",
+  "blurb": "Two scoops, cold water and a good shake. A whole meal for the mornings when there’s no time to make one.",
+  "cuisine": "",
+  "course": "breakfast",
+  "everyday": ["breakfast", "lunch"],
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 1,
+  "prep": 2,
+  "cook": 0,
+  "ingredients": [
+    ["500 ml", "cold water", "Cupboard"],
+    ["2", "level scoops of Huel Black Edition (45g each, any flavour)", "Cupboard"]
+  ],
+  "method": [
+    "Pour the {500 ml} cold water into your shaker. The colder it is, the better the texture.",
+    "Add the {2} level scoops of Huel and screw the lid on tightly. Shake hard for 20 seconds, until it’s smooth."
+  ],
+  "why": {
+    "1": ["Why does the water go in first?", "Powder at the bottom gets wet on the outside and seals itself into lumps. On top of the water, it mixes in as soon as you shake."]
+  },
+  "tip": "For a thicker, creamier shake, blend it with a handful of ice for 10 to 20 seconds instead. If you’re avoiding mustard, the label says it may contain traces.",
+  "swaps": {
+    "gluten": "free",
+    "onion": "free",
+    "peanut": "Yes, in any flavour but Chocolate Peanut Butter."
+  },
+  "label": "Huel’s",
+  "from": "https://uk.huel.com/products/huel-black-edition",
+  "added": "2027-01-01"
+}

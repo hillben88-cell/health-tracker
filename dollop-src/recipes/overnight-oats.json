@@ -1,0 +1,40 @@
+{
+  "title": "Overnight Oats with Banana and Pear",
+  "blurb": "Five minutes the night before, then breakfast is waiting in the fridge. Creamy oats, plenty of seeds and fresh fruit on top.",
+  "cuisine": "",
+  "course": "breakfast",
+  "everyday": ["breakfast"],
+  "diet": ["vegetarian", "plant-based"],
+  "skill": "Practised",
+  "serves": 2,
+  "prep": 5,
+  "cook": 0,
+  "ahead": "overnight chilling",
+  "ingredients": [
+    ["100 g", "rolled oats", "Cupboard"],
+    ["2 tbsp", "chia seeds", "Cupboard"],
+    ["2 tbsp", "ground flaxseed (also sold as milled linseed)", "Cupboard"],
+    ["400 ml", "oat milk", "Chilled"],
+    ["1 tbsp", "agave syrup", "Cupboard"],
+    ["1", "ripe banana", "Fruit & veg"],
+    ["1", "ripe pear", "Fruit & veg"]
+  ],
+  "method": [
+    "Mix the {100 g} oats, {2 tbsp} chia seeds, {2 tbsp} ground flaxseed and a pinch of salt in a bowl or a large tub.",
+    "Pour in the {400 ml} oat milk and {1 tbsp} agave and stir well. Leave for 5 minutes, then stir again, right down to the bottom.",
+    "Cover and leave in the fridge overnight, or for at least 6 hours.",
+    "In the morning, give it a stir and loosen it with a splash more oat milk if it’s too thick. Spoon into bowls, then slice over the {1} banana and {1} pear."
+  ],
+  "why": {
+    "1": ["Why ground flaxseed?", "Whole seeds tend to pass straight through you. Ground, they’re easier to digest, and they thicken the oats too."],
+    "2": ["Why stir it twice?", "Chia seeds soak up liquid fast and turn to gel. Left alone they sink and set in a lump, so the second stir spreads them out first."],
+    "3": ["Why does it need all night?", "Heat softens oats in minutes, but cold milk takes hours to soak in. The slow way keeps a little bite, so they’re creamy and not gluey."]
+  },
+  "tip": "The oats keep for 3 days in the fridge, so make a few portions at once. Cut the fruit when you’re ready to eat, as banana and pear soon go brown.",
+  "swaps": {
+    "gluten": "Use oats and oat milk that both say gluten free on the label.",
+    "onion": "free",
+    "peanut": "free"
+  },
+  "added": "2027-01-01"
+}

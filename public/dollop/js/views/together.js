@@ -1,6 +1,6 @@
 // Serve it all together: several dishes, one time to eat, one list of what to do when.
 import { html, raw, state, save, iso, fromIso, addDays, dayName, shortDate, duration, plural } from '../core.js';
-import { recipe, RECIPES, find, plainStep, amount, agree, COURSE } from '../data.js';
+import { recipe, RECIPES, find, plainStep, amount, agree, COURSE, origin } from '../data.js';
 import { runningOrder, CHOP } from '../schedule.js';
 import { icon, sheet, plantPill, stepper, thumb, toast, greenHead, GREEN_PAGE } from '../ui.js';
 import { awake } from '../awake.js';
@@ -99,8 +99,8 @@ export default function together() {
       const fresh = () => { s.done = {}; s.late = 0; save(); };
       const pick = () => {
         let plant = false;
-        const list = (q) => (q || plant ? find({ q, picks: plant ? { diet: ['plant'] } : {} }) : [...Object.keys(state.saved).map(recipe).filter(Boolean), ...RECIPES.filter((r) => r.course !== 'main')]).filter((r) => !s.dishes.some((d) => d.id === r.id)).slice(0, 50);
-        const rows = (q) => html`${list(q).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${duration(r.time)} · ${COURSE[r.course]}</small></span></button></li>`)}`;
+        const list = (q) => (q || plant ? find({ q, picks: plant ? { diet: ['plant'] } : {} }) : [...Object.keys(state.saved).map(recipe).filter(Boolean), ...RECIPES.filter((r) => !['main', 'breakfast'].includes(r.course))]).filter((r) => !s.dishes.some((d) => d.id === r.id)).slice(0, 50);
+        const rows = (q) => html`${list(q).map((r) => html`<li><button data-pick="${r.id}"><img src="${thumb(r.id)}" alt="" width="400" height="500" loading="lazy" /><span><b>${r.title}</b><small>${duration(r.time)} · ${COURSE[r.course] ?? origin(r)}</small></span></button></li>`)}`;
         sheet(html`<h2>Add a dish</h2><label class="field">${icon('search')}<input type="search" placeholder="Find a recipe" aria-label="Find a recipe" autocomplete="off" /></label><div class="pills only">${plantPill(false)}</div><p class="note" data-what>${Object.keys(state.saved).length ? 'Saved recipes, then bites and sides' : 'Bites and sides, or search for anything'}</p><ul class="pick" data-rows>${rows('')}</ul>`, (sh, close) => {
           const input = sh.querySelector('input');
           const show = () => { const q = input.value.trim(); sh.querySelector('[data-rows]').innerHTML = String(rows(q)); sh.querySelector('[data-what]').textContent = q || plant ? plural(find({ q, picks: plant ? { diet: ['plant'] } : {} }).length, 'recipe') : 'Bites and sides, or search for anything'; };

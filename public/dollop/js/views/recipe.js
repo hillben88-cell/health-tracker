@@ -1,6 +1,6 @@
 import { html, raw, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
 import { asText } from '../mine.js';
-import { recipe, RECIPES, SKILLS, ALLERGENS, amount, agree, stepPieces, SKILL, addToShop, family } from '../data.js';
+import { recipe, RECIPES, SKILLS, ALLERGENS, amount, agree, stepPieces, SKILL, addToShop, family, origin } from '../data.js';
 import { nutritionHtml } from '../nutrition.js';
 import { cubes } from '../freezer.js';
 import { rail, icon, heart, thumb, full, stepper, sheet, toast, duration, blob } from '../ui.js';
@@ -50,7 +50,7 @@ export function planSheet(r, done) {
 
 const similar = (r) => {
   const items = new Set(r.hay.items.split(/[^a-z]+/).filter((w) => w.length > 4));
-  return RECIPES.filter((x) => x.id !== family(r) && x.course === r.course)
+  return RECIPES.filter((x) => x.id !== family(r) && x.course === r.course || (r.course === 'breakfast' && x.everyday))
     .map((x) => [x, (x.cuisine === r.cuisine ? 4 : 0) + x.diet.filter((d) => r.diet.includes(d)).length * 3 - Math.abs(x.time - r.time) / 60 + x.hay.items.split(/[^a-z]+/).filter((w) => items.has(w)).length * 0.15])
     .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([x]) => x);
 };
@@ -82,7 +82,7 @@ export default function view(params, id) {
     actions: html`${r.mine ? html`<a class="round" href="#/edit/${id}" aria-label="Edit this recipe">${icon('pen')}</a>` : ''}<button class="round" data-share aria-label="Share">${icon('share')}</button>${heart(r)}`,
     body: html`<article class="recipe ${r.mine ? 'own' : ''}" style="--bg:${r.colour[1]};--top:${r.colour[0]}" data-tone="${r.dark ? 'dark' : 'light'}" data-id="${id}">
       <div class="lead"><span class="pic hero"><img src="${thumb(id)}" data-full="${full(id)}" alt="${r.mine ? '' : `Illustration of ${r.title}`}" width="800" height="1000" /></span>
-        <header class="title"><p class="kicker">${r.mine ? 'Your recipe' : `${r.cuisine} · ${SKILL[r.skill]}`}</p><h1>${r.title}</h1>${r.blurb ? html`<p class="blurb">${r.blurb}</p>` : ''}${site ? html`<p class="source">From <a href="${r.from}" target="_blank" rel="noopener">${site}</a></p>` : ''}
+        <header class="title"><p class="kicker">${r.mine ? origin(r) : `${origin(r)} · ${SKILL[r.skill]}`}</p><h1>${r.title}</h1>${r.blurb ? html`<p class="blurb">${r.blurb}</p>` : ''}${site ? html`<p class="source">From <a href="${r.from}" target="_blank" rel="noopener">${site}</a></p>` : ''}
           <ul class="facts"><li>${icon('clock')}<span><b>${duration(r.time)}</b>${r.cook ? html`${duration(r.prep)} prep, ${duration(r.cook)} cook` : 'No cooking'}</span></li>${r.ahead ? html`<li class="ahead">${icon('plan')}<span><b>Start ahead</b>Plus ${r.ahead}</span></li>` : ''}${r.freeze ? html`<li><button data-freeze>${icon('snow')}<span><b>Freezes well</b>Then just add ${r.freeze.add}</span></button></li>` : ''}</ul></header></div>
       <div class="paper">
         ${r.kinds ? html`<nav class="kinds" aria-label="Make it with"><h2>Make it with</h2><div>${r.kinds.map((k) => html`<a class="pill" href="#/r/${k.id}" data-swap data-kind ${k === r ? raw('aria-current="page"') : ''}>${k.uses}${k.diet.includes('plant-based') ? html` <small>vegan</small>` : ''}</a>`)}</div></nav>` : ''}
@@ -91,7 +91,7 @@ export default function view(params, id) {
         <div class="seg" role="tablist" aria-label="Recipe"><button role="tab" id="tab-i" aria-controls="pane-i" aria-selected="true">Ingredients</button><button role="tab" id="tab-m" aria-controls="pane-m" aria-selected="false" tabindex="-1">Method</button></div>
         <div class="panes">
           <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul></section>
-          <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}<button class="with" data-with>${icon('dishes')}<span><b>Cooking something with it?</b>Get one running order for the lot</span>${icon('next')}</button></section>
+          <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}${r.course === 'breakfast' ? '' : html`<button class="with" data-with>${icon('dishes')}<span><b>Cooking something with it?</b>Get one running order for the lot</span>${icon('next')}</button>`}</section>
         </div>
         ${r.freeze ? html`<section class="freeze" data-freezing>${freezeHtml(r, serves)}</section>` : ''}
         ${nutritionHtml(r)}
@@ -101,7 +101,7 @@ export default function view(params, id) {
         ${rail('Make something with it', (r.usedIn ?? []).map(recipe))}
         ${rail('More like this', similar(r).filter((x) => !r.usedIn?.includes(x.id)))}
       </div>
-      <div class="cta"><a class="btn butter big" href="#/cook/${id}">${state.cooking?.id === id && state.cooking.step > 0 ? 'Carry on cooking' : 'Start cooking'}</a></div>
+      <div class="cta"><a class="btn butter big" href="#/cook/${id}">${state.cooking?.id === id && state.cooking.step > 0 ? 'Carry on cooking' : r.course === 'breakfast' ? 'Make it' : 'Start cooking'}</a></div>
     </article>`,
     mount(el, go) {
       state.recent = [id, ...state.recent.filter((x) => x !== id)].slice(0, 20);
