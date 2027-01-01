@@ -1,5 +1,6 @@
 // What freezes well, how much of the tray it fills, and what's left to add on the night.
-import { matching } from './data.js';
+import { state, iso } from './core.js';
+import { matching, recipe, family } from './data.js';
 
 export const GROUPS = { soup: 'Soups', curry: 'Curries', stew: 'Stews and chillies', sauce: 'Sauces', bake: 'Bakes', loose: 'Everything else' };
 
@@ -9,6 +10,14 @@ export const justCarb = (r) => Boolean(r.freeze) && !r.freeze.add.replace(CARB, 
 
 /** Everything that freezes well (and passes ok, if there is one), the least work on the night first. */
 export const freezable = (ok = () => true) => matching((r) => r.freeze && ok(r)).sort((a, b) => justCarb(b) - justCarb(a) || a.time - b.time);
+
+/** The same, but with what's likely to be in there at the top: what they've cooked, or planned to, latest first. */
+export function inFreezer(ok) {
+  const when = Object.fromEntries(Object.entries(state.cooked).map(([id, l]) => [id, l.at(-1) ?? '']));
+  for (const [d, l] of Object.entries(state.plan)) if (d <= iso()) for (const p of l) if (p.serves && !(when[p.id] >= d)) when[p.id] = d;
+  const made = Object.keys(when).filter((id) => when[id]).sort((a, b) => (when[b] > when[a] ? 1 : -1)).map(recipe).filter((r) => r?.freeze && (!ok || ok(r)));
+  return [made, freezable(ok).filter((r) => !made.some((m) => family(m) === family(r)))];
+}
 
 /** How to fill a silicone tray with it. A portion of 200 ml goes in a 250 ml cube, one each. */
 export function cubes({ as, ml }, serves) {

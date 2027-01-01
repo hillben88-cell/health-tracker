@@ -62,6 +62,9 @@ export const stepper = (n, label, name = 'serves', least = 1) => html`<div class
 /** The switch on lists that don't have the full filter. */
 export const plantPill = (on) => html`<button class="pill" type="button" data-plant aria-pressed="${on ? 'true' : 'false'}">${icon('leaf')} Plant-based</button>`;
 
+/** The same look, for having something you cooked earlier. */
+export const frozenPill = (on) => html`<button class="pill" type="button" data-frozen aria-pressed="${on ? 'true' : 'false'}">${icon('snow')} From the freezer</button>`;
+
 export const blob = () => html`<span class="blob" aria-hidden="true">${raw(LETTER(.74))}</span>`;
 export const empty = (title, text, href, label) => html`<div class="empty">${blob()}<h2>${title}</h2><p>${text}</p>${href ? html`<a class="btn butter" href="${href}">${label}</a>` : ''}</div>`;
 

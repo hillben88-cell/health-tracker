@@ -339,6 +339,61 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('copying puts it all on the clipboard', (await page.evaluate(() => navigator.clipboard.readText())) === c && /paste it into a chat/.test(await page.textContent('#toast')));
     }),
 
+    group('from the freezer', {}, async ({ page, open, saved, shot }) => {
+      await open('/plan?week=2031-03-03'); // a week that's all still to come
+      const [mon, wed] = ['2031-03-03', '2031-03-05'];
+      const on = (d) => `[data-day="${d}"]`;
+      await page.evaluate((day) => { const s = JSON.parse(localStorage.getItem('dollop:v1') || '{}'); localStorage.setItem('dollop:v1', JSON.stringify({ ...s, cooked: { 'everyday-bolognese': ['2026-12-01'], 'pad-thai': ['2026-12-02'] }, plan: { [day]: [{ id: 'everyday-bolognese', serves: 6 }, { id: 'pad-thai', serves: 2 }] } })); }, mon);
+      await page.reload();
+      await page.waitForSelector(on(mon) + ' .meal');
+      check('only what freezes can come from the freezer', (await page.$$eval(on(mon) + ' .meal', (l) => l.map((x) => Boolean(x.querySelector('[data-frozen]'))).join())) === 'true,false');
+      await page.click(on(wed) + ' [data-add]');
+      await page.click('.sheet [data-frozen]');
+      const offered = await page.$$eval('.sheet [data-pick]', (l) => l.map((x) => x.dataset.pick));
+      check('what you’ve cooked comes first, then everything else that freezes', offered[0] === 'everyday-bolognese' && offered.length > 40 && !offered.includes('pad-thai') && new Set(offered).size === offered.length, offered.slice(0, 5));
+      await shot('freezer-pick');
+      await page.fill('.sheet input', 'noodles');
+      check('searching sticks to the freezer', await page.evaluate(async () => { const { recipe } = await import(new URL('js/data.js', location.href)); return [...document.querySelectorAll('.sheet [data-pick]')].every((x) => recipe(x.dataset.pick).freeze); }));
+      await page.fill('.sheet input', 'bolognese');
+      await page.click('.sheet [data-pick="everyday-bolognese"]');
+      await page.waitForSelector(on(wed) + ' .meal');
+      check('it’s planned with nothing to cook', JSON.stringify((await saved()).plan[wed]) === JSON.stringify([{ id: 'everyday-bolognese', serves: 0, frozen: true }]), (await saved()).plan[wed]);
+      const card = await page.textContent(on(wed) + ' .meal');
+      check('the card says what to add, and asks only what you’ll eat', /Just add spaghetti/.test(card) && /I’ll eat/.test(card) && !/Cooking|Leftovers/.test(card) && /42g protein/.test(await page.textContent(on(wed) + ' .sum')), card);
+      check('the day before says to take it out', /Before bed, move Everyday Spaghetti Bolognese from the freezer to the fridge/.test(await page.textContent(on('2031-03-04'))) && (await page.$$('.thaw')).length === 1);
+      await open('/r/creamy-tomato-soup');
+      await page.click('[data-plan]');
+      await page.click('.sheet [data-from=freezer]');
+      check('a recipe can be planned from the freezer too', (await page.textContent('[data-when]')) === 'When are you having it?' && !(await page.isVisible('[data-many]')));
+      await shot('freezer-sheet');
+      await page.click('.day-pick button:nth-child(2)');
+      await page.click('[data-plan]');
+      await page.waitForSelector('.day-pick .has img');
+      check('a day’s pictures are round', await page.$$eval('.day-pick .has img', (l) => l.every((i) => Math.abs(i.getBoundingClientRect().width - i.getBoundingClientRect().height) < 1)));
+      await page.keyboard.press('Escape');
+      check('and says so', /from the freezer/.test(await page.textContent('#toast')) && Object.values((await saved()).plan).flat().some((p) => p.id === 'creamy-tomato-soup' && p.frozen && p.serves === 0));
+      await open('/r/pad-thai');
+      await page.click('[data-plan]');
+      check('not offered for what doesn’t freeze', !(await page.$('.sheet [data-from]')));
+      await page.keyboard.press('Escape');
+      await open('/plan?week=2031-03-03');
+      await page.waitForSelector(on(wed) + ' .meal');
+      await page.click('[data-shop]');
+      const bought = (await saved()).shop.recipes.map((x) => `${x.id} ${x.serves}`).sort();
+      check('only what you’ll cook goes on the shopping list', bought.join() === 'everyday-bolognese 6,pad-thai 2', bought);
+      await page.click('[data-send]');
+      await page.click('[data-side=someone]');
+      check('sharing says it’s from the freezer', /Wednesday: Everyday Spaghetti Bolognese \(from the freezer\)/.test(await page.textContent('.letter')) && /Monday: Everyday Spaghetti Bolognese, Pad Thai/.test(await page.textContent('.letter')), await page.textContent('.letter'));
+      await page.click('[data-side=claude]');
+      check('so does the one for Claude', /Everyday Spaghetti Bolognese \(1 portion, from the freezer\)/.test(await page.textContent('.letter')));
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('.sheet', { state: 'detached' });
+      await page.click(on(mon) + ' [data-i="0"] [data-frozen]');
+      check('a planned meal can switch to the freezer', (await saved()).plan[mon][0].frozen === true && (await saved()).plan[mon][0].serves === 0);
+      await page.click(on(mon) + ' [data-i="0"] [data-frozen]');
+      check('and back, for as many as before', JSON.stringify((await saved()).plan[mon][0]) === JSON.stringify({ id: 'everyday-bolognese', serves: 6 }), (await saved()).plan[mon][0]);
+    }),
+
     group('cook and eat', {}, async ({ page, open, saved, shot }) => {
       await open('/plan');
       const day = await page.evaluate(() => {

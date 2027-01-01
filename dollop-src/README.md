@@ -100,6 +100,9 @@ and marks where to stop in the method and in cook mode:
 - Leave out what freezes badly (pasta, rice, boiled eggs, crisp things) and never stop at a step where meat is only part-cooked.
 - A version under `proteins` can have its own `freeze` with whatever differs.
 
+On the plan, a meal from the freezer is `{"id": …, "serves": 0, "frozen": true}`. Nothing gets cooked, so it stays off the shopping list, but what's
+eaten still counts. The day before says to take it out.
+
 The safety advice (into the freezer within two hours, defrost in the fridge, eat within 24 hours, reheat once until steaming) follows
 the Food Standards Agency.
 
