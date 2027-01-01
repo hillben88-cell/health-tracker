@@ -18,6 +18,7 @@ const UNITS = ['', 'g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'pinch', 'large pinch', 
 const COURSES = ['main', 'snack', 'sweet'];
 const SKILLS = ['Practised', 'Advanced', 'Expert'];
 const FREEZE = ['soup', 'curry', 'stew', 'sauce', 'bake']; // the groups on the freezer page
+const MEALS = ['breakfast', 'lunch', 'dinner']; // the Everyday meals section
 const DIETS = ['chicken', 'beef', 'lamb', 'pork', 'duck', 'game', 'fish', 'seafood', 'vegetarian', 'plant-based'];
 
 const errors = [];
@@ -117,6 +118,8 @@ const recipes = [...written, ...versions].map(([id, r]) => {
     if (/freez/i.test(r.tip ?? '')) bad('the tip talks about freezing, which "freeze" already covers');
   }
 
+  for (const m of r.everyday ?? []) if (!MEALS.includes(m)) bad(`everyday "${m}" should be one of ${MEALS.join(', ')}`);
+
   // Dishes a basic like pasta dough goes into, shown under it.
   for (const x of r.usedIn ?? []) if (!fs.existsSync(path.join(SRC, 'recipes', `${x}.json`))) bad(`usedIn names ${x}, which isn't a recipe`);
 
@@ -154,6 +157,7 @@ const recipes = [...written, ...versions].map(([id, r]) => {
     swaps: [r.swaps?.gluten ?? '', withoutOnion(r, bad), r.swaps?.peanut ?? '', contains.lactose ? r.swaps?.lactose ?? withoutLactose(r) : 'free', staysPlantBased(r)],
     contains,
     ...(fz ? { freeze: { as: fz.as, after: fz.after, ml: fz.ml, add: fz.add, what: fz.what } } : {}),
+    ...(r.everyday?.length ? { everyday: r.everyday } : {}),
     ...(r.usedIn ? { usedIn: r.usedIn } : {}),
     added: r.added ?? '',
     ...(r.from ? { from: r.from } : {}),

@@ -21,7 +21,7 @@
     "name": "Meatballs, kebabs and burgers", "short": "Meatballs", "cover": "momos",
     "line": "The difference between bouncy, tender and tough is all in the mixing.",
     "how": ["For kebabs, mix until the mince goes sticky. For burgers and meatballs, stop as soon as it holds.", "Chill the shapes before cooking so they don’t fall apart.", "Fry a teaspoonful first and taste it for salt."],
-    "notes": ["knead-mince", "panade", "juicy-mince", "chill-set"]
+    "notes": ["squeeze-onion", "knead-mince", "panade", "juicy-mince", "chill-set"]
   },
   "fry": {
     "name": "Frying without the grease", "short": "Frying", "cover": "korean-fried-chicken",

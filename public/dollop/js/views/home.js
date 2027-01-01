@@ -20,6 +20,8 @@ const BANDS = { mint: '#c5f1db', lilac: '#e2d8fb' }; // as in app.css
 const behind = (r) => html`<span class="behind" style="--bg:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /></span>`;
 
 const tile = (key) => { const c = COLLECTIONS[key]; const r = heading(c); return html`<a class="tile" href="#/c/${key}" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.short ?? c.name}</h3><img src="${dish(r.id)}" alt="" loading="lazy" width="640" height="640" /></a>`; };
+/** The way in to Everyday meals: one wide tile. */
+export const everyday = () => { const c = COLLECTIONS.everyday; const r = heading(c); return html`<a class="tile wide" href="#/c/everyday" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.name}</h3><p>${c.line}</p><img src="${dish(r.id)}" alt="" width="640" height="640" /></a>`; };
 export const tiles = (keys) => html`<div class="tiles">${keys.map(tile)}</div>`;
 
 export const cuisines = (min = 3) => {
@@ -38,7 +40,7 @@ function install() {
   return html`<aside class="install"><img src="icons/d-192.png" alt="" width="56" height="56" /><div><h2>Put Dollop on your Home Screen</h2>${ios ? html`<p>Tap ${icon('share', 'inline')} <b>Share</b>, then <b>Add to Home Screen</b>.</p>` : html`<p>Opens like an app and works offline.</p>`}</div>${ios ? '' : html`<button class="btn small" data-install>Add it</button>`}<button class="x" data-hide-install aria-label="Hide this">${icon('close')}</button></aside>`;
 }
 
-const ways = () => html`<nav class="ways" aria-label="More to do">${[['snow', 'Cook now, freeze for later', '#/freezer'], ['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
+const ways = () => html`<nav class="ways" aria-label="More to do">${everyday()}${[['snow', 'Cook now, freeze for later', '#/freezer'], ['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a class="way" href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
 
 /** Four skills, moving on each week. */
 const learn = (day) => { const k = Object.keys(SKILLS); const at = Math.floor(Date.parse(day) / 6048e5) * 4; return [0, 1, 2, 3].map((i) => k[(at + i) % k.length]); };

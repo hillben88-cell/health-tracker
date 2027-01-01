@@ -1,0 +1,53 @@
+{
+  "title": "Curried Lamb Meatballs",
+  "blurb": "Crisp outside, juicy inside, on a crunchy salad with a big dollop of lemony curried yoghurt.",
+  "cuisine": "British",
+  "course": "main",
+  "everyday": ["lunch", "dinner"],
+  "diet": ["lamb"],
+  "tomato": "raw",
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 30,
+  "cook": 15,
+  "ingredients": [
+    ["1", "onion", "Fruit & veg"],
+    ["500 g", "lamb mince, 15 percent fat", "Meat & fish"],
+    ["3 tbsp", "medium curry powder", "Herbs & spices"],
+    ["1 tbsp", "garlic powder", "Herbs & spices"],
+    ["20 g", "flat-leaf parsley, finely chopped", "Fruit & veg"],
+    ["150 g", "Greek yoghurt", "Dairy & eggs"],
+    ["2 tbsp", "rapeseed oil", "Cupboard"],
+    ["4 tbsp", "medium curry powder, for the dressing", "Herbs & spices"],
+    ["200 g", "Greek yoghurt, for the dressing", "Dairy & eggs"],
+    ["2 tbsp", "mayonnaise", "Cupboard"],
+    ["2 tbsp", "chives, chopped", "Fruit & veg"],
+    ["1", "lemon", "Fruit & veg"],
+    ["1", "small red onion, thinly sliced", "Fruit & veg"],
+    ["2", "baby gem lettuces, torn", "Fruit & veg"],
+    ["4", "tomatoes, cut into wedges", "Fruit & veg"],
+    ["300 g", "basmati rice or wraps", "Cupboard"]
+  ],
+  "method": [
+    "Coarsely grate the {1} onion into a clean tea towel. Gather it up and squeeze hard over the sink until no more juice comes out.",
+    "Tip the onion into a bowl with the {500 g} lamb, {3 tbsp} curry powder, {1 tbsp} garlic powder, {20 g} parsley, {1 tsp} salt and plenty of black pepper. Knead by hand for 2 minutes, until it’s sticky and clings to the bowl, then work in the {150 g} yoghurt.",
+    "With wet hands, roll into {20} balls, a little smaller than a golf ball. Chill on a tray for 15 minutes to firm up. Heat the air fryer to 200°C, or the grill to medium-high.",
+    "Meanwhile, cook the {300 g} rice, if you’re having it. Warm the {2 tbsp} oil in a small pan over a low heat and stir in the {4 tbsp} curry powder for 30 seconds, until it smells toasty. Scrape it into a bowl to cool.",
+    "Mix the {200 g} yoghurt, {2 tbsp} mayonnaise, {2 tbsp} chives and the juice of half the {1} lemon. Stir in half the toasted curry powder and taste, then add as much of the rest as you like. Season with salt and pepper.",
+    "Air fry the meatballs in one layer, with gaps between them, for 12 to 15 minutes, turning halfway. They’re done when they’re well browned and 75°C in the middle. Under the grill, they’ll take about 15 minutes. Cook in two batches if they’re a squeeze.",
+    "While they cook, soak the {1} sliced red onion in cold water for 5 minutes, then drain it well. Just before serving, toss it with the {2} lettuces, {4} tomatoes and a good pinch of salt.",
+    "Pile the meatballs onto the salad, dollop over the dressing and squeeze over the rest of the lemon. Serve with the rice, or roll it all up in warm wraps."
+  ],
+  "why": {
+    "1": "squeeze-onion",
+    "2": "knead-mince",
+    "4": "bloom-spices"
+  },
+  "tip": "Make the full batch even if there are only two of you. The meatballs keep in the fridge for 2 days, and they’re just as good cold in a wrap for lunch.",
+  "swaps": {
+    "gluten": "Have it with rice, not wraps, and check the label on the curry powder.",
+    "onion": "Leave out both onions, and use more parsley instead of the chives. Check the label on the curry powder.",
+    "peanut": "free"
+  },
+  "added": "2027-01-01"
+}

@@ -1,8 +1,8 @@
 import { html, raw, plural } from '../core.js';
-import { FILTERS, SORTS, ALLERGENS, find, family, heading } from '../data.js';
+import { FILTERS, SORTS, ALLERGENS, MEALS, find, family, heading } from '../data.js';
 import { COLLECTIONS, collection } from '../collections.js';
 import { card, icon, sheet, dish, pinkHead, PINK_PAGE } from '../ui.js';
-import { tiles, cuisines } from './home.js';
+import { tiles, everyday, cuisines } from './home.js';
 
 const PAGE = 24;
 const readPicks = (params) => Object.fromEntries(FILTERS.map((g) => [g.key, params.get(g.key)?.split(',').filter((k) => g.options.some(([o]) => o === k)) ?? []]));
@@ -14,12 +14,15 @@ const without = (keys) => { const l = keys.map((k) => ALLERGENS[k][1]); return l
 /** On a card, when they're leaving out onion: whether there's anything to do about it. */
 const onionNote = (r) => { const l = r.contains?.onion?.split(', '); return l && html`<b class="did">${l.every((x) => /paste|kimchi/.test(x)) ? 'Check the label for onion' : 'Leave the onion out'}</b>`; };
 
+/** On a card in Everyday meals: 'Lunch or midweek dinner'. */
+const mealNote = (r) => r.everyday?.map((m, i) => (i ? MEALS[m].toLowerCase() : MEALS[m])).join(' or ');
+
 /** A list of cards that adds more as you scroll. */
 function endless(el, list, meta) {
   let shown = 0;
   const box = el.querySelector('[data-results]');
   const end = el.querySelector('[data-more]');
-  const more = () => { box.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map((r, i) => card(r, { eager: shown === 0 && i < 4, meta: meta?.(r) })).join('')); shown += PAGE; watch.disconnect(); if (shown < list.length) watch.observe(end); }; // watching afresh each time, so it carries on if the end is still in sight
+  const more = () => { box.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map((r, i) => card(r, { eager: shown === 0 && i < 4, meta: meta?.(r), solo: list.length === 1 })).join('')); shown += PAGE; watch.disconnect(); if (shown < list.length) watch.observe(end); }; // watching afresh each time, so it carries on if the end is still in sight
   const watch = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) more(); }, { rootMargin: '900px' });
   box.innerHTML = '';
   more();
@@ -59,7 +62,7 @@ function filterSheet(picks, sort, counter, done) {
 /** The collections in three groups, the middle one on a colour. Any that aren't named here join the last. */
 const groups = () => {
   const dinners = ['quick', 'noodles', 'curry', 'protein', 'carbs', 'onepan'], green = ['veg', 'light', 'plants', 'fish'];
-  const rest = Object.keys(COLLECTIONS).filter((k) => !dinners.includes(k) && !green.includes(k));
+  const rest = Object.keys(COLLECTIONS).filter((k) => k !== 'everyday' && !dinners.includes(k) && !green.includes(k));
   return [['Dinner tonight', dinners], ['Meat-free, fish and lighter', green, 'band soft mint'], ['Weekends and treats', rest]].map(([name, keys, cls = '']) => html`<section class="${cls}"><header class="row-head"><h2>${name}</h2></header>${tiles(keys)}</section>`);
 };
 
@@ -75,7 +78,7 @@ export default function search(params, key) {
     return set && sort === 'best' && !q ? l.sort((a, b) => order.get(family(a)) - order.get(family(b))) : l;
   };
   const browsing = () => !set && !all && !q.trim() && !count(picks) && sort === 'best';
-  const quick = [['time', '30', '30 min'], ['diet', 'plant', 'Plant-based'], ['diet', 'vegetarian', 'Vegetarian'], ['macros', 'p40', '40g+ protein'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']]
+  const quick = [...(key === 'everyday' ? Object.entries(MEALS).map(([k, name]) => ['meal', k, name]) : []), ['time', '30', '30 min'], ['diet', 'plant', 'Plant-based'], ['diet', 'vegetarian', 'Vegetarian'], ['macros', 'p40', '40g+ protein'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']]
     // In a collection, only the ones that would change something: no Chicken in Something sweet.
     .filter(([g, k]) => { if (!set || picks[g].includes(k)) return true; const n = find({ picks: { [g]: [k] }, only: set.has }).length; return n > 0 && n < order.size; });
   const cover = set && heading(set);
@@ -91,7 +94,7 @@ export default function search(params, key) {
         ${set ? '' : html`<label class="field">${icon('search')}<input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Salmon, pad thai, chickpeas…" aria-label="Search recipes" value="${q}" /><button class="x" data-wipe aria-label="Clear search" ${q ? '' : raw('hidden')}>${icon('close')}</button></label>`}
         <div class="quick"><button class="pill solid" data-filter>${icon('filter')}<span data-filter-label>Filter</span></button>${quick.map(([g, k, name]) => html`<button class="pill" data-g="${g}" data-k="${k}">${name}</button>`)}</div>
       </div>
-      ${set ? '' : html`<div data-browse><a class="use-up mint" href="#/fridge">${icon('fridge')}<span><b>Use it up</b>Say what’s in the fridge, see what it could be</span>${icon('next')}</a><a class="use-up ice" href="#/freezer">${icon('snow')}<span><b>Fill the freezer</b>Soups and sauces to make now and eat later</span>${icon('next')}</a><section class="band soft ice"><header class="row-head"><h2>Places</h2></header>${cuisines(2)}</section>${groups()}</div>`}
+      ${set ? '' : html`<div data-browse>${everyday()}<a class="use-up mint" href="#/fridge">${icon('fridge')}<span><b>Use it up</b>Say what’s in the fridge, see what it could be</span>${icon('next')}</a><a class="use-up ice" href="#/freezer">${icon('snow')}<span><b>Fill the freezer</b>Soups and sauces to make now and eat later</span>${icon('next')}</a><section class="band soft ice"><header class="row-head"><h2>Places</h2></header>${cuisines(2)}</section>${groups()}</div>`}
       <section data-found><p class="found" role="status" data-count></p><div class="grid" data-results></div><div data-more></div></section>
     </div>`,
     mount(el, go) {
@@ -108,7 +111,7 @@ export default function search(params, key) {
         el.querySelector('[data-wipe]')?.toggleAttribute('hidden', !q);
         stop();
         if (!b) {
-          stop = endless(el, l, picks.free.includes('onion') ? onionNote : null);
+          stop = endless(el, l, picks.free.includes('onion') ? onionNote : key === 'everyday' ? mealNote : null);
           el.querySelector('[data-count]').innerHTML = l.length ? String(html`${plural(l.length, 'recipe')}${without(picks.free)}${sort === 'best' ? '' : html`, ${SORTS[sort][0].toLowerCase()} first`}`) : String(html`<b>Nothing for that yet.</b> Try one ingredient, or take a filter off.<button class="btn small" data-reset>Clear everything</button>`);
         }
         if (!first) {
