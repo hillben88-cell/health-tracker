@@ -3,6 +3,7 @@
   "blurb": "Everything for the sauce goes in the blender while the pasta boils. Dinner in the time it takes to lay the table.",
   "cuisine": "Italian",
   "course": "main",
+  "everyday": ["dinner", "lunch"],
   "diet": ["vegetarian"],
   "skill": "Practised",
   "serves": 2,

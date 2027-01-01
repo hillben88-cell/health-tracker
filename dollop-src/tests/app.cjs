@@ -620,7 +620,10 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('and each says which meal it’s for', inIt.every(([, m]) => m.split(' or ').every((x) => meals[1].includes(x.toLowerCase()))), inIt);
       await page.click('.quick [data-g="meal"][data-k="breakfast"]');
       await page.waitForFunction(() => [...document.querySelectorAll('[data-found] .card .meta')].every((m) => /breakfast/i.test(m.textContent)));
-      check('the Breakfast button shows just the breakfasts', (await page.$$eval('[data-found] .card', (l) => l.map((x) => x.dataset.id).sort().join())) === 'huel-black-shake,overnight-oats');
+      check('the Breakfast button shows just the breakfasts', (await page.$$eval('[data-found] .card', (l) => l.map((x) => x.dataset.id).sort().join())) === await page.evaluate(async () => (await import(new URL('js/data.js', location.href))).RECIPES.filter((r) => r.everyday?.includes('breakfast')).map((r) => r.id).sort().join()));
+      await page.click('.quick [data-g="meal"][data-k="dinner"]');
+      await page.waitForFunction(() => { const l = [...document.querySelectorAll('[data-found] .card .meta')]; return l.length && l.every((m) => /dinner/i.test(m.textContent)); }, null, { timeout: 4000 }).catch(() => {});
+      check('tapping another meal switches to it', (await page.$$eval('[data-found] .card .meta', (l) => l.map((x) => x.textContent))).every((m) => /dinner/i.test(m)) && (await page.$$('.quick [data-g="meal"][aria-pressed="true"]')).length === 1);
       check('breakfasts stay out of the dinner, bites and pudding sets', await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); return Object.entries(COLLECTIONS).every(([k, c]) => ['everyday', 'plants'].includes(k) || !c.list().some((r) => r.course === 'breakfast')) && COLLECTIONS.plants.list()[0].course === 'main'; }));
       await open('/r/huel-black-shake');
       const huel = await page.evaluate(() => [document.querySelector('.kicker').textContent, document.querySelector('.macros').textContent, document.querySelector('.nutrition .note').textContent, document.querySelector('.cta').textContent.trim(), document.querySelector('[data-with]')]);

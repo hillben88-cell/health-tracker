@@ -3,6 +3,7 @@
   "blurb": "Everything goes in the blender. Oats, a banana and almond milk make a proper stack before a long day.",
   "cuisine": "American",
   "course": "sweet",
+  "everyday": ["breakfast"],
   "diet": ["vegetarian", "plant-based"],
   "skill": "Practised",
   "serves": 2,

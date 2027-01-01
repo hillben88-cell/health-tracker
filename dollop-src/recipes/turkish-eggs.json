@@ -3,6 +3,7 @@
   "blurb": "Garlic yoghurt at room temperature, poached eggs, and butter cooked with Aleppo pepper poured over.",
   "cuisine": "Turkish",
   "course": "main",
+  "everyday": ["breakfast", "lunch"],
   "diet": ["vegetarian"],
   "skill": "Practised",
   "serves": 2,
@@ -34,7 +35,7 @@
     "3": "poach-egg",
     "5": "brown-butter"
   },
-  "tip": "Room-temperature yoghurt, hot butter, hot eggs. Get the temperatures right and this ten-minute dish looks like restaurant food.",
+  "tip": "Room-temperature yoghurt, hot butter, hot eggs. Get the temperatures right and this simple dish looks like restaurant food.",
   "swaps": {
     "gluten": "Serve on gluten-free toast.",
     "onion": "free",
