@@ -4,7 +4,7 @@
  "garlic clove,garlic": {"src":"Garlic, raw","each":4.0,"d":0.6,"v":[6.36,30.96,0.5,2.1,0.089,1.0,17.0,181.0,1.7,25.0,401.0,1.16,0.0,31.2,0.0,0.0,3.0]},
  "garlic bulb": {"src":"Garlic, raw","each":40.0,"d":1.0,"v":[6.36,30.96,0.5,2.1,0.089,1.0,17.0,181.0,1.7,25.0,401.0,1.16,0.0,31.2,0.0,0.0,3.0]},
  "crushed garlic": {"src":"Garlic, raw","each":4.0,"d":0.95,"v":[6.36,30.96,0.5,2.1,0.089,1.0,17.0,181.0,1.7,25.0,401.0,1.16,0.0,31.2,0.0,0.0,3.0]},
- "garlic granule": {"src":"Spices, garlic powder","each":null,"d":0.65,"v":[16.55,63.73,0.73,9.0,0.249,2.43,60.0,79.0,5.65,77.0,1193.0,2.99,0.0,1.2,0.0,0.0,47.0]},
+ "garlic granule,garlic powder": {"src":"Spices, garlic powder","each":null,"d":0.65,"v":[16.55,63.73,0.73,9.0,0.249,2.43,60.0,79.0,5.65,77.0,1193.0,2.99,0.0,1.2,0.0,0.0,47.0]},
  "onion granule": {"src":"Spices, onion powder","each":null,"d":0.5,"v":[10.41,63.92,1.04,15.2,0.219,6.63,73.0,384.0,3.9,113.0,985.0,4.05,0.0,23.4,0.0,0.0,64.0]},
  "olive oil,extra virgin olive oil": {"src":"Oil, olive, salad or cooking","each":null,"d":0.91,"v":[0.0,0,100.0,0.0,13.808,0.0,2.0,1.0,0.56,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0]},
  "rapeseed oil,neutral oil,cold pressed rapeseed oil,chilli oil,vegetable oil,crispy chilli oil,chilli oil with sediment,mustard oil": {"src":"Oil, canola","each":null,"d":0.91,"v":[0.0,0,100.0,0.0,7.365,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},

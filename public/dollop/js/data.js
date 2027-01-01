@@ -36,7 +36,7 @@ function prepare(r, home = {}) {
   [r.kcal, r.protein, r.carbs, r.fat, r.fibre] = r.n ?? [NaN, NaN, NaN, NaN, NaN]; // one of your own may not say
   r.long = /overnight|days?|hrs?|1 hr/.test(r.ahead); // needs starting well before you cook
   r.dark = luminance(r.colour[1]) < 0.36;
-  r.hay = { title: fold(r.title), about: fold([r.cuisine, r.course === 'sweet' ? 'pudding dessert' : '', r.freeze ? 'freezer freeze batch cooking' : '', ...r.diet, r.blurb].join(' ')), items: fold(r.ingredients.map((i) => i[2]).join(' ')) };
+  r.hay = { title: fold(r.title), about: fold([r.cuisine, r.course === 'sweet' ? 'pudding dessert' : '', r.freeze ? 'freezer freeze batch cooking' : '', ...(r.everyday ? ['everyday', ...r.everyday.map((m) => MEALS[m])] : []), ...r.diet, r.blurb].join(' ')), items: fold(r.ingredients.map((i) => i[2]).join(' ')) };
   r.skills = new Set(Object.values(r.why).map((w) => home[w]).filter(Boolean));
   for (const [step, w] of Object.entries(r.why)) r.why[step] = Array.isArray(w) ? w : [...WHYS[w], home[w]]; // [question, answer, skill]
 }
@@ -54,7 +54,8 @@ const luminance = (hex) => {
 };
 export const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').toLowerCase();
 
-export const SKILL = ['Everyday', 'A step up', 'Showpiece'];
+export const SKILL = ['Simple', 'A step up', 'Showpiece'];
+export const MEALS = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Midweek dinner' }; // the Everyday meals section
 export const COURSE = { main: 'Mains', snack: 'Bites and sides', sweet: 'Something sweet' };
 
 // ------------------------------------------------------------------ amounts
@@ -190,6 +191,7 @@ export const isPlant = has('plant-based');
 export const FILTERS = [
   { key: 'time', name: 'Ready in', pick: 'one', options: [['20', '20 min', (r) => r.time <= 20 && !r.long], ['30', '30 min', (r) => r.time <= 30 && !r.long], ['45', '45 min', (r) => r.time <= 45 && !r.long], ['60', '1 hour', (r) => r.time <= 60 && !r.long]] },
   { key: 'course', name: 'Course', pick: 'one', options: Object.entries(COURSE).map(([k, v]) => [k, v, (r) => r.course === k]) },
+  { key: 'meal', name: 'Everyday meals', pick: 'any', options: [] },
   { key: 'diet', name: 'What’s in it', pick: 'any', options: [['vegetarian', 'Vegetarian', has('vegetarian')], ['plant', 'Plant-based', isPlant], ['fish', 'Fish and seafood', has('fish', 'seafood')], ['chicken', 'Chicken', has('chicken')], ['beef', 'Beef', has('beef')], ['lamb', 'Lamb', has('lamb')], ['pork', 'Pork', has('pork')], ['duck', 'Duck and game', has('duck', 'game')]] },
   { key: 'free', name: 'Free from', pick: 'all', note: 'Hides any recipe that lists it, even as an optional extra. Raw tomato also covers tomato that’s only lightly cooked. Lactose still shows mature hard cheeses like Parmesan and Cheddar, as they have next to none. For a milk allergy, pick Milk instead. Onion includes shallots, leeks, chives and spring onions, and still shows recipes that work without them. Open the recipe to see how. Your own recipes are hidden, as Dollop can’t check them.', options: Object.entries(ALLERGENS).map(([k, [name]]) => [k, name, (r) => r.contains && (k === 'onion' ? r.swaps[1] : !r.contains[k])]) },
   { key: 'macros', name: 'Per serving', pick: 'all', options: [['p30', '30g+ protein', (r) => r.protein >= 30], ['p40', '40g+ protein', (r) => r.protein >= 40], ['c60', '60g+ carbs', (r) => r.carbs >= 60], ['f10', '10g+ fibre', (r) => r.fibre >= 10], ['iron', 'Plenty of iron', (r) => r.m && r.m[4] >= 7]] },
@@ -201,6 +203,8 @@ export const FILTERS = [
 export function setCuisines() {
   const n = new Map();
   for (const r of RECIPES) if (r.cuisine) n.set(r.cuisine, (n.get(r.cuisine) ?? 0) + 1);
+  // Only the meals that have something in them.
+  FILTERS.find((f) => f.key === 'meal').options = Object.entries(MEALS).map(([k, name]) => [k, name, (r) => r.everyday?.includes(k)]).filter(([, , test]) => RECIPES.some(test));
   FILTERS.find((f) => f.key === 'cuisine').options = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c]) => [c, c, (r) => r.cuisine === c]);
 }
 const by = (k, way = -1) => (a, b) => isNaN(a[k]) - isNaN(b[k]) || (a[k] - b[k]) * way || 0; // recipes that don't say go last

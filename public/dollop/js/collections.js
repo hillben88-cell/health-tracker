@@ -7,7 +7,11 @@ const rule = (test, sort) => ({ has: test, list: () => { const l = matching(test
 const main = (r) => r.course === 'main';
 const COURSES = ['main', 'snack', 'sweet'];
 
+const MEAL = ['breakfast', 'lunch', 'dinner'];
+
 export const COLLECTIONS = {
+  // Anything with "everyday" in its file. It has its own way in on Home and Search, apart from the sets for cooking properly.
+  everyday: { name: 'Everyday meals', line: 'Simple breakfasts, lunches and midweek dinners.', cover: 'curried-lamb-meatballs', ...rule((r) => Boolean(r.everyday), (a, b) => MEAL.indexOf(a.everyday[0]) - MEAL.indexOf(b.everyday[0])) },
   quick: { name: 'Ready in 30', line: 'Proper dinners, half an hour, no waiting around.', cover: 'carbonara', ...rule((r) => main(r) && r.time <= 35 && !r.long, (a, b) => a.time - b.time) },
   protein: { name: 'Big protein', line: '45g or more in every serving.', cover: 'korean-fried-chicken', ...rule((r) => main(r) && r.protein >= 45, (a, b) => b.protein - a.protein) },
   carbs: { name: 'Carb up', line: 'The night before a long one. 60g of carbs or more.', cover: 'pad-thai', ...rule((r) => main(r) && r.carbs >= 60, (a, b) => b.carbs - a.carbs) },

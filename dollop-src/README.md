@@ -57,6 +57,9 @@ syncing. There are two small server functions, both optional:
 
 ## The same dish with something else in it
 
+`everyday` puts a recipe in **Everyday meals**, apart from the collections for cooking properly: `"everyday": ["lunch", "dinner"]`, from `breakfast`,
+`lunch` and `dinner`, the likeliest first. Once two meals have something in them, buttons for each appear at the top of the section.
+
 `usedIn` is for basics such as pasta dough: a list of recipe ids, shown under it as "Make something with it".
 
 `proteins` gives a recipe a "Make it with" choice, for dishes that work with several things (not ones that are about one

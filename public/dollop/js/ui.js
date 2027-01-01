@@ -49,8 +49,8 @@ export function toggleSave(id) {
 
 /** "Thai · 34g protein", or as much of that as is known. */
 export const about = (r) => [r.mine ? 'Your recipe' : r.cuisine, r.n ? `${r.protein}g protein` : ''].filter(Boolean).join(' · ');
-export const card = (r, { eager = false, meta } = {}) => html`<article class="card" data-id="${r.id}">
-  <a href="#/r/${r.id}" class="card-link"><span class="pic" style="background:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" ${eager ? '' : raw('loading="lazy"')} decoding="async" /><span class="tag">${duration(r.time)}</span></span>
+export const card = (r, { eager = false, meta, solo = false } = {}) => html`<article class="card ${solo ? 'solo' : ''}" data-id="${r.id}">
+  <a href="#/r/${r.id}" class="card-link"><span class="pic" style="background:${r.colour[1]}"><img src="${(solo ? full : thumb)(r.id)}" alt="" width="400" height="500" ${eager ? '' : raw('loading="lazy"')} decoding="async" /><span class="tag">${duration(r.time)}</span></span>
   <h3>${r.title}</h3><p class="meta">${meta ?? about(r)}</p></a>${heart(r)}</article>`;
 export const grid = (list, opts) => html`<div class="grid">${list.map((r) => card(r, opts))}</div>`;
 /** A row of cards to swipe through. `band` sets it on a colour, from edge to edge. */

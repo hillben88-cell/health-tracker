@@ -100,3 +100,10 @@ def batter(rise=.3):
             e = np.clip((k - .68) / .25, 0, 1); e = e * e * (3 - 2 * e); return (.05 + .13 * n + e * rise * (1 + crown)) * (1 - .45 * np.clip((k - .95) / .05, 0, 1) ** 2)
         _surface(pl, R, pl.level, g, 'yorkie', sq, ay, rings=170, seg=460, amp=0, tfn=lambda d: .1 + np.clip(d / rise, 0, 2) ** 1.3 * .72)
     return f
+
+# Curried meatballs: a craggy crust, gold where the yoghurt and spice have toasted and dark where it's caught, and a spoonful of the dressing.
+defmat('curryball', [(0, 'c98a3c'), (.45, 'a8602a'), (.8, '7a3d1b'), (1, '4a2210')], rough=.5, coat=.22, var=.16, spots=('3f1d0e', 6, .42, .35), bump=(.9, 20))
+def _curryball(rng): k = I(rng); p = lump(ball(.145, 18, 'curryball', 1.04, 1, .93), .22, 2.6, k); V = p[0]; return [lump([V, p[1], p[2], np.clip(.42 + fbm(V * 9, 1.4, 3, k) * .9, 0, 1), p[4]], .06, 9, k + 3)]
+ing('curryball', r=.15, tilt=.2)(_curryball)
+defmat('curryyog', 'efb93f', rough=.3, coat=.4, sss=.15, var=.03)
+ing('curryyog', r=.16, tilt=.1)(lambda rng: [lump(ball(.16, 18, 'curryyog', 1.3, 1.05, .36), .2, 1.5, I(rng), 3)])

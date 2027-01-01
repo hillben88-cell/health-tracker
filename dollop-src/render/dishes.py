@@ -197,6 +197,7 @@ D['moqueca'] = dish('pistachio', 'dark', 'pot', sauce('e8902c', 'f4b458', 'cf5a1
 D['chimichurri-steak'] = ['coral', ('board', 'wood'), 'steakslice*9 @-.06,.06 a12 >1.35 s1.3', drizzle('4a7a1a', 2, .04, .34, at=(-.05, .06)), 'herbbit*160 @-.05,.06 r.5; chilli*9 @-.05,.06 r.45 s.8; newpotato*8 @.66,-.5 r.24; rocket*9 @-.7,-.5 r.22; lemonhalf @.86,.54; salt*20 r.5']
 
 # ---- Middle Eastern, North African, Greek, Turkish, Persian, Georgian
+D['curried-lamb-meatballs'] = pl_('cobalt', 'glaze', 'gem*9 @0,0 i.5 r.9 s1.25; gem*8 r.5 s1.3; gem*9 i.3 r.84 s1', 'tomato*9 i.34 r.84 s1.15; onion_pink*20 i.3 r.84 s1.08', 'curryball*9 r.58 s1.14 a0', 'curryyog*5 r.4 s.92 z.02', drizzle('efb93f', 1, .034, .5), 'herbbit*46 r.66; chives*9 r.5; lemon @.74,-.4 s1.1', side('bowl', 'glaze', .3, (-.78, -1.24), dip('e9ae38', 'f5ca66', h=.05), 'herbbit*14'))
 D['lamb-kofta'] = pl_('sky', 'glaze', 'minibread @-.2,.26 s1.5; minibread @.1,.1 s1.5', drizzle('ecd9ae', 1, .03, .5), 'kofta*5 @.02,-.06 a20 >1.1 s1.15; onion_pink*13 @.1,-.1 r.5; tomato*4 @.56,.42 r.2; cucumber*5 @-.56,-.38 r.18 s.8; parsley*9; spice*70', side('bowl', 'dark', .28, (-.8, -1.24), dip('f2e4c4', 'fbf4de', h=.04), 'spice*12'))
 D['musakhan'] = ['teal', ('roundboard', 'wood'), flatbase(.98, 'flat', .05), 'onion_gold*70 r.72; thigh*4 r.66 s.98; pinenut*50; spice*150; parsley*9; lemon @.62,-.5']
 D['shakshuka'] = dish('butter', 'iron', 'pan', sauce('b52c0c', 'd2521e', 'd8781e'), 'pepper_red*13; friedegg*4 r.84 s.95 z.03; feta*20 s.75; coriander*11; flake*30', props('minibread @-.76,-1.34'))

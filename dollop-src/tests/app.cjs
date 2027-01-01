@@ -97,7 +97,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await page.click('[data-shuffle]');
       check('shuffle shows a different dish', (await page.textContent('.feature h2')) !== first, first);
       const ids = await page.$$eval('.home .rail .card, .home .feature', (l) => l.map((x) => x.dataset.id));
-      const lost = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); return Object.entries(COLLECTIONS).filter(([, c]) => c.list().length < 8 || !c.list().some((r) => r.id === c.cover)).map(([k]) => k); });
+      const lost = await page.evaluate(async () => { const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); return Object.entries(COLLECTIONS).filter(([k, c]) => c.list().length < (k === 'everyday' ? 1 : 8) || !c.list().some((r) => r.id === c.cover)).map(([k]) => k); });
       check('every collection has plenty in it, its cover included', !lost.length, lost);
       const heads = await page.evaluate(async () => {
         const { COLLECTIONS } = await import(new URL('js/collections.js', location.href)); const { SKILLS } = await import(new URL('js/data.js', location.href)); const { cuisines } = await import(new URL('js/views/home.js', location.href));
@@ -607,6 +607,20 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       await open('/r/fresh-egg-pasta-dough');
       const rails = await page.$$eval('.rail-wrap', (l) => l.map((x) => [x.querySelector('h2').textContent, [...x.querySelectorAll('a[href^="#/r/"]')].map((a) => a.hash)]));
       const [use, more] = ['Make something with it', 'More like this'].map((t) => new Set(rails.find((x) => x[0] === t)?.[1]));
+      // Everyday meals: its own way in, apart from the collections for cooking properly.
+      for (const from of ['/', '/search']) {
+        await open(from);
+        check(`Everyday meals is easy to get to from ${from === '/' ? 'Home' : 'Search'}`, (await page.$$('.tile.wide[href="#/c/everyday"]')).length === 1 && (await page.$eval('.tile.wide img', (i) => i.decode().then(() => i.naturalWidth > 0))));
+      }
+      await page.click('.tile.wide');
+      await page.waitForSelector('.set-head + .bar ~ [data-found] .card');
+      const meals = await page.evaluate(async () => { const { RECIPES, MEALS } = await import(new URL('js/data.js', location.href)); return [RECIPES.filter((r) => r.everyday).map((r) => r.id).sort(), Object.values(MEALS).map((m) => m.toLowerCase())]; });
+      const inIt = await page.$$eval('[data-found] .card', (l) => l.map((x) => [x.dataset.id, x.querySelector('.meta').textContent]));
+      check('it has every everyday meal and nothing else', inIt.length && inIt.map((x) => x[0]).sort().join() === meals[0].join(), inIt);
+      check('and each says which meal it’s for', inIt.every(([, m]) => m.split(' or ').every((x) => meals[1].includes(x.toLowerCase()))), inIt);
+      await open('/search?q=midweek');
+      check('searching for midweek finds them', (await page.$$eval('[data-found] .card', (l) => l.map((x) => x.dataset.id))).includes('curried-lamb-meatballs'));
+      await open('/r/fresh-egg-pasta-dough');
       check('a basic shows what to make with it', use.has('#/r/tagliatelle-al-limone') && use.has('#/r/lasagne') && more.size > 3 && ![...more].some((x) => use.has(x)), JSON.stringify(rails));
     }),
 
