@@ -4,9 +4,9 @@
 // installs it, and only the files that changed are downloaded. It's written by
 // dollop-src/scripts/stamp-sw.mjs (the recipe build runs that); run it after changing anything in public/dollop.
 // FILES:START
-const VERSION = 'dollop-7d5a66d712';
+const VERSION = 'dollop-d2f084189e';
 const FILES = {
-  'css/app.css': '7880a946af',
+  'css/app.css': '48d8ffeabc',
   'data/recipes.json': '38914c530b',
   'fonts/figtree.woff2': '4ba7d3d096',
   'fonts/parkinsans.woff2': 'c06194d695',
@@ -781,11 +781,11 @@ const FILES = {
   'img/thumb/white-loaf.webp': '764249698c',
   'img/thumb/yakitori.webp': '6e404a7a07',
   'img/thumb/zaatar-crackers.webp': 'c97d8580c5',
-  'index.html': '3c179c950e',
-  'js/app.js': 'e064fcb045',
+  'index.html': '850db13020',
+  'js/app.js': '7f361d29f4',
   'js/awake.js': '608b682cd4',
   'js/collections.js': '00df9f1f66',
-  'js/core.js': 'd5c2d93b10',
+  'js/core.js': '5412b1b1bf',
   'js/data.js': '72265e3e1e',
   'js/freezer.js': '3759456b9e',
   'js/fridge.js': '66d4d214c5',
@@ -795,10 +795,10 @@ const FILES = {
   'js/parse.js': '4b84eaa959',
   'js/photos.js': 'fa42792c4a',
   'js/schedule.js': '6f3687eef8',
-  'js/start.js': 'a5cd16564c',
-  'js/sync.js': 'e7c04e71c8',
+  'js/start.js': 'b2120ecbfb',
+  'js/sync.js': '5c653c4d51',
   'js/timers.js': '16e515408e',
-  'js/ui.js': 'd62d26aefd',
+  'js/ui.js': '901c8ce2a9',
   'js/views/cook.js': '364cdc9f8e',
   'js/views/edit.js': '1d0b5332f9',
   'js/views/freezer.js': 'adf068f005',
@@ -806,13 +806,13 @@ const FILES = {
   'js/views/home.js': '61fabcaf34',
   'js/views/plan.js': 'c6b95e7b90',
   'js/views/recipe.js': 'a60fcd2e6b',
-  'js/views/saved.js': 'cdee1ad117',
+  'js/views/saved.js': 'f0a411ca48',
   'js/views/search.js': 'c1e3834b12',
   'js/views/send.js': 'b6bd656093',
-  'js/views/settings.js': '69dc6280ef',
+  'js/views/settings.js': 'e6b2df6221',
   'js/views/shop.js': '0d8a9dc92d',
   'js/views/skills.js': 'afccc0cbae',
-  'js/views/sync.js': 'bd835b8276',
+  'js/views/sync.js': 'a76fe6da48',
   'js/views/together.js': '6e554043a8',
   'manifest.webmanifest': '8909f0bcfb',
 };

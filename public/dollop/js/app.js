@@ -175,7 +175,7 @@ try {
   if (!history.state) history.replaceState({ depth: 0, key: 'first' }, '');
   depth = history.state.depth ?? 0;
   render();
-  curtainUp({ open(path) { depth = 1; history.pushState({ depth, key: `${Date.now()}` }, '', `#${path}`); render(); } });
+  curtainUp({ open(path) { depth = 1; history.pushState({ depth, key: `${Date.now()}` }, '', `#${path}`); render(); } }).then(() => { theme.content = view.tint ?? '#ffffff'; onScroll(); });
   initTimers();
   initSync();
   navigator.storage?.persist?.().catch(() => {});

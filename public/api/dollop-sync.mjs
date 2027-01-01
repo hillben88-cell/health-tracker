@@ -1,5 +1,7 @@
 // Keeps a kitchen's devices in step: saved recipes, plan, shopping list and own recipes.
 // A kitchen is a random code. Only a scrambled version of the code is stored, with what those devices share.
+// An account is an email and a password that remember which kitchen is someone's, so they can sign in on any device. The email is
+// scrambled, and the code is locked with the password itself, so nobody can read either from the database.
 // This is Dollop's, not Elevenses'. It lives here because this project already has a database connected, so nobody has
 // to set up another. Dollop's own address passes /api/sync on to it (see public/dollop/vercel.json), and everything it
 // stores starts with "dollop:", apart from the puzzle counts. Vercel adds the database's address and token as
@@ -7,8 +9,11 @@
 //
 //   dollop:k:<code, hashed>   hash: item → "time|revision|json", plus _rev (goes up with each change) and _size
 //   dollop:ph:<code, hashed>  hash: recipe id → photo
+//   dollop:a:<email, hashed>  someone's account: a check on their password, and their kitchen's code locked with it
+//   dollop:l:<what>           how many tries there have been, so nobody can guess a password
 //   dollop:b:<day>            how much has been sent today, so nobody can fill the database the puzzles share
-import { createHash, randomInt } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
 
 const KEEP = 400 * 86400; // seconds: a kitchen nobody opens for over a year is cleared away
 const LETTERS = 'ABCDEFGHJKMNPQRSTVWXYZ23456789'; // nothing that looks like something else
@@ -70,7 +75,8 @@ redis.call('EXPIRE',k,ARGV[1])
 if full then return -2 end
 return wrote and rev or tonumber(cur)`;
 
-const ITEM = /^(?:(?:saved|cooked|notes|serves|plan|mine)\/[\w-]{1,60}|shop\/[rxd]\/[^\u0000-\u001f]{1,120}|fridge|together)$/;
+const ITEM = /^(?:(?:saved|cooked|notes|serves|plan|mine|stock|training|days|usual)\/[\w-]{1,60}|shop\/[rxd]\/[^\u0000-\u001f]{1,120}|fridge|together)$/;
+const NEWER = /^(?:stock|training|days|usual)\//; // a phone still running an older Dollop wouldn't know what to do with these
 function tidy(changes, now) {
   const args = [];
   const list = Object.entries(changes ?? {});
@@ -82,6 +88,113 @@ function tidy(changes, now) {
     args.push(key, String(Math.max(0, Math.min(Math.round(c[0]), now))), value); // a phone with its clock set ahead can't win for ever
   }
   return args;
+}
+
+// ------------------------------------------------------------------ accounts
+const stretch = promisify(scrypt);
+const COST = { N: 32768, r: 8, p: 1, maxmem: 96 * 1024 * 1024 };
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
+const tidyEmail = (e) => { const t = String(e ?? '').trim().toLowerCase(); return t.length < 200 && EMAIL.test(t) ? t : null; };
+const goodPassword = (p) => typeof p === 'string' && p.length >= 8 && p.length <= 200;
+const account = (email) => hash(`email ${email}`);
+/** Half of what the password turns into checks it next time. The other half locks the code, and isn't kept. */
+async function seal(password, code) {
+  const salt = randomBytes(16);
+  const k = await stretch(password.normalize('NFKC'), salt, 64, COST);
+  const iv = randomBytes(12);
+  const c = createCipheriv('aes-256-gcm', k.subarray(32), iv);
+  const d = Buffer.concat([c.update(code, 'utf8'), c.final()]);
+  return JSON.stringify({ s: salt.toString('base64'), p: k.subarray(0, 32).toString('base64'), c: [iv, c.getAuthTag(), d].map((x) => x.toString('base64')), k: hash(code) });
+}
+async function unseal(password, kept) {
+  const a = kept ? JSON.parse(kept) : { s: 'A'.repeat(22), p: 'A'.repeat(43) }; // just as much work when there's no such account, so timing gives nothing away
+  const k = await stretch(String(password ?? '').slice(0, 200).normalize('NFKC'), Buffer.from(a.s, 'base64'), 64, COST);
+  if (!timingSafeEqual(k.subarray(0, 32), Buffer.from(a.p, 'base64')) || !kept) return null;
+  const [iv, tag, d] = a.c.map((x) => Buffer.from(x, 'base64'));
+  const c = createDecipheriv('aes-256-gcm', k.subarray(32), iv);
+  c.setAuthTag(tag);
+  return Buffer.concat([c.update(d), c.final()]).toString('utf8');
+}
+/** Too many tries in the last quarter of an hour? */
+async function tooMany(db, what, most) { const k = `dollop:l:${what}`; const [n] = await run(db, ['INCR', k]); if (n === 1) await run(db, ['EXPIRE', k, 900]); return n > most; }
+const caller = (request) => hash(request.headers.get('x-forwarded-for')?.split(',')[0] ?? '').slice(0, 16);
+
+/** A new kitchen, unless there have been too many today. */
+async function newKitchen(db, request, now) {
+  const day = new Date(now).toISOString().slice(0, 10);
+  const who = `dollop:n:${day}:${caller(request)}`;
+  const [mine, , all] = await run(db, ['INCR', who], ['EXPIRE', who, 90000], ['INCR', `dollop:n:${day}`], ['EXPIRE', `dollop:n:${day}`, 90000]);
+  if (mine > MAX.perPerson || all > MAX.perDay) return null;
+  const code = Array.from({ length: 12 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
+  await opened(db, code);
+  return code;
+}
+const opened = (db, code) => { const k = `dollop:k:${hash(code)}`; return run(db, ['HSET', k, '_rev', '1', '_size', '0'], ['EXPIRE', k, KEEP]); };
+
+const ACCOUNT = {
+  // With a code, the account goes with a kitchen that's already there: this device's, or someone else's they've been asked to share.
+  async signup({ db, q, email, request, now }) {
+    if (!goodPassword(q.password)) return reply(400, { why: 'short' });
+    const a = account(email);
+    const [had] = await run(db, ['EXISTS', `dollop:a:${a}`]);
+    if (had) return reply(409, { why: 'taken' });
+    let code = q.code ? tidyCode(q.code) : null;
+    if (q.code && (!code || !(await run(db, ['EXISTS', `dollop:k:${hash(code)}`]))[0])) return reply(404, { why: 'none' });
+    code ??= await newKitchen(db, request, now);
+    if (!code) return reply(429, { why: 'busy' });
+    const [made] = await run(db, ['SET', `dollop:a:${a}`, await seal(q.password, code), 'NX', 'EX', KEEP * 2]);
+    if (made !== 'OK') return reply(409, { why: 'taken' });
+    await run(db, ['HINCRBY', `dollop:k:${hash(code)}`, '_n', 1]);
+    return reply(200, { code, key: a });
+  },
+  async signin({ db, q, email }) {
+    const a = account(email);
+    const [kept] = await run(db, ['GET', `dollop:a:${a}`]);
+    const code = await unseal(q.password, kept);
+    if (!code) return reply(401, { why: 'wrong' });
+    const [there] = await run(db, ['EXISTS', `dollop:k:${hash(code)}`], ['EXPIRE', `dollop:a:${a}`, KEEP * 2], ['DEL', `dollop:l:in:${a}`]);
+    if (!there) { await opened(db, code); await run(db, ['HINCRBY', `dollop:k:${hash(code)}`, '_n', 1]); } // cleared away, or deleted by someone they shared it with
+    return reply(200, { code, key: a });
+  },
+  // A device that's signed in knows the code, which already opens everything the password does. So that's enough to choose a new one.
+  async password({ db, q, email }) {
+    if (!goodPassword(q.password)) return reply(400, { why: 'short' });
+    const a = account(email);
+    const code = tidyCode(q.code);
+    const [kept] = await run(db, ['GET', `dollop:a:${a}`]);
+    if (!code || !kept || JSON.parse(kept).k !== hash(code)) return reply(401, { why: 'match' });
+    await run(db, ['SET', `dollop:a:${a}`, await seal(q.password, code), 'EX', KEEP * 2]);
+    return reply(200, { code, key: a });
+  },
+  // Share someone else's kitchen from now on.
+  async move({ db, q, email }) {
+    const a = account(email);
+    const [kept] = await run(db, ['GET', `dollop:a:${a}`]);
+    const old = await unseal(q.password, kept);
+    if (!old) return reply(401, { why: 'wrong' });
+    const code = tidyCode(q.code);
+    if (!code || !(await run(db, ['EXISTS', `dollop:k:${hash(code)}`]))[0]) return reply(404, { why: 'none' });
+    await run(db, ['SET', `dollop:a:${a}`, await seal(q.password, code), 'EX', KEEP * 2], ['HINCRBY', `dollop:k:${hash(code)}`, '_n', 1]);
+    await left(db, old);
+    return reply(200, { code, key: a });
+  },
+  async leave({ db, q, email }) {
+    const a = account(email);
+    const [kept] = await run(db, ['GET', `dollop:a:${a}`]);
+    const code = await unseal(q.password, kept);
+    if (!code) return reply(401, { why: 'wrong' });
+    await run(db, ['DEL', `dollop:a:${a}`]);
+    await left(db, code);
+    return reply(200, {});
+  },
+};
+/** Someone's account no longer goes with this kitchen. It's deleted with the last of them, so nothing of theirs is left behind. */
+async function left(db, code) {
+  const k = `dollop:k:${hash(code)}`;
+  const [there] = await run(db, ['EXISTS', k]);
+  if (!there) return;
+  const [n] = await run(db, ['HINCRBY', k, '_n', -1]);
+  if (n <= 0) await run(db, ['DEL', k, `dollop:ph:${hash(code)}`]);
 }
 
 export async function POST(request) {
@@ -98,14 +211,14 @@ export async function POST(request) {
   const now = Date.now();
   try {
     if (q.op === 'create') {
-      const day = new Date(now).toISOString().slice(0, 10);
-      const who = `dollop:n:${day}:${hash(request.headers.get('x-forwarded-for')?.split(',')[0] ?? '').slice(0, 16)}`;
-      const [mine, , all] = await run(db, ['INCR', who], ['EXPIRE', who, 90000], ['INCR', `dollop:n:${day}`], ['EXPIRE', `dollop:n:${day}`, 90000]);
-      if (mine > MAX.perPerson || all > MAX.perDay) return reply(429, { why: 'busy' });
-      const code = Array.from({ length: 12 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
-      const k = `dollop:k:${hash(code)}`;
-      await run(db, ['HSET', k, '_rev', '1', '_size', '0'], ['EXPIRE', k, KEEP]);
-      return reply(200, { code, rev: 1 });
+      const code = await newKitchen(db, request, now);
+      return code ? reply(200, { code, rev: 1 }) : reply(429, { why: 'busy' });
+    }
+    if (Object.hasOwn(ACCOUNT, q.op)) {
+      const email = tidyEmail(q.email);
+      if (!email) return reply(400, { why: 'email' });
+      if ((await tooMany(db, `in:${account(email)}`, 10)) || (await tooMany(db, `ip:${caller(request)}`, 60))) return reply(429, { why: 'tries' });
+      return await ACCOUNT[q.op]({ db, q, email, request, now });
     }
     const code = tidyCode(q.code);
     if (!code) return reply(404, { why: 'none' });
@@ -116,6 +229,7 @@ export async function POST(request) {
       if (!args) return reply(400, { why: 'bad' });
       if (args.length && !(await room(db, args.join('').length, now))) return reply(429, { why: 'later' });
       const since = Number(q.rev) || 0;
+      if (/^[0-9a-f]{40}$/.test(q.key)) await run(db, ['EXPIRE', `dollop:a:${q.key}`, KEEP * 2]); // the app says this once a day, so an account in use is never cleared away
       let rev;
       let full = false;
       if (args.length) [rev] = await run(db, ['EVAL', MERGE, 1, k, KEEP, MAX.kitchen, ...args]);
@@ -130,6 +244,7 @@ export async function POST(request) {
         if (flat[i] === '_rev') latest = Number(flat[i + 1]);
         if (flat[i][0] === '_') continue;
         const [, t, r, json] = /^(\d+)\|(\d+)\|([\s\S]*)$/.exec(flat[i + 1]) ?? [];
+        if (NEWER.test(flat[i]) && !(q.v >= 2)) continue;
         if (Number(r) > since || since > Number(rev)) items[flat[i]] = [Number(t), JSON.parse(json)];
       }
       return reply(200, { rev: latest, items, full });

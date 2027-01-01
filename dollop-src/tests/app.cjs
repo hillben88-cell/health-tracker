@@ -1,5 +1,6 @@
 // Walks through Dollop the way a cook would, on a phone-sized screen, and checks what it finds.
 //   node dollop-src/tests/app.cjs [folder for screenshots]
+//   ONLY=sync,account node dollop-src/tests/app.cjs     just those groups
 // Needs Playwright with Chromium. Starts its own small web server.
 const http = require('http');
 const fs = require('fs');
@@ -60,7 +61,9 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
   await new Promise((r) => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
+  const only = process.env.ONLY?.split(','); // ONLY=plan-shop,sync runs just those groups
   const group = async (name, { started = true, ...opts }, fn) => {
+    if (only && !only.includes(name)) return;
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', ...opts });
     if (started) await ctx.addInitScript(() => { try { sessionStorage.dollopStarted = 1; } catch {} }); // skip the start screen, except where it's what's being checked
     const page = await ctx.newPage();
@@ -71,7 +74,7 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
     const open = async (hash = '/') => { await page.goto(`${base}#${hash}`); await page.waitForSelector('.screen > *'); };
     const shot = (n) => SHOTS && page.screenshot({ path: path.join(SHOTS, `${name}-${n}.png`) });
     const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1') || '{}'));
-    try { await fn({ page, ctx, open, shot, saved }); } catch (e) { check(`${name}: finished`, false, e.message.split('\n')[0]); }
+    try { await fn({ page, ctx, open, shot, saved }); } catch (e) { check(`${name}: finished`, false, e.message.split('\n').slice(0, 4).join(' ')); }
     check(`${name}: no errors`, !errors.length, errors.slice(0, 3));
     await ctx.close();
   };
@@ -938,6 +941,102 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('the food is told apart from what’s done to it', last.join('|').toLowerCase() === 'onions|finely chopped', last);
     }),
 
+    group('account', {}, async ({ page: a, ctx, open, shot }) => {
+      const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
+      const seed = (p, s) => p.addInitScript((x) => localStorage.getItem('dollop:v1') || localStorage.setItem('dollop:v1', x), JSON.stringify(s));
+      const device = async (s = {}) => { const c = await browser.newContext({ viewport: { width: 820, height: 1180 }, serviceWorkers: 'block', reducedMotion: 'reduce' }); await c.addInitScript(() => { try { sessionStorage.dollopStarted = 1; } catch {} }); const p = await c.newPage(); p.setDefaultTimeout(6000); await seed(p, s); await p.goto(`${base}#/saved`); await p.waitForSelector('.screen > *'); return p; };
+      const post = async (q) => { const r = await api.sync.POST(new Request('http://localhost/api/sync', { method: 'POST', body: JSON.stringify(q), headers: { 'x-forwarded-for': q.ip ?? '' } })); return { status: r.status, ...(await r.json()) }; };
+      const fill = async (p, email, password) => { await p.fill('.account [name=email]', email); await p.fill('.account [name=password]', password); await p.click('.account button:not([data-peek])'); };
+      const day = new Date().toLocaleDateString('en-CA');
+      await seed(a, { saved: { moussaka: 1 }, plan: { [day]: [{ id: 'moussaka', serves: 2 }] } });
+      await open('/saved');
+      check('Yours offers to sign in', (await a.textContent('.nudge')).includes('Sign in'));
+      await a.click('.nudge');
+      await a.click('[data-side=new]');
+      await shot('create');
+      await fill(a, 'Cook@Example.com ', 'short');
+      check('a short password isn’t accepted', await a.isVisible('.account [name=password]:invalid') && !(await a.evaluate(() => localStorage.getItem('dollop:sync'))));
+      await fill(a, 'Cook@Example.com ', 'correct horse');
+      await a.waitForSelector('[data-email]');
+      check('an account is made from what’s on this device', (await a.textContent('[data-email]')) === 'cook@example.com');
+      await a.waitForFunction(() => document.querySelector('[data-says]').textContent.startsWith('Up to date'));
+      await shot('signed-in');
+      const code = await a.textContent('[data-code]');
+
+      const b = await device({ saved: { tiramisu: 1 } });
+      await b.click('.nudge');
+      await fill(b, 'cook@example.com', 'wrong horse');
+      await b.waitForFunction(() => document.querySelector('[data-err]').textContent);
+      check('the wrong password gets nowhere', (await b.textContent('[data-err]')).includes('don’t match') && !(await b.isVisible('[data-email]')));
+      await fill(b, ' COOK@example.com', 'correct horse');
+      await b.waitForSelector('[data-email]');
+      const two = await has(b);
+      check('signing in brings the plan and saved recipes, and keeps this device’s', two.plan[day]?.[0].id === 'moussaka' && Object.keys(two.saved).sort().join() === 'moussaka,tiramisu', two.plan);
+      await b.goto(`${base}#/r/pad-thai`);
+      await b.click('[data-save=pad-thai] >> visible=true');
+      await b.waitForFunction(() => !Object.keys(JSON.parse(localStorage.getItem('dollop:sync')).wait).length);
+      await a.goto(`${base}vercel.json`); // picked up again later
+      await open('/saved');
+      await a.waitForFunction(() => document.querySelector('.saved [data-id=pad-thai]'), null, { timeout: 5000 }).catch(() => {});
+      check('a recipe saved on the iPad is saved on the phone', await a.isVisible('.saved [data-id=pad-thai]'));
+
+      const other = await post({ op: 'signup', email: 'someone@else.com', password: 'their own one' });
+      const theirs = await post({ op: 'sync', v: 2, code: other.code, rev: 0, changes: {} });
+      check('someone else’s account has its own empty kitchen', other.code !== code.replace(/-/g, '') && !Object.keys(theirs.items).length, theirs);
+      check('one account for each email', (await post({ op: 'signup', email: 'COOK@example.com', password: 'something else' })).why === 'taken');
+      check('no such account looks the same as a wrong password', (await post({ op: 'signin', email: 'nobody@example.com', password: 'something' })).why === 'wrong');
+      const all = JSON.stringify([...database.data].map(([k, v]) => [k, [...v]]));
+      check('nothing in the database can be read or opened', !/example\.com|horse/.test(all) && !all.includes(code.replace(/-/g, '')) && !all.includes(code));
+      let last; for (let i = 0; i < 11; i += 1) last = await post({ op: 'signin', email: 'someone@else.com', password: `guess ${i}` });
+      check('guessing passwords is stopped', last.why === 'tries' && last.status === 429, last);
+      check('even with the right one, until later', (await post({ op: 'signin', email: 'someone@else.com', password: 'their own one' })).why === 'tries');
+
+      await open('/sync');
+      await a.click('[data-change]');
+      await a.fill('.sheet [name=password]', 'a better one');
+      await a.click('.sheet button:not([data-peek])');
+      await a.waitForFunction(() => document.getElementById('toast').textContent.includes('New password'));
+      check('a new password replaces the old one', (await post({ op: 'signin', email: 'cook@example.com', password: 'correct horse' })).why === 'wrong' && (await post({ op: 'signin', email: 'cook@example.com', password: 'a better one' })).code === code.replace(/-/g, ''));
+      check('it takes the kitchen’s own code to change it', (await post({ op: 'password', email: 'cook@example.com', code: other.code, password: 'stolen now' })).why === 'match');
+
+      await b.goto(`${base}#/sync`);
+      await b.click('[data-out]');
+      await b.waitForSelector('.account');
+      const gone = await has(b);
+      check('signing out clears this device', !Object.keys(gone.saved).length && !Object.keys(gone.plan).length && !(await b.evaluate(() => localStorage.getItem('dollop:sync'))), gone);
+      await b.click('[data-forgot]');
+      await b.fill('.sheet [name=email]', 'cook@example.com');
+      await b.fill('.sheet [name=code]', code.toLowerCase());
+      await b.fill('.sheet [name=password]', 'remembered it');
+      await b.click('.sheet .btn');
+      await b.waitForSelector('[data-email]');
+      check('a forgotten password can be changed with the code', Object.keys((await has(b)).saved).length === 3);
+
+      const friend = await post({ op: 'signup', email: 'friend@example.com', password: 'friend’s own', code });
+      check('two people can have an account each for one kitchen', friend.code === code.replace(/-/g, ''));
+      await b.goto(`${base}#/sync`);
+      await b.click('[data-close]');
+      await b.fill('.sheet [name=password]', 'remembered it');
+      await b.click('.sheet .btn');
+      await b.waitForSelector('[data-side]');
+      check('deleting an account leaves the other person’s kitchen', Object.keys((await post({ op: 'sync', v: 2, code, rev: 0, changes: {} })).items).length > 2);
+      await post({ op: 'leave', email: 'friend@example.com', password: 'friend’s own' });
+      check('and the last to go takes the kitchen with them', (await post({ op: 'sync', v: 2, code, rev: 0, changes: {} })).why === 'none');
+      await b.context().close();
+    }),
+
+    group('newer', {}, async ({ page, open }) => {
+      const post = async (q) => (await api.sync.POST(new Request('http://localhost/api/sync', { method: 'POST', body: JSON.stringify(q) }))).json();
+      const { code } = await post({ op: 'create' });
+      await post({ op: 'sync', v: 2, code, rev: 0, changes: { 'stock/bolognese-1': [Date.now(), { id: 'bolognese', n: 3, at: '2027-01-01' }], 'saved/moussaka': [Date.now(), 1] } });
+      const old = await post({ op: 'sync', code, rev: 0, changes: {} });
+      check('an older Dollop, or Triline, is only sent what it understands', Object.keys(old.items).join() === 'saved/moussaka', old.items);
+      await page.addInitScript(([c, rev]) => localStorage.getItem('dollop:sync') || localStorage.setItem('dollop:sync', JSON.stringify({ code: c, rev, wait: {}, sent: {} })), [code, old.rev]);
+      await open('/saved');
+      await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem('dollop:v1') || '{}').stock ?? {}).length, null, { timeout: 5000 }).catch(() => {});
+      check('and catches up once it’s updated', (await page.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')).stock?.['bolognese-1']?.n)) === 3);
+    }),
+
     group('sync', {}, async ({ page: a, ctx, open }) => {
       const other = await browser.newContext({ viewport: { width: 820, height: 1180 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
       const b = await other.newPage();
@@ -947,11 +1046,13 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
       await open('/sync');
       await a.click('[data-start]');
+      await a.waitForSelector('[data-code]');
       const code = await a.textContent('[data-code]');
       check('a code to share', /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(code), code);
       await b.goto(`${base}#/sync`);
-      await b.fill('[name=code]', code.toLowerCase());
-      await b.click('.join button');
+      await b.click('[data-enter]');
+      await b.fill('.sheet [name=code]', code.toLowerCase());
+      await b.click('.sheet .btn');
       await b.waitForSelector('[data-code]');
       check('joining keeps both devices’ recipes', Object.keys((await has(b)).saved).sort().join() === 'moussaka,tiramisu', (await has(b)).saved);
       await b.goto(`${base}#/shop`);

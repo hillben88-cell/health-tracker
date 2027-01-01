@@ -63,6 +63,7 @@ const STRIPS = [['pizza-margherita', 'rogan-josh', 'shoyu-ramen'], ['shakshuka',
 #start button{min-height:70px;padding:0 9px;border:0;border-radius:26px;background:#fff;color:#141416;font:700 17px/1.2 Figtree,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}#start button:active,#start .on{opacity:.75}
 #start small{display:block;height:1.35em;margin-top:3px;font-size:14px;font-weight:500;line-height:1.35;color:#5e2843;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #start .go{grid-column:1/-1;min-height:62px;border-radius:31px;background:#141416;color:#fff;font-size:20px}
+#start .sign{display:none}.guest #start .sign{display:block;position:absolute;z-index:3;right:18px;top:calc(env(safe-area-inset-top,0px) + 16px);min-height:46px;padding:0 20px;border-radius:23px;font-size:16px}
 @keyframes go{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes deal{from{translate:0 90vh}to{translate:0 0}}
 @media(min-width:700px){#start .name{bottom:94vw;width:44vw}#start p{font-size:3.6vw;margin-top:2.6vw;width:48vw}#start .dishes{top:calc(100% - 68vw)}#start img{width:34vw}#start .choices{max-width:560px;gap:12px;bottom:max(calc(env(safe-area-inset-bottom,0px) + 16px),38px)}#start button{min-height:86px;font-size:21px}#start small{font-size:16px}#start .go{min-height:76px;border-radius:38px;font-size:25px}#start .fade{height:330px}}
@@ -90,9 +91,9 @@ const STRIPS = [['pizza-margherita', 'rogan-josh', 'shoyu-ramen'], ['shakshuka',
   let page = fs.readFileSync(file, 'utf8');
   page = put(page, 'head', `    <style>\n${style}\n    </style>\n    <script>
       // Only when the app is opened on Home, once each time it's opened, and not while a kitchen timer is going. js/start.js takes it away.
-      if (/^(#\\/?)?$/.test(location.hash)) try { if (!sessionStorage.dollopStarted && !JSON.parse(localStorage['dollop:v1'] || '{}').timers?.length) { sessionStorage.dollopStarted = 1; document.documentElement.classList.add('starting'); document.querySelector('meta[name="theme-color"]').content = '${PINK}'; } } catch {}
+      if (/^(#\\/?)?$/.test(location.hash)) try { if (!sessionStorage.dollopStarted && !JSON.parse(localStorage['dollop:v1'] || '{}').timers?.length) { sessionStorage.dollopStarted = 1; document.documentElement.classList.add('starting'); if (!localStorage['dollop:sync']) document.documentElement.classList.add('guest'); document.querySelector('meta[name="theme-color"]').content = '${PINK}'; } } catch {}
     </script>\n${links}`);
-  page = put(page, 'body', `    <div id="start" role="dialog" aria-label="Dollop">${words}<div class="dishes">${STRIPS.map((_, i) => `<img src="img/start/${i + 1}.webp" alt="" width="472" height="1858" onload="this.className='in'" />`).join('')}</div><div class="fade"></div><div class="choices">${[['/', 'Let’s cook'], ['/plan', 'Weekly plan'], ['/shop', 'Shopping list']].map(([to, name], i) => `<button ${i ? '' : 'class="go" '}onclick="window.dollopGo = '${to}'; this.classList.add('on')">${name}${i ? `<small data-line="${to}"></small>` : ''}</button>`).join('')}</div></div>`);
+  page = put(page, 'body', `    <div id="start" role="dialog" aria-label="Dollop">${words}<div class="dishes">${STRIPS.map((_, i) => `<img src="img/start/${i + 1}.webp" alt="" width="472" height="1858" onload="this.className='in'" />`).join('')}</div><div class="fade"></div><button class="sign" onclick="window.dollopGo = '/sync'; this.classList.add('on')">Sign in</button><div class="choices">${[['/', 'Let’s cook'], ['/plan', 'Weekly plan'], ['/shop', 'Shopping list']].map(([to, name], i) => `<button ${i ? '' : 'class="go" '}onclick="window.dollopGo = '${to}'; this.classList.add('on')">${name}${i ? `<small data-line="${to}"></small>` : ''}</button>`).join('')}</div></div>`);
   fs.writeFileSync(file, page);
   await browser.close();
 })();

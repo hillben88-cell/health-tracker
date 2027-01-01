@@ -1,16 +1,18 @@
 // Keeps your devices in step. Every save is compared with what was there before, and just the differences are
 // sent; whatever the others changed comes back. With no signal the changes wait here until there is one.
-import { state, save, onSave } from './core.js';
+import { state, save, onSave, forget } from './core.js';
 import { refreshMine } from './mine.js';
 import { getPhoto, setPhoto, dropPhoto } from './photos.js';
 
 const KEY = 'dollop:sync';
-let me = null; // { code, rev, wait: { item: when it changed }, sent: { photo id: version } }
+const V = 2; // what this version of the app understands. Something newer than it was waits on the server until the app catches up
+let me = null; // { code, rev, v, wait: { item: when it changed }, sent: { photo id: version }, and with an account: email, key, told: the day it last said it's in use }
 try { me = JSON.parse(localStorage.getItem(KEY)); } catch { /* start again */ }
+if (me && me.v !== V) Object.assign(me, { rev: 0, v: V }); // look at everything again, now that it can make sense of it all
 const keepMe = () => { try { if (me) localStorage.setItem(KEY, JSON.stringify(me)); else localStorage.removeItem(KEY); } catch { /* full or private */ } };
 
 // ------------------------------------------------------------------ what's shared, as a flat list of small items
-const MAPS = ['saved', 'cooked', 'notes', 'serves', 'plan', 'mine'];
+const MAPS = ['saved', 'cooked', 'notes', 'serves', 'plan', 'mine', 'stock', 'training', 'days', 'usual'];
 function flat() {
   const out = new Map();
   for (const m of MAPS) for (const [k, v] of Object.entries(state[m])) out.set(`${m}/${k}`, v);
@@ -28,6 +30,7 @@ function put(key, v) {
   if (MAPS.includes(a)) { const k = [b, ...rest].join('/'); if (v == null) delete state[a][k]; else state[a][k] = v; return; }
   if (a === 'fridge') { state.fridge.splice(0, Infinity, ...(v ?? [])); return; }
   if (a === 'together') { Object.assign(state.together, v ?? { dishes: [], done: {}, late: 0 }); return; }
+  if (a !== 'shop') return; // from a newer Dollop than this one
   const k = rest.join('/');
   const s = state.shop;
   if (b === 'd') { if (v) s.done[k] = 1; else delete s.done[k]; return; }
@@ -53,6 +56,8 @@ function notice() {
 // ------------------------------------------------------------------ talking to the server
 export const status = { on: Boolean(me), busy: false, at: 0, trouble: '' };
 export const code = () => me?.code ?? '';
+/** The email they're signed in with, if there is one. */
+export const email = () => me?.email ?? '';
 export const pretty = (c) => c.replace(/(.{4})(?=.)/g, '$1-');
 const tell = () => { status.on = Boolean(me); document.dispatchEvent(new CustomEvent('dollop:sync')); };
 async function ask(body) {
@@ -76,8 +81,11 @@ export async function syncNow() {
       const now = flat();
       const batch = Object.entries(me.wait).slice(0, 200);
       const changes = Object.fromEntries(batch.map(([k, t]) => [k, [t, now.get(k) ?? null]]));
-      const got = await ask({ op: 'sync', code: kitchen, rev: me.rev, changes });
+      const day = new Date().toDateString();
+      const key = me.key && me.told !== day ? me.key : undefined; // once a day, so the account's known to be in use
+      const got = await ask({ op: 'sync', v: V, code: kitchen, rev: me.rev, changes, key });
       if (me?.code !== kitchen) return;
+      if (key) me.told = day;
       notice(); // anything tapped while that was on its way
       for (const [k, t] of batch) if (me.wait[k] === t) delete me.wait[k];
       let fresh = false;
@@ -102,7 +110,7 @@ export async function syncNow() {
     await photos(kitchen);
   } catch (e) {
     status.trouble = e.why ?? 'trouble';
-    if (e.why === 'none' && me?.code === kitchen) { me = null; keepMe(); document.dispatchEvent(new CustomEvent('dollop:toast', { detail: 'The shared copy has been deleted. Everything’s still on this device.' })); }
+    if (e.why === 'none' && me?.code === kitchen) { const signed = me.email; me = null; keepMe(); document.dispatchEvent(new CustomEvent('dollop:toast', { detail: signed ? 'The shared kitchen has been deleted. Everything’s still on this device. Sign in again to start afresh.' : 'The shared copy has been deleted. Everything’s still on this device.' })); }
   } finally {
     status.busy = false;
     tell();
@@ -135,7 +143,7 @@ let timer;
 const soon = (ms = 700) => { clearTimeout(timer); timer = setTimeout(syncNow, ms); };
 const pace = () => (/^#\/shop/.test(location.hash) ? 5000 : 30000); // two people in different aisles need to see each other's ticks
 
-const begin = (c, rev, when) => { me = { code: c, rev, wait: {}, sent: {} }; look(); for (const k of seen.keys()) me.wait[k] = when; keepMe(); tell(); };
+const begin = (c, rev, when) => { me = { code: c, rev, v: V, wait: {}, sent: {} }; look(); for (const k of seen.keys()) me.wait[k] = when; keepMe(); tell(); };
 /** Start a kitchen with what's on this device. */
 export async function start() { const got = await ask({ op: 'create' }); begin(got.code, 0, Date.now()); await syncNow(); }
 /** Join one. What's already in it wins; anything only on this device is added. */
@@ -148,6 +156,53 @@ export async function join(typed) {
 }
 export function stop() { me = null; keepMe(); clearTimeout(timer); tell(); }
 export async function wipe() { await ask({ op: 'delete', code: me.code }); stop(); }
+
+// ------------------------------------------------------------------ an account: the same kitchen wherever they sign in
+const tidy = (c) => (c ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const signed = (mail, got) => { Object.assign(me, { email: mail.trim().toLowerCase(), key: got.key, told: new Date().toDateString() }); keepMe(); tell(); };
+const must = () => { if (status.trouble && status.trouble !== 'full') throw Object.assign(new Error(status.trouble), { why: status.trouble }); };
+/** Use this kitchen from now on. What's already in it wins; anything only on this device is added. */
+const into = (c) => { if (me?.code !== c) begin(c, 0, 1); };
+/** Make an account, for the kitchen on this device or for one they've been given the code to. */
+export async function signUp(mail, password, theirs) {
+  const given = tidy(theirs) || me?.code;
+  const got = await ask({ op: 'signup', email: mail, password, code: given || undefined });
+  if (given) into(got.code); else begin(got.code, 0, Date.now());
+  signed(mail, got);
+  await syncNow();
+}
+export async function signIn(mail, password) {
+  const got = await ask({ op: 'signin', email: mail, password });
+  into(got.code);
+  signed(mail, got);
+  await syncNow();
+  must();
+}
+/** A new password, from a device that's signed in or with the kitchen's code. */
+export async function newPassword(mail, password, theirs) {
+  const got = await ask({ op: 'password', email: mail, password, code: tidy(theirs) || me?.code });
+  into(got.code);
+  signed(mail, got);
+  await syncNow();
+}
+export async function moveTo(theirs, password) {
+  const mail = me.email;
+  const got = await ask({ op: 'move', email: mail, password, code: tidy(theirs) });
+  into(got.code);
+  signed(mail, got);
+  await syncNow();
+}
+/** Take everything of theirs off this device. It's all in the account, so first make sure of that: false if something's still waiting to go. */
+export async function signOut({ sure = false } = {}) {
+  await syncNow();
+  if (!sure && me && (status.trouble || Object.keys(me.wait).length)) return false;
+  stop();
+  for (const id of Object.keys(state.mine)) await dropPhoto(id).catch(() => {});
+  forget();
+  refreshMine();
+  return true;
+}
+export async function closeAccount(password) { await ask({ op: 'leave', email: me.email, password }); stop(); }
 
 export function initSync() {
   look();

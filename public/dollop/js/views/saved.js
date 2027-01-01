@@ -23,6 +23,6 @@ export default function saved(params) {
     title: 'Yours',
     ...PINK_PAGE,
     live: true,
-    body: html`${pinkHead(html`<div class="week"><h1 class="page-title">Yours</h1><nav><a class="round quiet ${status.on ? 'on' : ''}" href="#/sync" aria-label="Keep in sync with other devices">${icon('sync')}</a><a class="round quiet" href="#/settings" aria-label="Settings">${icon('cog')}</a></nav></div><nav class="seg links">${TABS.map(link)}</nav>`)}<div class="saved">${show[tab]()}</div>`,
+    body: html`${pinkHead(html`<div class="week"><h1 class="page-title">Yours</h1><nav><a class="round quiet ${status.on ? 'on' : ''}" href="#/sync" aria-label="Your account">${icon('person')}</a><a class="round quiet" href="#/settings" aria-label="Settings">${icon('cog')}</a></nav></div><nav class="seg links">${TABS.map(link)}</nav>`)}<div class="saved">${status.on ? '' : html`<a class="nudge" href="#/sync">${icon('person')}<span><b>Sign in</b>See the same plan, list and saved recipes on your phone and tablet</span>${icon('next')}</a>`}${show[tab]()}</div>`,
   };
 }

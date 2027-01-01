@@ -11,6 +11,9 @@ const RUN = {
   HEXISTS: (k, f) => Number(data.get(k)?.has(f) ?? false),
   EXISTS: (k) => Number(data.has(k)),
   EXPIRE: () => 1,
+  HINCRBY: (k, f, by) => { const n = Number(hash(k).get(f) ?? 0) + Number(by); hash(k).set(f, String(n)); return n; },
+  GET: (k) => data.get(k)?.get('v') ?? null,
+  SET: (k, v, ...how) => { if (how.includes('NX') && data.has(k)) return null; hash(k).set('v', v); return 'OK'; },
   INCR: (k) => { const n = Number(hash(k).get('n') ?? 0) + 1; hash(k).set('n', n); return n; },
   INCRBY: (k, by) => { const n = Number(hash(k).get('n') ?? 0) + Number(by); hash(k).set('n', n); return n; },
   DEL: (...k) => k.filter((x) => data.delete(x)).length,
@@ -24,6 +27,7 @@ const RUN = {
     return wrote ? rev : rev - 1;
   },
 };
+exports.data = data;
 /** Start it and point dollop-sync.mjs at it. */
 exports.start = async () => {
   const s = http.createServer(async (q, r) => {
