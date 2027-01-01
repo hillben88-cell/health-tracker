@@ -3,6 +3,7 @@ import { RECIPES, SKILLS, recipe, heading, toBuy } from '../data.js';
 import { COLLECTIONS, tonight } from '../collections.js';
 import { freezable, stocked, portions } from '../freezer.js';
 import { upNext, slot } from '../week.js';
+import { night, clock, sayDay } from '../dough.js';
 import { skillTiles } from './skills.js';
 import { rail, icon, heart, thumb, dish, full, duration, about, PINK_PAGE } from '../ui.js';
 import { WORDMARK, PINK } from '../logo.js';
@@ -20,9 +21,10 @@ const BANDS = { mint: '#c5f1db', lilac: '#e2d8fb' }; // as in app.css
 /** Tonight's dish sits on top of a stack: these are the two showing behind it. */
 const behind = (r) => html`<span class="behind" style="--bg:${r.colour[1]}"><img src="${thumb(r.id)}" alt="" width="400" height="500" /></span>`;
 
-const tile = (key) => { const c = COLLECTIONS[key]; const r = heading(c); return html`<a class="tile" href="#/c/${key}" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.short ?? c.name}</h3><img src="${dish(r.id)}" alt="" loading="lazy" width="640" height="640" /></a>`; };
-/** The way in to Everyday meals: one wide tile. */
-export const everyday = () => { const c = COLLECTIONS.everyday; const r = heading(c); return html`<a class="tile wide" href="#/c/everyday" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.name}</h3><p>${c.line}</p><img src="${dish(r.id)}" alt="" width="640" height="640" /></a>`; };
+const tile = (key) => { const c = COLLECTIONS[key]; const r = heading(c); return html`<a class="tile" href="${c.to ?? `#/c/${key}`}" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.short ?? c.name}</h3><img src="${dish(r.id)}" alt="" loading="lazy" width="640" height="640" /></a>`; };
+/** One wide tile, for the sections that get a way in of their own. */
+export const wide = (key) => { const c = COLLECTIONS[key]; const r = heading(c); return html`<a class="tile wide" href="${c.to ?? `#/c/${key}`}" style="--bg:${r.colour[1]}" data-tone="${r.dark ? 'dark' : 'light'}"><h3>${c.name}</h3><p>${c.line}</p><img src="${dish(r.id)}" alt="" width="640" height="640" /></a>`; };
+export const everyday = () => wide('everyday');
 export const tiles = (keys) => html`<div class="tiles">${keys.map(tile)}</div>`;
 
 export const cuisines = (min = 3) => {
@@ -45,6 +47,9 @@ const onPlan = (p) => { const when = { breakfast: 'This morning', lunch: 'For lu
 /** The freezer's tile says what's in it, once they've started keeping count. */
 const inside = () => { const l = stocked({ all: true }); return !l.length ? 'Cook now, freeze for later' : l.some((s) => s.soon) ? 'Some of your freezer needs eating' : `${portions(l.reduce((n, s) => n + s.n, 0))} in your freezer`; };
 const ways = () => html`<nav class="ways" aria-label="More to do">${everyday()}${[['snow', inside(), '#/freezer'], ['fridge', 'Use up what’s in the fridge', '#/fridge'], ['dishes', 'Cook a few things at once', '#/together'], ['pen', 'Add your own recipe', '#/add']].map(([i, t, to]) => html`<a class="way" href="${to}">${icon(i)}<span>${t}</span></a>`)}</nav>`;
+
+/** Once a pizza night's set, what to do next and when. */
+const pizzaNext = () => { const p = night(); return p && html`<a class="use-up pizza-next" href="#/pizza">${icon('flame')}<span><b>${p.next ? p.next[1] : 'Time for pizza'}</b>${p.next ? `${sayDay(p.next[0])} at ${clock(p.next[0])}, for ${p.n === 1 ? 'your pizza' : 'pizza night'}` : 'The oven should be hot'}</span>${icon('next')}</a>`; };
 
 /** Four skills, moving on each week. */
 const learn = (day) => { const k = Object.keys(SKILLS); const at = Math.floor(Date.parse(day) / 6048e5) * 4; return [0, 1, 2, 3].map((i) => k[(at + i) % k.length]); };
@@ -76,12 +81,13 @@ export default function home() {
       <div class="welcome"><h2 class="hello">${greeting(new Date().getHours())}</h2>
       <div class="deck">${under.map(behind)}${feature(pick, meal ? onPlan(meal) : 'Tonight’s pick', !meal)}</div>
       ${ways()}</div>
+      ${pizzaNext() ?? ''}
       ${install()}
       ${recent.length > 2 ? rail('Back to these', recent, null, null, 'band soft lilac') : ''}
       ${/* White and colour take turns all the way down. A dish the same colour as its band would get lost on it. */''}
       ${rail('Ready in 30', deal('quick'), '#/c/quick')}
       ${rail('Cook once, freeze the rest', deal(freezable().slice(0, 40).filter((r) => !alike(r.colour[1], BANDS.mint))), '#/freezer', (r) => html`<b class="did">Just add</b> ${r.freeze.add}`, 'band soft mint')}
-      <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['carbs', 'veg', 'plants', 'onepan', 'curry', 'noodles'])}</section>
+      <section><header class="row-head"><h2>What are you after?</h2></header>${tiles(['carbs', 'veg', 'plants', 'onepan', 'curry', 'noodles'])}${wide('pizza')}</section>
       <section class="band soft ice"><header class="row-head"><h2>Pick a place</h2></header>${cuisines()}</section>
       ${rail('Big protein', deal('protein'), '#/c/protein')}
       <section class="band"><header class="row-head"><h2>Get better at it</h2><a class="more" href="#/skills">All ${Object.keys(SKILLS).length} skills</a></header>${skillTiles(learn(today))}</section>

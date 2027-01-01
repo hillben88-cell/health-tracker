@@ -19,6 +19,7 @@ function flat() {
   for (const r of state.shop.recipes) out.set(`shop/r/${r.id}`, r.serves);
   for (const x of state.shop.extra) out.set(`shop/x/${x.id}`, { name: x.name, done: Boolean(x.done) });
   for (const k of Object.keys(state.shop.done)) out.set(`shop/d/${k}`, 1);
+  if (state.pizza) out.set('pizza', state.pizza);
   if (state.fridge.length) out.set('fridge', state.fridge);
   if (state.together.dishes.length) out.set('together', state.together);
   return out;
@@ -28,6 +29,7 @@ function put(key, v) {
   const [a, b, ...rest] = key.split('/');
   if (b === '__proto__' || rest.includes('__proto__')) return;
   if (MAPS.includes(a)) { const k = [b, ...rest].join('/'); if (v == null) delete state[a][k]; else state[a][k] = v; return; }
+  if (a === 'pizza') { state.pizza = v ?? null; return; }
   if (a === 'fridge') { state.fridge.splice(0, Infinity, ...(v ?? [])); return; }
   if (a === 'together') { Object.assign(state.together, v ?? { dishes: [], done: {}, late: 0 }); return; }
   if (a !== 'shop') return; // from a newer Dollop than this one

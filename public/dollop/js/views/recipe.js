@@ -1,6 +1,7 @@
 import { html, raw, state, save, iso, addDays, dayName, shortDate, plural } from '../core.js';
 import { asText } from '../mine.js';
 import { recipe, RECIPES, SKILLS, ALLERGENS, amount, agree, stepPieces, SKILL, addToShop, family, origin } from '../data.js';
+import { collection } from '../collections.js';
 import { nutritionHtml } from '../nutrition.js';
 import { cubes, total, left, spoken, portions } from '../freezer.js';
 import { WHEN, tag, usually } from '../week.js';
@@ -111,7 +112,7 @@ export default function view(params, id) {
         <div class="two"><button class="btn line" data-plan>${icon('plan')} Plan it</button><button class="btn line" data-shop>${icon('shop')} Add to shop</button></div>
         <div class="seg" role="tablist" aria-label="Recipe"><button role="tab" id="tab-i" aria-controls="pane-i" aria-selected="true">Ingredients</button><button role="tab" id="tab-m" aria-controls="pane-m" aria-selected="false" tabindex="-1">Method</button></div>
         <div class="panes">
-          <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul></section>
+          <section class="pane on" id="pane-i" role="tabpanel" aria-labelledby="tab-i"><h2 class="wide-only">Ingredients</h2><div class="serves"><span>Serves</span><span data-n>${stepper(serves, 'servings')}</span></div><ul class="ings" data-ings>${ingredientRows(r, serves, ticks)}</ul>${collection('pizza').has(r) && id !== 'pizza-margherita' ? html`<a class="use-up ice" href="#/pizza">${icon('flame')}<span><b>Work out your dough</b>Any number, any size, timed for when you’re eating</span>${icon('next')}</a>` : ''}</section>
           <section class="pane" id="pane-m" role="tabpanel" aria-labelledby="tab-m"><h2 class="wide-only">Method</h2><ol class="method" data-method></ol>${r.tip ? html`<aside class="tip"><h3>Worth knowing</h3><p>${r.tip}</p></aside>` : ''}${r.course === 'breakfast' ? '' : html`<button class="with" data-with>${icon('dishes')}<span><b>Cooking something with it?</b>Get one running order for the lot</span>${icon('next')}</button>`}</section>
         </div>
         ${r.freeze ? html`<section class="freeze" data-freezing>${freezeHtml(r, serves)}</section>` : ''}

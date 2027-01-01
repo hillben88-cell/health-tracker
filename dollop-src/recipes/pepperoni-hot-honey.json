@@ -1,0 +1,88 @@
+{
+  "title": "Pepperoni and Hot Honey Pizza",
+  "blurb": "Crisp, smoky pepperoni with a drizzle of chilli honey, added at the end so it stays glossy.",
+  "cuisine": "Italian",
+  "course": "main",
+  "diet": [
+    "pork"
+  ],
+  "skill": "Practised",
+  "serves": 4,
+  "prep": 30,
+  "cook": 10,
+  "ahead": "a day for the dough",
+  "ingredients": [
+    [
+      "4",
+      "pizza dough balls, 250g each",
+      "Bakery & baking"
+    ],
+    [
+      "400 g",
+      "tinned plum tomatoes",
+      "Cupboard"
+    ],
+    [
+      "0.5 tsp",
+      "fine sea salt",
+      "Cupboard"
+    ],
+    [
+      "300 g",
+      "mozzarella, torn",
+      "Dairy & eggs"
+    ],
+    [
+      "160 g",
+      "sliced pepperoni",
+      "Meat & fish"
+    ],
+    [
+      "4 tbsp",
+      "runny honey",
+      "Cupboard"
+    ],
+    [
+      "2 tsp",
+      "chilli flakes",
+      "Cupboard"
+    ],
+    [
+      "1 tbsp",
+      "cider vinegar",
+      "Cupboard"
+    ],
+    [
+      "3 tbsp",
+      "fine semolina, for dusting",
+      "Bakery & baking"
+    ]
+  ],
+  "method": [
+    "Warm the {4 tbsp} honey and {2 tsp} chilli flakes in a small pan until it just starts to bubble. Take it off the heat, stir in the {1 tbsp} vinegar and leave it to cool.",
+    "Tear the {300 g} mozzarella into small pieces and leave it in a sieve over a bowl for 30 minutes. Tip the juice off the {400 g} tomatoes, crush them with your hands and stir in the {0.5 tsp} salt.",
+    "Light the oven on full 30 minutes before you want to eat. It’s ready when the middle of the stone reads 400 to 450°C.",
+    "Scatter some of the {3 tbsp} semolina on the worktop. Press one dough ball out from the middle, leaving a 2cm rim, then drape it over the backs of your hands and let its weight stretch it to about 30cm.",
+    "Lift it onto a floured peel. Spread on 3 tablespoons of tomato, then a quarter of the mozzarella and a quarter of the {160 g} pepperoni, right up to the rim. Give the peel a shake to check nothing’s stuck.",
+    "Slide it in and cook for 60 to 90 seconds, turning it every 20 seconds, until the crust is puffed up and spotted with black.",
+    "Drizzle with the hot honey and eat it straight away. Let the stone get back above 400°C before the next one."
+  ],
+  "why": {
+    "1": [
+      "Why add vinegar?",
+      "Honey and pork fat are both rich. A little sharpness cuts through them, so the last slice tastes as good as the first."
+    ],
+    "2": "drain-toppings",
+    "7": [
+      "Why add the honey at the end?",
+      "Sugar burns fast at this heat and would turn bitter before the crust was done. On a hot pizza it stays runny and sweet."
+    ]
+  },
+  "tip": "No pizza oven? Heat a heavy tray or pizza stone for 45 minutes in the hottest oven you’ve got, and give each one 6 to 8 minutes.",
+  "swaps": {
+    "gluten": null,
+    "onion": "free",
+    "peanut": "free"
+  },
+  "added": "2027-01-01"
+}

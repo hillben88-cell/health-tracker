@@ -75,8 +75,8 @@ redis.call('EXPIRE',k,ARGV[1])
 if full then return -2 end
 return wrote and rev or tonumber(cur)`;
 
-const ITEM = /^(?:(?:saved|cooked|notes|serves|plan|mine|stock|training|days|usual)\/[\w-]{1,60}|shop\/[rxd]\/[^\u0000-\u001f]{1,120}|fridge|together)$/;
-const NEWER = /^(?:stock|training|days|usual)\//; // a phone still running an older Dollop wouldn't know what to do with these
+const ITEM = /^(?:(?:saved|cooked|notes|serves|plan|mine|stock|training|days|usual)\/[\w-]{1,60}|shop\/[rxd]\/[^\u0000-\u001f]{1,120}|fridge|together|pizza)$/;
+const NEWER = /^(?:(?:stock|training|days|usual)\/|pizza$)/; // a phone still running an older Dollop wouldn't know what to do with these
 function tidy(changes, now) {
   const args = [];
   const list = Object.entries(changes ?? {});

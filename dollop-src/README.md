@@ -4,10 +4,10 @@ A cooking app for the Home Screen: recipes, search and filters, a weekly plan, a
 step-by-step cook mode with timers. It also has a Skills section, "Use it up" (what can I make with this?), "All at
 once" (one running order for several dishes) and room for people's own recipes.
 
-Plain HTML, CSS and JavaScript with no build tools. What a person saves stays on their own phone unless they turn on
-syncing. There are two small server functions, both optional:
+Plain HTML, CSS and JavaScript with no build tools. What a person saves stays on their own phone unless they make an
+account or turn on syncing. There are two small server functions, both optional:
 
-- `public/api/dollop-sync.mjs` keeps a kitchen's devices in step. It sits in the Elevenses project, because that one already
+- `public/api/dollop-sync.mjs` keeps a kitchen's devices in step, and looks after accounts (see below). It sits in the Elevenses project, because that one already
   has a Redis database connected; Dollop's own address passes `/api/sync` on to it (`public/dollop/vercel.json`), so nobody
   using Dollop sees the other name. Everything it stores starts with `dollop:`. A change to it goes live with Elevenses,
   so both projects need to build. If the Elevenses address ever changes, change it in that file too.
@@ -100,11 +100,41 @@ and marks where to stop in the method and in cook mode:
 - Leave out what freezes badly (pasta, rice, boiled eggs, crisp things) and never stop at a step where meat is only part-cooked.
 - A version under `proteins` can have its own `freeze` with whatever differs.
 
-On the plan, a meal from the freezer is `{"id": …, "serves": 0, "frozen": true}`. Nothing gets cooked, so it stays off the shopping list, but what's
+On the plan, a meal from the freezer is `{"id": …, "serves": 0, "frozen": true, "out": 2}`. Nothing gets cooked, so it stays off the shopping list, but what's
 eaten still counts. The day before says to take it out.
+
+`state.stock` is what's in there now, one entry for each batch: `{"id", "n", "at"}`, the portions left and the day it went in. Once a planned meal's day has
+passed, `settle()` in `js/freezer.js` takes its portions off the oldest batch and marks it `used`. A batch is "needs eating" after three months.
 
 The safety advice (into the freezer within two hours, defrost in the fridge, eat within 24 hours, reheat once until steaming) follows
 the Food Standards Agency.
+
+## The plan
+
+- `state.plan` is `{"2027-01-09": [{"id", "serves", "eat", "meal"}]}`. `meal` is `breakfast` or `lunch`, and missing means dinner.
+- `js/week.js` fills the gaps. Breakfasts and lunches come from Everyday meals, what's in the freezer goes first, and nothing that isn't suitable repeats too soon.
+- `state.usual` is a usual week, kept by weekday, that can be put into any week without touching what's already there.
+- `state.days` marks a day as easy, hard or rest by hand. `state.training` is what Triline sent: `{"2027-01-09": {"l": 0-3, "s": [["Long ride", 180]]}}`.
+  `js/training.js` turns either into what suits that day: more carbs on and before hard days, more protein after. Calories are never mentioned.
+- Triline sends the next two weeks only if its owner switches that on there. It arrives through syncing like anything else, so it needs the kitchen's code.
+
+## Pizza night
+
+`js/dough.js` has the sums and the timings, and `js/views/pizza.js` is the page. The ball weights and the cold prove are
+[Ooni's own](https://ooni.com/blogs/recipes/cold-prove-pizza-dough). Four 12 inch pizzas with two nights in the fridge come to exactly
+what's in `recipes/ooni-pizza-dough.json`, and a test checks they still match, so change both together.
+
+A pizza for it goes in `recipes/` with `["4", "pizza dough balls, 250g each", …]`, in the `pizza` list in `js/collections.js`, and in `usedIn` on the dough.
+
+## Accounts and syncing
+
+- An account is an email and a password that open a kitchen. Each kitchen has a 12-character code, and sharing that code is how two people, or Triline, use the same one.
+- The email is hashed, the password is stretched with scrypt, and the kitchen's code is locked with that, so neither can be read from the database. What's in a
+  kitchen is stored as it is, under a hash of its code and with nothing to say whose it is. A forgotten password can be changed
+  from a device that's still signed in, or with the kitchen's code. There are no emails, so there's no other way.
+- Ten wrong passwords in a quarter of an hour stops that email being tried for a while.
+- New kinds of thing to sync need adding in four places: `blank()` in `js/core.js`, `flat()` and `put()` in `js/sync.js`, and `ITEM` in `public/api/dollop-sync.mjs`. Add them to
+  `NEWER` there as well, so that a phone still running an older Dollop isn't sent something it doesn't understand.
 
 ## Nutrition
 

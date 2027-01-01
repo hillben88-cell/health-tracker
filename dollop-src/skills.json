@@ -87,7 +87,7 @@
     "name": "Bread and dough", "short": "Bread, dough", "cover": "pizza-margherita",
     "line": "Stretch it, give it time, then hit it with heat.",
     "how": ["Stretch a small piece. If it goes thin without tearing, you’ve kneaded enough.", "Watch the dough, not the clock. Doubled in size is what matters.", "If it springs back when you roll it, rest it for 10 minutes and try again."],
-    "notes": ["knead", "prove", "rest-dough", "wet-dough", "ferment", "hot-bread", "hot-tray"]
+    "notes": ["knead", "prove", "rest-dough", "wet-dough", "ferment", "hot-bread", "hot-tray", "cold-prove", "press-dough", "drain-toppings"]
   },
   "bake": {
     "name": "Pastry, cakes and batters", "short": "Pastry, cakes", "cover": "chocolate-brownies",

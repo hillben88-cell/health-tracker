@@ -30,6 +30,7 @@ HOW = {
     'curried-lentil-soup': ('snap', .538, .30, .43, .235, 0, 3), 'parmigiana': ('snap', .5, .434, .41, .395, 0, 3), 'kimchi-jjigae': ('ovals', (.535, .775, .53, .595)),
     'orange-almond-cake': ('ovals', (.53, .715, .405, .375)), 'bibimbap': ('ovals', (.5, .347, .343, .343)), 'mango-sticky-rice': ('ovals', (.54, .42, .35, .238), (.525, .285, .312, .21)),
     'flourless-choc-cookies': ('group', 2, (0, 1, 3, 4)), 'dosa-sambar': ('all', [(.5, .66), (.5, .59), (.62, .485), (.665, .445), (.672, .4), (.7, .362), (.735, .36), (.77, .425), (.8, .435), (.9, .45), (.9, .53)]),
+    'ooni-pizza-dough': ('apiece', 2, (.225, .150, .139, .131), (.638, .155, .134, .125), (.228, .440, .139, .139), (.638, .440, .139, .139)), 'neapolitan-margherita': ('free',), 'marinara-capers': ('free',), 'pepperoni-hot-honey': ('free',), 'mushroom-ricotta-pizza': ('free',), 'prosciutto-rocket-pizza': ('line', False, [(-.05, .3), (-.06, .75), (.05, .86), (.1, .96), (.165, 1.065), (.25, 1.16), (.33, 1.215), (.465, 1.272), (.615, 1.288), (.765, 1.258), (.885, 1.197), (.98, 1.115), (1.1, 1.0), (1.1, .65), (1.1, .3), (.5, .28)]), 'pear-gorgonzola-pizza': ('free',),
     # drawn round by hand, corners softened; True also keeps whatever the automatic cut-out found just outside the line
     'crema-catalana': ('line', True, [(.11, .24), (.14, .16), (.22, .1), (.35, .065), (.5, .052), (.65, .065), (.78, .1), (.87, .16), (.905, .24), (.905, .32), (.885, .45), (.88, .58), (.85, .68), (.78, .745), (.65, .79), (.5, .805), (.37, .79), (.24, .75), (.17, .69), (.14, .58), (.13, .45), (.115, .32)]),
     'khachapuri': ('line', False, [(.36, .21), (.41, .2), (.46, .235), (.5, .31), (.55, .365), (.64, .39), (.73, .42), (.82, .48), (.875, .56), (.875, .66), (.845, .72), (.805, .79), (.795, .9), (.79, 1.0), (.765, 1.07), (.72, 1.09), (.65, 1.055), (.57, .99), (.48, .93), (.4, .88), (.3, .81), (.21, .72), (.175, .63), (.165, .53), (.195, .46), (.28, .41), (.305, .35), (.32, .27)]),
@@ -80,6 +81,15 @@ def group(im, a, cols, keep):
     return I, M
 
 
+def apiece(im, cols, *each):
+    """Several things the automatic cut-out would miss, each found by its own edge and set closer together in a grid."""
+    G = [(fill(im.shape, snap(im, *e, 0, 5), 1.1), e) for e in each]; W = im.shape[1]; c = int(max(max(e[2], e[3]) for e in each) * 2.16 * W); H, L = -(-len(each) // cols) * c, cols * c; I = np.zeros((H, L, 3), np.uint8); M = np.zeros((H, L), np.uint8)
+    for k, (m, e) in enumerate(G):
+        x, y = int(e[0] * W), int(e[1] * W); h = c // 2; p = lambda z: cv2.copyMakeBorder(z, c, c, c, c, cv2.BORDER_CONSTANT)[y + c - h:y + c - h + c, x + c - h:x + c - h + c]; r, q = k // cols * c, k % cols * c
+        I[r:r + c, q:q + c], M[r:r + c, q:q + c] = p(im), p(m)
+    return I, M
+
+
 def beside(im, rough):
     """Something next to the dish, like bread on the same plate, found inside a rough outline by how different it looks."""
     f = 960 / im.shape[1]; s = cv2.resize(im, None, fx=f, fy=f, interpolation=cv2.INTER_AREA); k = np.zeros(s.shape[:2], np.uint8)
@@ -111,6 +121,7 @@ def one(name):
     if how[0] == 'free': m = free(al[:, :, 3])
     elif how[0] == 'all': m = np.minimum(free(al[:, :, 3], True), 255 - soft(im.shape, how[1], 3))
     elif how[0] == 'beside': m = np.maximum(fill(im.shape, snap(im, *how[1]), 1.1), beside(im, how[2]))
+    elif how[0] == 'apiece': im, m = apiece(im, *how[1:])
     elif how[0] == 'group': im, m = group(im, al[:, :, 3], *how[1:])
     elif how[0] == 'ovals': m = np.max([soft(im.shape, [(x + a * np.cos(t), y + b * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 400)], 3) for x, y, a, b in how[1:]], axis=0)
     elif how[0] == 'line':
