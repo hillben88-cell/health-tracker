@@ -63,7 +63,7 @@ export default function pizza() {
     ...GREEN_PAGE,
     body: html`${greenHead('Pizza night', 'For an Ooni, or any oven that gets properly hot. Say when you want to eat, and Dollop works back from there.')}
       <div class="oven"><div data-top>${top()}</div>
-        <section><header class="row-head"><h2>Put this on it</h2></header>${grid(list.filter((r) => r.course === 'main' && r.id !== 'pizza-margherita'))}</section>
+        ${list.some((r) => r.course === 'main') ? html`<section><header class="row-head"><h2>Put this on it</h2></header>${grid(list.filter((r) => r.course === 'main' && r.id !== 'pizza-margherita'))}</section>` : html`<p class="note">Every pizza in Dollop has something you avoid. You can change that in <a href="#/settings">Settings</a>.</p>`}
         <details class="how-to"><summary>Getting it right in the oven</summary><ol>${HOW.map(([t, x]) => html`<li><p><b>${t}.</b> ${x}</p></li>`)}</ol>${WHY.map(([t, x]) => html`<details class="why"><summary>${t}</summary><p>${x}</p></details>`)}</details>
         <a class="use-up ice" href="#/r/pizza-margherita">${icon('flame')}<span><b>No pizza oven?</b>This dough’s made for a normal one</span>${icon('next')}</a>
       </div>`,

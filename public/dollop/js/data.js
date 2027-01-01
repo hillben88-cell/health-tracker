@@ -29,8 +29,16 @@ let CORE = [];
 let VERSIONS = []; // the same dish with something else in it: Chicken Ruby, from Paneer Ruby
 /** A dish and its versions share one set of notes and one number of servings. */
 export const family = (r) => r.of ?? r.id;
-/** One card for each dish: as it's written if that passes, or else the first version of it that does. */
-export const matching = (test, list = RECIPES) => list.map((r) => (r.kinds ? r.kinds.find(test) : test(r) && r)).filter(Boolean);
+/** Is it free of all of these? Their own recipes can't be checked, so they're never ruled out here. Onion only counts when there's no doing without it. */
+export const freeOf = (r, keys) => r.mine || keys.every((k) => (k === 'onion' ? r.swaps[1] : !r.contains[k]));
+/** What they've said in Settings that they avoid. */
+export const avoided = () => Object.keys(state.avoid).filter((k) => ALLERGENS[k]);
+/** Can they eat it? Anything that suggests recipes has to ask this, or use matching(), which does. */
+export const suits = (r) => freeOf(r, avoided());
+/** The dish as it's written if that suits them, or else a version of it that does. */
+export const orElse = (r) => (suits(r) ? r : r.kinds?.find(suits));
+/** One card for each dish: as it's written if that passes, or else the first version of it that does. `ok` is for lists that show everything. */
+export const matching = (test, list = RECIPES, ok = suits) => list.map((r) => (r.kinds ? r.kinds.find((k) => test(k) && ok(k)) : test(r) && ok(r) && r)).filter(Boolean);
 function prepare(r, home = {}) {
   r.time = r.prep + r.cook;
   [r.kcal, r.protein, r.carbs, r.fat, r.fibre] = r.n ?? [NaN, NaN, NaN, NaN, NaN]; // one of your own may not say
@@ -213,16 +221,16 @@ const by = (k, way = -1) => (a, b) => isNaN(a[k]) - isNaN(b[k]) || (a[k] - b[k])
 export const SORTS = { best: ['Our order', null], quick: ['Quickest', by('time', 1)], protein: ['Most protein', by('protein')], carbs: ['Most carbs', by('carbs')], fibre: ['Most fibre', by('fibre')], az: ['A to Z', (a, b) => a.title.localeCompare(b.title)] };
 
 /** picks: { time: ['30'], diet: ['fish', 'chicken'] … } */
-export function find({ q = '', picks = {}, sort = 'best', only } = {}) {
+export function find({ q = '', picks = {}, sort = 'best', only, every = false } = {}) { // every: even what they've said they avoid
   const groups = FILTERS.map((g) => [g.pick, g.options.filter(([k]) => picks[g.key]?.includes(k)).map(([, , t]) => t)]).filter(([, tests]) => tests.length);
-  const fits = (r) => (!only || only(r)) && groups.every(([pick, tests]) => (pick === 'any' ? tests.some((t) => t(r)) : tests.every((t) => t(r))));
+  const fits = (r) => (!only || only(r)) && (every || suits(r)) && groups.every(([pick, tests]) => (pick === 'any' ? tests.some((t) => t(r)) : tests.every((t) => t(r))));
   let list;
   if (q.trim()) {
     const s = new Map();
     const points = (r) => (s.has(r) ? s : s.set(r, fits(r) ? score(r, q) : 0)).get(r);
     // Of a dish's versions, the one that's most like what they typed: 'chicken korma' finds the chicken one.
     list = RECIPES.map((r) => (r.kinds ?? [r]).reduce((a, b) => (points(b) > points(a) ? b : a))).filter(points).sort((a, b) => points(b) - points(a));
-  } else list = matching(fits);
+  } else list = matching(fits, RECIPES, () => true);
   return SORTS[sort]?.[1] ? [...list].sort(SORTS[sort][1]) : list;
 }
 

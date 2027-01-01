@@ -1189,6 +1189,192 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? 'ok  '
       check('a device that was already signed in joins in, with what it hadn’t sent yet', (await has(a2)).table.code === (await has(a)).table.code && (await list(a2)) === (await list(a)) && (await list(a)).includes('Candles'), [await list(a2), await list(a)]);
       for (const p of [b, a2, c]) await p.context().close();
     }),
+    group('allergies', {}, async ({ page, open, saved, shot }) => {
+      const d = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data/recipes.json')));
+      const R = new Map([...d.recipes, ...d.versions].map((r) => [r.id, r]));
+      const title = (id) => R.get(id).title;
+      const bad = (keys) => (id) => { const r = R.get(id); return !r || keys.some((k) => (k === 'onion' ? !r.swaps[1] : r.contains[k])); };
+      const pick = async (...keys) => { await open('/settings'); for (const k of keys) await page.click(`[data-avoid=${k}]`); };
+      await open('/settings');
+      check('Settings has somewhere for allergies, with nothing chosen', (await page.$$('[data-avoid]')).length === 18 && !(await page.$('[data-avoid][aria-pressed=true]')) && (await page.textContent('[data-left]')).includes('everything'));
+      await pick('nuts', 'tomato');
+      const all = d.recipes.length;
+      const fits = d.recipes.filter((r) => [r, ...d.versions.filter((v) => v.of === r.id)].some((x) => !bad(['nuts', 'tomato'])(x.id))).length;
+      check('it says how many recipes are left', (await page.textContent('[data-left]')).startsWith(`${fits} of ${all} recipes`), await page.textContent('[data-left]'));
+      await shot('settings');
+      await page.reload();
+      check('the choice is remembered', (await page.$$('[data-avoid][aria-pressed=true]')).length === 2 && Object.keys((await saved()).avoid).sort().join() === 'nuts,tomato');
+
+      // Nothing that's suggested anywhere has either in it
+      await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('dollop:v1')); s.fridge = ['tomatoes', 'almonds', 'chicken']; localStorage.setItem('dollop:v1', JSON.stringify(s)); });
+      const seen = [];
+      const places = ['/', '/search?all=1', '/search?q=tomato', '/freezer', '/fridge', '/pizza', '/skills/sear', '/r/moussaka', ...['everyday', 'quick', 'veg', 'plants', 'curry', 'bites', 'sweet', 'bake', 'guests', 'noodles'].map((k) => `/c/${k}`)];
+      for (const at of places) { await open('/settings'); await open(at); await page.waitForTimeout(60); seen.push(...(await page.$$eval('.card[data-id], .feature[data-id]', (l) => l.map((x) => x.dataset.id))).map((id) => [at, id])); }
+      check('nothing suggested anywhere has them in', seen.length > 250 && !seen.some(([, id]) => bad(['nuts', 'tomato'])(id)), [seen.length, ...seen.filter(([, id]) => bad(['nuts', 'tomato'])(id)).slice(0, 5)]);
+      const ruled = await page.evaluate(async () => { const { COLLECTIONS, tonight } = await import('./js/collections.js'); const f = await import('./js/freezer.js'); const w = await import('./js/week.js'); const u = await import('./js/fridge.js'); return [...Object.values(COLLECTIONS).flatMap((c) => c.list()), ...Array.from({ length: 200 }, (_, n) => tonight('2027-02-03', n)), ...f.freezable(), ...w.ideas('breakfast'), ...w.ideas('lunch'), ...w.ideas('dinner'), ...u.useUp(['tomatoes', 'almonds']).map((x) => x.r)].map((r) => r.id); });
+      check('however far you scroll or shuffle', ruled.length > 900 && !ruled.some(bad(['nuts', 'tomato'])), ruled.filter(bad(['nuts', 'tomato'])).slice(0, 5));
+      const other = d.versions.find((v) => bad(['nuts', 'tomato'])(v.of) && !bad(['nuts', 'tomato'])(v.id));
+      check('a dish with a version that’s fine shows that one', !other || ruled.includes(other.id), other?.id);
+
+      // Searching says what's been left out
+      const nutty = d.recipes.find((r) => r.contains.nuts && /almond/i.test(r.title));
+      await open(`/search?q=${encodeURIComponent(nutty.title)}`);
+      check('a search leaves it out and says so', !(await page.$(`.card[data-id="${nutty.id}"]`)) && /something you avoid/.test(await page.textContent('[data-count]')), await page.textContent('[data-count]'));
+      await shot('left-out');
+      await page.click('[data-every]');
+      check('it can still be found, with a warning', (await page.textContent(`.card[data-id="${nutty.id}"] .avoided`)).includes('Has nuts'));
+      await shot('shown');
+      await page.click('[data-every]');
+      check('and hidden again', !(await page.$(`.card[data-id="${nutty.id}"]`)));
+      await open('/search');
+      await page.click('[data-filter]');
+      check('the filter says it’s already done', (await page.textContent('.filters')).includes('Already leaving out nuts and raw tomato'));
+      await page.keyboard.press('Escape');
+      await open(`/r/${nutty.id}`);
+      check('its recipe warns you at the top', (await page.textContent('.avoid')).includes('Contains nuts'), await page.textContent('.avoid'));
+      check('before there’s any need to scroll', await page.$eval('.title .has-it', (x) => x.textContent.includes('Has nuts') && x.getBoundingClientRect().bottom < document.querySelector('.cta .btn').getBoundingClientRect().top));
+      await open('/r/padron');
+      check('a recipe that’s fine doesn’t', !(await page.$('.avoid, .has-it')));
+
+      // Swaps
+      await pick('nuts', 'tomato', 'gluten', 'onion');
+      const swap = d.recipes.find((r) => r.contains.gluten && r.swaps[0] && r.swaps[0] !== 'free' && r.contains.onion && r.swaps[1]);
+      await open(`/r/${swap.id}`);
+      check('it says how to make it anyway, where there’s a way', (await page.textContent('.avoid')).includes(swap.swaps[0]) && (await page.textContent('.avoid')).includes(swap.swaps[1]), await page.textContent('.avoid'));
+      await shot('recipe');
+      await pick('gluten', 'milk', 'lactose');
+      const milky = d.recipes.find((r) => r.contains.milk && r.contains.lactose && r.swaps[3] && r.swaps[3] !== 'free');
+      await open(`/r/${milky.id}`);
+      check('a milk allergy is never told to use lactose-free milk', !(await page.textContent('.avoid')).includes(milky.swaps[3]) && !(await page.textContent('.avoid')).includes('lactose'), await page.textContent('.avoid'));
+      await pick('milk');
+      await open(`/r/${milky.id}`);
+      check('someone avoiding lactose is', (await page.textContent('.avoid')).includes(milky.swaps[3]));
+      await pick('lactose', 'onion');
+      check('everything can be taken off', !Object.keys((await saved()).avoid).length);
+
+      // Planning
+      await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('dollop:v1')); s.avoid = { gluten: 1, nuts: 1 }; s.saved = { moussaka: 1 }; s.mine = { 'my-pie': { at: 1, title: 'Family pie', ingredients: '200g flour', method: 'Bake it.', serves: 2 } }; s.stock = { k: { id: 'everyday-bolognese', n: 8, at: '2031-03-01' }, l: { id: 'creamy-tomato-soup', n: 8, at: '2031-03-01' } }; localStorage.setItem('dollop:v1', JSON.stringify(s)); });
+      await page.reload();
+      await open('/r/my-pie');
+      check('your own recipes say to check them yourself', (await page.textContent('.avoid')).includes('can’t check your own'));
+      await open('/plan?week=2031-03-03');
+      const wed = '[data-day="2031-03-05"]';
+      await page.click(`${wed} [data-add]`);
+      const offered = async () => page.$$eval('[data-pick]', (l) => l.map((x) => x.dataset.pick));
+      const ideas = [];
+      for (const w of ['breakfast', 'lunch', 'dinner']) { await page.click(`.sheet [data-when=${w}]`); ideas.push(...await offered()); }
+      await page.click('.sheet [data-frozen]');
+      ideas.push(...await offered());
+      check('ideas for a day leave them out', ideas.length > 25 && !ideas.filter((id) => id !== 'my-pie').some(bad(['gluten', 'nuts'])), ideas.filter(bad(['gluten', 'nuts'])).slice(0, 4));
+      await page.click('.sheet [data-frozen]');
+      await page.fill('.sheet input[type=search]', 'moussaka');
+      check('looking for one by name still finds it, marked', /Has .*gluten|Has gluten/.test(await page.textContent('[data-pick=moussaka]')), await page.textContent('[data-rows]'));
+      await page.click('[data-pick=moussaka]');
+      check('and it’s marked on the plan', (await page.textContent(`${wed} .short`)).includes('Has gluten'));
+      await shot('plan');
+      await page.click('[data-fill]');
+      check('filling the gaps says what it leaves out', (await page.textContent('.safe')).includes('Nothing with gluten or nuts'), await page.textContent('.safe'));
+      await page.keyboard.press('Escape');
+      const runs = await page.evaluate(async () => {
+        const { state } = await import('./js/core.js'); const { fillWeek } = await import('./js/week.js');
+        const days = Array.from({ length: 7 }, (_, i) => `2031-04-${String(7 + i).padStart(2, '0')}`); const out = [];
+        for (let n = 0; n < 40; n += 1) { for (const x of days) delete state.plan[x]; fillWeek(days, { breakfast: 2, lunch: 2, dinner: 2 }, { freezer: n % 2 > 0 }); out.push(days.flatMap((x) => (state.plan[x] ?? []).map((p) => p.id))); }
+        return out;
+      });
+      check('forty weeks filled, and not one slips through', runs.every((l) => l.length >= 18) && !runs.flat().some(bad(['gluten', 'nuts'])), [Math.min(...runs.map((l) => l.length)), ...runs.flat().filter(bad(['gluten', 'nuts'])).slice(0, 4)]);
+
+      // Everything at once
+      await page.evaluate(async () => { const s = JSON.parse(localStorage.getItem('dollop:v1')); const { ALLERGENS } = await import('./js/data.js'); s.avoid = Object.fromEntries(Object.keys(ALLERGENS).map((k) => [k, 1])); s.mine = {}; localStorage.setItem('dollop:v1', JSON.stringify(s)); });
+      for (const at of ['/', '/search', '/search?all=1', '/c/bake', '/pizza', '/freezer', '/fridge', '/together', '/skills', '/plan', '/settings']) { await page.goto(`${base}vercel.json`); await open(at); }
+      check('avoiding the lot still works', (await page.textContent('[data-left]')).includes('recipes suit you'));
+      await open('/c/bake');
+      check('with a way to see what’s hidden', (await page.textContent('[data-count]')).includes('something you avoid'));
+      await page.setViewportSize({ width: 320, height: 640 });
+      for (const at of ['/settings', '/r/moussaka', '/c/bake']) { await open(at); check(`nothing runs off a small screen: ${at}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
+    }),
+    group('allergies together', {}, async ({ page: a, open, shot }) => {
+      const d = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data/recipes.json')));
+      const R = new Map([...d.recipes, ...d.versions].map((r) => [r.id, r]));
+      const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
+      const c2 = async (hash) => { const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: 'reduce' }); await c.addInitScript(() => { try { sessionStorage.dollopStarted = 1; } catch {} }); const p = await c.newPage(); p.setDefaultTimeout(6000); await p.goto(`${base}#${hash}`); await p.waitForSelector('.screen'); return p; };
+      const sign = async (p, mail, kind = 'up') => { if (kind === 'up') await p.click('text=Create an account'); await p.fill('.account [name=email]', mail); await p.fill('.account [name=password]', 'correct horse'); await p.click('.account button:not([data-peek])'); };
+      const sync = async (...pages) => { for (const p of pages) await p.evaluate(async (b) => { const m = await import(`${b}js/sync.js`); for (let i = 0; i < 2; i += 1) { while (m.status.busy) await new Promise((r) => setTimeout(r, 20)); await m.syncNow(); } }, base); };
+      const show = (p, path) => p.evaluate((h) => { location.hash = h; }, `#${path}`).then(() => p.waitForTimeout(80));
+      await open('/with');
+      check('planning together says allergies are shared', (await a.textContent('.mates')).includes('allergies'));
+      await sign(a, 'four@example.com');
+      await a.waitForSelector('.with-nudge');
+      await open('/settings');
+      await a.click('[data-avoid=nuts]');
+      await open('/with');
+      await a.fill('[name=name]', 'Ari');
+      await a.click('text=Make an invitation');
+      await a.waitForSelector('[data-code]');
+      const invite = (await a.textContent('[data-code]')).replace(/-/g, '');
+      const b = await c2(`/with?code=${invite}`);
+      await sign(b, 'five@example.com');
+      await b.waitForSelector('[name=code]');
+      await b.fill('[name=name]', 'Bo');
+      await b.click('form .btn');
+      await b.waitForSelector('[data-names]');
+      await show(b, '/settings');
+      check('each sees what the other avoids', (await b.textContent('[data-two]')).includes('Ari avoids nuts'), await b.textContent('[data-two]'));
+      await b.click('[data-avoid=tomato]');
+      await b.click('[data-avoid=strawberry]');
+      await b.screenshot({ path: path.join(SHOTS ?? '.', 'allergies-two.png'), fullPage: true });
+      await sync(b, a);
+      check('but doesn’t have to avoid it too', Object.keys((await has(a)).avoid).join() === 'nuts' && Object.keys((await has(b)).avoid).sort().join() === 'strawberry,tomato');
+      const a2 = await c2('/sync');
+      await sign(a2, 'four@example.com', 'in');
+      await a2.waitForSelector('[data-email]');
+      await sync(a2, a, b, a2, a);
+      check('another device gets the same choices', Object.keys((await has(a2)).avoid).join() === 'nuts');
+      const said = async (p) => Object.values((await has(p)).who).map((w) => `${w.name}: ${(w.avoid ?? []).join()}`).sort().join(' / ');
+      check('and passes on nothing out of date', (await said(a)) === 'Ari: nuts / Bo: strawberry,tomato' && (await said(b)) === (await said(a)) && (await said(a2)) === (await said(a)), [await said(a), await said(a2), await said(b)]);
+
+      const weeks = (p, both) => p.evaluate(async (both) => {
+        const { state } = await import('./js/core.js'); const { fillWeek } = await import('./js/week.js'); const keep = JSON.stringify([state.plan, state.shared]);
+        const days = Array.from({ length: 7 }, (_, i) => `2031-04-${String(7 + i).padStart(2, '0')}`); const out = [];
+        for (let n = 0; n < 40; n += 1) { for (const x of days) delete state.plan[x]; fillWeek(days, { breakfast: 1, lunch: 1, dinner: 2 }, { both }); out.push(...days.flatMap((x) => state.plan[x].map((p) => [p.sh ? 'shared' : 'own', p.id]))); }
+        [state.plan, state.shared] = JSON.parse(keep); return out;
+      }, both);
+      const filled = await weeks(a, { dinner: true });
+      const any = (kind, ...keys) => filled.filter(([k, id]) => k === kind && keys.some((x) => R.get(id).contains[x]));
+      check('shared dinners suit both of them, every time', filled.filter(([k]) => k === 'shared').length === 280 && !any('shared', 'nuts', 'tomato', 'strawberry').length, any('shared', 'nuts', 'tomato', 'strawberry').slice(0, 4));
+      check('their own meals only have to suit them', !any('own', 'nuts').length && any('own', 'tomato', 'strawberry').length > 0);
+
+      const raw = d.recipes.find((r) => r.contains.tomato && !r.contains.nuts && !r.contains.strawberry && r.course === 'main');
+      await open(`/r/${raw.id}`);
+      check('a recipe says it’s not for the other person', (await a.textContent('.avoid')).includes('Contains raw tomato, which Bo avoids'), await a.textContent('.avoid'));
+      await a.click('[data-plan]');
+      check('so does planning it, if it’s shared', (await a.textContent('[data-avoid]')) === 'Has raw tomato, not for Bo');
+      await shot('sheet');
+      await a.click('.sheet .flip.both');
+      check('and not if it isn’t', (await a.textContent('[data-avoid]')) === '');
+      await a.click('.sheet .flip.both');
+      await a.click('.sheet [data-day]');
+      await open('/plan');
+      check('it’s marked on the plan', (await a.textContent('.day.today .short')) === 'Has raw tomato, not for Bo');
+      await a.click('[data-fill]:visible').catch(() => {});
+      check('filling the gaps says whose is whose', (await a.textContent('.safe')).replace(/\s+/g, ' ').includes('Nothing with nuts. What you share with Bo won’t have strawberries or raw tomato.'), await a.textContent('.safe'));
+      await shot('fill');
+      await a.keyboard.press('Escape');
+
+      await show(b, '/settings');
+      await b.click('[data-set=tell]');
+      await sync(b, a);
+      check('it can be kept private', (await said(a)) === 'Ari: nuts / Bo: ' && Object.keys((await has(b)).avoid).length === 2, await said(a));
+      await b.reload();
+      await b.waitForSelector('.screen');
+      await show(b, '/settings');
+      await b.click('[data-avoid=celery]');
+      await sync(b, a);
+      check('and stays that way', (await said(a)) === 'Ari: nuts / Bo: ', await said(a));
+      const old = await api.sync.POST(new Request('http://localhost/api/sync', { method: 'POST', body: JSON.stringify({ op: 'sync', v: 3, code: await a.evaluate(() => JSON.parse(localStorage.getItem('dollop:sync')).code), rev: 0, changes: {} }) })).then((r) => r.json());
+      check('an older Dollop isn’t sent allergies it can’t use', !Object.keys(old.items).some((k) => k.startsWith('avoid/')) && old.items.table);
+      await b.context().close();
+      await a2.context().close();
+    }),
     group('account', {}, async ({ page: a, ctx, open, shot }) => {
       const has = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('dollop:v1')));
       const seed = (p, s) => p.addInitScript((x) => localStorage.getItem('dollop:v1') || localStorage.setItem('dollop:v1', x), JSON.stringify(s));

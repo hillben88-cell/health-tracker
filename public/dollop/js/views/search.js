@@ -1,5 +1,6 @@
 import { html, raw, plural } from '../core.js';
-import { FILTERS, SORTS, ALLERGENS, MEALS, find, family, heading } from '../data.js';
+import { FILTERS, SORTS, ALLERGENS, MEALS, find, family, heading, avoided } from '../data.js';
+import { sayFoods } from '../avoid.js';
 import { COLLECTIONS, collection } from '../collections.js';
 import { card, icon, sheet, dish, pinkHead, PINK_PAGE } from '../ui.js';
 import { tiles, everyday, cuisines } from './home.js';
@@ -35,7 +36,7 @@ function filterSheet(picks, sort, counter, done) {
   const label = () => { const n = counter(p); return n ? `Show ${plural(n, 'recipe')}` : 'Nothing matches'; };
   sheet(html`<div class="filters"><h2>Filter</h2>
     <fieldset><legend>Sort by</legend><div class="pills">${Object.entries(SORTS).map(([k, [name]]) => html`<button class="pill" data-sort="${k}" aria-pressed="${k === s ? 'true' : 'false'}">${name}</button>`)}</div></fieldset>
-    ${FILTERS.map((g) => html`<fieldset><legend>${g.name}</legend>${g.note ? html`<p class="note">${g.note}</p>` : ''}<div class="pills">${g.options.map(([k, name]) => html`<button class="pill" data-g="${g.key}" data-k="${k}" aria-pressed="${p[g.key].includes(k) ? 'true' : 'false'}">${name}</button>`)}</div></fieldset>`)}
+    ${FILTERS.map((g) => html`<fieldset><legend>${g.name}</legend>${g.note ? html`<p class="note">${g.note}</p>` : ''}${g.key === 'free' ? html`<p class="note">${avoided().length ? html`<b>Already leaving out ${sayFoods(avoided())}</b>, as you’ve asked in <a href="#/settings">Settings</a>.` : html`To leave something out every time, choose it in <a href="#/settings">Settings</a>.`}</p>` : ''}<div class="pills">${g.options.map(([k, name]) => html`<button class="pill" data-g="${g.key}" data-k="${k}" aria-pressed="${p[g.key].includes(k) ? 'true' : 'false'}">${name}</button>`)}</div></fieldset>`)}
     </div><div class="sheet-foot"><button class="btn ghost" data-clear>Clear</button><button class="btn butter grow" data-done>${label()}</button></div>`,
   (el, close) => {
     const sync = () => {
@@ -73,9 +74,11 @@ export default function search(params, key) {
   let sort = SORTS[params.get('sort')] ? params.get('sort') : 'best';
   const order = set && new Map(set.list().map((r, i) => [family(r), i]));
   const all = params.has('all');
+  let every = false; // showing what they avoid as well
   const list = () => {
-    const l = find({ q, picks, sort, only: set?.has });
-    return set && sort === 'best' && !q ? l.sort((a, b) => order.get(family(a)) - order.get(family(b))) : l;
+    const l = find({ q, picks, sort, only: set?.has, every });
+    const at = (r) => order.get(family(r)) ?? 1e4;
+    return set && sort === 'best' && !q ? l.sort((a, b) => at(a) - at(b)) : l;
   };
   const browsing = () => !set && !all && !q.trim() && !count(picks) && sort === 'best';
   const quick = [...(key === 'everyday' ? [...Object.entries(MEALS).map(([k, name]) => ['meal', k, name]), ['ahead', 'freeze', 'Freezes well']] : []), ['time', '30', '30 min'], ['diet', 'plant', 'Plant-based'], ['diet', 'vegetarian', 'Vegetarian'], ['macros', 'p40', '40g+ protein'], ['diet', 'fish', 'Fish'], ['diet', 'chicken', 'Chicken'], ['macros', 'c60', '60g+ carbs'], ['course', 'sweet', 'Sweet']]
@@ -111,8 +114,11 @@ export default function search(params, key) {
         el.querySelector('[data-wipe]')?.toggleAttribute('hidden', !q);
         stop();
         if (!b) {
-          stop = endless(el, l, picks.free.includes('onion') ? onionNote : key === 'everyday' ? mealNote : null);
-          el.querySelector('[data-count]').innerHTML = l.length ? String(html`${plural(l.length, 'recipe')}${without(picks.free)}${sort === 'best' ? '' : html`, ${SORTS[sort][0].toLowerCase()} first`}`) : String(html`<b>Nothing for that yet.</b> Try one ingredient, or take a filter off.<button class="btn small" data-reset>Clear everything</button>`);
+          // What's been left out because of Settings, so nobody's left wondering where a recipe went.
+          const more = avoided().length ? (every ? l : find({ q, picks, only: set?.has, every: true })).length - (every ? find({ q, picks, only: set?.has }) : l).length : 0;
+          const left = more > 0 ? html`<span class="left-out">${more}${every || !l.length ? '' : ' more'} ${more === 1 ? 'has' : 'have'} something you avoid. <button data-every>${every ? 'Hide' : 'Show'} ${more === 1 ? 'it' : 'them'}</button></span>` : '';
+          stop = endless(el, l, picks.free.includes('onion') || avoided().includes('onion') ? onionNote : key === 'everyday' ? mealNote : null);
+          el.querySelector('[data-count]').innerHTML = l.length ? String(html`${plural(l.length, 'recipe')}${without(picks.free)}${sort === 'best' ? '' : html`, ${SORTS[sort][0].toLowerCase()} first`}${left}`) : String(html`<b>Nothing for that${more ? '' : ' yet'}.</b> ${more ? left : 'Try one ingredient, or take a filter off.'}<button class="btn small" data-reset>Clear everything</button>`);
         }
         if (!first) {
           const u = new URLSearchParams();
@@ -130,6 +136,7 @@ export default function search(params, key) {
         const b = e.target.closest('button');
         if (!b) return;
         if ('filter' in b.dataset) filterSheet(picks, sort, (p) => { const old = picks; picks = p; const n = list().length; picks = old; return n; }, (p, s) => { picks = p; sort = s; draw(); scrollTo({ top: Math.min(scrollY, el.querySelector('.bar').offsetTop) }); });
+        else if ('every' in b.dataset) { every = !every; draw(true); el.querySelector('[data-every]')?.focus({ preventScroll: true }); }
         else if ('wipe' in b.dataset) { q = input.value = ''; draw(); input.focus(); }
         else if ('reset' in b.dataset) { q = ''; if (input) input.value = ''; picks = readPicks(new URLSearchParams()); sort = 'best'; draw(); }
         else if (b.closest('.quick') && b.dataset.g) {

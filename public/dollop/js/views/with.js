@@ -10,7 +10,7 @@ const SAYS = { ...WHY, none: 'Nobody’s using that code. Check it against the o
 const nameIn = () => html`<label class="line-in"><span>Your first name</span><input type="text" name="name" value="${state.settings.name ?? ''}" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="30" required /></label>`;
 const codeIn = (v = '') => html`<label class="line-in code-in"><span>The code you were sent</span><input type="text" name="code" value="${pretty(v)}" placeholder="ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required /></label>`;
 const oops = raw('<p class="err" role="alert" data-err></p>');
-const PARTS = [['plan', 'The meals you choose', 'Share a meal and it’s on both your plans. You each say how much you’ll eat.'], ['shop', 'One shopping list', 'Add to it and tick things off together, wherever you both are.'], ['person', 'The rest stays yours', 'Your other meals, saved recipes, notes, freezer and training are only for you.']];
+const PARTS = [['plan', 'The meals you choose', 'Share a meal and it’s on both your plans. You each say how much you’ll eat.'], ['shop', 'One shopping list', 'Add to it and tick things off together, wherever you both are.'], ['person', 'The rest stays yours', 'Your other meals, saved recipes, notes, freezer and training are only for you. If you’ve listed allergies, they’ll be told, so the meals you share suit you both. You can change that in Settings.']];
 
 /** Share it with whoever they're planning with? Remembered for each of the day's meals. */
 export const both = (when) => Boolean(names() && state.settings.both[when]);

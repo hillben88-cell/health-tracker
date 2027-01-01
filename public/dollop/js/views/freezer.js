@@ -41,7 +41,7 @@ function findSheet(done) {
   const first = () => { const made = Object.keys(state.cooked); return freezable().sort((a, b) => made.includes(b.id) - made.includes(a.id)); };
   let list = first();
   sheet(html`<h2>What’s in there?</h2><label class="field">${icon('search')}<input type="search" placeholder="Find a recipe" aria-label="Find a recipe" autocomplete="off" /></label><ul class="pick" data-rows>${rows(list)}</ul>`, (el) => {
-    el.addEventListener('input', (e) => { const q = e.target.value.trim(); list = q ? find({ q, picks: { ahead: ['freeze'] } }) : first(); el.querySelector('[data-rows]').innerHTML = rows(list).join('') || '<li class="note">Nothing that freezes by that name.</li>'; });
+    el.addEventListener('input', (e) => { const q = e.target.value.trim(); list = q ? find({ q, picks: { ahead: ['freeze'] }, every: true }) : first(); el.querySelector('[data-rows]').innerHTML = rows(list).join('') || '<li class="note">Nothing that freezes by that name.</li>'; });
     el.addEventListener('click', (e) => { const id = e.target.closest('[data-pick]')?.dataset.pick; if (id) putSheet(list.find((r) => r.id === id), 2, done); });
   }, { label: 'What’s in the freezer?', tall: true });
 }

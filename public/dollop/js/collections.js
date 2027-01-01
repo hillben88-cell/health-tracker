@@ -1,8 +1,8 @@
 // The themed sets of recipes on Home and Search. A set is either a rule or a list of ids; add one here and it appears.
-import { RECIPES, recipe, matching, family, isPlant } from './data.js';
+import { RECIPES, recipe, matching, family, isPlant, orElse } from './data.js';
 
 // list: what's in it, in order. has: whether this belongs, counting every version of a dish, so filters can find the tofu one.
-const ids = (s) => { const list = s.split(' '); return { list: () => list.map(recipe).filter(Boolean), has: (r) => list.includes(family(r)) }; };
+const ids = (s) => { const list = s.split(' '); return { list: () => list.map(recipe).filter(Boolean).map(orElse).filter(Boolean), has: (r) => list.includes(family(r)) }; };
 const rule = (test, sort) => ({ has: test, list: () => { const l = matching(test); return sort ? l.sort(sort) : l; } });
 const main = (r) => r.course === 'main';
 const COURSES = ['main', 'snack', 'sweet', 'breakfast'];
@@ -36,9 +36,11 @@ export const collection = (key) => COLLECTIONS[key];
  * then shuffling goes back and forth between those and everything else. */
 export function tonight(day, skip = 0) {
   const weekend = [0, 5, 6].includes(new Date(day + 'T12:00').getDay());
-  const pool = RECIPES.filter((r) => main(r) && !r.mine && (weekend ? r.time >= 40 && r.time <= 200 : r.time <= 45 && !r.long));
+  const all = RECIPES.filter((r) => !r.mine).map(orElse).filter(Boolean);
+  // With a lot to avoid there may be nothing for tonight in particular, so settle for any main, then for anything at all.
+  const pool = [all.filter((r) => main(r) && (weekend ? r.time >= 40 && r.time <= 200 : r.time <= 45 && !r.long)), all.filter(main), all].find((l) => l.length) ?? [];
   const seed = [...day].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const shot = pool.filter((r) => r.photo);
   const rest = pool.filter((r) => !r.photo);
-  return skip % 2 ? rest[(seed + skip * 7) % rest.length] : shot[(seed + skip / 2) % shot.length];
+  return (skip % 2 && rest.length) || !shot.length ? rest[(seed + skip * 7) % rest.length] : shot[(seed + Math.ceil(skip / 2)) % shot.length];
 }

@@ -1,9 +1,9 @@
 // Skills: the "why" notes gathered by technique, with recipes to practise each one.
 import { html, raw, state, plural } from '../core.js';
-import { RECIPES, SKILLS, WHYS, heading } from '../data.js';
+import { RECIPES, SKILLS, WHYS, heading, suits } from '../data.js';
 import { card, icon, dish, greenHead, GREEN_PAGE } from '../ui.js';
 
-const uses = (key) => RECIPES.filter((r) => r.skills?.has(key));
+const uses = (key) => RECIPES.filter((r) => r.skills?.has(key) && suits(r));
 const cooked = (r) => (state.cooked[r.id]?.length ? 1 : 0);
 
 const skillTile = (key) => {

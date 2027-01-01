@@ -77,9 +77,9 @@ redis.call('EXPIRE',k,ARGV[1])
 if full then return -2 end
 return wrote and rev or tonumber(cur)`;
 
-const ITEM = /^(?:(?:saved|cooked|notes|serves|plan|mine|stock|training|days|usual|who|meal)\/[\w-]{1,60}|shop\/[rxd]\/[^\u0000-\u001f]{1,120}|fridge|together|pizza|table)$/;
+const ITEM = /^(?:(?:saved|cooked|notes|serves|plan|mine|stock|training|days|usual|avoid|who|meal)\/[\w-]{1,60}|shop\/[rxd]\/[^\u0000-\u001f]{1,120}|fridge|together|pizza|table)$/;
 /** Which version of the app first understood this. A phone still running an older one wouldn't know what to do with it. */
-const since = (k) => (/^(?:(?:who|meal)\/|table$)/.test(k) ? 3 : /^(?:(?:stock|training|days|usual)\/|pizza$)/.test(k) ? 2 : 1);
+const since = (k) => (/^avoid\//.test(k) ? 4 : /^(?:(?:who|meal)\/|table$)/.test(k) ? 3 : /^(?:(?:stock|training|days|usual)\/|pizza$)/.test(k) ? 2 : 1);
 function tidy(changes, now) {
   const args = [];
   const list = Object.entries(changes ?? {});

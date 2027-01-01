@@ -4,6 +4,7 @@ import { recipe, matching, RECIPES } from './data.js';
 import { stocked, left, taking } from './freezer.js';
 import { level, misfit, big } from './training.js';
 import { shareMeal, isShared, names } from './table.js';
+import { sure } from './avoid.js';
 
 export const WHEN = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner' };
 const ORDER = Object.keys(WHEN);
@@ -27,7 +28,7 @@ const IDEAS = {
 };
 export const ideas = (when, ok = () => true) => matching((r) => IDEAS[when](r) && ok(r));
 
-/** Meals for the gaps. many: how many people for each meal, 0 to leave it. freezer: use what's in there first. both: which meals to share, { dinner: true }. */
+/** Meals for the gaps. many: how many people for each meal, 0 to leave it. freezer: use what's in there first. both: which meals to share, { dinner: true }. Nothing anyone avoids goes in, and a shared meal has to suit everyone. */
 export function fillWeek(days, many, { freezer = false, both = {} } = {}) {
   const today = iso();
   const hour = new Date().getHours();
@@ -38,7 +39,8 @@ export function fillWeek(days, many, { freezer = false, both = {} } = {}) {
   let n = 0;
   const put = (d, when, p) => { const meal = { ...p, ...tag(when) }; (state.plan[d] ??= []).push(both[when] ? shareMeal(meal) : meal); used.set(p.id, (used.get(p.id) ?? 0) + 1); n += 1; };
   const best = (list, score) => list.map((r) => [r, score(r) + Math.random() * 3 - (state.saved[r.id] ? 1 : 0)]).sort((a, b) => a[1] - b[1])[0]?.[0];
-  const thaw = (when, ok) => freezer && stocked().find((s) => s.left >= many[when] && ok(s.r));
+  const fine = (when) => (r) => sure(r, both[when]);
+  const thaw = (when, ok) => freezer && stocked().find((s) => s.left >= many[when] && fine(when)(s.r) && ok(s.r));
   const out = (d, when, r) => put(d, when, { id: r.id, serves: 0, frozen: true, out: many[when], ...(many[when] < 1 ? { eat: many[when] } : {}) });
   const light = (r) => r.freeze.as === 'soup' || r.everyday?.includes('lunch');
 
@@ -50,7 +52,7 @@ export function fillWeek(days, many, { freezer = false, both = {} } = {}) {
     const weekend = [0, 6].includes(fromIso(d).getDay()) && !big(level(d));
     const cube = !weekend && thawed < 2 && thaw('dinner', (r) => !light(r) && !used.has(r.id) && misfit(r, d) < 6);
     if (cube) { thawed += 1; kinds.push(cube.r.diet[0]); out(d, 'dinner', cube.r); continue; }
-    const fits = RECIPES.filter((r) => IDEAS.dinner(r) && !used.has(r.id) && (weekend ? r.time >= 45 && r.time <= 240 && !/24|48|day/.test(r.ahead) : r.time <= 45 && !r.long));
+    const fits = RECIPES.filter((r) => !(r.kinds ?? [r]).some((k) => used.has(k.id))).map((r) => (r.kinds ?? [r]).find(fine('dinner'))).filter((r) => r && IDEAS.dinner(r) && (weekend ? r.time >= 45 && r.time <= 240 && !/24|48|day/.test(r.ahead) : r.time <= 45 && !r.long));
     const r = best(fits, (x) => kinds.filter((k) => k === x.diet[0]).length * 2 + (kinds.at(-1) === x.diet[0] ? 3 : 0) + (x.protein < 25 ? 1 : 0) + misfit(x, d) * 1.5);
     if (!r) continue;
     kinds.push(r.diet[0]);
@@ -62,7 +64,7 @@ export function fillWeek(days, many, { freezer = false, both = {} } = {}) {
   for (const d of days) {
     if (!open(d, 'breakfast')) continue;
     const weekend = [0, 6].includes(fromIso(d).getDay());
-    const fits = ideas('breakfast').filter((r) => (weekend || r.time <= 15) && !(r.long && d === today));
+    const fits = ideas('breakfast', fine('breakfast')).filter((r) => (weekend || r.time <= 15) && !(r.long && d === today));
     const r = best(fits, (x) => (used.get(x.id) ?? 0) * 3 + (last === x.id ? 2 : 0) + (weekend && x.time < 15 ? 3 : 0) + misfit(x, d, 'breakfast'));
     if (r) { last = r.id; put(d, 'breakfast', { id: r.id, serves: many.breakfast }); }
   }
@@ -75,7 +77,7 @@ export function fillWeek(days, many, { freezer = false, both = {} } = {}) {
     if (cube) { out(days[i], 'lunch', cube.r); continue; }
     let run = 1;
     while (run < 3 && days[i + run] && open(days[i + run], 'lunch')) run += 1;
-    const r = best(ideas('lunch'), (x) => (used.get(x.id) ?? 0) * 5 + (run > 1 && !x.freeze ? 4 : 0) + (run === 1 && x.time > 30 ? 3 : 0) + misfit(x, days[i], 'lunch') / 2);
+    const r = best(ideas('lunch', fine('lunch')), (x) => (used.get(x.id) ?? 0) * 5 + (run > 1 && !x.freeze ? 4 : 0) + (run === 1 && x.time > 30 ? 3 : 0) + misfit(x, days[i], 'lunch') / 2);
     if (!r) break;
     const of = r.freeze ? run : 1;
     for (let j = 0; j < of; j += 1) put(days[i + j], 'lunch', { id: r.id, serves: j ? 0 : many.lunch * of });
