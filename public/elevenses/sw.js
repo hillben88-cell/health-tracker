@@ -7,11 +7,11 @@
 // FILES and VERSION are written by elevenses-src/scripts/stamp-sw.mjs. Run it after changing any file
 // in public/elevenses (the puzzle build runs it for you), or phones will keep the old copy.
 // FILES:START
-const VERSION = 'elevenses-fe659bb9c91e';
+const VERSION = 'elevenses-b9965f4af5d2';
 const FILES = {
   'css/app.css': '5c80d741b36e',
   'data/clues-mini.json': 'b897d199e051',
-  'data/clues.json': '0b2996109785',
+  'data/clues.json': 'c656b95eaad8',
   'data/conundrum/2026.json': 'df5c43bd2987',
   'data/conundrum/2027.json': 'a463924dfa94',
   'data/conundrum/2028.json': 'f5e473824f9b',
@@ -39,10 +39,10 @@ const FILES = {
   'data/midi/2029.json': '802bdb4c9e43',
   'data/midi/2030.json': '5b4b2f785b92',
   'data/mini/2026.json': '7a6ac8b2d0aa',
-  'data/mini/2027.json': 'd9872648b111',
-  'data/mini/2028.json': '7efb555f3de1',
-  'data/mini/2029.json': '193a2ed4d694',
-  'data/mini/2030.json': 'ef4f81564c25',
+  'data/mini/2027.json': '44ab48eb59b1',
+  'data/mini/2028.json': '90e9dc9eadaa',
+  'data/mini/2029.json': 'e8fe137a05a0',
+  'data/mini/2030.json': 'ad185e37213c',
   'data/quartets/2026.json': 'b1ab360b0371',
   'data/quartets/2027.json': '77e31da2204a',
   'data/quartets/2028.json': '25ae14538195',
@@ -53,7 +53,7 @@ const FILES = {
   'data/quiz/2028.json': 'f86be44fa899',
   'data/quiz/2029.json': 'b51e6c6750dc',
   'data/quiz/2030.json': 'b99740338c09',
-  'data/quiz/bank.json': '45447f052804',
+  'data/quiz/bank.json': '21da7c735599',
   'data/ramble/2026.json': '0e0499e27261',
   'data/ramble/2027.json': 'bb418c9decbd',
   'data/ramble/2028.json': '9938b9bb773b',
