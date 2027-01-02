@@ -110,6 +110,8 @@ export default {
     const max = p.w.reduce((s, w) => s + points(w, set), 0);
     const r = ctx.rec?.v === VERSION ? ctx.rec : { v: VERSION, found: [], score: 0, full: 0 };
     const complete = () => p.w.every((w) => r.found.includes(w));
+    // A word found before it was taken off the list leaves the player's words but keeps its points.
+    if (r.found.some((w) => !valid.has(w) && !bonus.has(w))) r.found = r.found.filter((w) => valid.has(w) || bonus.has(w));
     let outer = p.o.split('');
     let typed = '';
 
@@ -246,17 +248,19 @@ export default {
       typed = '';
       render();
       fadeIn(foundPreview, { dx: -8, dy: 0, duration: 300 });
-      if (rk.index === RANKS.length && !r.top) {
-        r.top = true;
-        ctx.save(r);
-        setTimeout(() => ctx.showResult({ headline: 'Hors Catégorie!', sub: 'Every single word. Chapeau.', shareText: shareText() }), 1300);
-      } else if (rk.index >= RANKS.length - 1 && !r.yellow) {
+      if (rk.index === RANKS.length && !r.top) reachTop();
+      else if (rk.index >= RANKS.length - 1 && !r.yellow) {
         // Reaching Yellow Jersey counts as finishing the puzzle (and, on the day, for your streak).
         r.yellow = true;
         r.win = true;
         ctx.finish(r, { headline: 'Yellow Jersey!', sub: `Top rank with ${r.found.length} words. Keep spinning for Hors Catégorie.`, shareText: shareText(), delay: 1300 });
       } else ctx.save(r);
       if (rk.name !== before && rk.index < RANKS.length - 1) setTimeout(() => toast(`New rank: ${rk.name}`), 900);
+    }
+    function reachTop() {
+      r.top = true;
+      ctx.save(r);
+      setTimeout(() => ctx.alive() && ctx.showResult({ headline: 'Hors Catégorie!', sub: 'Every single word. Chapeau.', shareText: shareText() }), 1300);
     }
     function shareText() {
       return `Spokes No. ${puzzleNo(ctx.date)} — ${rankOf(r.score, max, complete()).name}\n${r.found.length} words · ${r.score} pts${r.full ? ' · Full Circle 🔴' : ''}`;
@@ -343,6 +347,12 @@ export default {
         h('div', { class: 'sp-list' }, h('ul', { class: 'cols' }, p.w.map((w) => h('li', { class: `${r.found.includes(w) ? 'got' : 'miss'} ${isFull(w, set) ? 'full' : ''}` }, cap(w)))), h('p', { class: 'fine' }, 'Words you found are ticked; Full Circle words are in red.')),
         { title: `Answers: No. ${puzzleNo(ctx.date)}` },
       );
+    }
+    // Every counted word left on the list is already found: the last one missing was taken off it.
+    if (r.yellow && !r.top && complete()) {
+      r.rank = RANKS.length;
+      r.rankName = TOP;
+      reachTop();
     }
     const off = onPhysicalKeys((k) => {
       if (k === 'enter') submit();

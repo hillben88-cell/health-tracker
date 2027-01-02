@@ -70,8 +70,17 @@ export function readLines(file) {
     .filter((l) => l.trim() && !l.trim().startsWith('#'));
 }
 
+const wordsIn = (file) => readLines(file).flatMap((l) => l.trim().toLowerCase().split(/\s+/));
+/** Words that must never appear: rude ones (blocklist.txt) and derogatory ones (derogatory.txt). */
 export function blocklist() {
-  return new Set(readLines('blocklist.txt').flatMap((l) => l.trim().toLowerCase().split(/\s+/)));
+  return new Set([...wordsIn('blocklist.txt'), ...wordsIn('derogatory.txt')]);
+}
+/** The rude words alone. Spokes picks its letters with these, so adding to derogatory.txt never changes a wheel. */
+export function letterBlocklist() {
+  return new Set(wordsIn('blocklist.txt'));
+}
+export function derogatory() {
+  return new Set(wordsIn('derogatory.txt'));
 }
 
 export function writeJSON(name, data) {

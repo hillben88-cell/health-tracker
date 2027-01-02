@@ -1,0 +1,35 @@
+# Derogatory words: never accepted and never an answer, in any puzzle. One kind per block.
+# Add to this list, then run:  node elevenses-src/scripts/clean-words.mjs
+# Words with an everyday meaning (tart, dwarf, native, paddy field...) are left out on purpose.
+
+# Race, ethnicity, nationality, religion, Travellers
+aborigine aborigines blackamoor bushman bushmen chinaman chinamen coloureds commie commies coolie coolies dago dagoes dagos
+darkie darkies darky eskimo eskimos golliwog golliwogs gollywog gollywogs gooks gringo gringos gyp gyps gypped gypper gyppers
+gypping gyppo gyppos gypster gypsters gypsy gypsies gipsy gipsies half-caste hillbilly hillbillies honky honkies honkey honkeys
+houseboy houseboys injun injuns jap japs kikes kraut krauts limey limeys mammy mammies mick micks mulatto mulattos mulattoes
+negress negresses negroid negroids niggard niggardly niggardliness niggards niggas niggaz niggers octoroon octoroons
+oriental orientals papist papists pickaninny pickaninnies pikey pikeys pinko pinkos pinkoes polack polacks pommie pommies pommy poms
+quadroon quadroons redneck rednecks redskin redskins sambo sambos shyster shysters spics spick spicks squaw squaws
+welsh welshed welsher welshers welshes welshing welch welched welcher welchers welches welching wetback wetbacks whitey whiteys
+wop wops yid yids holocausts
+
+# Disability and mental illness
+cretinism cretinous cripple crippled crippler cripplers cripples crippling gimp gimped gimping gimps gimpy halfwit halfwits
+harelip harelipped harelips hunchback hunchbacked hunchbacks idiotic idiotically imbeciles imbecilic imbecility lamebrain lamebrained
+lamebrains leper lepers loonier looniest midget midgets mongol mongolism mongoloid mongoloids mongols moronic moronically
+nutcase nutcases retarded schizo schizos spastics spazz spazzed spazzes spazzing
+
+# Sexuality and gender
+bitched bitchier bitchiest bitchily bitchiness bitching bitchy faggoted faggoting faggots fagged fagging floozie floozies floozy
+harlot harlotry harlots hussies hussy milf milfs nympho nymphos pervert perverts poncey ponces poncing poncy poofters pouf poufs
+queered queerer queerest queering queerly queerness sissies sissier sissiest sissified sissy slapper slappers slattern slatternly slatterns
+sluttier sluttiest sluttish slutty strumpet strumpets tartiest tarty trollop trollops wench wenches whorehouse whorehouses
+whoreish whoring whorish
+
+# Insults and swearing: other forms of words already in blocklist.txt
+arsed arseholes ass assholes blowjob blowjobs bollocking bollockings boobed boobing buggered buggering bullshit bullshits bullshitted
+bullshitter bullshitters bullshitting cocksucker cocksuckers crapped crapper crappers crappier crappiest crapping crappy cumming
+dickhead dickheads fatso fatsos fuckers fuckhead fuckheads goddam goddamn goddamned goddammit horseshit lyncher lynchers lynches
+lynchings pimped pimping pisser pissers pissing pooped pooping raper rapers raping rapists scumbag scumbags shagged shagging shitfaced
+shithead shitheads shitload shitloads shitted shittier shittiest shitting sodomise sodomised sodomises sodomising sodomites
+wanked wanking schmuck schmucks bestial

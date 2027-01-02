@@ -31,6 +31,8 @@ export function anagramBoard({ scramble, answer, st, onChange = () => {}, onSolv
       return ti;
     });
   }
+  // A finished word always shows the current answer, even if the puzzle's word has been changed since.
+  if (st.state) st.placed = answerTiles();
   const tile = (ti, cls = '') =>
     h('button', { class: `cn-tile ${cls}`, 'data-key': ti, onclick: () => tap(ti), 'aria-label': scramble[ti].toUpperCase() }, scramble[ti].toUpperCase());
 
