@@ -1,6 +1,6 @@
 // Inkling (five-letter word guess) and Spokes (nine-letter word wheel) generators,
 // plus the shared dictionary the app uses to validate guesses.
-import { lexicon, readLines, blocklist, rng, hash, shuffle, dayCount } from './lib/util.mjs';
+import { lexicon, readLines, blocklist, letterBlocklist, rng, hash, shuffle, dayCount } from './lib/util.mjs';
 
 const isPluralS = (w, lex) =>
   w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is') &&
@@ -33,7 +33,7 @@ export function genInkling(N) {
 /** Words that count in Spokes: common-ish, 4+ letters, no blocked words. (Letter sets never include S.) */
 function spokesVocab() {
   const lex = lexicon();
-  const block = blocklist();
+  const block = letterBlocklist();
   const vocab = [];
   for (const [w, { level, zipf }] of lex) {
     if (w.length < 4 || w.includes('s')) continue;
@@ -79,11 +79,45 @@ const bits = (m) => {
  * Spokes: seven letters (a hub plus six around it). Letters can be reused; every word must
  * use the hub; each puzzle has at least one "Full Circle" word that uses all seven letters.
  */
-export function genSpokes(N) {
+const spokesSeeds = (vocab) => {
   const lex = lexicon();
-  const vocab = spokesVocab().map((w) => ({ w, m: letterMask(w) }));
   // Seeds for the letter sets: well-known words with exactly seven distinct letters.
-  const seeds = vocab.filter(({ w, m }) => bits(m) === 7 && lex.get(w).zipf >= 3.0 && lex.get(w).level <= 35);
+  return vocab.filter(({ w, m }) => bits(m) === 7 && lex.get(w).zipf >= 3.0 && lex.get(w).level <= 35);
+};
+
+/** New wheels for days whose only Full Circle words are in derogatory.txt. Every other day is left alone. */
+export function fixWheels(days) {
+  const block = blocklist();
+  const vocab = spokesVocab().filter((v) => !block.has(v)).map((w) => ({ w, m: letterMask(w) }));
+  const lists = spokesLists();
+  const masks = days.map((d) => letterMask(d.c + d.o));
+  const fixed = [];
+  days.forEach((d, day) => {
+    if (d.n.length) return;
+    const rand = rng(hash('spokes7-replace') + day);
+    // Nearly every letter set is in use somewhere, so take one that isn't seen within about two years.
+    const near = new Set(masks.slice(Math.max(0, day - 700), day + 701));
+    for (const seed of shuffle(spokesSeeds(vocab), rand)) {
+      if (near.has(seed.m)) continue;
+      const fits = (v, ch) => (v.m & ~seed.m) === 0 && (v.m & letterMask(ch)) !== 0;
+      const letters = [...new Set(seed.w)];
+      const hubs = letters.filter((ch) => { const n = vocab.filter((v) => fits(v, ch)).length; return n >= 20 && n <= 75; });
+      if (!hubs.length) continue;
+      const c = hubs[Math.floor(rand() * hubs.length)];
+      const w = lists.counted.filter((v) => fits(v, c)).map((v) => v.w).sort();
+      days[day] = { c, o: shuffle(letters.filter((ch) => ch !== c), rand).join(''), w, n: w.filter((x) => letterMask(x) === seed.m), x: lists.bonus.filter((v) => fits(v, c)).map((v) => v.w).sort() };
+      masks[day] = seed.m;
+      fixed.push(day);
+      break;
+    }
+    if (!days[day].n.length) throw new Error('Spokes: no replacement wheel for day ' + day);
+  });
+  return fixed;
+}
+
+export function genSpokes(N) {
+  const vocab = spokesVocab().map((w) => ({ w, m: letterMask(w) }));
+  const seeds = spokesSeeds(vocab);
   const order = shuffle(seeds, rng(hash('spokes7')));
   const lists = spokesLists();
   const out = [];
@@ -120,6 +154,7 @@ export function genSpokes(N) {
     if (!puzzle) throw new Error('Spokes: ran out of letter sets at day ' + day);
     out.push(puzzle);
   }
+  fixWheels(out);
   return out;
 }
 

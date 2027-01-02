@@ -1000,7 +1000,7 @@
 3 | What is pease pudding made from? | Split peas | Garden peas and mint | Chickpeas | Butter beans
 3 | What is a stottie? | A flat, round bread from north-east England | A Cornish fish stew | A Scottish oat biscuit | A Welsh cake
 3 | What is a singing hinny? | A griddle scone from Northumberland | A Durham sausage | A Cumbrian toffee | A Yorkshire curd tart
-3 | What are faggots? | Meatballs made from offal | Bundles of herbs | Fried bread rolls | Pickled eggs
+3 | What is a Bedfordshire clanger? | A suet roll, often savoury at one end and sweet at the other | A fruit cake soaked in ale | A pickled egg in sausagemeat | A boiled mint sweet
 3 | What is black bun? | A rich fruit cake wrapped in pastry, eaten at Hogmanay | A Yorkshire black pudding roll | A Cornish saffron bun | A Welsh treacle scone
 3 | What is cranachan? | A Scottish dessert of cream, raspberries, oats and whisky | A Scottish fish soup | A Highland beef stew | A shortbread with nuts
 3 | Which French chef created the Peach Melba? | Auguste Escoffier | Marie-Antoine Carême | Paul Bocuse | Fernand Point

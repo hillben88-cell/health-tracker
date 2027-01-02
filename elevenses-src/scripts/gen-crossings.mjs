@@ -167,6 +167,36 @@ function reveal(words, W, cand, rand) {
   return [...shown].sort((a, b) => a - b);
 }
 
+/** The best grid found for one eight-letter word, or null. */
+function gridFrom(base, answers, check, rand) {
+  const subs = answers.filter((a) => within(a.c, base.c)).map((a) => a.w);
+  if (subs.length < 16) return null;
+  const cand = {};
+  for (const x of check) if (within(x.c, base.c)) (cand[x.w.length] ||= []).push(x.w);
+  // Try many layouts; keep the ones with enough words, most interlocked first.
+  const layouts = [];
+  for (let k = 0; k < ATTEMPTS; k++) {
+    const L = layout(base.w, subs, rand, MAX_WORDS);
+    if (L.words.length >= MIN_WORDS) layouts.push(L);
+  }
+  layouts.sort((x, y) => y.shared - x.shared + (y.words.length - x.words.length) * 0.6);
+  // Of the most interlocked layouts, keep the one that needs the fewest letters shown at the
+  // start, so more of the grid is revealed by solving crossing words.
+  let pick = null;
+  for (const { words, box, shared } of layouts.slice(0, 8)) {
+    const W = box.c1 - box.c0 + 1;
+    const H = box.r1 - box.r0 + 1;
+    const placed = words.map((x) => ({ ...x, r: x.r - box.r0, c: x.c - box.c0 }));
+    const shown = reveal(placed, W, cand, rand);
+    if (!shown) continue;
+    const squares = new Set(placed.flatMap((x) => [...x.w].map((_, i) => (x.r + (x.d === 'd' ? i : 0)) * W + x.c + (x.d === 'a' ? i : 0)))).size;
+    const score = shown.length / squares - shared * 0.004 - words.length * 0.015;
+    if (!pick || score < pick.score) pick = { score, W, H, placed, shown };
+  }
+  if (!pick) return null;
+  return { l: shuffle([...base.w], rand).join(''), W: pick.W, H: pick.H, g: pick.placed.map((x) => [x.w, x.r, x.c, x.d]), v: pick.shown };
+}
+
 /** Already-published days up to KEEP_TO, read back from data/crossings, by day index. */
 function keptDays() {
   const dir = path.join(OUT, 'crossings');
@@ -182,10 +212,24 @@ function keptDays() {
   return new Map(out);
 }
 
+const basesOf = (answers) => answers.filter((a) => a.w.length === 8 && a.zipf >= 3.0 && a.level <= 35);
+
+/** A fresh grid for one day, for when a published one has to go. avoid: letter sets (sorted) used close by. */
+export function replacementGrid(day, avoid) {
+  const { answers, check } = vocab();
+  const rand = rng(hash('crossings-replace') + day * 104729);
+  for (const base of shuffle(basesOf(answers), rand)) {
+    if (avoid.has([...base.w].sort().join(''))) continue;
+    const puzzle = gridFrom(base, answers, check, rand);
+    if (puzzle) return puzzle;
+  }
+  throw new Error(`Crossings: no replacement grid for day ${day}`);
+}
+
 export function genCrossings(N) {
   const kept = keptDays();
   const { answers, check } = vocab();
-  const bases = answers.filter((a) => a.w.length === 8 && a.zipf >= 3.0 && a.level <= 35);
+  const bases = basesOf(answers);
   const days = [];
   let order = [];
   let cycle = 0;
@@ -199,31 +243,7 @@ export function genCrossings(N) {
     for (let tries = 0; tries < 400 && !puzzle; tries++) {
       if (!order.length) order = shuffle(bases, rng(hash('crossings-bases') + cycle++));
       const base = order.pop();
-      const subs = answers.filter((a) => within(a.c, base.c)).map((a) => a.w);
-      if (subs.length < 16) continue;
-      const cand = {};
-      for (const x of check) if (within(x.c, base.c)) (cand[x.w.length] ||= []).push(x.w);
-      // Try many layouts; keep the ones with enough words, most interlocked first.
-      const layouts = [];
-      for (let k = 0; k < ATTEMPTS; k++) {
-        const L = layout(base.w, subs, rand, MAX_WORDS);
-        if (L.words.length >= MIN_WORDS) layouts.push(L);
-      }
-      layouts.sort((x, y) => y.shared - x.shared + (y.words.length - x.words.length) * 0.6);
-      // Of the most interlocked layouts, keep the one that needs the fewest letters shown at the
-      // start, so more of the grid is revealed by solving crossing words.
-      let pick = null;
-      for (const { words, box, shared } of layouts.slice(0, 8)) {
-        const W = box.c1 - box.c0 + 1;
-        const H = box.r1 - box.r0 + 1;
-        const placed = words.map((x) => ({ ...x, r: x.r - box.r0, c: x.c - box.c0 }));
-        const shown = reveal(placed, W, cand, rand);
-        if (!shown) continue;
-        const squares = new Set(placed.flatMap((x) => [...x.w].map((_, i) => (x.r + (x.d === 'd' ? i : 0)) * W + x.c + (x.d === 'a' ? i : 0)))).size;
-        const score = shown.length / squares - shared * 0.004 - words.length * 0.015;
-        if (!pick || score < pick.score) pick = { score, W, H, placed, shown };
-      }
-      if (pick) puzzle = { l: shuffle([...base.w], rand).join(''), W: pick.W, H: pick.H, g: pick.placed.map((x) => [x.w, x.r, x.c, x.d]), v: pick.shown };
+      puzzle = gridFrom(base, answers, check, rand);
     }
     if (!puzzle) throw new Error(`Crossings: no grid for day ${day}`);
     days.push(puzzle);

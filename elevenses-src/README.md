@@ -215,7 +215,8 @@ All puzzle data is generated ahead of time by `scripts/build.mjs` into
 | `pubquiz-more.txt` | ~430 more medium and hard questions in the same format. Difficulty 0 (too easy) questions in `pubquiz.txt` are no longer used. |
 | `pubquiz-gentle.txt` | ~340 gentle (difficulty 1) questions, a step below medium. |
 | `inkling-answers.txt` | ~1,740 answer words (one per line) |
-| `blocklist.txt` | Words never used as generated answers |
+| `blocklist.txt` | Rude words: never an answer, never accepted |
+| `derogatory.txt` | Derogatory words: the same. After adding to either list, run `node elevenses-src/scripts/clean-words.mjs`, which takes the words out of the published puzzles and changes nothing else. |
 
 The generators:
 

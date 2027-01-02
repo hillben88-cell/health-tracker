@@ -172,7 +172,6 @@ arose
 arras
 array
 arrow
-arsed
 arson
 artsy
 arums
@@ -1014,7 +1013,6 @@ daces
 dacha
 daddy
 daffy
-dagos
 daily
 dairy
 daisy
@@ -1423,7 +1421,6 @@ fasts
 fatal
 fated
 fates
-fatso
 fatty
 fatwa
 fault
@@ -1733,8 +1730,6 @@ gilds
 gills
 gilts
 gimme
-gimps
-gimpy
 girds
 girls
 girly
@@ -1797,7 +1792,6 @@ goody
 gooey
 goofs
 goofy
-gooks
 goons
 goose
 gored
@@ -1897,7 +1891,6 @@ gutty
 guyed
 gybed
 gybes
-gypsy
 gyros
 gyved
 gyves
@@ -2041,7 +2034,6 @@ honer
 hones
 honey
 honks
-honky
 hooch
 hoods
 hooey
@@ -2090,7 +2082,6 @@ hurry
 hurts
 husks
 husky
-hussy
 hutch
 hydra
 hydro
@@ -2249,7 +2240,6 @@ khans
 kicks
 kicky
 kiddo
-kikes
 kills
 kilns
 kilos
@@ -2289,7 +2279,6 @@ kooks
 kooky
 korma
 kraal
-kraut
 krill
 krone
 kudos
@@ -2379,7 +2368,6 @@ lemon
 lemur
 lends
 lento
-leper
 lepta
 letup
 levee
@@ -2407,7 +2395,6 @@ limbo
 limbs
 limed
 limes
-limey
 limit
 limns
 limos
@@ -2553,7 +2540,6 @@ mamas
 mamba
 mambo
 mamma
-mammy
 maned
 manes
 manga
@@ -2638,7 +2624,6 @@ mewed
 mewls
 mezzo
 miaow
-micks
 micro
 middy
 midge
@@ -2652,7 +2637,6 @@ mikes
 milch
 miler
 miles
-milfs
 milks
 milky
 mills
@@ -3115,7 +3099,6 @@ pined
 pines
 piney
 pings
-pinko
 pinks
 pinny
 pinto
@@ -3191,8 +3174,6 @@ polka
 polls
 polyp
 polys
-pommy
-poncy
 ponds
 pones
 pongs
@@ -3218,7 +3199,6 @@ posse
 posts
 potty
 pouch
-poufs
 pound
 pours
 pouts
@@ -3381,7 +3361,6 @@ range
 rangy
 ranks
 rants
-raper
 rapid
 rared
 rarer
@@ -3849,7 +3828,6 @@ siren
 sires
 sisal
 sises
-sissy
 sitar
 sited
 sites
@@ -4045,7 +4023,6 @@ spend
 spent
 spews
 spice
-spics
 spicy
 spied
 spiel
@@ -4092,7 +4069,6 @@ sputa
 squab
 squad
 squat
-squaw
 squib
 squid
 stabs
@@ -4302,7 +4278,6 @@ tarps
 tarry
 tarsi
 tarts
-tarty
 taser
 tasks
 taste
@@ -4805,9 +4780,7 @@ weirs
 welds
 wells
 welly
-welsh
 welts
-wench
 wends
 wetly
 whack

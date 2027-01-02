@@ -953,7 +953,7 @@ plead
 debit
 gamer
 lotus
-paddy
+plait
 tally
 wedge
 alloy
@@ -1299,7 +1299,7 @@ mover
 rowdy
 sassy
 tonne
-tramp
+scamp
 wield
 brisk
 defer
