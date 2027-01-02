@@ -748,7 +748,7 @@
 2 | Which British athlete set the triple jump world record in 1995? | Jonathan Edwards | Phillips Idowu | Steve Backley | Colin Jackson
 2 | Which British sprinter won 100m gold at the 1992 Barcelona Olympics? | Linford Christie | Allan Wells | Darren Campbell | Colin Jackson
 3 | Which British athlete won 400m hurdles gold at the 1992 Olympics? | Sally Gunnell | Kriss Akabusi | Tessa Sanderson | Liz McColgan
-2 | Which boxer is nicknamed 'the Gypsy King'? | Tyson Fury | Anthony Joshua | Billy Joe Saunders | Dereck Chisora
+2 | Which British boxer beat Wladimir Klitschko in Düsseldorf in 2015 to become world heavyweight champion? | Tyson Fury | Anthony Joshua | Billy Joe Saunders | Dereck Chisora
 2 | What was Muhammad Ali's birth name? | Cassius Clay | Joe Louis Barrow | Sonny Liston | Marvin Hagler
 2 | How many rounds is a world title fight in men's professional boxing? | 12 | 15 | 10 | 8
 2 | How many players from each side make up a full scrum in rugby union? | Eight | Six | Seven | Ten

@@ -25,6 +25,14 @@ for (const game of ['mini', 'midi']) clean(game, (d) => {
   return [...rows, ...cols].flatMap((l) => l.split('#')).filter((w) => w.length > 2 && derogatory().has(w));
 });
 
+test('"lame" stays out of crosswords from 3 January 2027', () => {
+  for (const [game, size] of [['mini', 5], ['midi', 9]]) days(game).forEach((flat, i) => {
+    const rows = Array.from({ length: size }, (_, r) => flat.slice(r * size, r * size + size));
+    const cols = rows.map((_, c) => rows.map((r) => r[c]).join(''));
+    if (dateOf(i) >= '2027-01-03') assert.ok(![...rows, ...cols].flatMap((l) => l.split('#')).includes('lame'), `${game} ${dateOf(i)}`);
+  });
+});
+
 test('every Spokes wheel has a Full Circle word', () => days('spokes').forEach((d, i) => assert.ok(d.n.length, dateOf(i))));
 
 test('the dictionary accepts no blocked word', () => {
@@ -32,7 +40,7 @@ test('the dictionary accepts no blocked word', () => {
 });
 
 // Names and titles that are right as they stand.
-const FINE = [/Gypsy King/, /Mick (Jagger|McGahey|Taylor|Fleetwood)/, /welsh/i, /Florence Welch/, /Mongol leader/];
+const FINE = [/Mick (Jagger|McGahey|Taylor|Fleetwood)/, /welsh/i, /Florence Welch/, /Mongol leader/];
 test('no derogatory word in clues, quiz questions, themes or picture puzzles', () => {
   const bad = new Set(derogatory());
   const found = [];

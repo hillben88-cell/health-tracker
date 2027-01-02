@@ -250,7 +250,11 @@ export function randomLattice(rand) {
  * Word index for crosswords: only words with clues. Fill quality score comes from word frequency,
  * plus `bonus` for words in `preferred` (the Mini uses this to favour words with tricky clues).
  */
+// Fine to accept elsewhere, but not words to build a clue around.
+const NOT_CLUED = new Set(['lame']);
+
 export function crosswordIndex(bank, lengths, preferred = null, bonus = 0) {
+  bank = new Map([...bank].filter(([w]) => !NOT_CLUED.has(w)));
   const lex = lexicon();
   const words = [...bank.keys()].filter((w) => lengths.includes(w.length));
   const score = new Map(words.map((w) => [w, (lex.get(w)?.zipf ?? 2.5) + (preferred?.has(w) ? bonus : 0)]));

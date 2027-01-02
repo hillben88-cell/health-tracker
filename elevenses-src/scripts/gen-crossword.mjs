@@ -8,20 +8,37 @@ function recentSet(lastUsed, day, window) {
   return s;
 }
 
-export function genCrosswords(N, { log = () => {} } = {}) {
-  const bank = loadClues();
-  const miniClues = loadMiniClues();
+/** The Mini's words (scored) and grid shapes. */
+function miniSetup(bank, miniClues) {
   // The Mini strongly prefers words that have a tricky clue, so most entries get one.
   const miniIdx = crosswordIndex(bank, [3, 4, 5], miniClues, 6);
   // Weak fill that makes a Mini feel flat: only used when nothing else fits.
   const MINI_WEAK = 'dos yea pap deb meg ifs ups ahs has doer newer wider ell ism pol nth eta ems ids abs ads ins hes sis mas tho yep yup huh duh meh oho pis hos'.split(' ');
   for (const w of MINI_WEAK) if (miniIdx.score.has(w)) miniIdx.score.set(w, miniIdx.score.get(w) - 6);
-  const midiIdx = crosswordIndex(bank, [3, 4, 5, 6, 7, 8, 9]);
   // Mini templates that fill reliably, weighted towards the more open shapes.
   const tpls = miniTemplates().filter((t) => {
     const blocks = t.join('').split('#').length - 1;
     return blocks >= 2 || t.join('').includes('.#.#.');
   });
+  return { miniIdx, tpls };
+}
+
+/** A fresh Mini for one day, for when a published one has to go. avoid: words used in Minis close by. */
+export function replacementMini(day, avoid) {
+  const { miniIdx, tpls } = miniSetup(loadClues(), loadMiniClues());
+  const rand = rng(hash('mini-replace') + day * 31337);
+  for (let a = 0; a < 200; a++) {
+    const g = fill(tpls[Math.floor(rand() * tpls.length)], miniIdx, rand, { avoid, maxNodes: 15000, breadth: 40 });
+    if (g) return g.join('');
+  }
+  throw new Error('Mini: no replacement for day ' + day);
+}
+
+export function genCrosswords(N, { log = () => {} } = {}) {
+  const bank = loadClues();
+  const miniClues = loadMiniClues();
+  const { miniIdx, tpls } = miniSetup(bank, miniClues);
+  const midiIdx = crosswordIndex(bank, [3, 4, 5, 6, 7, 8, 9]);
   const mini = [], midi = [];
   const lastMini = new Map(), lastMidi = new Map();
   const used = new Set();
